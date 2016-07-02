@@ -1,4 +1,5 @@
 ## STM8 Development tools
+My goal is programming STM8S003F3 devices in eForth, but one has to bring Dr. C.H. Ting's to the device first, and also bring interactively developed Forth code into the flash ROM later. 
 
 Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn fun).
 
