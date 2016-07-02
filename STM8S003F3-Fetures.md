@@ -23,8 +23,8 @@ The following data was taken from the [STM8S003F3](http://www.st.com/content/ccc
 * power-on and power-down reset 
 
 ### Interrupt management
-• Nested interrupt controller with 32 interrupts
-• Up to 27 external interrupts on 6 vectors
+* Nested interrupt controller with 32 interrupts
+* Up to 27 external interrupts on 6 vectors
 
 ### Timers
 * Advanced control timer: 16-bit, 4 CAPCOM channels, 3 complementary outputs, dead-time insertion and flexible synchronization
