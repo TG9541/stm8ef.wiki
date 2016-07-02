@@ -1,5 +1,3 @@
-# Programming STM8S
-
 ## Development tools
 
 ### SDCC
