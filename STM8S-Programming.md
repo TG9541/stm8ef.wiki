@@ -1,11 +1,11 @@
 ## STM8 Development tools
 My goal is programming STM8S003F3 devices in eForth, but one has to bring Dr. C.H. Ting's to the device first, and also bring interactively developed Forth code into the flash ROM later. 
 
-Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn fun).
+Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn't fun).
 
 ### SDCC
 
-Most examples for the STM8 controller family are in a (commercial) C variant. The FOSS SDCC tool chain works for many different 8-bit µCs. It's not great, but it's rather well documented, and what's not documented one can read from the source code. That's what I did to learn how to combine C with assembler modules.
+Most examples for the STM8 controller family are in a (commercial) C variant. The FOSS SDCC tool chain offers support for STM8, and other 8-bit µCs. The code generation isn't great, but it's rather well documented, and what's not documented one can read from the source code. That's what I did to learn how to combine C with assembler modules.
 
 The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
