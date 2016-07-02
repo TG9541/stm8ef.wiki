@@ -1,26 +1,83 @@
-## Development tools
+## STM8 Development tools
+
+Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn fun).
 
 ### SDCC
-SDCC C-compiler: http://sdcc.sourceforge.net/doc/sdccman.pdf
+
+Most examples for the STM8 controller family are in a (commercial) C variant. The FOSS SDCC tool chain works for many different 8-bit µCs. It's not great, but it's rather well documented, and what's not documented one can read from the source code. That's what I did to learn how to combine C with assembler modules.
+
+The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
 ### Assembler
 
-[ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm#JUMP)
+The SDCC tool chain uses a patched version of the [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) as an "embedded" component.
 
-The ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. macros, paging support) but the set of directives differs a lot from the standard ST assembler.
+The ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. macros, paging support) but the set of directives differs a lot from the standard ST assembler. I used the following AWK script to convert the original `stm8ef.asm` code from ST assembler to ASxxxx synax.
 
-Note: SDCC ontains an (outdated) version of the ASxxxx Cross Assemblers. The sdasstm8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `rlwa x,a`, and `rrwa x,a`, or the test *Base STM8 Instructions with External symbols*).
+```
+#!/usr/bin/gawk -f
+BEGIN {
+  link = 99
+}
 
-[ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)
+{
+  sub(/DC\.W/, ".dw")
+  sub(/DC\.B/, ".db")
+  sub(/\r/,"")
+  gsub(/[ \t][ \t]+/,"\t")
+  gsub(/#\$/,"#0x0")
+}
+
+/^LINK/ {
+  link++
+  print "LINK" link ":"
+  next
+}
+
+/\.dw/ && /LINK/ {
+  sub(/LINK/, "LINK" link)
+  print
+  next
+}
+
+($0 ~ /^[A-Za-z0-9]/) && ($2 !~ /EQU/) && ($1 !~ /:/) { 
+   $1 = $1 ":"
+}
+   
+/\.db/ && /".+"/ {
+  gsub(/\.db/,".ascii")
+  print
+  next
+}
+
+/\.db/ && /'.+','.+'/ {
+  gsub(/','/,"")
+  gsub(/\.db/,".ascii")
+  print
+  next
+}
+
+/\.d[wb]/ {
+  sub(/\$/,"0x0")
+}
+
+{
+  print
+}
+```
+
+Note1: Dr. H.C. Ting re-used the symbol "LINK: for linking the Forth dictionary. I couldn't identify an equivalent feature in ASxxxx, and dealt with it in the AWK script instead. I replaced startup, and interrupt code with C code, which should make C code "mix-and-merge" trivial.
+
+Note2: the ASxxxx Cross Assemblers contained in SDCC are outdated, and the sdasstm8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `rlwa x,a` must be replaced with `rlwa x`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
+
 
 ### Simulator
-Simulator: http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/
-
+In the SDCC tool chain, there is a simulator. It's documented [here](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but I didn't find the time to test it. 
 
 ## Getting to know the SDCC tools chain
 
 ### Minimal test: led.c
-Patched for 77ct breakout board:
+Patched for an [cheap STM8S103F3 breakout board](http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20160702012653&SearchText=stm8s103f3p6+minimum) without crystal:
 
 led.c
 
@@ -82,7 +139,7 @@ In SDCC 3.6.0 the assember and linker are a fork of the outdated V2 of the ASSxx
 
 The following procedure will work:
 
-* execute the SDCC led.c test procedure described before, and conform that all works as expected
+* execute the SDCC led.c test procedure described before, and confirm that all works as expected
 * remove all generated files but led.asm, and led.lk
 * store the following file as `build.sh`
 ```
@@ -91,7 +148,7 @@ sdasstm8 - -plosgffw $1
 sdldstm8 -nf $1.lk
 sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
 ```
-* run `./build.sh led`, and conform that the test works as expected
+* run `./build.sh led`, and confirm that the test works as expected
 
 Note:
 
@@ -143,11 +200,14 @@ Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issue
 https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
 
 ```
-As you know the STM8 is and 8-bit uC, so reading from or writing to 16b peripheral registers (SFR) takes place in 2 steps. And I found that the sequence of access matters for 16b peripheral registers (SFR), and is different for read and write:
+As you know the STM8 is and 8-bit uC, so reading from or writing to 16b peripheral 
+registers (SFR) takes place in 2 steps. And I found that the sequence of access 
+matters for 16b peripheral registers (SFR), and is different for read and write:
 write: byteH+byteL is ok, but byteL+byteH (or word write in C) fails
 read: byteL+byteH (and word read in C) is ok, but byteH+byteL fails
 
-I observed this behavior for SDCC v3.4 RC2, and also for Cosmic C-compiler 4.3.7. Hope this note helps avoiding bugs, and saving debugging time. 
+I observed this behavior for SDCC v3.4 RC2, and also for Cosmic C-compiler 4.3.7. 
+Hope this note helps avoiding bugs, and saving debugging time. 
 ```
 
 More: 
