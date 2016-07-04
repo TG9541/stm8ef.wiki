@@ -1,8 +1,8 @@
-In China, low-end "ST8S Value Line" µCs like the STM8S003F3 and the STM8S103F3, are so cheap that breakout boards are available for $0.77 (STM8S103F3), a [W1209](W1209/Info.md) temperature control unit for $1.56, or a [ESP-14](./ESP-14/Info.md) WIFI SoC with ESP8266 and STM8S003F3 for $2.09 (looked up on *Aliexpress* on 12/Jun/2016). 
+Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. So cheap that simple STM8S103F3 breakout boards are available for less than 1$, the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $2, or the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to learn some Forth hacking this way.
 
 ## STM8S Programming Primers
 
-### Linux primers
+### Linux Primers
 
 All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
 
@@ -12,38 +12,46 @@ All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, S
 
 * [STM8 Relay board control](http://www.ioko.eu/projects/iot-internet-of-things/stm8-usb-relay-board-control/): RS232 controlled relay board
 
-### Other primers
+### Other Primers
 * [Blinking LED](http://embedonix.com/articles/embedded-projects/getting-started-with-stm8-development-part-1-blinking-a-led/): IAR workbench, different STM8S103F3 breakout, same ST-LINK V2 clone 
 
 ## China Gadgets
 
-Besides hobby breakout modules, there are many hackable STM8S003F3 based devices available, and some of them are incredibly cheap!
+Besides hobby breakout modules, there are many hackable STM8S003F3 based devices available:
 
-### Breakout board
+### STM8S103F3 Breakout Board
 * very low cost ($0.77 12/Jun/2016)
 * STM8S103F3 (640 bytes EEPROM)
-* **no** crystal
-* Micro USB for power supply, 3.3V regulator & power LED
-* LED for "blinking LED experiments"
-* reset switch
 * standard 4 Pin SWIM target interface 
+* **no** crystal
+* Micro USB for power supply with 3.3V regulator & blue "power LED"
+* LED on port B5 for "blinking LED experiments"
+* reset switch
+
+Note: for battery powered devices you might want to remove the 3.3V regulator, and the power LED.
 
 ### W1209
-* Very low cost ($1.80) temperature controller
-* 4 Pin SWIM interface unpopulated (pins swapped)
+
+This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), as it can be used for many other simple timing & control tasks.
+
+* 4 Pin SWIM interface (unpopulated, pins swapped)
+* 5V regulator
 * **no** crystal
 * UI: 3 keys, 3 digit LED display
-* 10k NTC temperature sensor
-* Relay with LED
+* 10k NTC temperature sensor with 20k pull-up
+* Relay (12V solenoid, NO >5A) with red LED
+
+Note: the analog input is on PD6, which is also the RS232 RX pin. Using it as RX requires removing a capacitor from the PCB.
 
 ### B3603
+This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
+
 * Not so low-cost ($10), but versatile 
 * Buck DC-DC LM2596 ("3A", but according to tests 2A is more realistic)
 * Constant Voltage / Constant Current 
-* LED Driver Module
+* detachable 4 digit LED UI module
 * Standard 4-pin SWIM & UART interface (logic level)
-* Other models [B3606][B3603_4] ("6A")
-* Hobby community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]
+* Other model [B3606][B3603_4] ("6A") available
 
 [B3603_1]: https://hackaday.io/project/4362-power-supply-b3603-alternative-firmware
 [B3603_2]: https://github.com/baruch/b3603
@@ -52,32 +60,34 @@ Besides hobby breakout modules, there are many hackable STM8S003F3 based devices
 
 ### ESP-14
 
-STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12:
+STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
 
+* Independent power supply of both µC and SoC
 * all STM8S003F3 µC pins broken out
 * one ESP8266 SoC pin broken out
-* µC and SoC UART pins connected internally, but available on the outside
 * ESP8266 SoC pre-programmed with "WIFI modem" code
-* Independent power supply of both µC and SoC
-
-As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
+* µC and SoC UART pins connected internally, but accessible on the outside
 
 #### C0135
 
-Product description ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. Interesting product for the price of $8.99, but it has some shortcomings: 
+A "micro PLC" board with 4 relays (NO, NC), 4 inputs, and RS485. It's an interesting product for the price of $8.99, but it has some shortcomings.    
 
-* STM8S103F3, SWIM interface non-standard (pins swapped)
+* STM8S103F3 (SWIM interface pins swapped)
 * Most likely questionable design (opto coupled relay drivers, virtually unprotected inputs) 
-* RS485 interface (probably MODBUS), RX/TX *TTL* on 4 pin header
+* RS485 interface (probably MODBUS is supported in the formware), RX/TX *TTL* on 4 pin header
+
+On Aliexpress the product description is ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. 
 
 [C0135]: http://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board/32556779401.html?spm=2114.01010208.3.2.PTDhgD&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=eae15211-74af-4329-9487-2e554ba287fd
 
 ### Others
 
+There are many other more or less cheap devices available that are based on the mentioned µCs, here are a few: 
+
+* [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [Stm8s003f3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
-* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
-* [STM8S103 one way relay module ][O4], $8.09. all pins broken out 
+* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
@@ -85,4 +95,3 @@ Product description ["5V 4 Channel Relay Module + STM8S103 relay control board m
 [O3]: http://www.aliexpress.com/item/1pcs-LED-Display-DC-12V-Digital-Delay-Timer-Control-Switch-Module-PLC-Automation-Wholesale/32581650449.html?spm=2114.01010208.3.18.7mfACO&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=fd8e177f-9fdd-4a06-a52a-38a20fdd6d85
 [O4]: http://www.aliexpress.com/item/STM8S103-one-way-relay-module-delay-relay-module-two-development/32477605318.html?spm=2114.01010208.3.88.bl41Xw&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=35a87aea-e76b-46d3-ab5e-1b3d29412428
 [O5]: http://www.aliexpress.com/item/STM8S003-With-reverse-connection-protection-Led-Digital-Voltmeter-head/32609007605.html?spm=2114.01010208.3.9.L4MkhT&ws_ab_test=searchweb201556_0,searchweb201602_3_10037_10017_405_507_10033_10032,searchweb201603_3&btsid=6dced02e-de1d-4edc-bc91-a39bf9d84bcb
-
