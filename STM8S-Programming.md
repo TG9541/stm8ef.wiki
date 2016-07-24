@@ -241,3 +241,18 @@ If we can, we often want to read / write the low byte first,
 since ldw is faster than to ld, and ldw reads / writes the low byte first.
 ```
 
+## STM8S Programming Primers
+
+### Linux Primers
+
+All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
+
+* [How to Program STMicro STM8S $1 Board in Linux](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/): concentrates on the version of SDCC, and debugging. Some interesting links. 
+
+* [Getting started with stm8 development using free software: Serial output on some cheap STM8S board](http://www.colecovision.eu/stm8/STM8S003F3%20Dev%20Board%20Power%20Input%20Onboard%203V3%20Regulator.shtml): primer concentrates on stm8flash, SDCC and serial communication
+
+* [STM8 Relay board control](http://www.ioko.eu/projects/iot-internet-of-things/stm8-usb-relay-board-control/): RS232 controlled relay board
+
+### Other Primers
+* [Blinking LED](http://embedonix.com/articles/embedded-projects/getting-started-with-stm8-development-part-1-blinking-a-led/): IAR workbench, different STM8S103F3 breakout, same ST-LINK V2 clone 
+
