@@ -1,19 +1,14 @@
-Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. So cheap that simple STM8S103F3 breakout boards are available for less than 1$, the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $2, or the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to learn some Forth hacking this way.
+# The Case for tinkering with STM8S
 
-## STM8S Programming Primers
+Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. 
 
-### Linux Primers
+So cheap that 
 
-All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
+* simple STM8S103F3 breakout boards are available for less than 1$, 
+* the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $2, or 
+* the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. 
 
-* [How to Program STMicro STM8S $1 Board in Linux](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/): concentrates on the version of SDCC, and debugging. Some interesting links. 
-
-* [Getting started with stm8 development using free software: Serial output on some cheap STM8S board](http://www.colecovision.eu/stm8/STM8S003F3%20Dev%20Board%20Power%20Input%20Onboard%203V3%20Regulator.shtml): primer concentrates on stm8flash, SDCC and serial communication
-
-* [STM8 Relay board control](http://www.ioko.eu/projects/iot-internet-of-things/stm8-usb-relay-board-control/): RS232 controlled relay board
-
-### Other Primers
-* [Blinking LED](http://embedonix.com/articles/embedded-projects/getting-started-with-stm8-development-part-1-blinking-a-led/): IAR workbench, different STM8S103F3 breakout, same ST-LINK V2 clone 
+Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to do some *Forth retro-computing hacking* this way.
 
 ## China Gadgets
 
@@ -68,15 +63,43 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 * ESP8266 SoC pre-programmed with "WIFI modem" code
 * µC and SoC UART pins connected internally, but accessible on the outside
 
-#### C0135
+### C0135 "Relay Board-4"
 
-A "micro PLC" board with 4 relays (NO, NC), 4 inputs, and RS485. It's an interesting product for the price of $8.99, but it has some shortcomings.    
+A "Nano PLC", also marketed "Relay Board-4", or C0135, but otherwise unbranded. It has with 4 relays (NO, NC), 4 inputs, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has some shortcomings. On Aliexpress, the product description is ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. 
 
-* STM8S103F3 (SWIM interface pins swapped)
-* Most likely questionable design (opto coupled relay drivers, virtually unprotected inputs) 
-* RS485 interface (probably MODBUS is supported in the formware), RX/TX *TTL* on 4 pin header
+* STM8S103F3 controller, SWIM interface (header pins can be easily retrofitted, interface pins are swapped)
+* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead) 
+* Questionable design (opto coupled relay drivers, unprotected inputs) 
+* RS485 interface (probably MODBUS is supported in the firmware), RX/TX *TTL* on 4 pin header
 
-On Aliexpress the product description is ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. 
+The device came with unprotected ROM, so I made a backup of the original Flash/Opt/EEPROM. To get it working, I only had to flash the generic `MODULE_MINIMAL` STM8EF, connect a CH340 to the RS232 header, and start a terminal session. With the help of FORTH, it was trivial to interactively test the circuits connected to GPIO ports!
+
+The STM8S103F3 pins are connected as follows: 
+
+```
+Pin	STM	Connected to
+-------------------------------------
+1	PD4	LED (1:on)
+2	PD5	Tx on header J5.2
+3	PD6	Rx on header J5.3
+4	NRST	NRST on header J13.2
+5	PA1	OSCIN crystal
+6	PA2	OSCOUT crystal
+7	VSS	GND
+8	Vcap	C
+9	VDD	+3.3V  
+10	PA3	Key "S2" (0:pressed) 
+11	PB5	RS485 driver (DE-/RE)
+12	PB4	Relay1 (0:on)
+13	PC3	Relay2 (0:on)
+14	PC4	Relay3 (0:on)
+15	PC5	Relay4 (0:on)
+16	PC6	IN4
+17	PC7	IN3
+18	PD1	SWIM on header J13.3
+19	PD2	IN2
+20	PD3	IN1
+```
 
 [C0135]: http://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board/32556779401.html?spm=2114.01010208.3.2.PTDhgD&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=eae15211-74af-4329-9487-2e554ba287fd
 
