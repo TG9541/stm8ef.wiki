@@ -9,6 +9,11 @@ Most examples for the STM8 controller family are in a (commercial) C variant. Th
 
 The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
+The STM8 variant of the SDCC tool suite isn't the best documented. One notable difference is the hard-coded startup (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`), which in SDCC V3.6.0 also appears to have an *off-by-one* bug. 
+
+However, the linker also generates interrupt vectors from declarations in `main.c`, and by using SDCC, not stand-alone ASxxxx as a platform, C code "mix-and-merge" is trivial.
+
+
 ### Assembler
 
 The SDCC tool chain uses a patched version of the [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) as an "embedded" component.
@@ -18,7 +23,7 @@ The ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. m
 ```
 #!/usr/bin/gawk -f
 BEGIN {
-  link = 99
+  #link = 99
 }
 
 {
@@ -30,16 +35,17 @@ BEGIN {
 }
 
 /^LINK/ {
-  link++
-  print "LINK" link ":"
+  # link++
+  # print "LINK" link ":"
+  print "\tLINK =\t."
   next
 }
 
-/\.dw/ && /LINK/ {
-  sub(/LINK/, "LINK" link)
-  print
-  next
-}
+#/\.dw/ && /LINK/ {
+#  sub(/LINK/, "LINK" link)
+#  print
+#  next
+#}
 
 ($0 ~ /^[A-Za-z0-9]/) && ($2 !~ /EQU/) && ($1 !~ /:/) { 
    $1 = $1 ":"
@@ -66,8 +72,7 @@ BEGIN {
   print
 }
 ```
-
-Note1: Dr. H.C. Ting re-used the symbol "LINK: for linking the Forth dictionary. I couldn't identify an equivalent feature in ASxxxx, and dealt with it in the AWK script instead. I replaced startup, and interrupt code with C code, which should make C code "mix-and-merge" trivial.
+Note1: At first I couldn't identify a replacement for the redefinition of the label `LINK:` for chaining FORTH words. Using the assignment `LINK = .` instead of a label works as a replacement. 
 
 Note2: the ASxxxx Cross Assemblers contained in SDCC are outdated, and the sdasstm8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `rlwa x,a` must be replaced with `rlwa x`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
 
@@ -197,6 +202,8 @@ Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issue
     sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 
 ### STM8 16 bit register access
+
+The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines.
 
 https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
 
