@@ -1,31 +1,39 @@
-# The Case for tinkering with STM8S
+# The Case for Tinkering with STM8S: Chinese Gadgets
 
-Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. 
+Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. So cheap that:
 
-So cheap that 
-
-* simple STM8S103F3 breakout boards are available for less than 1$, 
+* a simple STM8S103F3 breakout board is available for less than $0.80, 
 * the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $2, or 
 * the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. 
 
-Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to do some *Forth retro-computing hacking* this way.
+Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to do some *Forth retro-computing* hacking this way.
 
-## China Gadgets
+## Recommended Tools
 
-Besides hobby breakout modules, there are many hackable STM8S003F3 based devices available:
+An investment of $5.00 should buy the required tools:
 
-### STM8S103F3 Breakout Board
+* ST-Link-V2 adapter (cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
+* CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
+* some patch wires (e.g. "Dupont" style - some often come with the ST-Link, and the CH340 adapter)
+
+Many hackable STM8S003F3 based devices available.
+
+## STM8S103F3 Breakout Board
+
+For testing things, an STM8S103F3 breakout board together with a mini breadboard is nice to have.
+
+The cheapest generic boards (without crystal) have the following properties:
+
+* STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * very low cost ($0.77 12/Jun/2016)
-* STM8S103F3 (640 bytes EEPROM)
 * standard 4 Pin SWIM target interface 
-* **no** crystal
-* Micro USB for power supply with 3.3V regulator & blue "power LED"
+* Micro USB for power supply (with 3.3V regulator & blue "power LED")
 * LED on port B5 for "blinking LED experiments"
 * reset switch
 
-Note: for battery powered devices you might want to remove the 3.3V regulator, and the power LED.
+Note that for battery powered devices you might want to remove the 3.3V regulator, and the power LED. When building STM8EF, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
 
-### W1209
+## W1209
 
 This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), aand it can be used for many other simple timing & control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
 
@@ -97,7 +105,7 @@ Note that the value of 470nF for C1 doesn't make much sense, and the capacitor s
 
 For sending FORTH output to the 7-seg LED, I implemented the word `7S`, which redirects output until the string *after* the next blank (or non-printable character) to a 4 character LED pattern buffer. Entering `4093 HEX 7S .` will display `FFd` in the best 70s computing style. There is also the word "KEY@" for reading the pushbuttons on the W1209 PCB.
 
-### C0135 "Relay Board-4"
+## C0135 "Relay Board-4"
 
 A "Nano PLC", also marketed "Relay Board-4", or C0135, but otherwise unbranded. It has with 4 relays (NO, NC), 4 inputs, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has some shortcomings. On Aliexpress, the product description is ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. 
 
@@ -137,7 +145,7 @@ Pin	STM	Connected to
 
 [C0135]: http://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board/32556779401.html?spm=2114.01010208.3.2.PTDhgD&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=eae15211-74af-4329-9487-2e554ba287fd
 
-### ESP-14
+## ESP-14
 
 STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
 
@@ -148,7 +156,7 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 * µC and SoC UART pins connected internally, but accessible on the outside
 
 
-### B3603
+## B3603
 This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
 
 * Not so low-cost ($10), but versatile 
@@ -163,7 +171,7 @@ This µC controlled power supply unit already has a hobby hacking community: [Ha
 [B3603_3]: http://www.eevblog.com/forum/reviews/b3603-dcdc-buck-converter-mini-review-and-how-the-set-key-could-be-fatal/
 [B3603_4]: http://www.aliexpress.com/wholesale?minPrice=&maxPrice=&isBigSale=n&isFreeShip=y&isOnSale=n&isFavorite=n&isRtl=n&isLocalReturn=n&isMobileExclusive=n&shipCountry=de&shipFromCountry=&shipCompanies=&SearchText=B3606&CatId=0&g=y&initiative_id=SB_20160628100610&needQuery=y
 
-### Others
+## Other Devices
 
 There are many other more or less cheap devices available that are based on the mentioned µCs, here are a few: 
 
