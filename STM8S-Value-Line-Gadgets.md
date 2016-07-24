@@ -27,41 +27,75 @@ Note: for battery powered devices you might want to remove the 3.3V regulator, a
 
 ### W1209
 
-This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), as it can be used for many other simple timing & control tasks.
+This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), aand it can be used for many other simple timing & control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
 
-* 4 Pin SWIM interface (unpopulated, pins swapped)
-* 5V regulator
-* **no** crystal
+* STM8S003F3 (8K Flash, 1K RAM, 128 bytes EEPROM) 
+* 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
 * UI: 3 keys, 3 digit LED display
+* no crystal, 5V operation
 * 10k NTC temperature sensor with 20k pull-up
-* Relay (12V solenoid, NO >5A) with red LED
+* Relay (12V solenoid, NO >5A) with red status LED
 
-Note: the analog input is on PD6, which is also the RS232 RX pin. Using it as RX requires removing a capacitor from the PCB.
+The STM8S003F3 pins are connected as follows: 
+```
+Pin	STM	Connected to
+1	PD4	7S-Dig1 (200R)
+2	PD5	7S-A
+3	PD6	Rx,AIN6 ((5.0V-20k)-AIN6-(NTC10k||470nF)-GND)
+4	NRST	J2.3
+5	PA1	7S-B
+6	PA2	7S-F
+7	VSS	GND
+8	Vcap	C
+9	VDD	+5.0V
+10	PA3	Relay (1:on) 2k/10k-NPN,Relay,LED
+11	PB5	7S-Dig2 (200R)
+12	PB4	7S-Dig3 (200R)
+13	PC3	Key "set"
+14	PC4	Key "+"
+15	PC5	Key "-"
+16	PC6	7S-G
+17	PC7	7S-C
+18	PD1	7S-E / SWIM J.2
+19	PD2	7S-DP
+20	PD3	7S-D
+```
 
-### B3603
-This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
+Someone published the schematics:
 
-* Not so low-cost ($10), but versatile 
-* Buck DC-DC LM2596 ("3A", but according to tests 2A is more realistic)
-* Constant Voltage / Constant Current 
-* detachable 4 digit LED UI module
-* Standard 4-pin SWIM & UART interface (logic level)
-* Other model [B3606][B3603_4] ("6A") available
+![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
-[B3603_1]: https://hackaday.io/project/4362-power-supply-b3603-alternative-firmware
-[B3603_2]: https://github.com/baruch/b3603
-[B3603_3]: http://www.eevblog.com/forum/reviews/b3603-dcdc-buck-converter-mini-review-and-how-the-set-key-could-be-fatal/
-[B3603_4]: http://www.aliexpress.com/wholesale?minPrice=&maxPrice=&isBigSale=n&isFreeShip=y&isOnSale=n&isFavorite=n&isRtl=n&isLocalReturn=n&isMobileExclusive=n&shipCountry=de&shipFromCountry=&shipCompanies=&SearchText=B3606&CatId=0&g=y&initiative_id=SB_20160628100610&needQuery=y
+Please not that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF, and 3.3µF).
 
-### ESP-14
+The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus". This works surprisingly well, and future extensions might be a LIN-style network. 
 
-STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
+Using the sensor interface for communication requires removing the 470nF capacitor C1 from the PCB:
 
-* Independent power supply of both µC and SoC
-* all STM8S003F3 µC pins broken out
-* one ESP8266 SoC pin broken out
-* ESP8266 SoC pre-programmed with "WIFI modem" code
-* µC and SoC UART pins connected internally, but accessible on the outside
+```
+             .      .----o CH340 TxD
+     (5V)    .      |
+       |     .     ---
+       |     .     / \  1N4148
+      20k    .     ---
+       |     .      |
+PD6----*----->>-----*----o CH340 RxD
+       |     . J1.1 NTC header
+       X <- C1 removed, or replaced with max. 22nF
+       |     .
+GND----*----->>----------o CH349 GND
+             . J1.2 NTC header
+   W1209     .
+..............
+
+```
+
+When using the connector as a com-port, at 9600 bit/s C1 = 10nF is fine (Tbit ~ 5τ), and even 22nF should still work (Tbit ~ 2τ). 
+
+Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin). My implementation uses STM8S TIM4 0.104 ms ticker interrupt for TX timing, and the ticker routine doubles as 7S-LED multiplex.
+
+Note that the value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be sufficient. Using the ADC without capacitor works, too, but expect some additional conversion error and noise. 
+
+For sending FORTH output to the 7-seg LED, I implemented the word `7S`, which redirects output until the string *after* the next blank (or non-printable character) to a 4 character LED pattern buffer. Entering `4093 HEX 7S .` will display `FFd` in the best 70s computing style. There is also the word "KEY@" for reading the pushbuttons on the W1209 PCB.
 
 ### C0135 "Relay Board-4"
 
@@ -102,6 +136,32 @@ Pin	STM	Connected to
 ```
 
 [C0135]: http://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board/32556779401.html?spm=2114.01010208.3.2.PTDhgD&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=eae15211-74af-4329-9487-2e554ba287fd
+
+### ESP-14
+
+STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
+
+* Independent power supply of both µC and SoC
+* all STM8S003F3 µC pins broken out
+* one ESP8266 SoC pin broken out
+* ESP8266 SoC pre-programmed with "WIFI modem" code
+* µC and SoC UART pins connected internally, but accessible on the outside
+
+
+### B3603
+This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
+
+* Not so low-cost ($10), but versatile 
+* Buck DC-DC LM2596 ("3A", but according to tests 2A is more realistic)
+* Constant Voltage / Constant Current 
+* detachable 4 digit LED UI module
+* Standard 4-pin SWIM & UART interface (logic level)
+* Other model [B3606][B3603_4] ("6A") available
+
+[B3603_1]: https://hackaday.io/project/4362-power-supply-b3603-alternative-firmware
+[B3603_2]: https://github.com/baruch/b3603
+[B3603_3]: http://www.eevblog.com/forum/reviews/b3603-dcdc-buck-converter-mini-review-and-how-the-set-key-could-be-fatal/
+[B3603_4]: http://www.aliexpress.com/wholesale?minPrice=&maxPrice=&isBigSale=n&isFreeShip=y&isOnSale=n&isFavorite=n&isRtl=n&isLocalReturn=n&isMobileExclusive=n&shipCountry=de&shipFromCountry=&shipCompanies=&SearchText=B3606&CatId=0&g=y&initiative_id=SB_20160628100610&needQuery=y
 
 ### Others
 
