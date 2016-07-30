@@ -1,12 +1,16 @@
 # The Case for Tinkering with STM8S: Chinese Gadgets
 
-Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. So cheap that:
+Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. 
+
+So cheap that:
 
 * a simple STM8S103F3 breakout board is available for less than $0.80, 
-* the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $2, or 
+* the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
 * the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. 
 
-Of course, the ATMega328 is an easier target for the hobbyist, but hacking gadgets, like the ones listed below, is fun, and I decided to do some *Forth retro-computing* hacking this way.
+Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded. 
+
+Of course, for the hobbyist who want to create their own questionable hardware design, an Arduino clone with an ATMega328 is an easier target. In my view, hacking some of the many hackable STM8S003F3 based devices, like the ones listed below, is more fun. Maybe that's because of the mass-produced imperfection. For my Forth retro computing project the gadgets are perfect.
 
 ## Recommended Tools
 
@@ -16,20 +20,19 @@ An investment of $5.00 should buy the required tools:
 * CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with the ST-Link, and the CH340 adapter)
 
-Many hackable STM8S003F3 based devices available.
-
 ## STM8S103F3 Breakout Board
 
-For testing things, an STM8S103F3 breakout board together with a mini breadboard is nice to have.
+For testing µC peripherals, an STM8S103F3 breakout board together with a mini breadboard is nice to have.
 
 The cheapest generic boards (without crystal) have the following properties:
 
-* STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * very low cost ($0.77 12/Jun/2016)
+* STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * standard 4 Pin SWIM target interface 
 * Micro USB for power supply (with 3.3V regulator & blue "power LED")
 * LED on port B5 for "blinking LED experiments"
 * reset switch
+* no crystal
 
 Note that for battery powered devices you might want to remove the 3.3V regulator, and the power LED. When building STM8EF, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
 
@@ -37,10 +40,10 @@ Note that for battery powered devices you might want to remove the 3.3V regulato
 
 This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), aand it can be used for many other simple timing & control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
 
-* STM8S003F3 (8K Flash, 1K RAM, 128 bytes EEPROM) 
+* STM8S003F3 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation
 * 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
 * UI: 3 keys, 3 digit LED display
-* no crystal, 5V operation
+* no crystal 
 * 10k NTC temperature sensor with 20k pull-up
 * Relay (12V solenoid, NO >5A) with red status LED
 
@@ -101,17 +104,17 @@ When using the connector as a com-port, at 9600 bit/s C1 = 10nF is fine (Tbit ~ 
 
 Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin). My implementation uses STM8S TIM4 0.104 ms ticker interrupt for TX timing, and the ticker routine doubles as 7S-LED multiplex.
 
-Note that the value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be sufficient. Using the ADC without capacitor works, too, but expect some additional conversion error and noise. 
+Also note that the value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be sufficient. Using the ADC without capacitor works, too, but expect some additional conversion error and noise. 
 
 For sending FORTH output to the 7-seg LED, I implemented the word `7S`, which redirects output until the string *after* the next blank (or non-printable character) to a 4 character LED pattern buffer. Entering `4093 HEX 7S .` will display `FFd` in the best 70s computing style. There is also the word "KEY@" for reading the pushbuttons on the W1209 PCB.
 
 ## C0135 "Relay Board-4"
 
-A "Nano PLC", also marketed "Relay Board-4", or C0135, but otherwise unbranded. It has with 4 relays (NO, NC), 4 inputs, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has some shortcomings. On Aliexpress, the product description is ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or search *STM8S103 relay*. 
+A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It has with 4 relays (NO, NC), 4 inputs, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has some shortcomings. On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
 
 * STM8S103F3 controller, SWIM interface (header pins can be easily retrofitted, interface pins are swapped)
-* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead) 
-* Questionable design (opto coupled relay drivers, unprotected inputs) 
+* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead to get full performance) 
+* Questionable inputs design (unprotected)
 * RS485 interface (probably MODBUS is supported in the firmware), RX/TX *TTL* on 4 pin header
 
 The device came with unprotected ROM, so I made a backup of the original Flash/Opt/EEPROM. To get it working, I only had to flash the generic `MODULE_MINIMAL` STM8EF, connect a CH340 to the RS232 header, and start a terminal session. With the help of FORTH, it was trivial to interactively test the circuits connected to GPIO ports!
@@ -119,29 +122,39 @@ The device came with unprotected ROM, so I made a backup of the original Flash/O
 The STM8S103F3 pins are connected as follows: 
 
 ```
-Pin	STM	Connected to
+Pin STM	Connected to
 -------------------------------------
-1	PD4	LED (1:on)
-2	PD5	Tx on header J5.2
-3	PD6	Rx on header J5.3
-4	NRST	NRST on header J13.2
-5	PA1	OSCIN crystal
-6	PA2	OSCOUT crystal
-7	VSS	GND
-8	Vcap	C
-9	VDD	+3.3V  
-10	PA3	Key "S2" (0:pressed) 
-11	PB5	RS485 driver (DE-/RE)
-12	PB4	Relay1 (0:on)
-13	PC3	Relay2 (0:on)
-14	PC4	Relay3 (0:on)
-15	PC5	Relay4 (0:on)
-16	PC6	IN4
-17	PC7	IN3
-18	PD1	SWIM on header J13.3
-19	PD2	IN2
-20	PD3	IN1
+1   PD4	LED (1:on)
+2   PD5	Tx on header J5.2
+3   PD6	Rx on header J5.3, diode-OR with RS485
+4   NRST	NRST on header J13.2
+5   PA1	OSCIN crystal
+6   PA2	OSCOUT crystal
+7   VSS	GND
+8   Vcap	C
+9   VDD	+3.3V  
+10  PA3	Key "S2" (0:pressed) 
+11  PB5	RS485 driver (DE-/RE)
+12  PB4	Relay1 (0:on)
+13  PC3	Relay2 (0:on)
+14  PC4	Relay3 (0:on)
+15  PC5	Relay4 (0:on)
+16  PC6	IN4
+17  PC7	IN3
+18  PD1	SWIM on header J13.3
+19  PD2	IN2
+20  PD3	IN1
 ```
+
+### C0135 design review
+
+Doing a design review with the engineer who made this board would be fun, to say the least:
+
+* Non-existing inputs protection (yes, there are unprotected port pins on screw terminals!), and the lack of 3.3V voltage supply on the terminals, calls for very careful use. As the inputs are "Arduino grade", I wouldn't recommend using them for anything, where a minimum of robustness, or reliablility is required. If necessary, design your own protection circuit, and connected with wires as short as possible. A simple header for the inputs (with 3.3V and GND) would have been a better choice. 
+
+* The PCB space sacrificed for opto-coupled relay drivers, is completely wasted. An NPN transistor, and a few resistors, like on the W1209, would have been sufficient. The additional board space could have been used for basic inputs protection circuitry, or at least for placing the ceramic Cs closer to the µC power supply (by the way, what's the purpose of a 220 µF electrolytic capacitor in the µC supply?). 
+
+* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. Like it is, one can't simply hook up a two channel RS232 analyzer for RX/TX. On the plus side, one can connect a "TTL" 5V RS232 interface without damaging the µC.
 
 [C0135]: http://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board/32556779401.html?spm=2114.01010208.3.2.PTDhgD&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=eae15211-74af-4329-9487-2e554ba287fd
 
