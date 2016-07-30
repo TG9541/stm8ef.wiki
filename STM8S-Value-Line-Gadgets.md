@@ -159,12 +159,14 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 ## B3603
 This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
 
-* Not so low-cost ($10), but versatile 
-* Buck DC-DC LM2596 ("3A", but according to tests 2A is more realistic)
-* Constant Voltage / Constant Current 
-* detachable 4 digit LED UI module
+* Buck DC-DC LM2596 ("3A"), but 1-2A is more realistic)
+* Constant Voltage / Constant Current (controlled by the µC)
+* detachable µC module with interfaces, 4 digit 7S-LED, and 4 keys
 * Standard 4-pin SWIM & UART interface (logic level)
-* Other model [B3606][B3603_4] ("6A") available
+
+The based on the available schematics (see links above), the electronics design is a weird hack (specially the design of the feedback loops for voltage and current is highly questionable - the schema of the voltage feedback loop might be wrong, though). Personally, I would limit the use case to programmable power supplies for static loads (like LEDs), and even then it's amazing that it even works. If the design would be less questionable, at $10 it would be a steal for building automated test systems.
+
+There is a different "model" available, the [B3606][B3603_4], rated "6A" (whatever that means), but I don't have access to the schematics.
 
 [B3603_1]: https://hackaday.io/project/4362-power-supply-b3603-alternative-firmware
 [B3603_2]: https://github.com/baruch/b3603
