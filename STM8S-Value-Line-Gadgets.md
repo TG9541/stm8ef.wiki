@@ -1,4 +1,4 @@
-# The Case for Tinkering with STM8S: Chinese Gadgets
+## The Case for Tinkering with STM8S: Chinese Gadgets
 
 Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. 
 
@@ -170,14 +170,18 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 
 
 ## B3603
-This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], [GitHub][B3603_2], [review in EEVblog ][B3603_3]. The schematics is documented, and a firmware in C is available.
+This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], and there is a review, and a reverse engineering discussion at [EEVblog ][B3603_3]. The schematics is documented, and an alternative firmware in C is available on [GitHub][B3603_2].
+
+The B3603 module has the following properties:
 
 * Buck DC-DC LM2596 ("3A"), but 1-2A is more realistic)
 * Constant Voltage / Constant Current (controlled by the µC)
 * detachable µC module with interfaces, 4 digit 7S-LED, and 4 keys
 * Standard 4-pin SWIM & UART interface (logic level)
 
-The based on the available schematics (see links above), the electronics design is a weird hack (specially the design of the feedback loops for voltage and current is highly questionable - the schema of the voltage feedback loop might be wrong, though). Personally, I would limit the use case to programmable power supplies for static loads (like LEDs), and even then it's amazing that it even works. If the design would be less questionable, at $10 it would be a steal for building automated test systems.
+Based on the available schematics (see links above), the electronics design is a weird hack: especially the design of the feedback loops for voltage and current is very questionable (the schema of the voltage feedback loop might be wrong, though). The main problem with the design is that the normal feedback loop, with a cycle time of about 6µs, got replaced by a one that's at least 10 times longer, resulting in aliasing with the unsynchronized LM2596 oscillator, and potentially oscillation due to a phase shift from different filters. It's amazing that it even works.
+
+Personally, I would limit the use case a power supply for static loads (like LEDs). If the design were less questionable, at $10 it would be a steal for building automated test systems.
 
 There is a different "model" available, the [B3606][B3603_4], rated "6A" (whatever that means), but I don't have access to the schematics.
 
