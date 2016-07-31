@@ -8,7 +8,7 @@ So cheap that:
 * the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
 * the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. 
 
-Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded. 
+Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module). 
 
 Of course, for the hobbyist who want to create their own questionable hardware design, an Arduino clone with an ATMega328 is an easier target. In my view, hacking some of the many hackable STM8S003F3 based devices, like the ones listed below, is more fun. Maybe that's because of the mass-produced imperfection. For my Forth retro computing project the gadgets are perfect.
 
