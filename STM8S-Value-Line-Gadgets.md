@@ -10,11 +10,11 @@ So cheap that:
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module). 
 
-Of course, for the hobbyist who want to create their own questionable hardware design, an Arduino clone with an ATMega328 is an easier target. In my view, hacking some of the many hackable STM8S003F3 based devices, like the ones listed below, is more fun. Maybe that's because of the mass-produced imperfection. For my Forth retro computing project the gadgets are perfect.
+Of course, for hobbyists, who'd like to create their own questionable hardware design, an Arduino clone with an ATMega328 is an easier target. In my view, hacking some of the many STM8S003F3 based devices, is more fun! Maybe that's because of the mass-produced imperfection. For my Forth retro computing project the gadgets are perfect.
 
 ## Recommended Tools
 
-An investment of $5.00 should buy the required tools:
+An investment of about $5.00 should be sufficient to buy the required tools:
 
 * ST-Link-V2 adapter (cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
 * CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
@@ -22,29 +22,32 @@ An investment of $5.00 should buy the required tools:
 
 ## STM8S103F3 Breakout Board
 
-For testing µC peripherals, an STM8S103F3 breakout board together with a mini breadboard is nice to have.
+For experimenting with the STM8S003F3 peripherals, an STM8S103F3 breakout board together with a mini breadboard is good to have.
 
-The cheapest generic boards (without crystal) have the following properties:
+The cheapest generic boards (without crystal) have the following features:
 
-* very low cost ($0.77 12/Jun/2016)
+* very low cost ($0.75 01/Aug/2016)
 * STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * standard 4 Pin SWIM target interface 
-* Micro USB for power supply (with 3.3V regulator & blue "power LED")
-* LED on port B5 for "blinking LED experiments"
 * reset switch
-* no crystal
+* Micro USB for power supply (with 3.3V regulator, and blue "power LED")
+* red LED on port B5 for "blinking LED experiment"
 
-Note that for battery powered devices you might want to remove the 3.3V regulator, and the power LED. When building STM8EF, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
+When building the STM8 eForth, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
+
+Note that for battery powered devices one should remove the 3.3V regulator, and the blue power LED. 
 
 ## W1209
 
-This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys), aand it can be used for many other simple timing & control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
+This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Besides as a thermostat, it can be used for many other simple timing, or control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
+
+The module has the following features:
 
 * STM8S003F3 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation
 * 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
 * UI: 3 keys, 3 digit LED display
 * no crystal 
-* 10k NTC temperature sensor with 20k pull-up
+* 10k NTC temperature sensor with 50 cm cable, and connector. 
 * Relay (12V solenoid, NO >5A) with red status LED
 
 The STM8S003F3 pins are connected as follows: 
@@ -77,6 +80,8 @@ Someone published the schematics:
 ![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
 Please not that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF, and 3.3µF).
+
+It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires a lot of tinkering.
 
 The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus". This works surprisingly well, and future extensions might be a LIN-style network. 
 
@@ -152,7 +157,7 @@ Doing a design review with the engineer who made this board would be fun, to say
 
 * Non-existing inputs protection (yes, there are unprotected port pins on screw terminals!), and the lack of 3.3V voltage supply on the terminals, calls for very careful use. As the inputs are "Arduino grade", I wouldn't recommend using them for anything, where a minimum of robustness, or reliablility is required. If necessary, design your own protection circuit, and connected with wires as short as possible. A simple header for the inputs (with 3.3V and GND) would have been a better choice. 
 
-* The PCB space sacrificed for opto-coupled relay drivers, is completely wasted. An NPN transistor, and a few resistors, like on the W1209, would have been sufficient. The additional board space could have been used for basic inputs protection circuitry, or at least for placing the ceramic Cs closer to the µC power supply (by the way, what's the purpose of a 220 µF electrolytic capacitor in the µC supply?). 
+* The PCB space sacrificed for opto-coupled relay drivers is completely wasted. An NPN transistor, and a few resistors, like on the W1209, would have been sufficient. The additional board space could have been used for basic inputs protection circuitry, or at least for placing the ceramic Cs closer to the µC power supply (by the way, what's the purpose of a 220 µF electrolytic capacitor in the µC supply?). 
 
 * The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. Like it is, one can't simply hook up a two channel RS232 analyzer for RX/TX. On the plus side, one can connect a "TTL" 5V RS232 interface without damaging the µC.
 
