@@ -4,6 +4,8 @@ The tg9541/stm8ef Wiki shall provide information on how to use Dr. C.H. Ting's p
 
 There are many resources on Forth available. Some of the most notable are Leo Brodie's book [[Thinking Forth|http://thinking-forth.sourceforge.net/]], scans of past issues of the magazine [[Forth Dimensions|http://www.forth.org/fd/contents.html]], or publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (in German).
 
-eForth is a notable attempt to implement Forth using a set of just 30 core words. The implementation of both core (assembly language), as higher level Forth (Forth) is [[very well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was a PoC by Dr. C.H. Ting based on a prior 68HC11 implementation.
+eForth is a notable implementation of Forth using a set of just 30 core words. The implementation of both core (assembly language), as higher level Forth (Forth) is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was a PoC by Dr. C.H. Ting based on a prior 68HC11 implementation.
 
 In this wiki I added some pages about [[STM8S Programming]] and [[STM8S Value Line Gadgets]] to help you get started.
+
+[[eForth Background]] operation is currently a PoC: the target isn't real multitasking, but simple `INPUT` - `PROCESS` - `OUTPUT` task that can be developed and tested interactively.
