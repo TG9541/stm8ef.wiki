@@ -186,7 +186,7 @@ published under GNU General Public License (GPL)
 ### Getting stm8flash to work
 
 * sudo apt-get install libusb-1.0-0-dev
-* run as root (until fixed with rule)
+* create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
 
 ### Resetting to factory defaults
 
