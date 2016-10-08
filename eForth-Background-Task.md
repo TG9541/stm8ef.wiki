@@ -1,4 +1,29 @@
+# Background task
+
+Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports one background task with the following features:
+
+* BG can be used to define a word as the background task 
+* the word in background must not exceed 5 ms runtime
+* the background task has its own data stack and PAD 
+* in the background task `?KEY` and `EMIT` use the 7S-LED display and pushbuttons instead of the UART (e.g. W1209)
+
+Here is a very simple RAM monitor as an example for an interactive background task:
+```
+( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
+: inc 1 0 +! ;
+: dec -1 0 +! ;
+: cadr DUP 66 = IF inc THEN 68 = IF dec THEN ;
+: disp 0 BKEY IF ? ELSE  @ C@ . THEN ;
+: ledmon HEX ?KEY IF cadr ELSE disp THEN ;  
+128 0 ! ( set start address )
+' ledmon BG !
+```
+
+Non-interactive applications are control tasks using analog or digital I/O. Testing of such words can be done interactively (e.g. memory used in background can be inspected, and altered using the Forth interpreter).
+
 # Background task PoC
+
+*Note: the following technical details about the background task from the PoC are a bit outdated.*
 
 The Background task PoC does a context switch, where the essential data of the Forth virtual CPU is retained. There is a small dedicated data stack, which gets reset with every tick. In theory, the data stack could be shared, but in practice determining the SP in an interrupt routine is somewhat tricky (it may be in X, or in XTEMP).
 
