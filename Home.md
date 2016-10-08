@@ -8,4 +8,4 @@ eForth is a notable implementation of Forth using a set of just 30 core words. T
 
 In this wiki I added some pages about [[STM8S Programming]] and [[STM8S Value Line Gadgets]] to help you get started.
 
-[[eForth Background]] operation is currently a PoC: the target isn't real multitasking, but simple `INPUT` - `PROCESS` - `OUTPUT` task that can be developed and tested interactively.
+Simple [[eForth Background Task]] operation is possible: the target isn't real multitasking, but simple `INPUT` - `PROCESS` - `OUTPUT` tasks that can be developed and tested interactively. This is sufficient for most Arduino-like embedded control applications.
