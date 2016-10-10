@@ -28,18 +28,18 @@ The cheapest generic boards (without crystal) have the following features:
 
 * very low cost ($0.75 01/Aug/2016)
 * STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
-* standard 4 Pin SWIM target interface 
+* 4 Pin SWIM target interface 
 * reset switch
-* Micro USB for power supply (with 3.3V regulator, and blue "power LED")
+* Micro USB for power supply (with 3.3V regulator, and blue or red "power LED")
 * red LED on port B5 for "blinking LED experiment"
 
 When building the STM8 eForth, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
 
-Note that for battery powered devices one should remove the 3.3V regulator, and the blue power LED. 
+Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. 
 
 ## W1209
 
-This very low cost thermostat unit (less than $2) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Besides as a thermostat, it can be used for many other simple timing, or control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
+This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Instead of using it as a thermostat, it can be used for many other timing, or control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
 
 The module has the following features:
 
@@ -79,9 +79,11 @@ Someone published the schematics:
 
 ![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
-Please not that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF, and 3.3µF).
+Please note that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF and 3.3µF).
 
-It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires a lot of tinkering.
+It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested to move the relay to the back side of the PCB by drilling an extra hole).
+
+### Serial communication through the analog header
 
 The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus". This works surprisingly well, and future extensions might be a LIN-style network. 
 
@@ -105,13 +107,23 @@ GND----*----->>----------o CH349 GND
 
 ```
 
-When using the connector as a com-port, at 9600 bit/s C1 = 10nF is fine (Tbit ~ 5τ), and even 22nF should still work (Tbit ~ 2τ). 
+Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place, and with some averaging, C1 actually isn't needed. The value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
+
+However, when you like to use the connector as a COM-port, and also apply a capacitor for the analog input, at 9600 bit/s C1 = 10nF should be fine (Tbit ~ 5τ), and even 22nF should still work (Tbit ~ 2τ). 
 
 Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin). My implementation uses STM8S TIM4 0.104 ms ticker interrupt for TX timing, and the ticker routine doubles as 7S-LED multiplex.
+ 
+### LED & pushbutton character I/O
 
-Also note that the value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be sufficient. Using the ADC without capacitor works, too, but expect some additional conversion error and noise. 
+For sending FORTH output to the 7-seg LED, I implemented character output for the background task. If you want to display characters interactively, you can use the word `E7S`, which sends an ASCII char to a 4 char LED pattern buffer. The word `P7S` does the same for a 8 bit LED pattern.
 
-For sending FORTH output to the 7-seg LED, I implemented the word `7S`, which redirects output until the string *after* the next blank (or non-printable character) to a 4 character LED pattern buffer. Entering `4093 HEX 7S .` will display `FFd` in the best 70s computing style. There is also the word "KEY@" for reading the pushbuttons on the W1209 PCB.
+In a background task, `?KEY` will use the board pushbuttons in the same way, as the foreground task uses `?KEY` to get character input from the serial interface. The keys will render the chars 'A', 'B', or 'D', and there is even key repetition. The word `BKEY` will return binary board pushbutton input.
+
+### Analog & digital I/O
+
+The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` will activate the relay.
+
+The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
 
 ## C0135 "Relay Board-4"
 
