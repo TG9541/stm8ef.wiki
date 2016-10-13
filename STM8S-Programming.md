@@ -11,78 +11,77 @@ The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
 The STM8 variant of the SDCC tool suite isn't the best documented. One notable difference is the hard-coded startup (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`), which in SDCC V3.6.0 also appears to have an *off-by-one* bug. 
 
-However, the linker also generates interrupt vectors from declarations in `main.c`, and by using SDCC, not stand-alone ASxxxx as a platform, C code "mix-and-merge" is trivial.
+However, the linker also generates interrupt vectors from declarations in `main.c`, and by using SDCC, not stand-alone ASxxxx as a platform, C code "mix-and-merge" is possible.
 
 
 ### Assembler
 
-The SDCC tool chain uses a patched version of the [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) as an "embedded" component.
+The latest version (V5.x) of the ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. macros, paging support) but the set of directives differs a lot from the standard ST assembler (I converted the original `stm8ef.asm` code from ST assembler to ASxxxx syntax with the help of a simple AWK script).
 
-The ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. macros, paging support) but the set of directives differs a lot from the standard ST assembler. I used the following AWK script to convert the original `stm8ef.asm` code from ST assembler to ASxxxx synax.
+However, the SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now very much outdated, and even after resolution of the concerns the fork seems to be so heavily out of sync that plans to update SDCC to ASXXXX V4.x look all but abandoned (ASXXXXX has moved on to V5.x in the meantime).
 
-```
-#!/usr/bin/gawk -f
-BEGIN {
-  #link = 99
-}
+Furthermore, the integration of SDASSTM8 into SDCC is very rough, and the tool chain documentation for the MCS51 architecture, which the author claims it is a variant of, doesn't fully apply. 
 
-{
-  sub(/DC\.W/, ".dw")
-  sub(/DC\.B/, ".db")
-  sub(/\r/,"")
-  gsub(/[ \t][ \t]+/,"\t")
-  gsub(/#\$/,"#0x0")
-}
+I observed the following consequences: 
 
-/^LINK/ {
-  # link++
-  # print "LINK" link ":"
-  print "\tLINK =\t."
-  next
-}
+* startup code, and linker features are hard coded
+* the only way I found for defining interrupt vectors is adding them to `main.c`.
+* as the ASxxxx Cross Assemblers contained in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
+* conditional assembly doesn't work as expected
+* there is no way to passing literals into SDASSTM8 as a command line argument ().
 
-#/\.dw/ && /LINK/ {
-#  sub(/LINK/, "LINK" link)
-#  print
-#  next
-#}
-
-($0 ~ /^[A-Za-z0-9]/) && ($2 !~ /EQU/) && ($1 !~ /:/) { 
-   $1 = $1 ":"
-}
-   
-/\.db/ && /".+"/ {
-  gsub(/\.db/,".ascii")
-  print
-  next
-}
-
-/\.db/ && /'.+','.+'/ {
-  gsub(/','/,"")
-  gsub(/\.db/,".ascii")
-  print
-  next
-}
-
-/\.d[wb]/ {
-  sub(/\$/,"0x0")
-}
-
-{
-  print
-}
-```
-Note1: At first I couldn't identify a replacement for the redefinition of the label `LINK:` for chaining FORTH words. Using the assignment `LINK = .` instead of a label works as a replacement. 
-
-Note2: the ASxxxx Cross Assemblers contained in SDCC are outdated, and the sdasstm8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `rlwa x,a` must be replaced with `rlwa x`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
-
+I found workarounds for these issues, but in hindsight it would have been easier to abandon the idea of using SDCC altogether, and moving to a modern version of ASxxxx instead.
 
 ### Simulator
 In the SDCC tool chain, there is a simulator. It's documented [here](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but I didn't find the time to test it. 
 
 ## Getting to know the SDCC tools chain
 
-### Minimal test: led.c
+Due to the lack of documentation for the SDASSTM8 assembler I used a mix of small test programs and analysis of the SDCC source code to figure out how to use it. 
+
+### The SDCC Assembler and Linker
+
+In SDCC 3.6.0 the assember and linker are a fork of the outdated V2 of the ASSxxxx assembler suite. Both tools are called from with the SDCC compiler main.c as integral part of the optimization & link process. The necessary parameters and intermediate files find no mention in the manual, and I had to read them from `src/stm8/main.c`.
+
+The following procedure will work:
+
+* execute the SDCC led.c test procedure described before, and confirm that all works as expected
+* remove all generated files but led.asm, and led.lk
+* store the following file as `build.sh`
+```
+#!/bin/sh
+sdasstm8 - -plosgffw $1
+sdldstm8 -nf $1.lk
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
+```
+* run `./build.sh led`, and confirm that the test works as expected
+
+Note:
+
+* led.lk contains the `.area` declarations for `HOME = 0x8000`, and `DATA = 0x0001`.
+* the test works fine with `DATA = 0x0000`, the reason for the offset is unknown. It might have something to do with *stack guard*, though.
+
+### Combining C and Assembler
+
+The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembler component are the object files in SDCC).
+
+From the `led.c` example below I first created an assembler module with the "clock()" routine using the procedure in the previous section. I observed that `x` contains the function's return value.
+
+## Problems & Solutions
+
+### Install SDCC
+
+```
+sdcc -v
+SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8 3.6.0 #9615 (Linux)
+published under GNU General Public License (GPL)
+```
+
+* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (14.8 MB) from [here](http://sdcc.sourceforge.net/)
+* Install GLIBC backport (search for error message)
+
+### Minimal SDCC test: led.c
+
 Patched for an [cheap STM8S103F3 breakout board](http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20160702012653&SearchText=stm8s103f3p6+minimum) without crystal:
 
 led.c
@@ -138,50 +137,6 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
-
-### Getting to know the SDCC Assembler and Linker
-
-In SDCC 3.6.0 the assember and linker are a fork of the outdated V2 of the ASSxxxx assembler suite. Both tools are called from with the SDCC compiler main.c as integral part of the optimization & link process. The necessary parameters and intermediate files find no mention in the manual, and I had to read them from `src/stm8/main.c`.
-
-The following procedure will work:
-
-* execute the SDCC led.c test procedure described before, and confirm that all works as expected
-* remove all generated files but led.asm, and led.lk
-* store the following file as `build.sh`
-```
-#!/bin/sh
-sdasstm8 - -plosgffw $1
-sdldstm8 -nf $1.lk
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
-```
-* run `./build.sh led`, and confirm that the test works as expected
-
-Note:
-
-* led.lk contains the `.area` declarations for `HOME = 0x8000`, and `DATA = 0x0001`.
-* the test works fine with `DATA = 0x0000`, the reason for the offset is unknown. It might have something to do with *stack guard*, though.
-
-### Combining C and Assembler
-
-The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembler component are the object files in SDCC).
-
-From the `led.c` example above I first created an assembler module with the "clock()" routine using the procedure in the previous section. The code generated by SDCC for clock() could be more efficient (but it's correct, the timer doesn't need to be stopped when reading it *MSB first*). After figuring out that `x` contains the function's return value, I did some hand editing.
-
-To get a more complete picture, I made a second C module with the timer initialization, [here](SDCC/multi/main.c).
-
-## Problems & Solutions
-
-### Install SDCC
-
-```
-sdcc -v
-SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8 3.6.0 #9615 (Linux)
-published under GNU General Public License (GPL)
-```
-
-* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (14.8 MB) from [here](http://sdcc.sourceforge.net/)
-* Install GLIBC backport (search for error message)
-
 
 ### Getting stm8flash to work
 
