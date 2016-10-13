@@ -85,9 +85,9 @@ It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs
 
 ### Serial communication through the analog header
 
-The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus". This works surprisingly well, and future extensions might be a LIN-style network. 
+The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus" (the implementation uses STM8S TIM4 to produce a 0.104 ms ticker interrupt for TX timing). This works surprisingly well, and future extensions might be a LIN-style network.
 
-Using the sensor interface for communication requires removing the 470nF capacitor C1 from the PCB:
+Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
 
 ```
              .      .----o CH340 TxD
@@ -107,15 +107,17 @@ GND----*----->>----------o CH349 GND
 
 ```
 
-Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place, and with some averaging, C1 actually isn't needed. The value of 470nF for C1 doesn't make much sense, and the capacitor should have been placed close to the µC. According to the specs, STM8S ADC1 has 3pF sampling capacity, and hence 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
+This means, basically a standard "TTL" interface and a diode are required, and the 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. using a soldering iron and some extra tin for transferring the heat to both pads).
 
-However, when you like to use the connector as a COM-port, and also apply a capacitor for the analog input, at 9600 bit/s C1 = 10nF should be fine (Tbit ~ 5τ), and even 22nF should still work (Tbit ~ 2τ). 
+Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place. Since averaging is always necessary, C1 actually isn't needed (a value of 470nF for C1 doesn't make much sense anyway: the capacitor should have been placed close to the µC). According to the specs STM8S ADC1 has 3pF sampling capacity, and thus 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
 
-Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin). My implementation uses STM8S TIM4 0.104 ms ticker interrupt for TX timing, and the ticker routine doubles as 7S-LED multiplex.
+However, when you like to use the connector as a COM-port, and want to apply a capacitor to the analog input, C1 = 10nF should be fine at 9600 bit/s (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
+
+Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
  
 ### LED & pushbutton character I/O
 
-For sending FORTH output to the 7-seg LED, I implemented character output for the background task. If you want to display characters interactively, you can use the word `E7S`, which sends an ASCII char to a 4 char LED pattern buffer. The word `P7S` does the same for a 8 bit LED pattern.
+For sending FORTH output to the 7-seg LED, I implemented character output for the background task. If you want to display characters interactively, you can use the word `E7S`, which sends an ASCII char to a 4 char LED pattern buffer. The word `P7S` does the same for a 8 bit LED pattern. Please note that the 5ms background task cycle ticker gets used for 7S-LED multiplex. The minimal time for displaying some data on the 7S-LED display is 20ms.
 
 In a background task, `?KEY` will use the board pushbuttons in the same way, as the foreground task uses `?KEY` to get character input from the serial interface. The keys will render the chars 'A', 'B', or 'D', and there is even key repetition. The word `BKEY` will return binary board pushbutton input.
 
