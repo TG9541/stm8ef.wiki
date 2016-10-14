@@ -196,6 +196,12 @@ If we can, we often want to read / write the low byte first,
 since ldw is faster than to ld, and ldw reads / writes the low byte first.
 ```
 
+### Using delay loops, and time critical code
+
+The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 (!) bytes with an average size of 2 bytes. Since a fetch from Flash always is 32bit word (4 bytes), the time for code execution sometimes depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved them just one byte in the memory! 
+
+My advise is to always use a hardware timer when writing timing critical code!
+
 ## STM8S Programming Primers
 
 ### Linux Primers
