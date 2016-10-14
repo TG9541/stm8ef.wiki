@@ -1,16 +1,16 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Low-end "ST8S Value Line" µCs, like [[STM8S003F3 or STM8S103F3|STM8S003F3 Value Line Features]], are really cheap. 
+Low-end "ST8S Value Line" µCs, like [[STM8S003F3P6 or STM8S103F3P6|STM8S003F3 Value Line Features]], are really cheap. 
 
 So cheap that:
 
-* a simple STM8S103F3 breakout board is available for less than $0.80, 
-* the [[W1209]] thermostat unit (STM8S003F3 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
-* the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3) for little more than that. 
+* a simple STM8S103F3 breakout board is available for less than $0.70, 
+* the [[W1209]] thermostat unit (STM8S003F3P6 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
+* the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3P6) for about $2. 
 
-Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module). 
+Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module).
 
-Of course, for hobbyists, who'd like to create their own questionable hardware design, an Arduino clone with an ATMega328 is an easier target. In my view, hacking some of the many STM8S003F3 based devices, is more fun! Maybe that's because of the mass-produced imperfection. For my Forth retro computing project the gadgets are perfect.
+Of course, for hobbyists, who'd like to create their own questionable hardware design, an Arduino clone with ATMega328 is an easier target, but in my view, hacking some of the many STM8S based devices is more fun! Maybe just because of the mass-produced imperfection for my Forth retro computing project the gadgets are perfect!
 
 ## Recommended Tools
 
@@ -20,33 +20,34 @@ An investment of about $5.00 should be sufficient to buy the required tools:
 * CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with the ST-Link, and the CH340 adapter)
 
-## STM8S103F3 Breakout Board
+If you want to test timing critical routines (e.g. for communication) a simple logic analyzer is good to have ([something cheap](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page).
 
-For experimenting with the STM8S003F3 peripherals, an STM8S103F3 breakout board together with a mini breadboard is good to have.
+## STM8S103F3P6 Breakout Board
+
+For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe together with a mini breadboard, is a must-have. I usually use this board when I test new peripherals, or interrupt routines, and need "pin debugging".
 
 The cheapest generic boards (without crystal) have the following features:
 
 * very low cost ($0.75 01/Aug/2016)
-* STM8S103F3 (8K Flash, 1K RAM, 640 bytes EEPROM)
-* 4 Pin SWIM target interface 
-* reset switch
+* STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
+* 4 Pin SWIM target interface (connects 1:1 to ST-LINK SWIM) 
+* a reset switch
 * Micro USB for power supply (with 3.3V regulator, and blue or red "power LED")
 * red LED on port B5 for "blinking LED experiment"
 
-When building the STM8 eForth, set the option `MODULE_MINIMAL`, which will also add FORTH words for GPIO addresses.
+When building the STM8 eForth, set the option `MODULE_MINIMAL`. Optionally, you can add FORTH words for GPIO addresses.
 
 Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. 
 
-## W1209
+## W1209 thermostat board
 
-This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Instead of using it as a thermostat, it can be used for many other timing, or control tasks. The main disadvantage is a lack of pins for communication, and as inputs, but as always, scarcity of resources calls for creativity :-)
+This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Besides using it as a thermostat, it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of pins for communication, or as inputs, but as always: scarcity of resources calls for creativity :-)
 
 The module has the following features:
 
-* STM8S003F3 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation
+* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
 * 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
 * UI: 3 keys, 3 digit LED display
-* no crystal 
 * 10k NTC temperature sensor with 50 cm cable, and connector. 
 * Relay (12V solenoid, NO >5A) with red status LED
 
@@ -75,17 +76,17 @@ Pin	STM	Connected to
 20	PD3	7S-D
 ```
 
-Someone published the schematics:
+Someone even published the schematics:
 
 ![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF and 3.3µF).
 
-It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested to move the relay to the back side of the PCB by drilling an extra hole).
+It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole).
 
 ### Serial communication through the analog header
 
-The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus" (the implementation uses STM8S TIM4 to produce a 0.104 ms ticker interrupt for TX timing). This works surprisingly well, and future extensions might be a LIN-style network.
+The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface, I hacked a half-duplex single wire "communication bus" (the implementation uses STM8S TIM4 to produce a 0.104 ms ticker interrupt for TX timing). For working interactively, this works surprisingly well (I had to hack the word `NUF?` a bit). Future extensions might implement a LIN-style Master-Slave network.
 
 Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
 
@@ -100,18 +101,20 @@ PD6----*----->>-----*----o CH340 RxD
        |     . J1.1 NTC header
        X <- C1 removed, or replaced with max. 22nF
        |     .
+       |     .
 GND----*----->>----------o CH349 GND
              . J1.2 NTC header
    W1209     .
+             .
 ..............
 
 ```
 
-This means, basically a standard "TTL" interface and a diode are required, and the 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. using a soldering iron and some extra tin for transferring the heat to both pads).
+This means, basically a standard "TTL" interface and a diode are required, and the 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
 
-Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place. Since averaging is always necessary, C1 actually isn't needed (a value of 470nF for C1 doesn't make much sense anyway: the capacitor should have been placed close to the µC). According to the specs STM8S ADC1 has 3pF sampling capacity, and thus 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
+Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place. Since averaging is always necessary, C1 actually isn't needed (a 470nF capacitor doesn't make much sense anyway if itś not placed close to the µC). According to the specs the STM8S ADC1 has 3pF sampling capacity, thus 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
 
-However, when you like to use the connector as a COM-port, and want to apply a capacitor to the analog input, C1 = 10nF should be fine at 9600 bit/s (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
+However, when you like to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be fine (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
 
 Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
  
