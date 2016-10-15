@@ -215,13 +215,15 @@ There is a different "model" available, the [B3606][B3603_4], rated "6A" (whatev
 
 ## Other Devices
 
-There are many other more or less cheap devices available that are based on the mentioned µCs, here are a few: 
+There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
 
 * [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [Stm8s003f3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
 * [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
+
+However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In other cases, the device you get might not have the design as last time somebody checked.
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
