@@ -132,11 +132,12 @@ The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel ca
 
 ## C0135 "Relay Board-4"
 
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It has with 4 relays (NO, NC), 4 inputs, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has some shortcomings. On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
+A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has shortcomings (like input terminals connected to unprotected 3.3V port pins!). On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
 
 * STM8S103F3 controller, SWIM interface (header pins can be easily retrofitted, interface pins are swapped)
-* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead to get full performance) 
-* Questionable inputs design (unprotected)
+* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead to get full performance)
+* 3.3V internal supply voltage (not "5V" as in the product title!)
+* Questionable inputs design (unprotected), two pins usable as analog inputs
 * RS485 interface (probably MODBUS is supported in the firmware), RX/TX *TTL* on 4 pin header
 
 The device came with unprotected ROM, so I made a backup of the original Flash/Opt/EEPROM. To get it working, I only had to flash the generic `MODULE_MINIMAL` STM8EF, connect a CH340 to the RS232 header, and start a terminal session. With the help of FORTH, it was trivial to interactively test the circuits connected to GPIO ports!
@@ -172,7 +173,7 @@ Pin STM	Connected to
 
 Doing a design review with the engineer who made this board would be fun, to say the least:
 
-* Non-existing inputs protection (yes, there are unprotected port pins on screw terminals!), and the lack of 3.3V voltage supply on the terminals, calls for very careful use. As the inputs are "Arduino grade", I wouldn't recommend using them for anything, where a minimum of robustness, or reliablility is required. If necessary, design your own protection circuit, and connected with wires as short as possible. A simple header for the inputs (with 3.3V and GND) would have been a better choice. 
+* Non-existing inputs protection (yes, there are unprotected port pins on screw terminals!), and the lack of 3.3V voltage supply on the terminals, call for very careful use. As the inputs are "Arduino grade", I wouldn't recommend using them for any application where a minimum of robustness and reliability are required. If necessary, design your own protection circuit, and connected it with wires as short as possible. Even a simple header for the inputs (with 3.3V and GND) would have been a better design choice. 
 
 * The PCB space sacrificed for opto-coupled relay drivers is completely wasted. An NPN transistor, and a few resistors, like on the W1209, would have been sufficient. The additional board space could have been used for basic inputs protection circuitry, or at least for placing the ceramic Cs closer to the µC power supply (by the way, what's the purpose of a 220 µF electrolytic capacitor in the µC supply?). 
 
