@@ -198,11 +198,11 @@ since ldw is faster than to ld, and ldw reads / writes the low byte first.
 
 ### Using delay loops, and time critical code
 
-The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash always is 32bit word (4 bytes), and this the execution time is really fast. However, the time for code execution sometimes depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved the routine just one byte!
+The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes) in one clock cycle, filling a prefetch buffer. Because of this the execution time often is independent of the instruction length. However, when the pipeline needs to be flushed, the time for code execution can depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved the routine just one byte!
 
-If you write Forth code, the same applies. The performance of Forth code in RAM (or in EEPROM!) is worse, since the code has to be fetched byte-by-byte instead of in 32bit words. On the bright side, the runtime is independent from the location.
+This said, the performance of code in RAM (or in the EEPROM!) is far worse than from Flash, since the code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location. rely on the , the same applies.
 
-My advise is to always use a hardware timer when writing timing critical code for the STM8S!
+So, when you test Forth code in RAM, never draw conclusions about its timing performance in Flash! My advise is to always use a hardware timer for writing time critical code for the STM8S!
 
 ## STM8S Programming Primers
 
