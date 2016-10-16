@@ -14,23 +14,23 @@ The STM8 variant of the SDCC tool suite isn't the best documented. One notable d
 However, the linker also generates interrupt vectors from declarations in `main.c`, and by using SDCC, not stand-alone ASxxxx as a platform, C code "mix-and-merge" is possible.
 
 
-### Assembler
+### SDCC: using the Assembler
 
-The latest version (V5.x) of the ASxxxx suite supports many µCs  and µPs, and has powerful features (e.g. macros, paging support) but the set of directives differs a lot from the standard ST assembler (I converted the original `stm8ef.asm` code from ST assembler to ASxxxx syntax with the help of a simple AWK script).
+The SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now very much outdated, and even after resolution of the concerns the fork seems to be so heavily out of sync that plans to update SDCC to ASXXXX V4.x look all but abandoned (ASXXXXX has moved on to V5.x in the meantime).
 
-However, the SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now very much outdated, and even after resolution of the concerns the fork seems to be so heavily out of sync that plans to update SDCC to ASXXXX V4.x look all but abandoned (ASXXXXX has moved on to V5.x in the meantime).
+There is nothing wrong with the latest version (V5.x) of the ASxxxx suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and the original `stm8ef.asm` code had to be converted from ST assembler to ASxxxx syntax with the help of an AWK script.
 
-Furthermore, the integration of SDASSTM8 into SDCC is very rough, and the tool chain documentation for the MCS51 architecture, which the author claims it is a variant of, doesn't fully apply. 
+Furthermore, the integration of SDASSTM8 into SDCC is very rough, and the tool chain documentation for the MCS51 architecture, which the author claims it is a variant of, doesn't fully apply. I had to analyze the SDCC sources, and to experiments with generated C code to figure out the requirements for code, and Makefile.   
 
-I observed the following consequences: 
+I observed the following: 
 
 * startup code, and linker features are hard coded
-* the only way I found for defining interrupt vectors is adding them to `main.c`.
-* as the ASxxxx Cross Assemblers contained in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the *tst8.asm* file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
-* conditional assembly doesn't work as expected
-* there is no way to passing literals into SDASSTM8 as a command line argument ().
+* interrupt vectors can only be defined in `main.c`.
+* the ASxxxx Cross Assemblers in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the ASXXXX tool chain's *tst8.asm* test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
+* conditional assembly with boolean expressions doesn't work as expected (I use arithmetic expressions as a work-around)
+* there is no way to passing literals into SDASSTM8 as a command line argument (I now set the include directory search path with the "-I" option as a work-around).
 
-I found workarounds for these issues, but in hindsight it would have been easier to abandon the idea of using SDCC altogether, and moving to a modern version of ASxxxx instead.
+So, I found workarounds for these issues, but in hindsight it would have been easier to abandon the idea of using SDCC for mixing C, assembler, and Forth altogether, using a modern version of ASxxxx instead.
 
 ### Simulator
 In the SDCC tool chain, there is a simulator. It's documented [here](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but I didn't find the time to test it. 
