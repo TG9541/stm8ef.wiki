@@ -1,13 +1,18 @@
 # Background task
 
-Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports one background task with the following features:
+Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports one background task. The design goal isn't full multitasking, but simple `INPUT-PROCESS-OUTPUT` operations in the background that can be developed and tested interactively. This is sufficient for most Arduino-style embedded control applications.
+
+The following features have been implemented:
 
 * BG can be used to define a word as the background task 
 * the word in background must not exceed 5 ms runtime
 * the background task has its own data stack and PAD 
 * in the background task `?KEY` and `EMIT` use the 7S-LED display and pushbuttons instead of the UART (e.g. W1209)
 
-Here is a very simple RAM monitor as an example for an interactive background task:
+Non-interactive applications are control tasks using analog or digital I/O. Testing of such words can be done interactively (e.g. memory used in background can be inspected, and altered using the Forth interpreter).
+
+The following lines show an example for an interactive background task: a very simple RAM monitor for the W1209 board
+
 ```
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
 : inc 1 0 +! ;
@@ -18,8 +23,7 @@ Here is a very simple RAM monitor as an example for an interactive background ta
 128 0 ! ( set start address )
 ' ledmon BG !
 ```
-
-Non-interactive applications are control tasks using analog or digital I/O. Testing of such words can be done interactively (e.g. memory used in background can be inspected, and altered using the Forth interpreter).
+The task will be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
 
 # Background task PoC
 
