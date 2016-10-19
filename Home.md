@@ -16,7 +16,7 @@ There are many resources on Forth available. Some of the most notable are:
 
 * Leo Brodie's book [[Thinking Forth|http://thinking-forth.sourceforge.net/]],
 * scans of past issues of the magazine [[Forth Dimensions|http://www.forth.org/fd/contents.html]]
-* some issues of [[Forthwrite, the FIG UK Magazine]|[http://www.figuk.plus.com/articles/]], or 
+* some issues of [[Forthwrite, the FIG UK Magazine|http://www.figuk.plus.com/articles/]], or 
 * publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (in German).
 
 ## On eForth
