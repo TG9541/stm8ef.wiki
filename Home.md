@@ -9,7 +9,7 @@ There is information on the following topics:
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked and additional information is available.
 
-## On Forth
+## About Forth
 [[Forth|http://www.forth.org/]], and stm8ef.asm are the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]], [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and [[Dr. C.H. Ting|http://www.ultratechnology.com/people.htm#Ting]]. My contributions are limited to bug fixes, adding some features (e.g. simple concurrent background operation), and making it more accessible to a new generation of users.
 
 There are many resources on Forth available. Some of the most notable are:
@@ -19,6 +19,7 @@ There are many resources on Forth available. Some of the most notable are:
 * some issues of [[Forthwrite, the FIG UK Magazine|http://www.figuk.plus.com/articles/]], or 
 * publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (in German).
 
-## On eForth
-eForth is a notable implementation of Forth using a set of just 30 core words. The implementation of core (assembly language), and higher level Forth words (in Forth, building on the core words) is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was a PoC by Dr. C.H. Ting based on a prior 68HC11 implementation.
+## About eForth
+eForth is a notable implementation of Forth based on a set of just 30 core words written in assembly language. The implementation of higher level Forth words uses these core words (Forth written in Forth). 
 
+eForth exists for many µCs and µPs, and is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was a PoC based on a prior 68HC11 implementation.
