@@ -170,6 +170,8 @@ Pin STM	Connected to
 20  PD3	IN1
 ```
 
+Board support for the C0135, with some I/O words, can be selected by running `make BOARD=C0135 flash`.
+
 ### C0135 design review
 
 Doing a design review with the engineer who made this board would be fun, to say the least:
