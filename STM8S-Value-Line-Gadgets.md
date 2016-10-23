@@ -130,17 +130,18 @@ The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay
 
 The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
 
-## C0135 "Relay Board-4"
+## C0135 "STM8S103 Relay Control Board"
 
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it has shortcomings (like input terminals connected to unprotected 3.3V port pins!). On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
+A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
 
-* STM8S103F3 controller, SWIM interface (header pins can be easily retrofitted, interface pins are swapped)
-* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI instead to get full performance)
+* STM8S103F3P6 controller, SWIM interface (header pins to be retrofitted)
+* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
 * 3.3V internal supply voltage (not "5V" as in the product title!)
-* Questionable inputs design (unprotected), two pins usable as analog inputs
-* RS485 interface (probably MODBUS is supported in the firmware), RX/TX *TTL* on 4 pin header
+* Questionable inputs design (unprotected), two of them are usable as analog inputs
+* RS485 interface (possibly MODBUS is supported in the firmware)
+* RX/TX with 3.3V level on 4 pin header
 
-The device came with unprotected ROM, so I made a backup of the original Flash/Opt/EEPROM. To get it working, I only had to flash the generic `MODULE_MINIMAL` STM8EF, connect a CH340 to the RS232 header, and start a terminal session. With the help of FORTH, it was trivial to interactively test the circuits connected to GPIO ports!
+The device came with an unprotected ROM, which is quite unusual. To get it working, I only had to flash the generic `BOARD_CORE` STM8EF, connect a CH340 to the RS232 header, and start a terminal session. Using the Forth console testing the circuits connected to GPIO ports is easy.
 
 The STM8S103F3 pins are connected as follows: 
 
