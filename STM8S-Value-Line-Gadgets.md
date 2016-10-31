@@ -196,7 +196,7 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 
 
 ## B3603
-This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], and there is a review, and a reverse engineering discussion at [EEVblog ][B3603_3]. The schematics is documented, and an alternative firmware in C is available on [GitHub][B3603_2].
+This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], and there is a review, and a reverse engineering discussion at [EEVblog][B3603_3]. The schematics is documented, and an alternative firmware in C is available on [GitHub][B3603_2].
 
 The B3603 module has the following properties:
 
@@ -205,16 +205,19 @@ The B3603 module has the following properties:
 * detachable µC module with interfaces, 4 digit 7S-LED, and 4 keys
 * Standard 4-pin SWIM & UART interface (logic level)
 
-Based on the available schematics (see links above), the electronics design is a weird hack: especially the design of the feedback loops for voltage and current is very questionable (the schema of the voltage feedback loop might be wrong, though). The main problem with the design is that the normal feedback loop, with a cycle time of about 6µs, got replaced by a one that's at least 10 times longer, resulting in aliasing with the unsynchronized LM2596 oscillator, and potentially oscillation due to a phase shift from different filters. It's amazing that it even works.
+Judging from the available schematics (see links above), the electronics design is a weird hack. The design of the feedback loops for voltage and current is very questionable: a µC was introduced into the [LM2596 feedback loop][B3603_5] which normally has a cycle time of about 6µs and must be carefully tuned. At low load iconditions, the LM2596 is designed to switch between continuous- and non continuous mode, which makes the loop amplification highly non-linear. Now the feedback delay is least 10 times longer (5kHz µC control loop, 150kHz free running LM2596 converter), and the result is at least aliasing with the unsynchronized LM2596 oscillator. What's worse, is the potential for oscillation of the output voltage due to phase shift from different filters. The noise visible on the scope screen pictures on [EEVblog][B3603_3] is telltale.
 
-Personally, I would limit the use case a power supply for static loads (like LEDs). If the design were less questionable, at $10 it would be a steal for building automated test systems.
+![B3603 "noise"](http://www.eevblog.com/forum/reviews/b3603-dcdc-buck-converter-mini-review-and-how-the-set-key-could-be-fatal/?action=dlattach;attach=130409;image;PHPSESSID=00a9657947d578edd94a64ee9ded26f7)
 
-There is a different "model" available, the [B3606][B3603_4], rated "6A" (whatever that means), but I don't have access to the schematics.
+Personally, I would limit the use case for B3603 to driving static loads (like LEDs). If the design were less questionable it would be a steal for building automated test systems. The way it is, I wouldn't connect anything to it that's not dispensable.
+
+There is a different model of the power supply board, the [B3606][B3603_4], rated "6A" (whatever that means), but I don't have access to the schematics.
 
 [B3603_1]: https://hackaday.io/project/4362-power-supply-b3603-alternative-firmware
 [B3603_2]: https://github.com/baruch/b3603
 [B3603_3]: http://www.eevblog.com/forum/reviews/b3603-dcdc-buck-converter-mini-review-and-how-the-set-key-could-be-fatal/
 [B3603_4]: http://www.aliexpress.com/wholesale?minPrice=&maxPrice=&isBigSale=n&isFreeShip=y&isOnSale=n&isFavorite=n&isRtl=n&isLocalReturn=n&isMobileExclusive=n&shipCountry=de&shipFromCountry=&shipCompanies=&SearchText=B3606&CatId=0&g=y&initiative_id=SB_20160628100610&needQuery=y
+[B3603_5]: http://www.onsemi.com/pub_link/Collateral/LM2596-D.PDF
 
 ## Other Devices
 
