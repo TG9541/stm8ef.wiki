@@ -1,17 +1,19 @@
 # Background task
 
-Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports one background task. The design goal isn't full multitasking, but simple `INPUT-PROCESS-OUTPUT` operations in the background that can be developed and tested interactively. This is sufficient for most Arduino-style embedded control applications.
+Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports a background task. The design goal never was full multitasking but simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed and tested interactively. This is already sufficient for most "Ladder Logic" or Arduino-style embedded control applications. The task word is called in a 5ms cycle, and it shouldn't exceed a 4ms runtime (else the interactive console gets slowed down).
 
-The following features have been implemented:
+The background task feature has the following properties:
 
-* BG can be used to define a word as the background task 
-* the word in background must not exceed 5 ms runtime
-* the background task has its own data stack and PAD 
-* in the background task `?KEY` and `EMIT` use the 7S-LED display and pushbuttons instead of the UART (e.g. W1209)
+* fast preemptive context switch with dedicated PAD, BASE, and HLD (for formatted text output)
+* the data stack is dedicated, the return stack is shared with the foreground  
+* `?KEY` and `EMIT` use the 7S-LED display and pushbuttons instead of the UART (e.g. W1209)
+* the variable BG holds the address of a background task word
+* 16 bit timer ticker variable `TIM`
+* own variable BASE for number formatting
 
-Non-interactive applications are control tasks using analog or digital I/O. Testing of such words can be done interactively (e.g. memory used in background can be inspected, and altered using the Forth interpreter).
+Control tasks often are non-interactive, using analog or digital I/O. Developing and testing the background task can be done interactively (the Forth workflow is often bottom-up). With the Forth command line the task can be inspected, and parameters can be altered.
 
-The following lines show an example for an interactive background task: a very simple RAM monitor for the W1209 board
+Thanks to dedicated character I/O support background tasks can also be used for implementing simple user interfaces (like interactive parameter setting). The following lines show an example for an interactive background task: a very simple RAM monitor for the W1209 board
 
 ```
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
@@ -23,11 +25,13 @@ The following lines show an example for an interactive background task: a very s
 128 0 ! ( set start address )
 ' ledmon BG !
 ```
-The task will be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
+
+The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
+
 
 # Background task PoC
 
-*Note: the following technical details about the background task from the PoC are a bit outdated.*
+**Note: the following technical details about the background task from the PoC are outdated. However, some of the details of the final design are explained here**
 
 The Background task PoC does a context switch, where the essential data of the Forth virtual CPU is retained. There is a small dedicated data stack, which gets reset with every tick. In theory, the data stack could be shared, but in practice determining the SP in an interrupt routine is somewhat tricky (it may be in X, or in XTEMP).
 
@@ -40,15 +44,17 @@ Example:
 
 ```
 VARIABLE timer
-: sett TIM 300 + timer ! ;
-: testt TIM timer @ - 0 < ;
-: delay KEY@ IF sett THEN testt IF 1 ELSE 0 THEN OUT! ;
+: tSet TIM 300 + timer ! ;
+: tTest TIM timer @ - 0 < ;
+: delay KEY@ IF tSet THEN tTest IF 1 ELSE 0 THEN OUT! ;
 ' delay BG !
 ```
 
-Press a key on the W1209, or run `sett` from the Forth command line, to activate the relay for about 1.5 s.
+Press a key on the W1209 (or run `tSet` from the Forth command line) to activate the relay for about 1.5 s.
+
 
 There is problem with this lightweight approach: the state of the Forth system is stored in the `USR` area (0x60 .. 0x7F). As we won't use the outer interpreter, or the compiler in the background task, not all data in `USR` is relevant. However, formatted output uses some `USR` variables, and memory in PAD!
+
 
 ## Memory layout
 
