@@ -5,7 +5,8 @@ There is information on the following topics:
  
 * [[STM8S Programming]]
 * [[STM8S Value Line Gadgets]].
-* [[eForth Background Task]] operation
+* [[STM8S eForth Background Task]] operation
+* [[STM8S eForth Compile to Flash]]
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked and additional information is available.
 
