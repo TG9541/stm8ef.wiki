@@ -14,6 +14,11 @@ With the word `NVM` the Flash memory is unlocked, and the CP (head of list) is s
 
 Most of the functionality relies on the words `HERE`, `CONTEXT`, and `OVERT`, which take into account the modes NVM and RAM, as well as the modes compiler and interpreter.
 
+In `CREATE`, temporarily switching to `] ... [` was necessary. This should do no harm because `VARIABLE` and `CREATE` can't be used in a `:` definition anyway.
+
+In `,`, `C,`, and `$,"` the default `CP` is used, not the "INTERPRETER - COMPILER" mode dependent `HERE`.
+
+
 ## Setting a Startup Word
 
 As an example on how to work with the NVM mode, the following code snippet demonstrate how to define a new greeting word, and then set it as the start word in persistent memory.
