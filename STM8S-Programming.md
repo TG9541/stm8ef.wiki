@@ -8,7 +8,7 @@ Most examples for the STM8 controller family are based on a commercial C compile
 
 The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
-The STM8 variant of the SDCC tool suite isn't the one that's best documented. Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`), which in SDCC V3.6.0 also appears to have an *off-by-one* bug. 
+The STM8 variant of the SDCC tool suite isn't the one that's best documented. Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). 
 
 ## SDCC: using the Assembler
 
@@ -16,24 +16,24 @@ The SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](htt
 
 There is nothing wrong with the latest version (V5.x) of the ASxxxx suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and the original `stm8ef.asm` code had to be converted from ST assembler to ASxxxx syntax with the help of an AWK script.
 
-Furthermore, the integration of SDASSTM8 into SDCC is very rough, and the tool chain documentation for the MCS51 architecture, which the author claims it is a variant of, doesn't fully apply. I had to analyze the SDCC sources, and to experiments with generated C code to figure out the requirements for code, and Makefile.   
+Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 architecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
 
 I observed the following: 
 
 * startup code, and linker features are hard coded
 * interrupt vectors can only be defined in `main.c`.
-* the ASxxxx Cross Assemblers in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the ASXXXX tool chain's *tst8.asm* test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and *Base STM8 Instructions with External symbols* seems to be unsupported).
-* conditional assembly with boolean expressions doesn't work as expected (I use arithmetic expressions as a work-around)
-* there is no way to passing literals into SDASSTM8 as a command line argument (I now set the include directory search path with the "-I" option as a work-around).
+* the ASxxxx Cross Assemblers in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the ASXXXX tool chain's *tst8.asm test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* conditional assembly with boolean expressions doesn't work as expected (as a work-around I use arithmetic expressions)
+* there is no way to passing literals into SDASSTM8 on the command line (as a work-around I set the include directory search path with the "-I" option).
 
-I found workarounds for all of these issues, but in hindsight it would have been easier to abandon the idea of using SDCC for mixing C, assembler, and Forth altogether (and use a modern version of ASxxxx instead).
+In hindsight it would have been easier to abandon the idea of using SDCC for mixing C, assembler, and Forth altogether (and use a modern version of ASxxxx instead).
 
 ## The Simulator
-In the SDCC tool chain, there is a simulator. It's documented [here](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but I didn't find the time to test it. 
+The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/). The STM8 support didn't find its place in the docs yet.
 
 ## More on the SDCC tools chain
 
-Due to the lack of documentation for the SDASSTM8 assembler I used a mix of small test programs and analysis of the SDCC source code to figure out how use the different command line tools in the suite. 
+This chapter contains some results from learning to use SDCC with the STM8S target. 
 
 ### The SDCC Assembler and Linker
 
@@ -55,7 +55,7 @@ sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
 Note:
 
 * led.lk contains the `.area` declarations for `HOME = 0x8000`, and `DATA = 0x0001`.
-* the test works fine with `DATA = 0x0000`, the reason for the offset is unknown. It might have something to do with *stack guard*, though.
+* the test works fine with `DATA = 0x0000`. In a [talk at Fosdem 2015](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/) the authors states that this is due to concerns about null-pointers.
 
 ### Combining C and Assembler
 
@@ -78,7 +78,7 @@ published under GNU General Public License (GPL)
 
 ## Minimal SDCC test: led.c
 
-Patched for an [cheap STM8S103F3 breakout board](http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20160702012653&SearchText=stm8s103f3p6+minimum) without crystal:
+Patched for the cheap [STM8S103F3 breakout board](http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20160702012653&SearchText=stm8s103f3p6+minimum) without crystal:
 
 led.c
 
@@ -125,7 +125,7 @@ void main(void)
 }
 ```
 
-Source from [here](http://www.colecovision.eu/stm8/S-Discovery%20LED.shtml) with hint about used port from [here](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/), and missing register addresses from datasheet. 
+Source from [here](http://www.colecovision.eu/stm8/S-Discovery%20LED.shtml) with hint about used port from [here](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/), and missing register addresses from the datasheet. 
 
 Compile and flash with:
 
@@ -140,22 +140,27 @@ sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx
 * create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
 
 ### Resetting to factory defaults
+For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
 
-Error message:
-
-    sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
-    Determine FLASH area
-    Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
+```
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
+Determine FLASH area
+Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
+```
 
 Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
 
-    echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
-    sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
+```
+echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
+```
+
+You'll find a suitable hex file in the repository.
 
 ## STM8 16 bit register access
 
-The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines.
-
+The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. The STM8EF here contains words `2C@` and `2C!` for inverted byte order 16 bit read- and write operations.
+ 
 https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
 
 ```
@@ -194,11 +199,11 @@ since ldw is faster than to ld, and ldw reads / writes the low byte first.
 
 # Using delay loops, and time critical code
 
-The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes) in one clock cycle, filling a prefetch buffer. Because of this the execution time often is independent of the instruction length. However, when the pipeline needs to be flushed, the time for code execution can depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved the routine just one byte!
+The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes) in one clock cycle, filling a prefetch buffer. Because of this the execution time often is independent of the instruction length. However, when the pipeline needs to be flushed, the time for code execution can depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved the group of instructions by just one byte!
 
-This said, the performance of code in RAM (or in the EEPROM!) is far worse than from Flash, since the code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location. rely on the , the same applies.
+This said, the performance of code in RAM (or in the EEPROM!) is far worse than from Flash, since the code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location.
 
-So, when you test Forth code in RAM, never draw conclusions about its timing performance in Flash! My advise is to always use a hardware timer for writing time critical code for the STM8S!
+When you test Forth code in RAM never draw conclusions about its timing performance in Flash. My advise is to always use a hardware timer for time critical code.
 
 # STM8S Programming Primers
 
