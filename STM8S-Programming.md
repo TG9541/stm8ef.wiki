@@ -197,13 +197,13 @@ If we can, we often want to read / write the low byte first,
 since ldw is faster than to ld, and ldw reads / writes the low byte first.
 ```
 
-# Using delay loops, and time critical code
+# Don't use delay loops for time critical code
 
-The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes) in one clock cycle, filling a prefetch buffer. Because of this the execution time often is independent of the instruction length. However, when the pipeline needs to be flushed, the time for code execution can depends heavily on the location of instructions relative to a 32bit boundary: in close "spin loops" I observed runtime changes of more than 20% when I moved the group of instructions by just one byte!
+The STM8S architecture uses a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes) in one clock cycle, filling a prefetch buffer. Because of this the execution time often is independent of the instruction length. However, when the pipeline needs to be flushed, the time for code execution can depends heavily on the location of instructions relative to a 32bit boundary: in "spin loops" I observed runtime changes of more than 20% when I moved the group of instructions by just one byte!
 
-This said, the performance of code in RAM (or in the EEPROM!) is far worse than from Flash, since the code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location.
+This said, the performance of code run in RAM (or in the EEPROM!) is much lower than when it's run in Flash memory: code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location.
 
-When you test Forth code in RAM never draw conclusions about its timing performance in Flash. My advise is to always use a hardware timer for time critical code.
+When testing Forth code in RAM it's better not to draw conclusions about its performance in Flash. My advise is to always use a hardware timer for time critical code.
 
 # STM8S Programming Primers
 
