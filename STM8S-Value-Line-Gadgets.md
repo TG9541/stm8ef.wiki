@@ -1,13 +1,18 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Low-end "ST8S Value Line" µCs, like [[STM8S003F3P6 or STM8S103F3P6|STM8S003F3 Value Line Features]], are really cheap. 
+Low-end "ST8S Value Line" µCs, like the [STM8S003F3P6][S003], or the [STM8S103F3P6][S103], are really cheap. 
+
+[S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
+[S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
 
 So cheap that:
 
 * a simple STM8S103F3 breakout board is available for less than $0.70, 
-* the [[W1209]] thermostat unit (STM8S003F3P6 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
-* the [[ESP-14]] WIFI SoC (ESP8266, STM8S003F3P6) for about $2. 
+* the [W1209][] thermostat unit (STM8S003F3P6 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
+* the [ESP-14][] WIFI SoC (ESP8266, STM8S003F3P6) for about $2. 
 
+[W1209]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board
+[ESP-14]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module).
 
 Of course, for hobbyists, who'd like to create their own questionable hardware design, an Arduino clone with ATMega328 is an easier target, but in my view, hacking some of the many STM8S based devices is more fun! Maybe just because of the mass-produced imperfection for my Forth retro computing project the gadgets are perfect!
@@ -20,7 +25,7 @@ An investment of about $5.00 should be sufficient to buy the required tools:
 * CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with the ST-Link, and the CH340 adapter)
 
-If you want to test timing critical routines (e.g. for communication) a simple logic analyzer is good to have ([something cheap](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page).
+If you want to test timing critical routines (e.g. for communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is good to have.
 
 ## STM8S103F3P6 Breakout Board
 
