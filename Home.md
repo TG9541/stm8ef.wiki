@@ -3,10 +3,11 @@ This Wiki provides information on how to use Dr. C.H. Ting's [[eForth|http://www
 
 There is information on the following topics:
  
-* [[STM8S Programming]]
-* [[STM8S Value Line Gadgets]].
+* Practical [[STM8S eForth Programming]]
+* [[STM8S eForth Compile to Flash]] In Application Programming feature
 * [[STM8S eForth Background Task]] operation
-* [[STM8S eForth Compile to Flash]]
+* [[STM8S Value Line Gadgets]]
+* general [[STM8S Programming]], covers C and assembly programming with SDCC
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked and additional information is available.
 
