@@ -73,6 +73,10 @@ RAM ok
 
 The example first sets `NVM` mode, then defines `bg` to prints out the value of the background ticker `TIM` (character output like `.` in background tasks automatically go to the board UI, e.g. LED display, and pushbuttons). The definition of the word `start` uses `[` and `]` to change to the interpreter, fetch the address of `bg`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back and makes the list pointers persistent. 
 
+## Resetting the NVM to default
+
+The word `RESET` provides a reset to default feature for the vocabulary in NVM and RAM. It also resets the `'BOOT` vector and other initialization values.
+
 ## Limitations of Compile to Flash
 
 One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. Writing 1000 or even 10000 times at room temperature likely is no big deal for a development device which can be replaced if it fails. In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
