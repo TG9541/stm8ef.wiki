@@ -42,4 +42,4 @@ FILE NVM
 RAM HAND
 ```
 
-When the program is transferred through the serial interface, `FILE` first goes to non-interactive mode, and `NVM` activates IAP mode (see [[STM8S eForth Compile to Flash]]). The words `ledmon` consists of are then compiled. Finally `start` defines an initialization that first initializes the `addr` for the initial monitored RAM address, and start is set as the boot routine by setting the `'BOOT` vector.program to Flash
+When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates IAP mode (see [[STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector.
