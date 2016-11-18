@@ -50,10 +50,11 @@ tell
 As an example on how to work with the NVM mode, the following code snippet demonstrate how to define a new greeting word, and then set it as the start word in persistent memory.
 
 ```
-NVM ok
-: mystart CR 3 FOR I . NEXT CR ." Hi!" CR ; ok
-' mystart 'BOOT ! ok
-RAM ok
+FILE ( non-interactive mode )
+NVM
+: mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
+' mystart 'BOOT !
+RAM 
 COLD
  3 2 1 0
 Hi!
@@ -64,11 +65,13 @@ Hi!
 Setting a startup word is also a good way for first initializing an application, and then starting the background control task. Here is a very simple example, that shows a running counter on the 3 digit 7S-LED display of a W1209:
 
 ```
-NVM ok
-: bg TIM U. ; ok
-: start [ ' bg ] LITERAL BG ! CR ; ok
-' start 'BOOT ! ok
-RAM ok
+FILE ( non-interactive mode )
+NVM
+: bg TIM U. ;
+: start [ ' bg ] LITERAL BG ! CR ;
+' start 'BOOT !
+RAM 
+HAND ok
 ```
 
 The example first sets `NVM` mode, then defines `bg` to prints out the value of the background ticker `TIM` (character output like `.` in background tasks automatically go to the board UI, e.g. LED display, and pushbuttons). The definition of the word `start` uses `[` and `]` to change to the interpreter, fetch the address of `bg`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back and makes the list pointers persistent. 
