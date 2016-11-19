@@ -33,6 +33,31 @@ exec picocom \
     /dev/ttyUSB0
 ```
 
+## General Sample STM8S Forth Code
+
+### Recursion in STM8 eForth
+
+In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used in the new definition. While this is great for incremental testing, quite obviously such a property should be used with great care in production code, if at all. The downside is that it's difficult to define recursive functions (which should also be used with care). Older Forth implementations used the word SMUDGE for allowing re-use of old definitions while recursion was easy. More recent implementations, like eForth, delay linking of new definitions until the execution of `;` which makes "smudging" unnecessary by sacrificing easy recursion.
+
+The following example shows how recursion can be achieved in eForth:
+  
+```
+: RECURSE last @ NAME> CALL, ; IMMEDIATE
+```
+
+The word `RECURSE` takes advantage of the fact that `last` contains the address of the code field of the new word from the execution of `:` on. 
+
+The `fibunacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
+
+```
+FILE
+: fibunacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
+: fibnums FOR I fibunacci U. NEXT ; 
+HAND ok
+​15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
+```
+Of course, on a µC recursion should be used with care: on a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications.
+
 ## W1209 Sample Forth Code
 
 ### W1209: UI with Keys and 7S-LED Display
