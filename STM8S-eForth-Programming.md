@@ -1,6 +1,6 @@
 # Practical STM8S eForth Programming
 
-This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. It's assumed that STM8EF has already been programmed to the µC, e.g. using a ST-LINK ICP interface.
+This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. It's assumed that STM8EF has already been programmed to the µC, e.g. using a ST-LINK ICP adapter.
 
 ## Transferring Forth Code
 
@@ -8,7 +8,7 @@ STM8EF is an interactive environment where it's possible to store programs perma
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
-For transferring programs, which can also incorporate interpreted sections, STM8EF can be switched to `FILE` mode. In `FILE` mode, instead of the ` OK` prompt a "pace character" (ASCII `VT`) for handshake with an ASCII uploader is sent. 
+For transferring programs, which can also incorporate interpreted sections, STM8EF can be switched to `FILE` mode. In `FILE` mode, instead of the ` OK` prompt a "pace character" (ASCII `VT`) for handshake with an ASCII uploader is sent.
 
 After the transfer, `HAND` can be used to switch back to interactive mode.
 
@@ -21,6 +21,21 @@ FILE
   here )
 HAND
 ```
+
+The following `picocom` wrapper deals with LF/CR on full-duplex, and on half-duplex RS232 with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]), and sets a suitable line delay for programming [[Forth to NVM|STM8S eForth Compile to Flash]]: 
+
+```
+#!/bin/sh
+#    "$@" --imap lfcrlf --emap crcrlf --omap delbs \
+exec picocom \
+    --send-cmd="ascii-xfr -s -c10 -l500" \
+    "$@" --imap igncr,lfcrlf --omap delbs \
+    /dev/ttyUSB0
+```
+
+## W1209 Sample Forth Code
+
+### W1209: UI with Keys and 7S-LED Display
 
 The following program `ledmon` for the W1209 board is a minimal RAM monitor that runs in the background:
 
@@ -42,9 +57,9 @@ FILE NVM
 RAM HAND
 ```
 
-When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates IAP mode (see [[STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector.
+When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector.
 
-## W1209: Switching between Sensor and RS232
+### W1209: Switching between Sensor and RS232
 
 The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many SISO (single input single output) control, monitoring or timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
 
