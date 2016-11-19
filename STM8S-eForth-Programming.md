@@ -8,7 +8,7 @@ STM8EF is an interactive environment where it's possible to store programs perma
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
-For transferring programs, which can also incorporate interpreted sections, STM8EF can be switched to `FILE` mode. In `FILE` mode, instead of the ` OK` prompt a "pace character" (ASCII `VT`) for handshake with an ASCII uploader is sent.
+For transferring programs, which can also incorporate interpreted sections, STM8EF can be switched to `FILE` mode, where the ` OK` prompt is replaced by a "pace character" (ASCII `VT`) allows a transfer tool to synchronize with the compilation.
 
 After the transfer, `HAND` can be used to switch back to interactive mode.
 
