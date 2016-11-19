@@ -22,7 +22,7 @@ FILE
 HAND
 ```
 
-The following `picocom` wrapper works for full-duplex, and deals with LF/CR on half-duplex RS232 with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also a suitable line delay for programming [[Forth to NVM|STM8S eForth Compile to Flash]] without handshake: 
+The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8S eForth Compile to Flash]] without handshake:
 
 ```
 #!/bin/sh
