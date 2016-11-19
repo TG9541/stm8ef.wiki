@@ -76,6 +76,37 @@ published under GNU General Public License (GPL)
 * Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (14.8 MB) from [here](http://sdcc.sourceforge.net/)
 * Install GLIBC backport (search for error message)
 
+## Resetting to factory defaults
+For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
+
+```
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
+Determine FLASH area
+Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
+```
+
+Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
+
+```
+$ make defaults
+./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w tools/stm8s103FactoryDefaults.bin
+Determine OPT area
+Writing binary file 11 bytes at 0x4800... OK
+Bytes written: 11
+```
+
+If you need different settings for the `option` bytes, here is how to do it:
+
+```
+echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
+```
+## Getting stm8flash to work
+
+* sudo apt-get install libusb-1.0-0-dev
+* create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
+
+
 ## Minimal SDCC test: led.c
 
 Patched for the cheap [STM8S103F3 breakout board](http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20160702012653&SearchText=stm8s103f3p6+minimum) without crystal:
@@ -133,29 +164,6 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
-
-## Getting stm8flash to work
-
-* sudo apt-get install libusb-1.0-0-dev
-* create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
-
-### Resetting to factory defaults
-For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
-
-```
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
-Determine FLASH area
-Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
-```
-
-Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
-
-```
-echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
-```
-
-You'll find a suitable hex file in the repository.
 
 ## STM8 16 bit register access
 
