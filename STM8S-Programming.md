@@ -15,6 +15,12 @@ The following steps for installing stm8flash should work:
 * in the stm8flash folder, run `make` and `sudo make install`
 * create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
 
+The udev rules file in the last step can be created with the following commands:
+
+ ```
+echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"' | sudo tee /etc/udev/rules.d/99-stlinkv2.ruleS > /dev/null
+```
+
 For testing, connect an ST-Link adapter (or one any of the many $2 clones, preferably ST-Link V2 compatible) to the SWIM connector of your STM8S board (mind the voltage and the polarity!), and try reading from your STM8 µC, e.g.:
 
 ```
@@ -31,7 +37,7 @@ Running `stm8flash` without parameters will show the command line options.
 For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their "intellectual property" of "blinking LED" code by setting the Flash protection option bits. The result is the following error message when you try to do anything useful with your board:
 
 ```
-sudo stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
+stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 Determine FLASH area
 Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
 ```
