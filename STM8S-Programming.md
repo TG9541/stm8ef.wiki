@@ -50,7 +50,7 @@ If you need different settings for the `option` bytes, here is how to do it:
 
 ```
 echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
+stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
 
 
@@ -100,7 +100,7 @@ The following procedure will work:
 #!/bin/sh
 sdasstm8 - -plosgffw $1
 sdldstm8 -nf $1.lk
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
+stm8flash -c stlinkv2 -p stm8s103f3 -w $1.ihx
 ```
 * run `./build.sh led`, and confirm that the test works as expected
 
@@ -184,7 +184,7 @@ Compile and flash with:
 
 ```
 sdcc -mstm8 --std-c99 led.c 
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
+stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
 
 ## STM8 16 bit register access
