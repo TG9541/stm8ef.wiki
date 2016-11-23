@@ -28,7 +28,7 @@ Running `stm8flash` without parameters will show the command line options.
 
 ### Resetting STM8S devices to factory defaults
 
-For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
+For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their "intellectual property" of "blinking LED" code by setting the Flash protection option bits. The result is the following error message when you try to do anything useful with your board:
 
 ```
 sudo stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
@@ -36,7 +36,7 @@ Determine FLASH area
 Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
 ```
 
-Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
+The solution is a [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38) of the µC. The `stm8ef` makefile has a make target for this: 
 
 ```
 $ make defaults
@@ -52,7 +52,6 @@ If you need different settings for the `option` bytes, here is how to do it:
 echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
-
 
 ## SDCC
 
