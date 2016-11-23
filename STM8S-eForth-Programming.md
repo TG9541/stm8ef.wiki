@@ -1,10 +1,10 @@
 # Practical STM8S eForth Programming
 
-This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. It's assumed that STM8EF has already been programmed to the µC, e.g. using a ST-LINK ICP adapter.
+This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. It's assumed that STM8EF has already been programmed to the µC, e.g. using an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). 
 
 ## Transferring Forth Code
 
-STM8EF is an interactive environment where it's possible to store programs permanently, but the µC doesn't contain enough memory for storage of source code, and hence it makes little sense to have a editor for Forth screens in it. 
+STM8EF is an interactive programming environment with permanent program storage, but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it. 
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
