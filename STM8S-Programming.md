@@ -2,6 +2,58 @@
 
 Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn't fun).
 
+## STM8FLASH
+
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purpose it's fine.
+
+### STM8FLASH Installation
+
+The following steps for installing stm8flash should work:
+ 
+* clone [stm8flash](https://github.com/vdudouyt/stm8flash)
+* provide `libusb-dev` (e.g. `sudo apt-get install libusb-1.0-0-dev`)
+* in the stm8flash folder, run `make` and `sudo make install`
+* create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
+
+For testing, connect an ST-Link adapter (or one any of the many $2 clones, preferably ST-Link V2 compatible) to the SWIM connector of your STM8S board (mind the voltage and the polarity!), and try reading from your STM8 µC, e.g.:
+
+```
+$ stm8flash -c stlinkv2 -p stm8s103f3 -r test.ihx
+Determine FLASH area
+Reading 8192 bytes at 0x8000... OK
+Bytes received: 8192
+```
+
+Running `stm8flash` without parameters will show the command line options.
+
+### Resetting STM8S devices to factory defaults
+
+For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
+
+```
+sudo stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
+Determine FLASH area
+Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
+```
+
+Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
+
+```
+$ make defaults
+stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w tools/stm8s103FactoryDefaults.bin
+Determine OPT area
+Writing binary file 11 bytes at 0x4800... OK
+Bytes written: 11
+```
+
+If you need different settings for the `option` bytes, here is how to do it:
+
+```
+echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
+sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
+```
+
+
 ## SDCC
 
 Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8, and other 8-bit µCs but the generated code isn't always what you'd expect, and the documentation is rather thin. However, what's not documented in text form one can read from the source code. That's what I did to learn how to combine C with assembler modules.
@@ -73,38 +125,8 @@ SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/h
 published under GNU General Public License (GPL)
 ```
 
-* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (14.8 MB) from [here](http://sdcc.sourceforge.net/)
+* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (https://github.com/vdudouyt/stm8flash14.8 MB) from [here](http://sdcc.sourceforge.net/)
 * Install GLIBC backport (search for error message)
-
-## Resetting to factory defaults
-For unfathomable reasons, the makers of the STM8SF103F3P6 breakout board decided to protect their "blinking LED intellectual property". The result is the following error message when you try to do anything useful with it:
-
-```
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
-Determine FLASH area
-Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
-```
-
-Solution: [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38)
-
-```
-$ make defaults
-./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w tools/stm8s103FactoryDefaults.bin
-Determine OPT area
-Writing binary file 11 bytes at 0x4800... OK
-Bytes written: 11
-```
-
-If you need different settings for the `option` bytes, here is how to do it:
-
-```
-echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
-sudo ./stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
-```
-## Getting stm8flash to work
-
-* sudo apt-get install libusb-1.0-0-dev
-* create `/etc/udev/rules.d/99-stlinkv2.rules` with contents `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"`
 
 
 ## Minimal SDCC test: led.c
