@@ -4,13 +4,11 @@ This page covers practical eForth programming of STM8S µCs with STM8EF as a sel
 
 ## Transferring Forth Code
 
-STM8EF is an interactive programming environment with permanent program storage, but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it. 
+STM8EF is an interactive programming environment with permanent program storage, but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it. The only storage eForth has for source code is a 80 bytes line buffer, and backspace `^h` is the only editing action. 
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
-For transferring programs, which can also incorporate interpreted sections, STM8EF can be switched to `FILE` mode, where the ` OK` prompt is replaced by a "pace character" (ASCII `VT`) allows a transfer tool to synchronize with the compilation.
-
-After the transfer, `HAND` can be used to switch back to interactive mode.
+For transferring programs (or interpreted sequences), STM8EF can be switched to `FILE` mode which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode.
 
 The general pattern is this:
 
@@ -34,6 +32,59 @@ exec picocom \
 ```
 
 ## General Sample STM8S Forth Code
+
+### Reading an Analog Port
+
+The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC. 
+
+The following example shows how to read AIN3, which is an alternative function of PD2:
+
+```
+FILExD
+: conv ADC! ADC@ ;
+HAND ok
+3 conv . 771 ok
+```
+`ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
+
+Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD6 which are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level). 
+
+### Setting Board Outputs
+
+The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 8 relays, LEDs or other digital output devices (new board support packages should extend provide a new mapping).
+
+The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
+
+
+```
+FILE
+: task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
+' task BG !
+HAND
+```
+
+If independent control of virtual output ports is required, the control task should be structured in a more modular way:
+
+```
+FILE
+: out1 ( -- n ) 1 ; 
+: setout ( t n - - ) OUT C@ ROT IF OR ELSE SWAP NOT AND THEN OUT! ; 
+: pulse ( -- t ) 128 DUP TIM AND = ;
+: task ( -- ) pulse out1 setout ;
+' task BG !
+HAND
+```
+
+The word `out1` defines the bit value for the first output (the bit value of C0135 `Relay 4` would be 16). `setout` sets or resets the bit with value `n` of the output register `OUT` based on the status of the boolean `t` on the stack. `pulse` returns the value of bit 7 of the background ticker `TIM` as a boolean. `task` sets bit out1 of the output register according to the value of `pulse`. Finally `' task BG !` sets `task` as the background routine to make the output `out1` blink.
+
+If STM8EF was built with the option `WORDS_EXTRAMEM` for setting individual bits in a byte the word `BSR ( t a b -- )` is provided (`t` is a boolean to select `BSET` or `BRES`, `a` is a byte address, and `b` the bit number `0` .. `7`). 
+
+`BSR` makes use of the STM8 assembly codes `BSET` and `BRES` `BSR` is intended for setting bits in STM8 registers directly (according to the datasheet this is required in some situations). Using the word `BSR`, `out1` and `setout` in the example above could have been coded as:
+
+```
+: out1 ( -- b ) 0 ; 
+: setout ( t b - - ) OUT SWAP BSR OUT C@ OUT! ; 
+```
 
 ### Recursion in STM8 eForth
 
