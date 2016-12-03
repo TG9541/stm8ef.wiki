@@ -52,7 +52,7 @@ As an example on how to work with the NVM mode, the following code snippet demon
 ```
 FILE ( non-interactive mode )
 NVM
-: mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
+: mystart CR 3 FOR R@ . NEXT CR ." Hi!" CR ;
 ' mystart 'BOOT !
 RAM 
 COLD
