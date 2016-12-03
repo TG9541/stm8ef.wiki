@@ -37,7 +37,7 @@ exec picocom \
 
 ### Recursion in STM8 eForth
 
-In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used in the new definition. While this is great for incremental testing, quite obviously such a property should be used with great care in production code, if at all. The downside is that it's difficult to define recursive functions (which should also be used with care). Older Forth implementations used the word SMUDGE for allowing re-use of old definitions while recursion was easy. More recent implementations, like eForth, delay linking of new definitions until the execution of `;`. This way, re-defining words works without "smudging" but recursion requires some extra effort.
+In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used in the new definition. While this is great for incremental testing, quite obviously such a property should be used with great care in production code, if at all. The downside is that it's difficult to define recursive functions (which should also be used with care). Older Forth implementations used the word SMUDGE for allowing re-use of old definitions while recursion was easy. More recent implementations, like eForth, delay linking of new definitions until the execution of `;`. Re-defining words works without "smudging" but recursion requires some extra effort.
 
 The following example shows how to do recursion in eForth:
   
