@@ -22,6 +22,6 @@ There are many resources on Forth available. Some of the most notable are:
 * publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (in German).
 
 ## About eForth
-eForth is a notable implementation of Forth based on a set of just 30 core words written in assembly language. The implementation of higher level Forth words uses these core words (Forth written in Forth). 
+eForth is a notable implementation of Forth based on a set of just 30 core words written in assembly language. Higher level Forth words, as well as interpreter and compiler, are implemented using these core words (Forth written in Forth). 
 
-eForth exists for many µCs and µPs, and is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was a PoC based on a prior 68HC11 implementation.
+eForth exists for many µCs and µPs, and is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. The port of [[eForth to the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] was based on a 68HC11 eForth implementation.
