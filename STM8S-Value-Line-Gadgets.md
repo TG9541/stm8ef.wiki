@@ -57,6 +57,7 @@ The module has the following features:
 * Relay (12V solenoid, NO >5A) with red status LED
 
 The STM8S003F3 pins are connected as follows: 
+
 ```
 Pin	STM	Connected to
 1	PD4	7S-Dig1 (200R)
@@ -199,6 +200,69 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 * ESP8266 SoC pre-programmed with "WIFI modem" code
 * µC and SoC UART pins connected internally, but accessible on the outside
 
+## XH-M188
+
+The [XH-M188][] is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W".
+
+The module has the following features:
+
+* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
+* 4 Pin SWIM interface (unpopulated), PD1/SWIM shared with 7S-A
+* UI: 3 keys, 3 digit LED display
+* TIP142 Darlington transistor for output
+* output voltage set-point by 4.5 kHz PWM with PC6/TIM1_CH1
+* L7805 5V regulator for "reference voltage"
+
+I did a quick check:
+
+* the "numerical control" is limited to input of PWM duty-cycle with "+" and "-" key
+* there is no digital feedback (analog control with LM358 and TIP142)
+* the display value represents "duty cycle * X"
+* the output voltage can be adjusted with the help of a trimmer potentiometer
+* the LED multiplex clock is about 16xPWM cycles
+
+Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the chip is, of course, read-protected.
+
+STM8S003F3P6 pin connections:
+
+```
+Pin	STM	Connected to
+1	PD4	7S-D (R12)
+2	PD5	7S-E (R13)
+3	PD6	7S-F (R2)
+4	NRST	ICP header pin 3 
+5	PA1	7S-G (R9)
+6	PA2	7S-DP (R11)
+7	VSS	GND, ICP header pin 4
+8	Vcap	C
+9	VDD	+5.0V, ICP header pin 1
+10	PA3	7S-Dig3
+11	PB5	Key "+" (R8)
+12	PB4	Key "-" (R6)
+13	PC3	(unknown)
+14	PC4	Key "on/off" ((R3))
+15	PC5	7S-Dig2
+16	PC6	PWM (to LP-filter)
+17	PC7	7S-Dig1
+18	PD1	7S-A (R1), SWIM, ICP header pin 2  
+19	PD2     7S-B (R5) 
+20	PD3	7S-C (R10)
+```
+Display value and PC6/TIM1_CH1 duty cycle: 
+
+* "00.1" - 1µs / 221µs
+* "02.5" - 32µs / 190µs
+* "05.0" - 63µs / 159µs 
+* "07.5" - 95µs / 123µs
+* "10.0" - 126µs / 96µs 
+
+The maximum output voltage seems to be 11.4 V (at the rated supply voltage of 15 V). The accuracy drops considerable from just below 11V.
+
+All this doesn't mean that the board is good for nothing. At $4.75 it's not exactly an expensive piece of lab equipment for home-brew test automation. However, since the only GPIO on a header is also used for the 7S-LED display, establishing a communication link will be a bit tricky.
+
+To be updated.
+
+[XH-M188]: https://www.aliexpress.com/item/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust/32763619632.html?spm=2114.01010208.3.1.vF9L4h
 
 ## B3603
 This µC controlled power supply unit already has a hobby hacking community: [Hackaday project][B3603_1], and there is a review, and a reverse engineering discussion at [EEVblog][B3603_3]. The schematics is documented, and an alternative firmware in C is available on [GitHub][B3603_2].
