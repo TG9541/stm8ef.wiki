@@ -40,7 +40,7 @@ The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 
 The following example shows how to read AIN3, which is an alternative function of PD2:
 
 ```
-FILExD
+FILE
 : conv ADC! ADC@ ;
 HAND ok
 3 conv . 771 ok
