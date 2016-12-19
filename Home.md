@@ -1,6 +1,6 @@
 ## About the STM8EF
 
-TG9541/STM8EF is an extended variant of Dr. C.H. Ting's [[eForth|http://www.forth.org/eforth.html]] demo for the STM8S Discovery which tagets STM8 Valiue Line µC based commodity boards. The design goal of TG9541/STM8EF is to maximize the feature/binary-size ratio for a self-contained Forth system on low-end STM8 µCs.
+TG9541/STM8EF is an extended variant of Dr. C.H. Ting's [[eForth|http://www.forth.org/eforth.html]] demo for the STM8S Discovery which tagets STM8 Valiue Line µC based commodity boards. The design goal of TG9541/STM8EF is to maximize the feature/binary-size ratio for a self-contained Forth system on low-end STM8 µCs, leaving space for application code.
 
 This Wiki provides information on the following topics:
  
@@ -12,7 +12,7 @@ This Wiki provides information on the following topics:
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked and additional information is available.
 
-TG9541/STM8EF aims to be a good starting point for experimenting with very lightweight embedded Forth systems. For more powerful µC platforms, open-source Forth systems with much more features are available (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrips-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M).
+TG9541/STM8EF aims to be a good starting point for experimenting with very lightweight embedded Forth systems. For more powerful µC platforms, open-source Forth systems with much more features are available (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M).
 
 ## About Forth
 [[Forth|http://www.forth.org/]], and stm8ef.asm are the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]], [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and [[Dr. C.H. Ting|http://www.ultratechnology.com/people.htm#Ting]]. My contributions are limited to bug fixes, adding some features (e.g. simple concurrent background operation), and making it more accessible to a new generation of users.
