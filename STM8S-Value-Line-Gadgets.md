@@ -15,34 +15,34 @@ So cheap that:
 [ESP-14]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes the design is so bad, that the question whether it was made by someone with a formal electronics training is all but unfounded (with the notable exception of the ESP-14 module).
 
-Of course, for hobbyists, who'd like to create their own questionable hardware design, an Arduino clone with ATMega328 is an easier target, but in my view, hacking some of the many STM8S based devices is more fun! Maybe just because of the mass-produced imperfection for my Forth retro computing project the gadgets are perfect!
+Of course, for hobbyists, who'd like to create their own hardware design, an Arduino clone with ATMega328 is an easier target, but in my view, hacking some of the many STM8S based devices is more fun! Maybe just because of the mass-produced imperfection, for my Forth retro computing project the gadgets are perfect!
 
 ## Recommended Tools
 
-An investment of about $5.00 should be sufficient to buy the required tools:
+An investment of about $5.00 should be sufficient to get what's needed:
 
-* ST-Link-V2 adapter (cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
-* CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
+* an ST-Link-V2 adapter (cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
+* a CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with the ST-Link, and the CH340 adapter)
 
 If you want to test timing critical routines (e.g. for communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is good to have.
 
 ## STM8S103F3P6 Breakout Board
 
-For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe together with a mini breadboard, is a must-have. I usually use this board when I test new peripherals, or interrupt routines, and need "pin debugging".
+For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe together with a mini breadboard, is a must-have. I usually use this cheap board when I test driver code for µC peripherals or interrupt routines.
 
 The cheapest generic boards (without crystal) have the following features:
 
 * very low cost ($0.75 01/Aug/2016)
 * STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
-* 4 Pin SWIM target interface (connects 1:1 to ST-LINK SWIM) 
+* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
 * a reset switch
-* Micro USB for power supply (with 3.3V regulator, and blue or red "power LED")
+* a Micro USB connector for power supply (with 3.3V regulator, and blue or red "power LED")
 * red LED on port B5 for "blinking LED experiment"
 
-When building the STM8 eForth, set the option `MODULE_MINIMAL`. Optionally, you can add FORTH words for GPIO addresses.
+For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
 
-Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. 
+Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. When power the board through an ST-LINK adapter make sure you use the 3.3V supply (otherwise the 3.3 V regulator on the backside of the board will get really hot).
 
 ## W1209 thermostat board
 
@@ -88,7 +88,7 @@ Someone even published the schematics:
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` is wrong (according to the specs, C5 should be between 470nF and 3.3µF).
 
-It's anybody's guess why relay and terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole).
+It's anybody's guess why the relay and the terminals are on the same PCB side as 7S-LEDs and keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole).
 
 ### Serial communication through the analog header
 
@@ -118,7 +118,7 @@ GND----*----->>----------o CH349 GND
 
 This means, basically a standard "TTL" interface and a diode are required, and the 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
 
-Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place. Since averaging is always necessary, C1 actually isn't needed (a 470nF capacitor doesn't make much sense anyway if itś not placed close to the µC). According to the specs the STM8S ADC1 has 3pF sampling capacity, thus 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too, but expect some additional conversion error and noise.
+Due to the rather poor design of the PCB, there is a lot of noise on the analog input, even if the C1 is in place. Since averaging is always necessary, C1 actually isn't needed (a 470nF capacitor doesn't make much sense anyway if itś not placed close to the µC). According to the specs the STM8S ADC1 has 3pF sampling capacity, thus 4.7nF should be more than sufficient for 10 bit accuracy. Using the ADC without capacitor works, too (expect some additional conversion error and noise).
 
 However, when you like to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be fine (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
 
@@ -128,7 +128,7 @@ Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the sa
 
 For sending FORTH output to the 7-seg LED, I implemented character output for the background task. If you want to display characters interactively, you can use the word `E7S`, which sends an ASCII char to a 4 char LED pattern buffer. The word `P7S` does the same for a 8 bit LED pattern. Please note that the 5ms background task cycle ticker gets used for 7S-LED multiplex. The minimal time for displaying some data on the 7S-LED display is 20ms.
 
-In a background task, `?KEY` will use the board pushbuttons in the same way, as the foreground task uses `?KEY` to get character input from the serial interface. The keys will render the chars 'A', 'B', or 'D', and there is even key repetition. The word `BKEY` will return binary board pushbutton input.
+In a background task, `?KEY` will use the board pushbuttons in the same way, as the foreground task uses `?KEY` to get character input from the serial interface. The keys will render the chars 'A', 'B', or 'D', and there is even key repetition. The word `BKEY` reads the board pushbuttons (i.e. one bit per key).
 
 ### Analog & digital I/O
 
