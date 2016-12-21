@@ -55,9 +55,9 @@ Note that for battery powered devices one might want to remove the 3.3V regulato
 
 ## W1209 thermostat board
 
-This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Besides using it as a thermostat, it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of pins for communication, or as inputs, but as always: scarcity of resources calls for creativity :-)
+Also XH-W1209. This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication and input ports. As always: scarcity of resources calls for creativity :-)
 
-The module has the following features:
+The board has the following features:
 
 * STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
 * 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
@@ -91,7 +91,7 @@ Pin	STM	Connected to
 20	PD3	7S-D
 ```
 
-Someone even published the schematics:
+Someone has published the schematics:
 
 ![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
@@ -125,7 +125,7 @@ GND----*----->>----------o CH349 GND
 
 ```
 
-This means, basically a standard "TTL" interface and a diode are required, and the 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads). 
+A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
 
 Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs, ADC1 has 3pF sampling capacity, and thus a correctly placed 4.7nF should be sufficient for 10 bit accuracy. This said, using the ADC without capacitor works too (after averaging I got the some conversion results). If you'd like to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
 
@@ -308,8 +308,12 @@ There are many other more or less cheap devices available that *might be* based 
 * [3 Digit digital timing module][O3]
 * [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
+* [XH-W1401 thermostat](https://www.aliexpress.com/item/DC12V-thermostat-Intelligent-digital-thermostat-temperature-controller-With-NTC-sensor-W1401-led-display/32566046529.html) 3*2 digits LED, 2 LEDs 4 keys, buzzer, STM8S003F3P6
+* [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, maybe with "220V" power supply, STM8S003F3P6
+* [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, STM8S003F3P6
 
-However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In other cases, the device you get might not have the design as last time somebody checked.
+However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In other cases, the device you get might not have the design as last time somebody checked
+
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
