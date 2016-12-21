@@ -55,7 +55,7 @@ Note that for battery powered devices one might want to remove the 3.3V regulato
 
 ## W1209 thermostat board
 
-Also XH-W1209. This very low cost thermostat unit (less than $1.50) is a very interesting target for hacking: it's a rather complete µC board with I/O (analog input, relay, display, keys). Apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication and input ports. As always: scarcity of resources calls for creativity :-)
+The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50), and a very interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication and input ports. As always: scarcity of resources calls for creativity :-)
 
 The board has the following features:
 
@@ -301,22 +301,26 @@ There is a different model of the power supply board, the [B3606][B3603_4], rate
 
 ## Other Devices
 
-There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
+Electronic thermostat units from [SmartClima][] are often built around a STM8 µC:
 
-* [STM8S103 one way relay module ][O4], all µC pins available on headers 
-* [Stm8s003f3 4 Digit digital timing module][O1]
-* [3 Digit digital timing module][O3]
-* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
-* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
-* [XH-W1401 thermostat](https://www.aliexpress.com/item/DC12V-thermostat-Intelligent-digital-thermostat-temperature-controller-With-NTC-sensor-W1401-led-display/32566046529.html) 3*2 digits LED, 2 LEDs 4 keys, buzzer, STM8S003F3P6
+* [XH-W1401 thermostat](https://www.aliexpress.com/item/DC12V-thermostat-Intelligent-digital-thermostat-temperature-controller-With-NTC-sensor-W1401-led-display/32566046529.html) 3*2 digits LED, 2 LEDs 4 keys, buzzer, STM8S003F3P6 (I ordered one of these)
 * [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, maybe with "220V" power supply, STM8S003F3P6
 * [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, STM8S003F3P6
 
-However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In other cases, the device you get might not have the design as last time somebody checked
 
+There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
+
+* [STM8S103 one way relay module ][O4], all µC pins available on headers 
+* [STM8S003F3 4 Digit digital timing module][O1]
+* [3 Digit digital timing module][O3]
+* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
+* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
+
+However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In some cases the device you receive might not have the same design as what somebody described on the Web.
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
 [O3]: http://www.aliexpress.com/item/1pcs-LED-Display-DC-12V-Digital-Delay-Timer-Control-Switch-Module-PLC-Automation-Wholesale/32581650449.html?spm=2114.01010208.3.18.7mfACO&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=fd8e177f-9fdd-4a06-a52a-38a20fdd6d85
 [O4]: http://www.aliexpress.com/item/STM8S103-one-way-relay-module-delay-relay-module-two-development/32477605318.html?spm=2114.01010208.3.88.bl41Xw&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=35a87aea-e76b-46d3-ab5e-1b3d29412428
 [O5]: http://www.aliexpress.com/item/STM8S003-With-reverse-connection-protection-Led-Digital-Voltmeter-head/32609007605.html?spm=2114.01010208.3.9.L4MkhT&ws_ab_test=searchweb201556_0,searchweb201602_3_10037_10017_405_507_10033_10032,searchweb201603_3&btsid=6dced02e-de1d-4edc-bc91-a39bf9d84bcb
+[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
