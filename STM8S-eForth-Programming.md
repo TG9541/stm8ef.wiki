@@ -77,9 +77,9 @@ HAND
 
 The word `out1` defines the bit value for the first output (the bit value of C0135 `Relay 4` would be 16). `setout` sets or resets the bit with value `n` of the output register `OUT` based on the status of the boolean `t` on the stack. `pulse` returns the value of bit 7 of the background ticker `TIM` as a boolean. `task` sets bit out1 of the output register according to the value of `pulse`. Finally `' task BG !` sets `task` as the background routine to make the output `out1` blink.
 
-If STM8EF was built with the option `WORDS_EXTRAMEM` for setting individual bits in a byte the word `BSR ( t a b -- )` is provided (`t` is a boolean to select `BSET` or `BRES`, `a` is a byte address, and `b` the bit number `0` .. `7`). 
+If STM8EF was built with the option `WORDS_EXTRAMEM` for setting individual bits in a byte the word `BITSR ( t a b -- )` is provided (`t` is a boolean to select `BSET` or `BRES`, `a` is a byte address, and `b` the bit number `0` .. `7`). 
 
-`BSR` makes use of the STM8 assembly codes `BSET` and `BRES` `BSR` is intended for setting bits in STM8 registers directly (according to the datasheet this is required in some situations). Using the word `BSR`, `out1` and `setout` in the example above could have been coded as:
+`BITSR` makes use of the STM8 assembly codes `BSET` and `BRES` `BSR` is intended for setting bits in STM8 registers directly (according to the datasheet this is required in some situations). With the help of `BITSR` the example above the words `out1` and `setout` can be written like this:
 
 ```
 : out1 ( -- b ) 0 ; 
