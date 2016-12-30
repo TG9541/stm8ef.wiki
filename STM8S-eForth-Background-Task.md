@@ -4,18 +4,20 @@ Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09f
 
 The background task feature has the following properties:
 
-* fast preemptive context switch with dedicated PAD, BASE, and HLD (for formatted text output)
-* the data stack is dedicated, the return stack is shared with the foreground  
-* `?KEY` and `EMIT` use the 7S-LED display and pushbuttons instead of the UART (e.g. W1209)
-* the variable BG holds the address of a background task word
-* 16 bit timer ticker variable `TIM`
-* own variable BASE for number formatting
+* fast preemptive context switch with dedicated data stack and pad
+* the variable `BG` holds the address of a background task word
+* background task variables `BASE` and `HLD` for number formatting start over in every run
+* the return stack is shared with the foreground  
+* `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and pushbuttons)
+* cyclic increment of 16 bit timer ticker variable `TIM`
 
-Control tasks often are non-interactive, using analog or digital I/O. Developing and testing the background task can be done interactively (the Forth workflow is often bottom-up). With the Forth command line the task can be inspected, and parameters can be altered.
 
-Thanks to dedicated character I/O support background tasks can also be used for implementing simple user interfaces (like interactive parameter setting). The following lines show an example for an interactive background task: a very simple RAM monitor for the W1209 board
+Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task can be inspected, and parameters can be altered.
+
+Thanks to dedicated character I/O support background tasks can also be used for implementing simple user interfaces (like a parameter settings menu). The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board>
 
 ```
+FILE
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
 : inc 1 0 +! ;
 : dec -1 0 +! ;
@@ -23,7 +25,8 @@ Thanks to dedicated character I/O support background tasks can also be used for 
 : disp 0 BKEY IF ? ELSE  @ C@ . THEN ;
 : ledmon HEX ?KEY IF cadr ELSE disp THEN ;  
 128 0 ! ( set start address )
-' ledmon BG !
+' ledmon BG !  \ starts the program
+HAND
 ```
 
 The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
@@ -138,6 +141,6 @@ HEX 300 F0 DUMP
 
 Conclusion: 
 
-* for simple background code, the BSPP area with 16 cells (32 bytes) is sufficient
-* working without a dedicated `USR` area works for simple task 
-* at least the output routines should get a different set of `USR` variables
+* for simple background code the BSPP area with 16 cells (32 bytes) is sufficient
+* working without a dedicated `USR` area works for simple tasks 
+* at least the output routines must have a different set of `USR` variables
