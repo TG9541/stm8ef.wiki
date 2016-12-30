@@ -248,7 +248,7 @@ Pin	STM	Connected to
 4	NRST	ICP on header pin 3 
 5	PA1	7S-G (R9 470R)
 6	PA2	7S-DP (R11 470R)
-7	VSS	GND, ICP header pin 4
+7	VSS	GND, ICP header pin 4sou
 8	Vcap	C
 9	VDD	+5.0V, ICP header pin 1
 10	PA3	7S-V3 (anode digit 3)
@@ -258,7 +258,7 @@ Pin	STM	Connected to
 14	PC4	Key "on/off" (R3 470R to +5V)
 15	PC5	7S-V2 (anode digit 2)
 16	PC6	PWM (to LP-filter)
-17	PC7	7S-V1 (anode digit 1)
+17	PC7	8 7S-V1 (anode digit 1)
 18	PD1	7S-A (R1 470R), SWIM on ICP header pin 2  
 19	PD2     7S-B (R5 470R) 
 20	PD3	7S-C (R10 470R)
