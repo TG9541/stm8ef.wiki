@@ -264,6 +264,12 @@ Pin	STM	Connected to
 20	PD3	7S-C (R10 470R)
 ```
 
+Note that my sample has problems with ICP programming unless a pull-up resistor (e.g. 1k) is applied. This indicates generally poor PCB layout or insufficient decoupling (general neglect of the design rules in [AN2752][]). 
+
+[AN2752]: http://www.st.com/content/ccc/resource/technical/document/application_note/4f/b0/3b/48/33/8a/47/2f/CD00194637.pdf/files/CD00194637.pdf/jcr:content/translations/en.CD00194637.pdf
+
+The output voltage is controlled by the duty cycle of PC6/TIM_CH1. Please note that when PC6 is in input mode the output voltage goes to the maximum (e.g. software error, stuck-at reset). The design doesn't have any fail-safe properties, and consequently unprotected loads can get destroyed by over voltage.
+
 Display value and PC6/TIM1_CH1 duty cycle: 
 
 * "00.1" - 1µs / 221µs
@@ -272,11 +278,9 @@ Display value and PC6/TIM1_CH1 duty cycle:
 * "07.5" - 95µs / 123µs
 * "10.0" - 126µs / 96µs 
 
-The maximum output voltage seems to be 11.4 V (at the rated supply voltage of 15 V). The accuracy drops considerable from just below 11V.
+The maximum output voltage seems to be 11.4 V (at the rated supply voltage of 15 V). The accuracy drops considerable from just below 11V. 
 
-All this doesn't mean that the board is good for nothing. At $4.75 it's not exactly an expensive piece of lab equipment for home-brew test automation. However, since the only GPIO on a header is also used for the 7S-LED display, establishing a communication link will be a bit tricky.
-
-As usual, I'll track the progress on working with this board on [hackaday.io][XH-M188-2].
+All this doesn't mean that the board is good for nothing. At $4.75 it's a candidate for inexpensive lab equipment for home-brew test automation if certain precautions are taken. However, the only GPIO on a header is also used for the 7S-LED display, and this makes establishing a communication link tricky. As usual, I'll track the progress on working with this board on [hackaday.io][XH-M188-2].
 
 [XH-M188-1]: https://www.aliexpress.com/item/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust/32763619632.html?spm=2114.01010208.3.1.vF9L4h
 [XH-M188-2]: https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/50525-introducing-the-xh-m188-board-as-a-new-eforth-target
