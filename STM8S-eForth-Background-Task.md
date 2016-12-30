@@ -1,36 +1,49 @@
 # Background task
 
-Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports a background task. The design goal never was full multitasking but simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed and tested interactively. This is already sufficient for most "Ladder Logic" or Arduino-style embedded control applications. The task word is called in a 5ms cycle, and it shouldn't exceed a 4ms runtime (else the interactive console gets slowed down).
+Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports a background task. The design goal never was full multitasking but simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed and tested interactively. This is sufficient for most "Ladder Logic" or Arduino-style embedded control applications, and allows interactive testing. A "task word" is called in a 5ms cycle (it shouldn't exceed 4ms runtime else the interactive console gets slowed down or stalls).
 
 The background task feature has the following properties:
 
-* fast preemptive context switch with dedicated data stack and pad
 * the variable `BG` holds the address of a background task word
-* background task variables `BASE` and `HLD` for number formatting start over in every run
-* the return stack is shared with the foreground  
+* fast preemptive context switch of eForth VM with dedicated data stack and pad
+* trade-off: no interpreter and parser words allowed in background task
+* background task's own `BASE` and `HLD` get initialized with every run
 * `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and pushbuttons)
 * cyclic increment of 16 bit timer ticker variable `TIM`
 
-
 Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task can be inspected, and parameters can be altered.
 
-Thanks to dedicated character I/O support background tasks can also be used for implementing simple user interfaces (like a parameter settings menu). The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board>
+The following code demonstrates non-interactive use of the 
+```
+FILE
+\ blinky using the background task timer to flash all board outputs 
+: timemask $40 ;
+: blinky timemask TIM OVER AND = OUT! ; 
+
+' blinky BG ! \ set background word
+HAND
+```
+
+Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board>
 
 ```
 FILE
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
-: inc 1 0 +! ;
-: dec -1 0 +! ;
-: cadr DUP 66 = IF inc THEN 68 = IF dec THEN ;
-: disp 0 BKEY IF ? ELSE  @ C@ . THEN ;
-: ledmon HEX ?KEY IF cadr ELSE disp THEN ;  
-128 0 ! ( set start address )
-' ledmon BG !  \ starts the program
+: monaddr ( -- a ) 0 ;   \  
+: inc ( -- ) 1 monaddr +! ;                            \ increment monaddr
+: dec ( -- ) -1 monaddr +! ;                           \ decrement monaddr
+: cadr ( -- ) DUP 66 = IF inc THEN 68 = IF dec THEN ;  \ react on keys "+" and "-"
+: disp ( -- ) monaddr BKEY IF ? ELSE  @ C@ . THEN ;    \ show monaddr while key pressed
+: ledmon ( -- ) HEX ?KEY IF cadr ELSE disp THEN ;      \ react on key
+
+128 monaddr !  \ set address
+' ledmon BG !  \ start in background
 HAND
 ```
 
 The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
 
+The startup routine is vectored, and using `'BOOT` an initialization word can be started to set the background vector BG.
 
 # Background task PoC
 
