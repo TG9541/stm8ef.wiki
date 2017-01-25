@@ -2,6 +2,8 @@
 
 Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn't fun).
 
+This page contains notes from my first steps with the STM8S. Although I add new insights from time to time, some of it may be outdated, and some of it redundant. I leave it here in the hope that it might be useful.
+
 ## STM8FLASH
 
 The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purpose it's fine.
@@ -61,17 +63,17 @@ stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 
 ## SDCC
 
-Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8, and other 8-bit µCs but the generated code isn't always what you'd expect, and the documentation is rather thin. However, what's not documented in text form one can read from the source code. That's what I did to learn how to combine C with assembler modules.
+Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is quite good. The documentation is rather thin, but what's not documented in text form can be read from the source code. That's what I did to learn how to combine C with assembler modules.
 
 The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
 
-The STM8 variant of the SDCC tool suite isn't the one that's best documented. Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). 
+The STM8 variant of the SDCC tool suite isn't the one that's best documented. Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that SDCC won't allocate anything to RAM address 0x0000, and also the initialization of RAM starts at address 0x0001.
 
 ## SDCC: using the Assembler
 
-The SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now very much outdated, and even after resolution of the concerns the fork seems to be so heavily out of sync that plans to update SDCC to ASXXXX V4.x look all but abandoned (ASXXXXX has moved on to V5.x in the meantime).
+The SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now so much out of sync with the upstream development that after resolution of the concerns plans to update SDCC to ASXXXX V4.x appear to be dormant (ASXXXXX has moved on to V5.x in the meantime).
 
-There is nothing wrong with the latest version (V5.x) of the ASxxxx suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and the original `stm8ef.asm` code had to be converted from ST assembler to ASxxxx syntax with the help of an AWK script.
+There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler. The original `stm8ef.asm` code had to be converted from ST assembler to ASxxxx syntax with the help of an AWK script.
 
 Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 architecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
 
@@ -80,13 +82,11 @@ I observed the following:
 * startup code, and linker features are hard coded
 * interrupt vectors can only be defined in `main.c`.
 * the ASxxxx Cross Assemblers in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the ASXXXX tool chain's *tst8.asm test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
-* conditional assembly with boolean expressions doesn't work as expected (as a work-around I use arithmetic expressions)
-* there is no way to passing literals into SDASSTM8 on the command line (as a work-around I set the include directory search path with the "-I" option).
-
-In hindsight it would have been easier to abandon the idea of using SDCC for mixing C, assembler, and Forth altogether (and use a modern version of ASxxxx instead).
+* conditional assembly with boolean expressions doesn't always work as expected (as a work-around I use arithmetic expressions)
+* I couldn't find a way for passing literals into SDASSTM8 on the command line (as a work-around I set the include directory search path with the "-I" option).
 
 ## The Simulator
-The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/). The STM8 support didn't find its place in the docs yet.
+The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/). The STM8 support didn't find a place in the SDCC docs yet.
 
 ## More on the SDCC tools chain
 
