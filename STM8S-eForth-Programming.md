@@ -124,13 +124,16 @@ Low level interrupt code depends on the following words:
 As an example, the following code implements an AWU (Auto Wake Up) handler:
 
 ```
-: IVEC! ( a n - -   ) 2* 2* $800A + ! ;
+file
+: IVEC!  ( a n -- )  2* 2* $800A + ! ;  \ patch STM8 interrupt vector table
 nvm
-: HALT ( -- ) [ $8E C, ] ;
-: awuint SAVEC awu_csr1 c@ IRET ;
-: initawu 38 awu_apr c! 1 awu_tbr c! 16 awu_csr1 c! ;
-' awuint 1 IVEC!
+: HALT ( -- )  [ $8E C, ] ;
+: awuint  ( % -- % ) SAVEC awu_csr1 c@ IRET ;  \ interrupt handler
+: initawu  ( -- )  38 awu_apr c! 1 awu_tbr c! 16 awu_csr1 c! ;
+' awuint 1 IVEC! \ set interrupt vector 1 (AWU)
 ram
+hand
+initawu HALT \ test
 ```
 
 The interrupt handler `awuint` first does a Forth VM context switch with `SAVEC`. Reading `awu_csr1` clears the AWU interrupt flag, and `IRET` restores the Forth VM context and returns to the interrupted code with the STM8 IRET instruction. It's not necessary to leave the stack balanced (otherwise `DROP` would be required). The word `IVEC!` stores the address of the hander to interrupt vector 1 (the AWU interrupt in Flash memory). Since `IVEC!` is only needed at "compile time" it can be compiled to RAM and isn't part of the Forth image.
