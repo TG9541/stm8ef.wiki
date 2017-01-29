@@ -125,14 +125,13 @@ As an example, the following code implements an AWU (Auto Wake Up) handler:
 
 ```
 file
-: IVEC!  ( a n -- )  2* 2* $800A + ! ;  \ patch STM8 interrupt vector table
+: IVEC!  ( a n -- )  2* 2* $800A + ! ;  \ patch STM8 interrupt vector n to handler a
 nvm
 : HALT ( -- )  [ $8E C, ] ;
 : awuint  ( % -- % ) SAVEC awu_csr1 c@ IRET ;  \ interrupt handler
 : initawu  ( -- )  38 awu_apr c! 1 awu_tbr c! 16 awu_csr1 c! ;
-' awuint 1 IVEC! \ set interrupt vector 1 (AWU)
-ram
-hand
+' awuint 1 IVEC! \ patch interrupt vector 1 (AWU)
+ram hand
 initawu HALT \ test
 ```
 
