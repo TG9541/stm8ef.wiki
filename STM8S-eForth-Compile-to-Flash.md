@@ -1,22 +1,22 @@
 # Compile to Flash
 
-While eForth implementations for PCs normally keep the complete dictionary in RAM, STM8EF has the core dictionary in ROM. New user defined words are stored in RAM, and unless the code is dumped out, and all the absolute addresses get relocated, development of new functionality in such an environment isn't practical. 
+While eForth implementations for PCs keep the complete dictionary in RAM, STM8EF has the core dictionary in ROM. New user defined words are stored in RAM, and unless the code is dumped out (and all absolute addresses are relocated) development of new functionality for embedded applications isn't practical. 
 
-Compiling Forth words to Flash memory solves this problem, as it allows for extending the persistent vocabulary. The STM8S architecture greatly facilitates this by allowing actual byte wise write operations to Flash memory (so called IAP, In Application Programming). Since STM8S µCs also have true EEPROM memory (128 bytes to 1 KiB) which can be used for IAP in a very similar fashion, the term NVM (Non-Volatile Memory) as a common name for Flash and EEPROM. 
+Compiling Forth words to Flash memory solves the problem of extending the persistent vocabulary. The STM8S feature IAP (In Application Programming) greatly facilitates this by allowing byte-wise write operations to Flash memory. STM8S also offers EEPROM memory (128 bytes to 1 KiB) which can be used for IAP in a similar way, and the term NVM (Non-Volatile Memory) refers to both Flash and EEPROM. 
 
 ## Approach for Compile to Flash
 
-Most Forth implementations keep different vocabularies in distinct lists. Since eForth was designed as an easily portable system, parts of the code for maintaining multiple dictionaries was removed (along with multi-user features).
+Many Forth implementations have more than one vocabulary. However, eForth was designed as an easily portable minimal Forth, and parts of the code for maintaining multiple dictionaries was removed (along with multi-user features).
 
-The problem with extending the dictionaries in NVM and RAM alternatively is that new words normally are added to the head of the list. The head of the list can be in NVM or in RAM, but linking words in NVM with words in RAM obviously breaks the list as soon as the RAM contents is lost. The solution here is to add new words in RAM to the head of the list, while words in Flash get inserted just in front of the first word in RAM. To control whether words should be added to RAM or to ROM, there are two modes of operation: `RAM` and `NVM`. 
+The problem with alternatively extending dictionaries in NVM and RAM is that new words normally are added to the head of the list. The head of the list can be in NVM or in RAM, but linking words in NVM with words in RAM obviously breaks the list as soon as the RAM contents is lost. The solution here is to add new words in RAM to the head of the list, while words in Flash get inserted just in front of the first word in RAM. To control whether words should be added to RAM or to ROM, in the extended STM8EF there are two modes of operation: `RAM` and `NVM`. 
 
-With the word `NVM` the Flash memory is unlocked, and the CP (head of list) is set to NVM in compiler mode, and to RAM in interpreter mode. The vocabulary in RAM is likewise hidden in compiler mode, and visible in interpreter mode. The word `RAM` first writes the pointer to the last word (LAST), and to the head of list in NVM to the initialization table in the Flash memory, and then changes the head of list to RAM.
+With the word `NVM` the Flash memory is unlocked, and the CP (head of list) is set to NVM in compiler mode, and to RAM in interpreter mode. The vocabulary in RAM is likewise hidden in compiler mode, and visible in interpreter mode. The word `RAM` stores the pointers to the last word (LAST), and to the *head of list* to the initialization table in Flash memory. It then changes the *head of list* pointer to RAM.
 
-Most of the functionality relies on the words `HERE`, `CONTEXT`, and `OVERT`, which take into account the modes NVM and RAM, as well as the modes compiler and interpreter.
+Most of the functionality relies on the words `HERE`, `CONTEXT`, and `OVERT`, which observe the modes NVM and RAM, as well as the modes compiler and interpreter.
 
-In `CREATE`, temporarily switching to `] ... [` was necessary. This should do no harm because `VARIABLE` and `CREATE` can't be used in a `:` definition anyway.
+In `CREATE`, temporarily switching to `] ... [` is necessary. This is possible because `VARIABLE` and `CREATE` can't be used in a `:` definition.
 
-In `,`, `C,`, and `$,"` the default `CP` is used, instead of the "INTERPRETER - COMPILER" mode dependent word `HERE`.
+In `,`, `C,`, and `$,"` the default `CP` is used instead of the "INTERPRETER - COMPILER" mode dependent word `HERE`.
 
 ## Example Session with NVM
 
@@ -74,7 +74,7 @@ RAM
 HAND ok
 ```
 
-The example first sets `NVM` mode, then defines `bg` to prints out the value of the background ticker `TIM` (character output like `.` in background tasks automatically go to the board UI, e.g. LED display, and pushbuttons). The definition of the word `start` uses `[` and `]` to change to the interpreter, fetch the address of `bg`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back and makes the list pointers persistent. 
+The example first sets `NVM` mode, then defines `bg` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `start` uses `[` and `]` to change to the interpreter, fetch the address of `bg`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back to RAM, and makes the list pointers persistent. 
 
 ## Resetting the NVM to default
 
@@ -82,4 +82,4 @@ The word `RESET` provides a reset to default feature for the vocabulary in NVM a
 
 ## Limitations of Compile to Flash
 
-One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. Writing 1000 or even 10000 times at room temperature likely is no big deal for a development device which can be replaced if it fails. In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
+One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing 1000 or 10000 times is likely to work for a development device (which can be replaced if it fails). In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
