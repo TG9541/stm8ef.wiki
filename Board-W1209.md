@@ -91,3 +91,4 @@ The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay
 ## W1209 example Forth code
 
 [[STM8S eForth Programming]] contains examples for small interactive background tasks that use the W1209 I/O.
+[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
