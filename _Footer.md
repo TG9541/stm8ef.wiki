@@ -1,3 +1,3 @@
 [[Home]] *|* 
 [Project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) *|*
-TG9541 2016 License CC-BY-SA
+© 2016 TG9541, License CC-BY-SA
