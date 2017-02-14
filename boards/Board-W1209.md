@@ -1,13 +1,13 @@
-# W1209 thermostat board
+# W1209 Thermostat Board
 
-The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50), and is a very interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication and input ports. As always: scarcity of resources calls for creativity :-)
+The W1209 (also XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50) which makes it an interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication or general input ports. However, scarcity of resources calls for creativity :-)
 
 The board has the following features:
 
 * STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
-* 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED
-* UI: 3 keys, 3 digit LED display
-* 10k NTC temperature sensor with 50 cm cable, and connector. 
+* 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED segment E
+* UI: 3 keys, 3 digit 7S-LED display
+* 10k NTC temperature sensor with 50 cm cable 
 * Relay (12V solenoid, NO >5A) with red status LED
 
 The STM8S003F3 pins are connected as follows: 
@@ -36,13 +36,15 @@ Pin	STM	Connected to
 20	PD3	7S-D
 ```
 
-Someone has published the schematics:
+Someone has [published](http://mgslab.com/?p=337) the schematics:
 
 ![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
 
 It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available that work around this oddity.  
+
+[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
 
 ## Serial communication through the analog header
 
@@ -88,7 +90,64 @@ The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel ca
 
 The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` will activate the relay.
 
-## W1209 example Forth code
+## W1209 Example Forth Code
 
-[[STM8S eForth Programming]] contains examples for small interactive background tasks that use the W1209 I/O.
-[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
+
+### W1209 UI with Keys and 7S-LED Display
+
+The following program `ledmon` for the W1209 board is a minimal RAM monitor that runs in the background:
+
+```
+FILE NVM
+( W1209 background memory monitor - keys: set:'A', +:'B', -:'D' )
+: addr   ( -- a ) 0 ;
+: inc   ( -- ) 1 addr +! ;
+: dec   ( -- ) -1 addr +! ;
+: cadr  ( -- )  DUP 66 = IF inc THEN 68 = IF dec THEN ;
+: disp  ( -- ) addr BKEY IF ? ELSE  @ C@ . THEN ;
+: ledmon  ( -- ) HEX ?KEY IF cadr ELSE disp THEN ;
+
+( start word: initialization of ledmon background task )
+: start   ( -- ) 
+  128 addr !
+  [ ' ledmon ] LITERAL BG ! ;
+' start 'BOOT !
+RAM HAND
+```
+
+When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector.
+
+### W1209 Switching between Sensor and RS232
+
+The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many SISO (single input single output) control, monitoring or timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
+
+The following small program demonstrates this use case:
+
+```
+\ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
+
+FILE NVM
+
+: adc   ( -- n ) 6 ADC! ADC@ 7 ADC! ;
+: U   ( -- a ) 0 ;
+: lpf   ( n -- n ) U @ DUP 16 / - + DUP U ! ;      
+: measure   ( -- ) adc lpf 16 / . ;
+
+: start   ( -- )
+   0 U !
+   [ ' measure ] LITERAL BG !
+   BEGIN
+     ?KEY IF 13 = ELSE 0 THEN
+   UNTIL
+   0 BG ! ;
+ 
+' start 'BOOT !
+
+RAM HAND
+```
+
+The word `adc` reads ADC6 (and switches then to the non existent ADC7 to free up RxD), `U` is a symbol for address 0 in the scratch-pad RAM that serves as the state variable of an LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `.` (in a background task this goes to the 7S-LED display).
+
+The initialization part in `start` resets the LPF state variable `U` and then sets `measure` as the background task. All the foreground task has to do is checking if ASCII CR (13) appears on the serial port (which indicates that the sensor has been exchanged by a serial terminal and someone has pressed the enter key). It exits the loop, stops the background task, and drops to the Forth prompt.
+
+Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the initialization routine, and `RAM` stores the dictionary pointers to Flash.
