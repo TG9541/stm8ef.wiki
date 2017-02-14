@@ -1,6 +1,8 @@
 # W1209 Thermostat Board
 
-The W1209 (also XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50) which makes it an interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication or general input ports. However, scarcity of resources calls for creativity :-)
+The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50) which makes it an interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication or general input ports. However, scarcity of resources calls for creativity :-)
+
+![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
 The board has the following features:
 
@@ -99,7 +101,7 @@ The following program `ledmon` for the W1209 board is a minimal RAM monitor that
 
 ```
 FILE NVM
-( W1209 background memory monitor - keys: set:'A', +:'B', -:'D' )
+\ W1209 background memory monitor - keys: set:'A', +:'B', -:'D'
 : addr   ( -- a ) 0 ;
 : inc   ( -- ) 1 addr +! ;
 : dec   ( -- ) -1 addr +! ;
@@ -107,7 +109,7 @@ FILE NVM
 : disp  ( -- ) addr BKEY IF ? ELSE  @ C@ . THEN ;
 : ledmon  ( -- ) HEX ?KEY IF cadr ELSE disp THEN ;
 
-( start word: initialization of ledmon background task )
+\ start word: initialization of ledmon background task
 : start   ( -- ) 
   128 addr !
   [ ' ledmon ] LITERAL BG ! ;
