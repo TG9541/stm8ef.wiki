@@ -123,7 +123,7 @@ When the program is transferred through the serial interface, `FILE` first switc
 
 The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many SISO (single input single output) control, monitoring or timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
 
-The following small program demonstrates this use case:
+The following small program demonstrates switching between analog input and communication interface:
 
 ```
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
