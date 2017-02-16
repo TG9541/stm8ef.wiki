@@ -9,11 +9,11 @@ For this reason they are used in many cheap Chinese boards:
 * they're often used in low cost digital voltmeters, e.g. in DC/DC converters for about $1.60,
 * the [ESP-14][] WIFI SoC (ESP8266) with an add-on STM8S003F3P6 costs about $2
 
-Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone is often the default option. However, hacking a mass-produced gadget, e.g. a timer, a thermostat, a voltmeter, or a cheap power supply, into an interactive development kit is fun!
+The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. By adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer (the I/O words are "vectored").
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
 
-The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. By adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer (the I/O words are "vectored").
+Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone as the default option. However, it's fun hacking a mass-produced gadget, and the peripherals like keys, relays, and 7S-LED displays come at no additional cost!
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
