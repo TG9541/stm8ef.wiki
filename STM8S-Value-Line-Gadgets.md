@@ -11,7 +11,9 @@ For this reason they are used in many cheap Chinese boards:
 
 Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone is often the default option. However, hacking a mass-produced gadget, e.g. a timer, a thermostat, a voltmeter, or a cheap power supply, into an interactive development kit is fun!
 
-Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging.
+Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
+
+The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. By adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer (the I/O words are "vectored").
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
@@ -30,8 +32,6 @@ I recommend the following items:
 * some patch wires (e.g. "Dupont" style - some often come with an ST-Link or an CH340 adapter)
 
 I also recommend basic soldering equipment - the ICP (in circuit programming) port of most boards is unpopulated.
-
-It's also possible to build a mid-70s style 8-bit computer by adding a keyboard and a display (the I/O words are vectored).
 
 For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is very useful.
 
