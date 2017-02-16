@@ -1,15 +1,17 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Low-end "ST8S Value Line" µCs, like the [STM8S003F3P6][S003], or the [STM8S103F3P6][S103], are cheap. So cheap that:
+Compared to other budget micro-controllers, Low-end "ST8S Value Line" µCs, like the [STM8S003F3P6][S003] or the [STM8S103F3P6][S103], not only have an excellent price/value ratio, but they're also very cheap.
 
-* a simple STM8S103F3 breakout board is available for less than $0.70,
-* it's widely used for digital voltmeters for about $1.50,
+For this reason they are used in many cheap Chinese boards:
+
+* a simple STM8S103F3 breakout board costs less than $0.70,
 * the [[W1209|Board W1209]] thermostat unit (STM8S003F3P6 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
+* they're often used in low cost digital voltmeters, e.g. in DC/DC converters for about $1.60,
 * the [ESP-14][] WIFI SoC (ESP8266) with an add-on STM8S003F3P6 costs about $2
 
-Of course, for hobbyists who'd like to create their own hardware design, an ATMega328 based Arduino clone is often the default option. However, turning one of the mass-produced gadgets, e.g. a timer, a thermostat, or a voltmeter, or a cheap power supply, into an interactive development kit is fun!
+Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone is often the default option. However, hacking a mass-produced gadget, e.g. a timer, a thermostat, a voltmeter, or a cheap power supply, into an interactive development kit is fun!
 
-Some of the cheap gadgets come complete with "cheap engineering", and sometimes the the question if the board designer had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards often have the status of a commodity. The code in this repository gives these boards something like an operating system (a REPL console, a dictionary, and basic debugging). If the UART pins have been used to control LEDs or relays, code for serial communication via GPIO is provided as a work-around.
+Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
@@ -18,14 +20,18 @@ Some of the cheap gadgets come complete with "cheap engineering", and sometimes 
 
 ## Recommended Tools
 
-About $5 are enough to get you started. You'll need:
+About $5 are enough to get you started. 
 
-* one or two boards (I recommend the STM8S103F3P6 breakout and the W1209 thermostat)
-* an ST-Link-V2 adapter (cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
+I recommend the following items:
+
+* one or two boards, e.g. an STM8S103F3P6 breakout, and a W1209 thermostat
+* an ST-Link-V2 adapter (a cheap USB dongle, or any STM8S/STM32 ST Discovery Board)
 * a CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with an ST-Link or an CH340 adapter)
 
-It's also possible to create a late 70s 8-bit computer by adding a keyboard and a display (the I/O words are vectored).
+I also recommend basic soldering equipment - the ICP (in circuit programming) port of most boards is unpopulated.
+
+It's also possible to build a mid-70s style 8-bit computer by adding a keyboard and a display (the I/O words are vectored).
 
 For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is very useful.
 
@@ -56,9 +62,9 @@ Note that for battery powered devices one might want to remove the 3.3V regulato
 
 ## W1209 thermostat board
 
-The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50), and is a very interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication and input ports. As always: scarcity of resources calls for creativity :-)
+W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, is a very interesting target for hacking. At price of about $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from its primary use as a thermostat it can be applied for many simple automation, timing, or control tasks. 
 
-See [[Board W1209]] for a detailed description. [[STM8S eForth Programming]] contains examples for small interactive background tasks that use the W1209 I/O.
+[The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
 
 ## C0135 "STM8S103 Relay Control Board"
 
