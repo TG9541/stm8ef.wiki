@@ -74,13 +74,19 @@ See [[Board C0135]] for a detailed description.
 
 ## ESP-14
 
-STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices. More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
+STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices.
+
+@hexagon5un published an article about [building a WiFi connected IoT device with the ESP-14, MQTT, and STM8EF](http://hackaday.com/2017/02/13/hacking-on-the-weirdest-esp-module/) on Hackaday. The [project sources and docs](https://github.com/hexagon5un/hackaday_esp-14_power_meter) are here on GitHub!
+
+The ESP-14 has the following properties:
 
 * Independent power supply of both µC and SoC
 * all STM8S003F3 µC pins broken out
 * one ESP8266 SoC pin broken out
 * ESP8266 SoC pre-programmed with "WIFI modem" code
 * µC and SoC UART pins connected internally, but accessible on the outside
+
+More info [here](https://gregwareblog.wordpress.com/category/esp8266/).
 
 ## XH-M188
 
