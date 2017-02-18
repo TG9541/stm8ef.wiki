@@ -34,12 +34,6 @@ C7, the capacitor connected to NRST is over-sized and ICP (in circuit programmin
 Common Anode type, compatible LED displays with a different color may be used. One sample has 9mm yellow displays marked ZT21036.Y instead of green, and a red 14mm center display marked ZT210501R7.3.
 
 ```
-Dig1 L3621.10 STM8S.17 PC7
-Dig2 L3621.5  STM8S.13 PC3
-Dig3 L5621.8  STM8S.14 PC4
-Dig4 L5621.7  STM8S.20 PD3
-Dig5 L3621.10 STM8S.19 PD2
-Dig6 L3621.5  STM8S.16 PC6
 ```
 
 ### 74HC164 and LED segments
@@ -54,7 +48,7 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 5  Q2 R8 L3621.8, L5621.1 segment C
 6  Q3 R9 L3621.6, L5621.4 segment D
 7  GND
-8  CP STM8.18 PD1/SWIM
+8  CLK STM8.18 PD1/SWIM
 9  /MR (+VCC)
 10 Q4 R10 L3621.7, L5621.3 segment E
 11 Q5 R11 L3621.4, L5621.6 segment F
@@ -64,6 +58,33 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 
 L3621.2, L5621.2 segment DP not connected
 ```
+
+STM8S003F3P6:
+
+```
+Pin	STM	Connected to
+1	PD4	R3-Q1 (buzzer)
+2	PD5	Ain header
+3	PD6	Key "Start v"
+4	NRST	ICP header pin 3
+5	PA1	Key "Stop ^"
+6	PA2	R7, Q5 (relay)
+7	VSS	GND
+8	Vcap	Cap
+9	VDD	5.0V
+10	PA3	Key "Stop v"
+11	PB5	Key "Start ^"
+12	PB4	LED green
+13	PC3	Dig2 L3621.5
+14	PC4	Dig3 L5621.8
+15	PC5	74HC164 DSA-DSB
+16	PC6	Dig6 L3621.5
+17	PC7	Dig1 L3621.10
+18	PD1	74HC164 CLK, ICP header pin2
+19	PD2     Dig5 L3621.10
+20	PD3	Dig4 L5621.7
+```
+
 ## W1401 Board Support
 
 The STM8EF code for W1401 isn't complete, but it's ready for first experiments. 
