@@ -24,10 +24,9 @@ The implementation now uses a shorter 64ns pulse, and also possible to use a sim
 
 It's further complicated by the fact that the 74HC164 is unlatched which means that any transition on the serial line alters the LED pattern of a currently displayed digit. This can be countered by refreshing the display contents in the serial interface stop bit.
 
-C7, the capacitor connected to NRST is over-sized and ICP (in circuit programming) fails. However, programming through SWIM is possible if NRST is not connected (SWIM only). I recommend either removal, or replacing the capacitor by one with max. 100nF. 
+C7, the capacitor connected to NRST is over-sized and ICP (in circuit programming) fails. However, programming through SWIM is possible if NRST is not connected (SWIM only). I recommend either removal, or replacement by a capacitor with max. 100nF. 
 
 ![XH-W1209-back](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1401-2.jpg)
-
 
 ### 3621Bx and 5621Bx 7S-LED Displays
 
@@ -63,18 +62,18 @@ STM8S003F3P6:
 
 ```
 Pin	STM	Connected to
-1	PD4	R3-Q1 (buzzer)
-2	PD5	Ain header
+1	PD4     R3-Q1 (-> BEEP_CSR)
+2	PD5	Ain sensor connector
 3	PD6	Key "Start v"
 4	NRST	ICP header pin 3
 5	PA1	Key "Stop ^"
-6	PA2	R7, Q5 (relay)
+6	PA2	R-Q5 (relay, LED red)
 7	VSS	GND
 8	Vcap	Cap
 9	VDD	5.0V
 10	PA3	Key "Stop v"
-11	PB5	Key "Start ^"
-12	PB4	LED green
+11	PB5	!LED green
+12	PB4	Key "Start ^"
 13	PC3	Dig2 L3621.5
 14	PC4	Dig3 L5621.8
 15	PC5	74HC164 DSA-DSB
