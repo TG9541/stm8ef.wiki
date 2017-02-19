@@ -86,7 +86,7 @@ Pin	STM	Connected to
 
 ## W1401 Board Support
 
-The STM8EF code for W1401 is ready for first applications. 
+The STM8EF code for W1401 in the `develop` branch is ready for first applications. 
 
 The following features are supported:
 
