@@ -63,7 +63,7 @@ STM8S003F3P6:
 ```
 Pin	STM	Connected to
 1	PD4     R3-Q1 (-> BEEP_CSR)
-2	PD5	Ain sensor connector
+2	PD5	Ain sensor connector (Vdd - 20k - pin2 pin1 - (C - VSS) - AIN5)
 3	PD6	Key "Start v"
 4	NRST	ICP header pin 3
 5	PA1	Key "Stop ^"
@@ -72,7 +72,7 @@ Pin	STM	Connected to
 8	Vcap	Cap
 9	VDD	5.0V
 10	PA3	Key "Stop v"
-11	PB5	!LED green
+11	PB5	/LED green
 12	PB4	Key "Start ^"
 13	PC3	Dig2 L3621.5
 14	PC4	Dig3 L5621.8
@@ -86,9 +86,13 @@ Pin	STM	Connected to
 
 ## W1401 Board Support
 
-The STM8EF code for W1401 isn't complete, but it's ready for first experiments. 
+The STM8EF code for W1401 is ready for first applications. 
 
-* working serial interface through PD1/SWIM
-* working 7S-LED
+The following features are supported:
 
-Not implemented is support for the LEDs marked "Start" & "Stop", relay, and buzzer.
+* serial interface through PD1/SWIM
+* 7S-LED through vectored I/O (auto-off w/ time delay while serial interface active)
+* board keys through vectored I/O
+* relay/red LED, and green LED through `OUT!`
+* buzzer with programmable pitch (`BEEP_CSR` HW-register)
+* read sensor input with `5 ADC! ADC@`
