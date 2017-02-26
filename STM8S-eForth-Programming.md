@@ -33,6 +33,31 @@ exec picocom \
 
 ## General Sample STM8S Forth Code
 
+### Defining Start-up Code
+
+The following example defines a simple greeting word. It's also possible to initialize background tasks, or to run complex embedded control applications. 
+
+```
+FILE
+NVM
+: mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
+' mystart 'BOOT !
+RAM
+HAND
+```
+
+`FILE` goes to non-interactive mode for ASCII-transfer in the terminal emulator. `NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer, and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
+
+On reset or through cold start STM8EF now shows the following behavior:
+
+```
+COLD
+ 3 2 1 0
+Hi!
+```
+
+The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`. 
+
 ### Reading an Analog Port
 
 The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC. 
