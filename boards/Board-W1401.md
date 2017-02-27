@@ -21,7 +21,7 @@ Starting from release STM8EF v2.2.7 the source code for W1401 in the `master` br
 The following board features are supported:
 
 * serial interface through PD1/SWIM
-* 7S-LED through vectored I/O (auto-off w/ time delay while serial interface active)
+* 7S-LED through vectored I/O (auto-off with time delay while the serial interface active)
 * board keys through vectored I/O
 * relay/red LED, and green LED through `OUT!`
 * buzzer with programmable pitch (`BEEP_CSR` HW-register)
@@ -36,6 +36,34 @@ The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and u
 The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) may fail. However, programming through SWIM is possible if NRST isn't connected (SWIM only). I recommend either removal, or replacement with 100nF max. 
 
 ![XH-W1209-back](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1401-2.jpg)
+
+### STM8S003F3P6:
+
+The µC pins are connected as follows:
+
+```
+Pin	STM	Connected to
+1	PD4     R3-Q1 (-> BEEP_CSR)
+2	PD5	Ain sensor connector (Vdd - 20k - pin2 pin1 - (C - VSS) - AIN5)
+3	PD6	Key "Start v"
+4	NRST	ICP header pin 3
+5	PA1	Key "Stop ^"
+6	PA2	R-Q5 (relay, LED red)
+7	VSS	GND
+8	Vcap	Cap
+9	VDD	5.0V
+10	PA3	Key "Stop v"
+11	PB5	/LED green
+12	PB4	Key "Start ^"
+13	PC3	Dig2 L3621.5
+14	PC4	Dig3 L5621.8
+15	PC5	74HC164 DSA-DSB
+16	PC6	Dig6 L3621.5
+17	PC7	Dig1 L3621.10
+18	PD1	74HC164 CLK, ICP header pin2
+19	PD2     Dig5 L3621.10
+20	PD3	Dig4 L5621.7
+```
 
 ### 3621Bx and 5621Bx 7S-LED Displays
 
@@ -70,32 +98,4 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 13 Q7 NC
 14 VCC
 ```
-DP isn't connected. It's possible to hand-wire 74HC164 pin 13 to L5621 pin 2 and to both L3621 pin2.
-
-### STM8S003F3P6:
-
-The µC pins are connected in the following way:
-
-```
-Pin	STM	Connected to
-1	PD4     R3-Q1 (-> BEEP_CSR)
-2	PD5	Ain sensor connector (Vdd - 20k - pin2 pin1 - (C - VSS) - AIN5)
-3	PD6	Key "Start v"
-4	NRST	ICP header pin 3
-5	PA1	Key "Stop ^"
-6	PA2	R-Q5 (relay, LED red)
-7	VSS	GND
-8	Vcap	Cap
-9	VDD	5.0V
-10	PA3	Key "Stop v"
-11	PB5	/LED green
-12	PB4	Key "Start ^"
-13	PC3	Dig2 L3621.5
-14	PC4	Dig3 L5621.8
-15	PC5	74HC164 DSA-DSB
-16	PC6	Dig6 L3621.5
-17	PC7	Dig1 L3621.10
-18	PD1	74HC164 CLK, ICP header pin2
-19	PD2     Dig5 L3621.10
-20	PD3	Dig4 L5621.7
-```
+The DP segment isn't connected, but it's possible to hand-wire 74HC164 pin 13 to L5621 pin 2 and to both L3621 pin2.
