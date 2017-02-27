@@ -16,7 +16,7 @@ The board has the following features:
 
 ## W1401 Board Support
 
-Starting with release v2.2.7 the STM8EF code for W1401 in the `master` branch is ready for applications. 
+Starting from release STM8EF v2.2.7 the source code for W1401 in the `master` branch is ready for applications. For a quick start, there is also a W1401 binary in the [GitHub release section](https://github.com/TG9541/stm8ef/releases). 
 
 The following board features are supported:
 
