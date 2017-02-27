@@ -33,6 +33,12 @@ C7, the capacitor connected to NRST is over-sized and ICP (in circuit programmin
 Common Anode type, compatible LED displays with a different color may be used. One sample has 9mm yellow displays marked ZT21036.Y instead of green, and a red 14mm center display marked ZT210501R7.3.
 
 ```
+Dig1 L3621.10 STM8S.17 PC7
+Dig2 L3621.5  STM8S.13 PC3
+Dig3 L5621.8  STM8S.14 PC4
+Dig4 L5621.7  STM8S.20 PD3
+Dig5 L3621.10 STM8S.19 PD2
+Dig6 L3621.5  STM8S.16 PC6
 ```
 
 ### 74HC164 and LED segments
@@ -54,11 +60,10 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 12 Q6 R12 L3621.1, L5621.5 segment G
 13 Q7 NC
 14 VCC
-
-L3621.2, L5621.2 segment DP not connected
 ```
+L3621.2, L5621.2 segment DP isn't connected. It's maybe possible to hand-wire 74HC164 pin 13 to pin 2 of the 7S-LED displays.
 
-STM8S003F3P6:
+### STM8S003F3P6:
 
 ```
 Pin	STM	Connected to
@@ -86,9 +91,9 @@ Pin	STM	Connected to
 
 ## W1401 Board Support
 
-The STM8EF code for W1401 in the `develop` branch is ready for first applications. 
+Starting with release v2.2.7 the STM8EF code for W1401 in the `master` branch is ready for applications. 
 
-The following features are supported:
+The following board features are supported:
 
 * serial interface through PD1/SWIM
 * 7S-LED through vectored I/O (auto-off w/ time delay while serial interface active)
@@ -96,3 +101,5 @@ The following features are supported:
 * relay/red LED, and green LED through `OUT!`
 * buzzer with programmable pitch (`BEEP_CSR` HW-register)
 * read sensor input with `5 ADC! ADC@`
+
+Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
