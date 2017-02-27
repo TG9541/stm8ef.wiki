@@ -1,8 +1,6 @@
 # W1401 Thermostat module
 
-The W1401 (also XH-1401) is a cheap thermostat board with 3x2 digits 7S-LED display. 
-
-The XH-W1401 will be supported by this project since it's widely available. There are variants with a front panel, and at a price of about $2.60 it's still very cheap. The schematics still have some mysteries (e.g. what they did at the sensor input, and which STM8s pins are assigned to keys, relay and buzzer) but if you follow this little project ordering a W1401 now isn't a big risk.
+The widely available W1401 (also XH-1401) is a cheap thermostat board with 3x2 digits 7S-LED display. There are variants with a front panel, and at a price of about $2.60 not much more expensive than the W1209 board. STM8EF code that runs on an W1209 can be easily ported to the W1401 (if the UI doesn't require a 3 digit 7S-LED display).
 
 The board has the following features:
 
@@ -16,21 +14,32 @@ The board has the following features:
 
 ![XH-W1209-front](http://www.smartclima.com/wp-content/uploads/2015/01/Digital-Thermostat-Module-Model-XH-W1401.jpg)
 
-## W1401 Hardware
+## W1401 Board Support
 
-When I examined the XH-W1401 thermostat module it became clear that using the GPIO PD1/SWIM for 3 tasks (SWIM for flashing, half-duplex RX and TX) wouldn't be easy. It's used to clock the 74HC164 shift register. The solution is to make the LED shift register clock pulses short compared with the UART bit time. I tested it with low-pulse of 125ns  which a CH340 UART chip filtered out.
+Starting with release v2.2.7 the STM8EF code for W1401 in the `master` branch is ready for applications. 
 
-The implementation now uses a shorter 64ns pulse, and also possible to use a simple RC filter (e.g. 47R/10nF) to hide it from UARTs without noise filter, like the interrupt driven implementation in this project.
+The following board features are supported:
 
-It's further complicated by the fact that the 74HC164 is unlatched which means that any transition on the serial line alters the LED pattern of a currently displayed digit. This can be countered by refreshing the display contents in the serial interface stop bit.
+* serial interface through PD1/SWIM
+* 7S-LED through vectored I/O (auto-off w/ time delay while serial interface active)
+* board keys through vectored I/O
+* relay/red LED, and green LED through `OUT!`
+* buzzer with programmable pitch (`BEEP_CSR` HW-register)
+* read sensor input with `5 ADC! ADC@`
 
-C7, the capacitor connected to NRST is over-sized and ICP (in circuit programming) fails. However, programming through SWIM is possible if NRST is not connected (SWIM only). I recommend either removal, or replacement by a capacitor with max. 100nF. 
+Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
+
+## W1401 Hardware Description
+
+The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and using the GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) is a bit complicated. The solution is to make the LED shift register clock pulses very short compared to the serial interface bit time. The code implements a 64ns clock pulse, which a CH340 serial interface chip filters out, and it's also possible to use a simple RC filter (e.g. 47R/10nF) to hide it from UARTs with different noise filter characteristics (e.g. the interrupt driven implementation in this project).
+
+The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) may fail. However, programming through SWIM is possible if NRST isn't connected (SWIM only). I recommend either removal, or replacement with 100nF max. 
 
 ![XH-W1209-back](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1401-2.jpg)
 
 ### 3621Bx and 5621Bx 7S-LED Displays
 
-Common Anode type, compatible LED displays with a different color may be used. One sample has 9mm yellow displays marked ZT21036.Y instead of green, and a red 14mm center display marked ZT210501R7.3.
+The 7S-LED displays are of common anode type. The exact type of displays may differ (compatible LED displays with a different color may be used). My samples have 9mm yellow displays marked ZT21036.Y, and a red 14mm center display marked ZT210501R7.3.
 
 ```
 Dig1 L3621.10 STM8S.17 PC7
@@ -61,9 +70,11 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 13 Q7 NC
 14 VCC
 ```
-L3621.2, L5621.2 segment DP isn't connected. It's maybe possible to hand-wire 74HC164 pin 13 to pin 2 of the 7S-LED displays.
+DP isn't connected. It's possible to hand-wire 74HC164 pin 13 to L5621 pin 2 and to both L3621 pin2.
 
 ### STM8S003F3P6:
+
+The µC pins are connected in the following way:
 
 ```
 Pin	STM	Connected to
@@ -88,18 +99,3 @@ Pin	STM	Connected to
 19	PD2     Dig5 L3621.10
 20	PD3	Dig4 L5621.7
 ```
-
-## W1401 Board Support
-
-Starting with release v2.2.7 the STM8EF code for W1401 in the `master` branch is ready for applications. 
-
-The following board features are supported:
-
-* serial interface through PD1/SWIM
-* 7S-LED through vectored I/O (auto-off w/ time delay while serial interface active)
-* board keys through vectored I/O
-* relay/red LED, and green LED through `OUT!`
-* buzzer with programmable pitch (`BEEP_CSR` HW-register)
-* read sensor input with `5 ADC! ADC@`
-
-Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
