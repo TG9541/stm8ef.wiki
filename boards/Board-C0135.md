@@ -1,8 +1,11 @@
 # C0135 "STM8S103 Relay Control Board"
 
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
+A "Nano PLC" of sorts, marketed as "Relay Module STM8S103" or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). On Aliexpress, the product search for ["5V 4 Channel Relay Module + STM8S103 relay control board mini system board"][C0135], or "STM8S103 relay". 
+![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
 
-* STM8S103F3P6 controller, SWIM interface (header pins to be retrofitted)
+The C0135 board has the following characteristics:
+
+* STM8S103F3P6, SWIM interface (header pins to be retrofitted)
 * 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
 * 3.3V internal supply voltage (not "5V" as in the product title!)
 * Questionable inputs design (unprotected), two of them are usable as analog inputs
