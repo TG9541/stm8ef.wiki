@@ -1,6 +1,8 @@
 ## XH-M188 "Power supply"
 
-The [XH-M188][XH-M188-1] is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W". 
+The [XH-M188][XH-M188-1] is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W".
+
+![XH-M188](https://ae01.alicdn.com/kf/HTB17CvqOVXXXXXJXFXXq6xXFXXXW/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust.jpg_640x640.jpg)
 
 The module has the following features:
 
@@ -13,11 +15,11 @@ The module has the following features:
 
 I did a quick check:
 
-* the "numerical control" is limited to input of PWM duty-cycle with "+" and "-" key
-* there is no digital feedback (analog control with LM358 and TIP142)
+* the "numerical control" is limited to setting the PWM duty-cycle with "+" and "-" key
+* there is no digital feedback loop (analog control with LM358 and TIP142)
 * the display value represents "duty cycle * X"
 * the output voltage can be adjusted with the help of a trimmer potentiometer
-* the LED multiplex clock is about 16xPWM cycles
+* the LED multiplex clock is about 16 PWM cycles
 
 Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the chip is, of course, read-protected.
 
