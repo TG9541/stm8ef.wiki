@@ -78,7 +78,7 @@ The example first sets `NVM` mode, then defines `bg` to print the value of the b
 
 ## Forth VARIABLE in NVM mode
 
-In Forth, variables consist of a word in the dictionary, which use the word DOVAR in the "code field", and at least one RAM cell in the parameter field. The role of DOVAR is to put the address of the first RAM cell on the data stack. In STC (Subroutine Threaded Code, the Forth model STM8EF uses), the code field is the first "entry" of the parameter field. The problem with STC code in Flash is that the parameter field of a word is also in Flash, and thus can't be changed (it's basically a constant). 
+In Forth, variables consist of a word in the dictionary, which use the word DOVAR in the "code field", and at least one RAM cell in the parameter field. The role of DOVAR is to put the address of the first RAM cell on the data stack. In STC (Subroutine Threaded Code, the Forth model STM8EF uses), the code field is the first "entry" of the parameter field. The problem with STC code in Flash is that the parameter field of a word is also in Flash, and thus can't be changed (it's basically a constant).
 
 Basic RAM memory management, and an extra level of indirection are required. 94d49aa implements RAM memory management, and a extra level of indirection for code in ROM by replacing `DOVAR` with `DOVAR @`. All this is transparent to the user, and it also works for arrays, e.g.:
 
@@ -92,29 +92,16 @@ abc 10 cells $55 FILL
 
 The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` switches to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate 10 cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array represented by the word `abc` is filled bytewise with the value 0xFF. 
 
-Requirements and assumptions for the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature is now in `develop` for review and comment, and will be merged to `master` before release 15.
-
-### Technical details for VARIABLE in RAM
-    
-The feature "Variables in RAM" works in the following way:
-
-* The Flash location `COLDCTOP` contains the first free RAM location for variables 
-* `USRVAR` is initialized by `COLDCTOP @`
-* `USRCP` is initialized by `32 COLDCTOP @ +` (`32` represents the size of the variable RAM pool below the user dictionary in RAM)
-* a copy of the new initial `USRCP` value is stored in `USRCTOP` for re-linking the Flash vocabulary when the compile memory mode changes from `NVM` to `RAM`
-* new vocabulary in Flash is re-linked to the RAM address indicated by `USRCTOP` (instead of linking to the fixed address `CTOP`, i.e. 0x0080)
-* in `NVM` mode, `ALLOT` increments `USRVAR` (instead of `USRCP`  in `RAM` mode)
-* in `NVM` mode, `VARIABLE` rewrites the "code field" of `CREATE` so that an extra level of indirection is applied
-* when changing to `RAM` mode, `USRVAR` is stored in `COLDCTOP` for the next `COLD` or reset cycle
-
-The feature works transparently if the following programming workflow is used:
+The feature works transparently with the following programming workflow:
 
 1. start a session by flashing the µC, or reset
-2. write some test code in `RAM` mode, define and use `RAM` mode helper words like [IVEC!](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#low-level-interrupts-in-forth), or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
+2. optionally write some test code in `RAM` mode, define and use `RAM` mode helper words like [IVEC!](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#low-level-interrupts-in-forth), or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
 3. run `COLD`
 4. run `NVM` to define words or variables in Flash memory
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
-6. return to 2. (test your code, preferably automated), or to 4. (write more persistent code)
+6. return to 1. (reset), 2. (test your code, preferably automated), or to 4. (write more persistent code)
+
+Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature is now in `develop` for review and comment, and will be merged to `master` before release 15.
 
 ## Resetting the NVM to default
 
