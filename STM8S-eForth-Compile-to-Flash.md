@@ -76,6 +76,34 @@ HAND ok
 
 The example first sets `NVM` mode, then defines `bg` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `start` uses `[` and `]` to change to the interpreter, fetch the address of `bg`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back to RAM, and makes the list pointers persistent. 
 
+## Forth VARIABLE in NVM mode
+
+In Forth, variables consist of a word in the dictionary, which use the word DOVAR in the "code field", and at least one RAM cell in the parameter field. The role of DOVAR is to put the address of the first RAM cell on the data stack. In STC (Subroutine Threaded Code, the Forth model STM8EF uses), the code field is the first "entry" of the parameter field. The problem with STC code in Flash is that the parameter field of a word can't be changed. An extra level of indirection is required.
+ 
+94d49aa implements the necessary extra level of indirection for code in ROM by replacing `DOVAR` with `DOVAR @`.
+
+The feature "Variables in RAM" works in the following way:
+
+* The Flash location `COLDCTOP` contains the first free RAM location for variables 
+* `USRVAR` is initialized by `COLDCTOP @`
+* `USRCP` is initialized by `32 COLDCTOP @ +` (`32` represents the size of the variable RAM pool below the user dictionary in RAM)
+* a copy of the new initial `USRCP` value is stored in `USRCTOP` for re-linking the Flash vocabulary when the compile memory mode changes from `NVM` to `RAM`
+* new vocabulary in Flash is re-linked to the RAM address indicated by `USRCTOP` (instead of linking to the fixed address `CTOP`, i.e. 0x0080)
+* in `NVM` mode, `ALLOT` increments `USRVAR` (instead of `USRCP`  in `RAM` mode)
+* in `NVM` mode, `VARIABLE` rewrites the "code field" of `CREATE` so that an extra level of indirection is applied
+* when changing to `RAM` mode, `USRVAR` is stored in `COLDCTOP` for the next `COLD` or reset cycle
+
+The feature works transparently if the following programming workflow is used:
+
+1. start a session by flashing the µC, or reset
+2. write some test code in `RAM` mode, define and use `RAM` mode helper words like [IVEC!](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#low-level-interrupts-in-forth), or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
+3. run `COLD`
+4. run `NVM` to define words or variables in Flash memory
+5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
+6. return to 2. (test your code, preferably automated), or to 4. (write more persistent code)
+
+Preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature will be merged to `master` before release 15.  
+
 ## Resetting the NVM to default
 
 The word `RESET` provides a reset to default feature for the vocabulary in NVM and RAM. It also resets the `'BOOT` vector and other initialization values.
