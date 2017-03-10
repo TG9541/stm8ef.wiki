@@ -83,16 +83,16 @@ In Forth, variables consist of a word in the dictionary, which use the word DOVA
 Basic RAM memory management, and an extra level of indirection are required. 94d49aa implements RAM memory management, and a extra level of indirection for code in ROM by replacing `DOVAR` with `DOVAR @`. All this is transparent to the user, and it also works for arrays, e.g.:
 
 ```
-NVM
-VARIABLE abc 9 ALLOT
-RAM
 : cells 2* ;
+NVM
+VARIABLE abc 9 cells ALLOT
+RAM
 abc 10 cells $55 FILL
 ```
 
-`NVM` switches to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate 10 cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The word `cells` is a helper word for using the `CELLS` idiom for address calculations. The array represented by the word `abc` is filled bytewise with the value 0xFF.
+The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` switches to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate 10 cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array represented by the word `abc` is filled bytewise with the value 0xFF. 
 
-Requirements and assumptions for the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16). Preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature will be merged to `master` before release 15.
+Requirements and assumptions for the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature is now in `develop` for review and comment, and will be merged to `master` before release 15.
 
 ### Technical details for VARIABLE in RAM
     
