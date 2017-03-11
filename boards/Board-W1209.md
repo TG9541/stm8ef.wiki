@@ -156,7 +156,7 @@ Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the i
 
 ## W1209 pulse generator
 
-For DCDC converter a periodically switched load was needed for transient test. The following code turns the W1209 into a simple but useful piece of lab equipment: 
+For transient response test of a DCDC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
 
 ```
 FILE NVM
