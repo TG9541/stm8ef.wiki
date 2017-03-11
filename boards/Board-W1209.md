@@ -153,3 +153,49 @@ The word `adc` reads ADC6 (and switches then to the non existent ADC7 to free up
 The initialization part in `start` resets the LPF state variable `U` and then sets `measure` as the background task. All the foreground task has to do is checking if ASCII CR (13) appears on the serial port (which indicates that the sensor has been exchanged by a serial terminal and someone has pressed the enter key). It exits the loop, stops the background task, and drops to the Forth prompt.
 
 Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the initialization routine, and `RAM` stores the dictionary pointers to Flash.
+
+## W1209 pulse generator
+
+For DCDC converter a periodically switched load was needed for transient test. The following code turns the W1209 into a simple but useful piece of lab equipment: 
+
+```
+FILE NVM
+
+\ W1209 pulse generator relay output 50% duty cycle
+\ keys "+", "-": variable frequency Tmin = 2*25ms
+\ key "SET": pulse on/off
+
+VARIABLE pulse    \ pulse time in 5ms increments
+VARIABLE onoff    \ bool
+
+: inc   ( -- )    \ increment pulse interval
+  5 pulse +! ;
+
+: dec   ( -- )    \ decrement pulse interval
+  pulse -5 OVER +! @ 5 < IF
+    5 pulse ! THEN ;
+
+: toggle ( -- )   \ toggle pulse on/off
+  onoff @ NOT onoff ! ;
+
+: dokey  ( -- )   \ do key actions
+    DUP 66 = IF inc THEN
+    DUP 68 = IF dec THEN
+    65 = IF toggle THEN ;
+
+: task ( -- )     \ pulse background task
+    pulse @ DUP . \ display pulse duration
+    TIM OVER 2* MOD <
+    onoff @ AND OUT!
+    ?KEY IF dokey THEN ;
+
+: start  ( -- ) \ startup routine
+    100 pulse !
+    0 onoff !
+    [ ' task ] LITERAL BG ! ;
+
+' start 'BOOT ! \ set startup routine
+RAM HAND COLD
+```
+
+The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-display) example, which contains an explanation of the background routine `task`, and the startup code `start`.
