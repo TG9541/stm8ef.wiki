@@ -109,8 +109,10 @@ It's best if the serial port pins are easily accessible on headers, but that onl
 
 There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
 
+
 Here is a starting point for searching STM8S based voltmeters:
 
+* Detailed description of a [3 digit voltmeter on Hackaday](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/52998-yet-another-voltmeter) in the scope of the TG9541/STM8EF
 * [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
