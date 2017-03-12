@@ -1,15 +1,18 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Compared to other budget micro-controllers, Low-end "ST8S Value Line" µCs, like the [STM8S003F3P6][S003] or the [STM8S103F3P6][S103], not only have an excellent price/value ratio, but they're also very cheap.
+Compared to other low-end uCs, ST8S Value Line µCs, e.g. [STM8S003F3P6][S003] or [STM8S103F3P6][S103] not only have a very competitive price (down to $0.15), but due to powerful on-chip peripherals they also offer an excellent value/price ratio.
 
-For this reason they are used in many cheap Chinese boards:
+For this reason they appear in many cheap Chinese boards:
 
-* a simple STM8S103F3 breakout board costs less than $0.70,
-* the [[W1209|Board W1209]] thermostat unit (STM8S003F3P6 relay, 3 digit LED display, 3 keys) for less than $1.50, or 
-* they're often used in low cost digital voltmeters, e.g. in DC/DC converters for about $1.60,
-* the [ESP-14][] WIFI SoC (ESP8266) with an add-on STM8S003F3P6 costs about $2
+* a simple STM8S103F3 breakout board costs less than $0.70
+* [ESP-14][] WIFI SoC (ESP8266) for about $2.10 uses an STM8S003F3 as an I/O extender
+* [[CN2596|Board CN2596]] DC/DC converter for $1.60 uses an STM8S003F3 as a 7S-LED voltmeter driver
+* [[XH-M188|Board XH-M188]] regulated power supply has an STM8S003F3 for the set-point UI
+* [[W1209|Board W1209]] thermostat unit for $1.50 features a relay, 3 digit LED display, 3 keys
+* many thermostat boards in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|Board W1701]]
+* many more boards, see [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
-The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. By adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer (the I/O words are "vectored").
+The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. The I/O words are "vectored" - through adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer.
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
 
@@ -31,7 +34,7 @@ I recommend the following items:
 * a CH340 USB to RS232 "TTL" converter (or equivalent - an Arduino board will work, too)
 * some patch wires (e.g. "Dupont" style - some often come with an ST-Link or an CH340 adapter)
 
-I also recommend basic soldering equipment - the ICP (in circuit programming) port of most boards is unpopulated.
+The ICP (in circuit programming) port of most boards is unpopulated, and even breakout boards are shipped with unsoldered header pins. Basic soldering tools should be available, and basic soldering skills are assumed (if not, you may consider getting in touch with a maker group near you for basic training). 
 
 For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is very useful.
 
@@ -94,24 +97,30 @@ The [XH-M188][XH-M188-1] is a cheap regulated power supply advertised as "XH-M18
 
 See [[Board XH-M188]] for a detailed description.
 
-## Other Devices
+## Other Boards
 
-Electronic thermostat units from [SmartClima][] are often built around a STM8 µC:
+Judging from product pictures (or other evidence), many XH-Mxxx or XH-Wxxxx labeled boards from the usual Chinese market sites are STM8S003F3P6 based. Some of them are extremely cheap, others are in the $10-$20 range but have some interesting features (e.g. XH-M114, XH-M117, XH-M128, XH-M129, XH-M158, XH-M188, XH-M194, XH-M196,XH-M203, XH-M205, XH-M207, XH-M241, XH-M602, XH-M603, XH-M604 ...)
 
-* [XH-W1401 thermostat](https://www.aliexpress.com/item/DC12V-thermostat-Intelligent-digital-thermostat-temperature-controller-With-NTC-sensor-W1401-led-display/32566046529.html) 3*2 digits LED, 2 LEDs 4 keys, buzzer, STM8S003F3P6 (I ordered one of these)
-* [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, maybe with "220V" power supply, STM8S003F3P6
-* [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys, complete with box, STM8S003F3P6
+SmartClima boards like the (XH-)W1209 are likely to work, and at least the following boards are STM8 based: XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
+Some SmartClima thermostat unit have a plastic case or a have a front panel, e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys), or [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) (similar, maybe with "220V" power supply)
+
+It's best if the serial port pins are easily accessible on headers, but this only applies to a small fraction of the boards. TG9541/STM8EF provides support for all boards that have at least one free GPIO (e.g. PD1/SWIM on the ICP header), and in many cases sharing the communication port with another functions is possible.
+
+There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
+
+Here is a starting point for searching STM8S based voltmeters:
+
+* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
+* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
 There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
 
 * [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
-* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
-* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
-However, please be aware that some vendors might use a popular label, like STM8S003, to make their stuff look more attractive. In some cases the device you receive might not have the same design as what somebody described on the Web.
+If you apply the code to any STM8 based target, the author would be happy to hear from you! 
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
