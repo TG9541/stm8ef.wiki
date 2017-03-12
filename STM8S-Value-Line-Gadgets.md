@@ -109,6 +109,8 @@ If you're looking for STM8S based voltmeters, here is a starting point:
 * [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
+![CN2596-2](https://ae01.alicdn.com/kf/HTB1IVdFOFXXXXXUXpXXq6xXFXXXO/1PCS-LM2596-DC-to-DC-Buck-Step-Down-Converter-Module-Voltage-Regulator-Red-Voltmeter.jpg_220x220.jpg)
+
 Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
 
 ## Other Boards
