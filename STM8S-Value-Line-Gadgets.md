@@ -97,19 +97,21 @@ See [[Board XH-M188]] for a detailed description.
 
 SmartClima thermostat units or boards like the (XH-)W1209 are likely to work, and at least the following boards are STM8 based: XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
+![XH-W3002](https://ae01.alicdn.com/kf/HTB1mYxZPXXXXXXjapXXq6xXFXXXS/XH-W3002-microcomputer-digital-temperature-controller-temperature-control-switch-temperature-controller-digital-display-0-1-prec.jpg_220x220.jpg)
+
 Some SmartClima thermostat unit have a plastic housing or a front panel, e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys), or [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) (similar, maybe with "220V" power supply)
 
 ## Voltmeters
 
 There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
 
+![CN2596-2](https://ae01.alicdn.com/kf/HTB1IVdFOFXXXXXUXpXXq6xXFXXXO/1PCS-LM2596-DC-to-DC-Buck-Step-Down-Converter-Module-Voltage-Regulator-Red-Voltmeter.jpg_220x220.jpg)
+
 If you're looking for STM8S based voltmeters, here is a starting point:
 
 * Detailed description of a [3 digit voltmeter on Hackaday](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/52998-yet-another-voltmeter) in the scope of the TG9541/STM8EF
 * [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
-
-![CN2596-2](https://ae01.alicdn.com/kf/HTB1IVdFOFXXXXXUXpXXq6xXFXXXO/1PCS-LM2596-DC-to-DC-Buck-Step-Down-Converter-Module-Voltage-Regulator-Red-Voltmeter.jpg_220x220.jpg)
 
 Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
 
