@@ -87,7 +87,7 @@ More info is [here](https://gregwareblog.wordpress.com/category/esp8266/).
 
 ## XH-M188
 
-The [XH-M188][XH-M188-1] is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W". 
+The board XH-M188 is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W". 
 
 ![XH-M188](https://ae01.alicdn.com/kf/HTB17CvqOVXXXXXJXFXXq6xXFXXXW/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust.jpg_220x220.jpg)
 
