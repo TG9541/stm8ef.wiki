@@ -102,7 +102,7 @@ The following program `ledmon` for the W1209 board is a minimal RAM monitor that
 ```
 FILE NVM
 \ W1209 background memory monitor - keys: set:'A', +:'B', -:'D'
-: addr   ( -- a ) 0 ;
+VARIABLE addr
 : inc   ( -- ) 1 addr +! ;
 : dec   ( -- ) -1 addr +! ;
 : cadr  ( -- )  DUP 66 = IF inc THEN 68 = IF dec THEN ;
@@ -127,14 +127,11 @@ The following small program demonstrates switching between analog input and comm
 
 ```
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
-
 FILE NVM
-
+VARIABLE U
 : adc   ( -- n ) 6 ADC! ADC@ 7 ADC! ;
-: U   ( -- a ) 0 ;
 : lpf   ( n -- n ) U @ DUP 16 / - + DUP U ! ;      
 : measure   ( -- ) adc lpf 16 / . ;
-
 : start   ( -- )
    0 U !
    [ ' measure ] LITERAL BG !
@@ -142,9 +139,7 @@ FILE NVM
      ?KEY IF 13 = ELSE 0 THEN
    UNTIL
    0 BG ! ;
- 
-' start 'BOOT !
-
+ ' start 'BOOT !
 RAM HAND
 ```
 
@@ -160,40 +155,31 @@ For transient response test of a DCDC converter a periodically switched load was
 
 ```
 FILE NVM
-
 \ W1209 pulse generator relay output 50% duty cycle
 \ keys "+", "-": variable frequency Tmin = 2*25ms
 \ key "SET": pulse on/off
-
 VARIABLE pulse    \ pulse time in 5ms increments
 VARIABLE onoff    \ bool
-
 : inc   ( -- )    \ increment pulse interval
   5 pulse +! ;
-
 : dec   ( -- )    \ decrement pulse interval
   pulse -5 OVER +! @ 5 < IF
     5 pulse ! THEN ;
-
 : toggle ( -- )   \ toggle pulse on/off
   onoff @ NOT onoff ! ;
-
 : dokey  ( -- )   \ do key actions
     DUP 66 = IF inc THEN
     DUP 68 = IF dec THEN
     65 = IF toggle THEN ;
-
 : task ( -- )     \ pulse background task
     pulse @ DUP . \ display pulse duration
     TIM OVER 2* MOD <
     onoff @ AND OUT!
     ?KEY IF dokey THEN ;
-
 : start  ( -- ) \ startup routine
     100 pulse !
     0 onoff !
     [ ' task ] LITERAL BG ! ;
-
 ' start 'BOOT ! \ set startup routine
 RAM HAND COLD
 ```
