@@ -86,7 +86,13 @@ I observed the following:
 * I couldn't find a way for passing literals into SDASSTM8 on the command line (as a work-around I set the include directory search path with the "-I" option).
 
 ## The Simulator
-The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/). The STM8 support didn't find a place in the SDCC docs yet.
+
+The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but the STM8 support didn't find its place in the SDCC docs, and it appears to be incomplete:
+
+* there is no support for basic peripherals (UART, timer, ports)
+* the memory interface doesn't implement SFRs and other special memory areas
+
+Of course, compared to the time honored MCS51 architecture, the STM8 is far more advanced, and a full simulation of the peripherals would amount to a lot of work. On the other hand, implementing basic UART support should be feasible, and that would allow testing interactive applications (e.g. the STM8EF core without interrupts). However, so far I had no success building the simulator.
 
 ## More on the SDCC tools chain
 
