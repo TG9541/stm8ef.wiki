@@ -2,6 +2,8 @@
 
 Compared to other low-end uCs, ST8S Value Line µCs, e.g. [STM8S003F3P6][S003] or [STM8S103F3P6][S103] not only have a very competitive price (down to $0.15), but due to powerful on-chip peripherals they also offer an excellent value/price ratio.
 
+![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
+
 For this reason they appear in many cheap Chinese boards:
 
 * a simple STM8S103F3 breakout board costs less than $0.70
@@ -12,13 +14,11 @@ For this reason they appear in many cheap Chinese boards:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|Board W1701]]
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
-![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
-
-The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. The I/O words are "vectored" - through adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer.
+The code in this repository aims to give these boards something like an operating system: a [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, basic debugging, and the dictionary of Forth words (user programs, routines, functions, operators, symbols). The I/O words are "vectored", which means that writing character device drivers, e.g. for adding a keyboard and a display, is very simple.
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
 
-Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone as the default option. However, it's fun hacking a mass-produced gadget, and peripherals like keys, relays, and 7S-LED displays come at no additional cost! The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
+Of course, hobbyists who'd like to create their own hardware design often use an ATMega328 based Arduino clone as the default option. However, it's fun hacking a mass-produced ga dget, and peripherals like keys, relays, and 7S-LED displays come at no additional cost! The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
