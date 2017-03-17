@@ -12,6 +12,8 @@ For this reason they appear in many cheap Chinese boards:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|Board W1701]]
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
+![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
+
 The code in this repository aims to give these boards something like an operating system: a REPL console, a dictionary, compiler, interpreter, and basic debugging. The I/O words are "vectored" - through adding a keyboard and a display it's possible to build a mid-70s style 8-bit computer.
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
