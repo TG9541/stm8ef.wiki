@@ -3,8 +3,6 @@
 This Wiki provides information on the following topics:
  
 * Practical [[STM8S eForth Programming]] with features like interrupt and start-up code
-* the [[STM8S eForth Compile to Flash]] IAP (In Application Programming) feature
-* [[STM8S eForth Background Task]] operation
 * [[STM8S Value Line Gadgets]] describes supported boards
 * general [[STM8S Programming]] covers aspects of the SDCC tool chain, e.g. C and assembly programming 
 
