@@ -3,8 +3,6 @@
 A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM. A Forth for embedded devices stores the core vocabulary or in ROM, and by default user defined words are stored in RAM (which means new Forth words won't survive a power-cycle).
 
 STM8EF offers the **NVM** mode for compiling user Forth words to Flash memory using the STM8S *IAP* feature (In Application Programming). When programming a STM8EF device, it's possible to switch between the modes **RAM** and **NVM**. Words added in **RAM** mode are useful for interpreter use cases, like testing.
- 
-The STM8S also offers EEPROM memory (128 bytes to 1 KiB depending on the variant) which can be used for storing data.
 
 ## Forth Applications in Flash
 
@@ -64,13 +62,11 @@ The feature works transparently with the following programming workflow:
 
 Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature is now in `develop` for review and comment, and will be merged to `master` before release 15.
 
+The STM8S also offers EEPROM memory (128 bytes to 1 KiB depending on the variant) which can be used for storing data. There are no plans to automate EEPROM memory allocation since in most cases addresses need to stay the same when extending a program.
+
 ## Resetting the NVM to default
 
 The word `RESET` provides a reset to default feature for the vocabulary in NVM and RAM. It also resets the `'BOOT` vector and other initialization values.
-
-## Limitations of Compile to Flash
-
-One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing 1000 or 10000 times is likely to work for a development device (which can be replaced if it fails). In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
 
 ## Technical background of Compile to Flash
 
@@ -114,3 +110,7 @@ WORDS ok
 tell
 42 ok
 ```
+
+## Limitations of Compile to Flash
+
+One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing 1000 or 10000 times is likely to work for a development device (which can be replaced if it fails). In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
