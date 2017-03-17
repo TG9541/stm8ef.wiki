@@ -238,7 +238,7 @@ If we can, we often want to read / write the low byte first,
 since ldw is faster than to ld, and ldw reads / writes the low byte first.
 ```
 
-# Don't use delay loops for time critical code
+## Time Critical Code
 
 The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes, aligned at 32bit boundaries) in one clock cycle and fills a  pre-fetch buffer. In linear code, this makes the execution time independent of the instruction length. However, after a branch the pipeline is flushed, and the time for code execution then depends heavily on the location of instructions relative to a 32bit boundary: after moving a group of "spin loop" instructions by just one byte, I observed large execution time changes!
 
@@ -246,9 +246,9 @@ The STM8 uses Harvard architecture (separate instruction and data buses) bit the
 
 For code in ROM, my advise is to always use a hardware timer for time critical code.
 
-# STM8S Programming Primers
+## STM8S Programming Primers
 
-## Linux Primers
+### Linux Primers
 
 All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
 
@@ -258,5 +258,5 @@ All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, S
 
 * [STM8 Relay board control](http://www.ioko.eu/projects/iot-internet-of-things/stm8-usb-relay-board-control/): RS232 controlled relay board
 
-## Other Primers
+### Other Primers
 * [Blinking LED](http://embedonix.com/articles/embedded-projects/getting-started-with-stm8-development-part-1-blinking-a-led/): IAR workbench, different STM8S103F3 breakout, same ST-LINK V2 clone
