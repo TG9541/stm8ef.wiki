@@ -12,7 +12,7 @@ The repository is accompanied by a [project on hackaday.io](https://hackaday.io/
 
 ## About STM8EF
 
-TG9541/STM8EF is an extended version of Dr. C.H.Ting's [[eForth demo for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] that aims to be a very lightweight embedded "untethered" Forth system for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the permission of the original author, TG9541/STM8EF is published as FOSS (see [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md)).
+TG9541/STM8EF is an extended version of Dr. C.H.Ting's [[eForth demo for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] that aims to be a very lightweight embedded "untethered" Forth system for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author, TG9541/STM8EF is published as Free Open Source Software (see [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md)).
 
 Many open-source embedded Forth systems provide a richer feature set than STM8EF (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). However, carefully designed features for embedded control (e.g. background task, and interrupts) turn STM8EF into a powerful programming platform for STM8 Value Line based devices.
 
