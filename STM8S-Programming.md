@@ -1,12 +1,12 @@
 # STM8 Development tools
 
-Most tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. As this is supposed to be a hobby project, I won't use any of them here (installing Windows for the sake of programming a µC isn't fun).
+This page contains notes from my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others who do their first steps with STM8.
 
-This page contains notes from my first steps with the STM8S. Although I add new insights from time to time, some of it may be outdated, and some of it redundant. I leave it here in the hope that it might be useful.
+Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools.
 
 ## STM8FLASH
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purpose it's fine.
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purposes it's fine.
 
 ### STM8FLASH Installation
 
@@ -63,17 +63,15 @@ stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 
 ## SDCC
 
-Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is quite good. The documentation is rather thin, but what's not documented in text form can be read from the source code. That's what I did to learn how to combine C with assembler modules.
+Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found in the source code.
 
-The SDCC docs are [here](http://sdcc.sourceforge.net/doc/sdccman.pdf).
-
-The STM8 variant of the SDCC tool suite isn't the one that's best documented. Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that SDCC won't allocate anything to RAM address 0x0000, and also the initialization of RAM starts at address 0x0001.
+Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that unlike other embedded compilers SDCC won't allocate RAM address 0x0000 (also the initialization of RAM starts at address 0x0001).
 
 ## SDCC: using the Assembler
 
-The SDCC tool chain uses a rather outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to long lasting licensing concerns, the ASXXXX fork is now so much out of sync with the upstream development that after resolution of the concerns plans to update SDCC to ASXXXX V4.x appear to be dormant (ASXXXXX has moved on to V5.x in the meantime).
+The SDCC tool chain uses a somewhat outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to longstanding licensing concerns the ASXXXX fork is now so much out of sync with the upstream development that plans to update SDCC to ASXXXX V4.x appear to be dormant (ASXXXXX has moved on to V5.x in the meantime).
 
-There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler. The original `stm8ef.asm` code had to be converted from ST assembler to ASxxxx syntax with the help of an AWK script.
+There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
 Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 architecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
 
@@ -81,9 +79,9 @@ I observed the following:
 
 * startup code, and linker features are hard coded
 * interrupt vectors can only be defined in `main.c`.
-* the ASxxxx Cross Assemblers in SDCC are outdated, and SDASSTM8 doesn't digest all of the tests in the ASXXXX tool chain's *tst8.asm test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* SDASSTM8 doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
 * conditional assembly with boolean expressions doesn't always work as expected (as a work-around I use arithmetic expressions)
-* I couldn't find a way for passing literals into SDASSTM8 on the command line (as a work-around I set the include directory search path with the "-I" option).
+* I couldn't find a way for passing literals into SDASSTM8 on the command line. As a work-around I set the directory search path with the "-I" option, and keep code for variants in folders.
 
 ## The Simulator
 
@@ -92,21 +90,22 @@ The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsi
 * there is no support for basic peripherals (UART, timer, ports)
 * the memory interface doesn't implement SFRs and other special memory areas
 
-Of course, compared to the time honored MCS51 architecture, the STM8 is far more advanced, and a full simulation of the peripherals would amount to a lot of work. On the other hand, implementing basic UART support should be feasible, and that would allow testing interactive applications (e.g. the STM8EF core without interrupts). However, so far I had no success building the simulator.
+Of course, compared to the time-honored MCS51 architecture the STM8 is far more advanced, and a full simulation of the peripherals would amount to a lot of work. On the other hand, implementing basic UART support should be feasible, and that would allow testing interactive applications (e.g. the STM8EF core without interrupts). However, so far I had no success building the simulator.
 
-## More on the SDCC tools chain
+## The SDCC Tool Chain by Example
 
 This chapter contains some results from learning to use SDCC with the STM8S target. 
 
 ### The SDCC Assembler and Linker
 
-In SDCC 3.6.0 the assember and linker are a fork of the outdated V2 of the ASSxxxx assembler suite. Both tools are called from with the SDCC compiler main.c as integral part of the optimization & link process. The required parameters and intermediate files find no mention in the manual, and I had to read them from `src/stm8/main.c`.
+In SDCC 3.6.0 the assembler and linker are a fork of the outdated V2 of the ASSxxxx assembler suite. Both tools are called from with the SDCC compiler main.c as integral part of the optimization & link process. The required parameters and intermediate files find no mention in the manual, and I had to read them from `src/stm8/main.c`.
 
-The following procedure will work:
+The following procedure worked:
 
 * execute the SDCC led.c test procedure described before, and confirm that all works as expected
 * remove all generated files but led.asm, and led.lk
 * store the following file as `build.sh`
+
 ```
 #!/bin/sh
 sdasstm8 - -plosgffw $1
@@ -120,13 +119,15 @@ Note:
 * led.lk contains the `.area` declarations for `HOME = 0x8000`, and `DATA = 0x0001`.
 * the test works fine with `DATA = 0x0000`. In a [talk at Fosdem 2015](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/) the authors states that this is due to concerns about null-pointers.
 
-### Combining C and Assembler
+### Combining C and Assembly
 
-The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembler component are the object files in SDCC).
+The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembly component are the object files in SDCC).
 
-From the `led.c` example below I first created an assembler module with the "clock()" routine using the procedure in the previous section. I observed that `x` contains the function's return value.
+From the `led.c` example below I first created an assembly module with the "clock()" routine using the procedure in the previous section. I observed that `x` contains the function's return value.
 
 # Problems & Solutions
+
+This section contains some of the problems I encountered, and their solutions.
 
 ## Install SDCC
 
@@ -197,10 +198,17 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
+## Time Critical Code
+
+The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes, aligned at 32bit boundaries) in one clock cycle and fills a  pre-fetch buffer. In linear code, this makes the execution time independent of the instruction length. However, after a branch the pipeline is flushed, and the time for code execution then depends heavily on the location of instructions relative to a 32bit boundary: after moving a group of "spin loop" instructions by just one byte, I observed large execution time changes!
+
+The STM8 uses Harvard architecture (separate instruction and data buses) bit the core bus interface hides that and provides a linear memory layout to the program. However, access to RAM doesn't have the advantage of a 32bit fetch, and the performance of code run in RAM (or in the EEPROM!) is much lower than when it's run in Flash memory: code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location. When testing Forth code in RAM one has to be careful with conclusions about the performance in Flash. 
+
+For code in ROM, my advise is to always use a hardware timer for time critical code.
 
 ## STM8 16 bit register access
 
-The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. The STM8EF here contains words `2C@` and `2C!` for inverted byte order 16 bit read- and write operations.
+The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. Please not that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit read- and write operations with reversed byte order.
  
 https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
 
@@ -237,14 +245,6 @@ But I think it is only the timer registers that are high byte first.
 If we can, we often want to read / write the low byte first,
 since ldw is faster than to ld, and ldw reads / writes the low byte first.
 ```
-
-## Time Critical Code
-
-The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes, aligned at 32bit boundaries) in one clock cycle and fills a  pre-fetch buffer. In linear code, this makes the execution time independent of the instruction length. However, after a branch the pipeline is flushed, and the time for code execution then depends heavily on the location of instructions relative to a 32bit boundary: after moving a group of "spin loop" instructions by just one byte, I observed large execution time changes!
-
-The STM8 uses Harvard architecture (separate instruction and data buses) bit the core bus interface hides that and provides a linear memory layout to the program. However, access to RAM doesn't have the advantage of a 32bit fetch, and the performance of code run in RAM (or in the EEPROM!) is much lower than when it's run in Flash memory: code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location. When testing Forth code in RAM one has to be careful with conclusions about the performance in Flash. 
-
-For code in ROM, my advise is to always use a hardware timer for time critical code.
 
 ## STM8S Programming Primers
 
