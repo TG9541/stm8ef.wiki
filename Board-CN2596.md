@@ -4,4 +4,4 @@ Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based v
 
 ![CN2596-2](https://cdn.hackaday.io/images/8989001484480700753.jpg)
 
-Experimental board support is in the [develop branch](https://github.com/TG9541/stm8ef/tree/develop/DCDC).
+[Release v2.2.8](https://github.com/TG9541/stm8ef/releases/tag/v2.2.8) introduces support for modified CN2596-2 boards.
