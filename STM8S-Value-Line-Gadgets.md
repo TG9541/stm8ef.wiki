@@ -1,10 +1,14 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Compared to other low-end uCs, ST8S Value Line µCs, e.g. [STM8S003F3P6][S003] or [STM8S103F3P6][S103] not only have a very competitive price (down to $0.15), but due to powerful on-chip peripherals they also offer an excellent value/price ratio.
+Compared to other low-end uCs, ST8S Value Line µCs, e.g. [STM8S003F3P6][S003] or [STM8S103F3P6][S103] not only have a very competitive price (less than $0.20), but due to powerful on-chip peripherals they also offer an excellent value/price ratio.
+
+The code in this repository aims to cheap STM8 µCs something akin to an operating system: a [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, basic debugging, and the dictionary of Forth words (user programs, routines, functions, operators, symbols). Because I/O words are "vectored" writing character device drivers, e.g. for adding a keyboard and a display, is simple.
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-For this reason they appear in many cheap Chinese boards:
+In the datasheets, there aren't many differences between the STM8S003F3 and the STM8S103F3, and maybe it's always the same chip, and [just the specification is different](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6).
+
+Both variants appear in many cheap Chinese boards:
 
 * a simple STM8S103F3 breakout board costs less than $0.70
 * [ESP-14][] WIFI SoC (ESP8266) for about $2.10 uses an STM8S003F3 as an I/O extender
@@ -13,8 +17,6 @@ For this reason they appear in many cheap Chinese boards:
 * [[W1209|Board W1209]] thermostat unit for $1.50 features a relay, 3 digit LED display, 3 keys
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|Board W1701]]
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
-
-The code in this repository aims to give these boards something like an operating system: a [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, basic debugging, and the dictionary of Forth words (user programs, routines, functions, operators, symbols). The I/O words are "vectored", which means that writing character device drivers, e.g. for adding a keyboard and a display, is very simple.
 
 Some of the cheap gadgets come complete with "cheap engineering", and sometimes it's a valid question whether the  designer of a board has had any formal electronics training is all but unfounded. However, you can't beat the price, and many of the boards have "commodity status". 
 
