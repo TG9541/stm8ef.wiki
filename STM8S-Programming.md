@@ -7,6 +7,9 @@ Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http:
 If you're a C programmer, you might also be interested in using the very lightweight eForth system in this repository as a scripting engine for your C application. If you're new to the STM8, STM8EF is a great tool for exploring STM8 features. [It's easy :-)](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 
 ## STM8FLASH
+For flashing a STM8 device you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
+
+![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
 The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purposes it's fine.
 
@@ -210,7 +213,7 @@ For code in ROM, my advise is to always use a hardware timer for time critical c
 
 ## STM8 16 bit register access
 
-The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. Please not that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit read- and write operations with reversed byte order.
+The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. Also note that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit reversed byte order read- and write operations.
  
 https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
 
@@ -252,7 +255,7 @@ since ldw is faster than to ld, and ldw reads / writes the low byte first.
 
 ### Linux Primers
 
-All using the low cost STM8S103F3 breakout board, a low cost ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
+All using the low cost STM8S103F3 breakout board, an ST-LINK V2 clone, SDCC, and [stm8flash](https://github.com/johnkok/stm8flash):
 
 * [How to Program STMicro STM8S $1 Board in Linux](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/): concentrates on the version of SDCC, and debugging. Some interesting links. 
 
