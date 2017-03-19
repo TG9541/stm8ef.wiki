@@ -2,9 +2,9 @@
 
 This Wiki provides information on the following topics:
  
-* Practical [[STM8S eForth Programming]] with features like interrupt and start-up code
-* [[STM8S Value Line Gadgets]] describes supported boards
-* general [[STM8S Programming]] covers aspects of the SDCC tool chain, e.g. C and assembly programming 
+* [[STM8 eForth Programming|STM8S eForth Programming]] with how-tos and detailed information (e.g. interrupts, start-up code)
+* general [[STM8 Programming|STM8S Programming]] covers aspects of the SDCC tool chain, e.g. C and assembly programming 
+* [[STM8S Value Line Gadgets]] documents supported boards
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked, and additional information is available.
 
