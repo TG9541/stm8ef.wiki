@@ -2,7 +2,7 @@
 
 Compared to other low-end uCs, ST8S Value Line µCs, e.g. [STM8S003F3P6][S003] or [STM8S103F3P6][S103] not only have a very competitive price (less than $0.20), but due to powerful on-chip peripherals they also offer an excellent value/price ratio.
 
-The code in this repository aims to cheap STM8 µCs something akin to an operating system: a [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, basic debugging, and the dictionary of Forth words (user programs, routines, functions, operators, symbols). Because I/O words are "vectored" writing character device drivers, e.g. for adding a keyboard and a display, is simple.
+The code in this repository gives cheap STM8 µCs something similar to an operating system: a [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, basic debugging, and the dictionary of Forth words (user programs, routines, functions, operators, symbols). Because I/O words are "vectored" writing character device drivers, e.g. for adding a keyboard and a display, is simple.
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
