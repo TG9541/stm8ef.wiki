@@ -21,7 +21,7 @@ eForth is a notable implementation of Forth by [[Bill Muench|http://www.greenarr
 eForth has been ported to many µCs and µPs, and is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. 
 
 ## About Forth
-[[Forth|http://www.forth.org/]] is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]]  and others. 
+[[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others. 
 
 There are many resources on Forth available. Some of the most notable are:
 
