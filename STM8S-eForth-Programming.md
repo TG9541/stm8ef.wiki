@@ -8,6 +8,16 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8S eForth Background Task]]
 * [[STM8S eForth Interrupts]]
 
+If you're new to Forth [Starting Forth](https://www.forth.com/starting-forth/) offers a solid introduction (most examples should work with STM8EF). [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very readable introduction into the Forth programming method.
+ 
+## STM8EF Forth Words
+
+An up-to date list of Forth words with data flow notation from `forth.asm` is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
+
+Please note, that depending on the board configuration in `globalconf.inc` not all the words in `words.md` are included or linked (visible) in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list.
+
+To list Forth words in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in most binaries the dictionary ignores the case (i.e. `words` is valid, too).
+
 ## Transferring Forth Code
 
 It's assumed that STM8EF has already been programmed to the µC, e.g. using an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information.
