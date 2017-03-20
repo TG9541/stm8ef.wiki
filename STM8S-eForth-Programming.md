@@ -20,11 +20,11 @@ The word list uses an extended data-flow notation:
 ;       @       ( a -- w )      ( TOS STM8: -- Y,Z,N )
 ;       Push memory location to stack
 ```
-`@` (read) gets address `a` from the stack, reads the 16bit value at `a`, and pushes the value on the stack. The second part is interesting for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) values correspond to `TOS`.  
+`@` (read) gets address `a` from the stack, reads the 16bit value at `a`, and pushes the value on the stack. The second part is interesting for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `TOS`.  
 
-Please note, that depending on the board configuration in `globalconf.inc` not all the words in `words.md` are included or linked (visible) in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list.
+Please note, that depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list.
 
-To list Forth words in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in most binaries the dictionary ignores the case (i.e. `words` is valid, too).
+To list Forth words in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
 ## Transferring Forth Code
 
