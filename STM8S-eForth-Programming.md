@@ -27,6 +27,27 @@ Please note, that depending on the board configuration in `globalconf.inc` only 
 
 To list Forth words in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
+## Executing code and defining new words
+
+Executing code in Forth is simple: put the data on the stack, write the name of Forth words (e.g. `+` and `.`), and press enter:
+
+```
+10 -2 * .<enter> -20 ok
+
+```
+
+Defining new words is also simple: write `:` followed by the name of the new word, code (which may include words like `IF`, `THEN`, or `DO`), and `;` at the end:
+
+```
+: *-2   ( w -- w )   \ multiply w by -2
+  -2 * ;
+
+10 -2* .<enter> -20 ok
+
+```
+
+New words that are defined in `NVM` mode are added to the dictionary in the Flash memory, otherwise they are compiled to RAM.
+
 ## Transferring Forth Code
 
 It's assumed that STM8EF has already been programmed to the µC, e.g. using an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information.
