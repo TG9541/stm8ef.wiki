@@ -27,13 +27,13 @@ Of course, hobbyists who'd like to create their own hardware design often use an
 [W1209]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board
 [ESP-14]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14 
 
-## STM8S103F3P6 Breakout Board
+## Supported Boards
+### STM8S103F3P6 Breakout Board
 
-For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe with a $0.40 mini breadboard, is a must-have for testing for I/O, or interrupt routines.
+For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe with a $0.40 mini breadboard, is a must-have. It's very handy for testing I/O, STM8 peripherals, or interrupt routines.
 
-Cheap boards (without crystal) have the following features:
+Low-cost boards ($0.70, without crystal) have the following features:
 
-* low cost (about $0.70)
 * STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
 * a reset switch
@@ -50,7 +50,66 @@ The MINDEV binary uses the regular UART port for communication:
 * STM8S003F3P6 pin3 (PD6,RXD) -> serial interface "TTL" TxD 
 * STM8S003F3P6 pin7 (GND)     -> serial interface "TTL" GND
 
-Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used.
+Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used (see section "Other Target-Boards" below).
+
+The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
+
+```
+\ Blinky using a background task
+\ To stop it type 0 BG !
+: blinky TIM $40 AND 0= OUT! ;
+' blinky BG !
+```
+
+Note that for battery powered devices one might want to remove the 3.3V regulator and the power LED. When supplying the power with an ST-LINK adapter, make sure to use the 3.3V output (otherwise the 3.3 V regulator on the backside of the board will get very hot).
+
+### W1209 thermostat board
+
+W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, is a very interesting target for hacking. At price of about $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from its primary use as a thermostat it can be applied for many simple automation, timing, or control tasks. 
+
+![W1209](https://ae01.alicdn.com/kf/HTB18T1wPpXXXXXnXXXXq6xXFXXXJ/-50-110-Digital-thermostat-Temperature-Control-Switch-12V-waterproof-sensor.jpg_220x220.jpg)
+
+[The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
+
+### C0135 "STM8S103 Relay Control Board"
+
+A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). 
+
+![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
+
+See [[Board C0135]] for a detailed description.
+
+### ESP-14
+
+STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices.
+
+@hexagon5un published an article about [building a WiFi connected IoT device with the ESP-14, MQTT, and STM8EF](http://hackaday.com/2017/02/13/hacking-on-the-weirdest-esp-module/) on Hackaday. The [project sources and docs](https://github.com/hexagon5un/hackaday_esp-14_power_meter) are here on GitHub.
+
+The ESP-14 has the following properties:
+
+* Independent power supply of both µC and SoC
+* all STM8S003F3 µC pins broken out
+* one ESP8266 SoC pin broken out
+* ESP8266 SoC pre-programmed with "WIFI modem" code
+* µC and SoC UART pins connected internally, but accessible on the outside
+
+![ESP-14](https://ae01.alicdn.com/kf/HTB1ZdyNKXXXXXc7XpXXq6xXFXXX6/ESP8266-Serial-Port-WIFI-ESP14.jpg_220x220.jpg)
+
+More info is [here](https://gregwareblog.wordpress.com/category/esp8266/).
+
+### XH-M188
+
+The board XH-M188 is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W". 
+
+![XH-M188](https://ae01.alicdn.com/kf/HTB17CvqOVXXXXXJXFXXq6xXFXXXW/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust.jpg_220x220.jpg)
+
+See [[Board XH-M188]] for a detailed description.
+
+## Other Target Boards
+
+Most STM8S003F3P6 based boards are marketed for a specific narrow use-case, not as an embedded control development platform. As such, most often they don't have the serial interface pins broken out to headers, but for production purposes, a 4 pin programming interface is often available. 
+
+The binary release contains the image SWIMCOM, which simulates a half-duplex communications interface on PD1/SWIM. The intended circuit for connecting a USB RS232 "TTL" adapter:
 
 ```
 
@@ -72,60 +131,7 @@ GND------------>>-----*----o ST-LINK GND
 
 ```
 
-The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
-
-```
-\ Blinky using a background task
-\ To stop it type 0 BG !
-: blinky TIM $40 AND 0= OUT! ;
-' blinky BG !
-```
-
-Note that for battery powered devices one might want to remove the 3.3V regulator and the power LED. When supplying the power with an ST-LINK adapter, make sure to use the 3.3V output (otherwise the 3.3 V regulator on the backside of the board will get very hot).
-
-## W1209 thermostat board
-
-W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, is a very interesting target for hacking. At price of about $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from its primary use as a thermostat it can be applied for many simple automation, timing, or control tasks. 
-
-![W1209](https://ae01.alicdn.com/kf/HTB18T1wPpXXXXXnXXXXq6xXFXXXJ/-50-110-Digital-thermostat-Temperature-Control-Switch-12V-waterproof-sensor.jpg_220x220.jpg)
-
-[The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
-
-## C0135 "STM8S103 Relay Control Board"
-
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). 
-
-![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
-
-See [[Board C0135]] for a detailed description.
-
-## ESP-14
-
-STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not difficult to control the ESP8266 power supply from the STM8S003F3, this module should be an interesting target for creating very low power IoT devices.
-
-@hexagon5un published an article about [building a WiFi connected IoT device with the ESP-14, MQTT, and STM8EF](http://hackaday.com/2017/02/13/hacking-on-the-weirdest-esp-module/) on Hackaday. The [project sources and docs](https://github.com/hexagon5un/hackaday_esp-14_power_meter) are here on GitHub.
-
-The ESP-14 has the following properties:
-
-* Independent power supply of both µC and SoC
-* all STM8S003F3 µC pins broken out
-* one ESP8266 SoC pin broken out
-* ESP8266 SoC pre-programmed with "WIFI modem" code
-* µC and SoC UART pins connected internally, but accessible on the outside
-
-![ESP-14](https://ae01.alicdn.com/kf/HTB1ZdyNKXXXXXc7XpXXq6xXFXXX6/ESP8266-Serial-Port-WIFI-ESP14.jpg_220x220.jpg)
-
-More info is [here](https://gregwareblog.wordpress.com/category/esp8266/).
-
-## XH-M188
-
-The board XH-M188 is a cheap regulated power supply advertised as "XH-M188 numerical control voltage regulation module", and rated "0-12V 1.5A 18W". 
-
-![XH-M188](https://ae01.alicdn.com/kf/HTB17CvqOVXXXXXJXFXXq6xXFXXXW/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust.jpg_220x220.jpg)
-
-See [[Board XH-M188]] for a detailed description.
-
-## Thermostats
+### Thermostats
 
 SmartClima thermostat units or boards like the (XH-)W1209 are likely to work, and at least the following boards are STM8 based: XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
@@ -133,7 +139,7 @@ SmartClima thermostat units or boards like the (XH-)W1209 are likely to work, an
 
 Some SmartClima thermostat unit have a plastic housing or a front panel, e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys), or [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) (similar, maybe with "220V" power supply)
 
-## Voltmeters
+### Voltmeters
 
 There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
 
@@ -147,7 +153,7 @@ If you're looking for STM8S based voltmeters, here is a starting point:
 
 Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
 
-## Other Boards
+### Spotting more Boards
 
 Judging from product descriptions many XH-Mxxx or Bxxxx labeled boards from the usual Chinese market sites are STM8S003F3P6 based. Some of them are extremely cheap, others are in the $10-$20 range but have interesting features (e.g. XH-M114, XH-M117, XH-M128, XH-M129, XH-M158, XH-M188, XH-M194, XH-M196,XH-M203, XH-M205, XH-M207, XH-M241, XH-M602, XH-M603, XH-M604 ...)
 
