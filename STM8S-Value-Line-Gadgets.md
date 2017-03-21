@@ -29,12 +29,12 @@ Of course, hobbyists who'd like to create their own hardware design often use an
 
 ## STM8S103F3P6 Breakout Board
 
-For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe with a $1 mini breadboard, is a must-have for testing for I/O, or interrupt routines.
+For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe with a $0.40 mini breadboard, is a must-have for testing for I/O, or interrupt routines.
 
-The cheapest generic boards (without crystal) have the following features:
+Cheap boards (without crystal) have the following features:
 
-* very low cost (about $0.70)
-* STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
+* low cost (about $0.70)
+* STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM)
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
 * a reset switch
 * a Micro USB connector for power supply (with 3.3V regulator, and blue or red "power LED")
@@ -42,7 +42,35 @@ The cheapest generic boards (without crystal) have the following features:
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
-For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`. 
+For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
+
+The MINDEV binary uses the regular UART port for communication:
+
+* STM8S003F3P6 pin2 (PD5,TXD) -> serial interface "TTL" RxD 
+* STM8S003F3P6 pin3 (PD6,RXD) -> serial interface "TTL" TxD 
+* STM8S003F3P6 pin7 (GND)     -> serial interface "TTL" GND
+
+Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used.
+
+```
+
+STM8 device    .      .----o serial TxD "TTL"
+               .      |      (e.g. "CH340 USB serial converter")
+               .     ---
+               .     / \  1N4148
+               .     ---
+ICP header     .      |
+               .      *----o serial RxD "TTL
+               .      |
+STM8 PD1/SWIM-->>-----*----o ST-LINK SWIM
+               .
+NRST----------->>----------o ST-LINK NRST
+               .
+GND------------>>-----*----o ST-LINK GND
+               .      |
+................      .----o serial GND
+
+```
 
 The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
 
