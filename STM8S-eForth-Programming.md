@@ -1,6 +1,8 @@
 # Practical STM8S eForth Programming
 
 This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. 
+For programming STM8EF to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information. For communicating with STM8EF you'll need a serial interface adapter. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
+
 
 The following pages provide in-depth and technical information on specific topics:
 
@@ -49,8 +51,6 @@ Defining new words is also simple: write `:` followed by the name of the new wor
 New words that are defined in `NVM` mode are added to the dictionary in the Flash memory, otherwise they are compiled to RAM.
 
 ## Transferring Forth Code
-
-It's assumed that STM8EF has already been programmed to the µC, e.g. using an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information.
 
 STM8EF is an interactive programming environment with permanent program storage, but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it. The only storage eForth has for source code is a 80 bytes line buffer, and backspace `^h` is the only editing action. 
 
@@ -130,37 +130,12 @@ The STM8SEF board support provides the word `OUT!` for setting the binary state 
 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
-
 ```
 FILE
 : task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
 ' task BG !
 HAND
 ```
-
-If independent control of virtual output ports is required, the control task should be structured in a more modular way:
-
-```
-FILE
-: out1 ( -- n ) 1 ; 
-: setout ( t n - - ) OUT C@ ROT IF OR ELSE SWAP NOT AND THEN OUT! ; 
-: pulse ( -- t ) 128 DUP TIM AND = ;
-: task ( -- ) pulse out1 setout ;
-' task BG !
-HAND
-```
-
-The word `out1` defines the bit value for the first output (the bit value of C0135 `Relay 4` would be 16). `setout` sets or resets the bit with value `n` of the output register `OUT` based on the status of the boolean `t` on the stack. `pulse` returns the value of bit 7 of the background ticker `TIM` as a boolean. `task` sets bit out1 of the output register according to the value of `pulse`. Finally `' task BG !` sets `task` as the background routine to make the output `out1` blink.
-
-If STM8EF was built with the option `WORDS_EXTRAMEM` for setting individual bits in a byte the word `B! ( t a b -- )` is provided (`t` is a boolean to select `BSET` or `BRES`, `a` is a byte address, and `b` the bit number `0` .. `7`). could have been
-
-`B!` use the STM8 instructions `BSET` and `BRES` which set or reset bits in STM8 memory locations as an atomic operation. According to the datasheet this its required in some situations. With the help of `B!` the example above the words `out1` and `setout` can be written like this:
-
-```
-: out1 ( -- b ) 0 ; 
-: setout ( t b - - ) OUT SWAP B! OUT C@ OUT! ; 
-```
-
 
 ### Recursion in STM8 eForth
 
