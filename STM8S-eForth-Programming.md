@@ -10,17 +10,18 @@ The following pages provide in-depth and technical information on specific topic
 
 If you're new to Forth, [Starting Forth](https://www.forth.com/starting-forth/) is the recommended starting point (most of the examples should work with STM8EF). For beginners and experienced programmers alike,[Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method.
 
-## STM8EF Forth Words
+## STM8EF Forth properties and Core Words
 
-An up-to date list of Forth words with data flow notation from `forth.asm` is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
+STM8EF is a 16bit STC Forth, which means that compiled code is executable machine code, and that data stack, return stack, a memory cell, and addresses are all 16 bit wide (the default data width for operator words is also 16 bit, some words use 8 or 32 bit data).
 
-The word list uses an extended data-flow notation:
+An up-to date list of Forth words from `forth.asm` is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). The words have a comment in an extended data-flow notation:
 
 ```
 ;       @       ( a -- w )      ( TOS STM8: -- Y,Z,N )
 ;       Push memory location to stack
 ```
-`@` (read) gets address `a` from the stack, reads the 16bit value at `a`, and pushes the value on the stack. The second part is interesting for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `TOS`.  
+
+`@` (read) gets address `a` from the stack, reads the 16bit value at `a`, and pushes the value on the stack. The second part is interesting for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `TOS`.
 
 Please note, that depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list.
 
