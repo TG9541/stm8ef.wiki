@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit with basic I/O (analog input, relay) and UI elements (display, keys). Besides its primary use as a thermostat, it's suitable for many simple automation tasks like timing or control, and it's fully supported by TG9541/STM8EF.
+The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit with basic I/O (analog input, relay) and UI elements (display, keys). Besides its primary use as a thermostat, it's suitable for many simple automation tasks like timing or control, and it's one of the [[STM8S Value Line Gadgets]] supported by TG9541/STM8EF.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
