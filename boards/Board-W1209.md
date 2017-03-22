@@ -1,8 +1,11 @@
 # W1209 Thermostat Board
 
-The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit (less than $1.50) which makes it an interesting target for hacking. It's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from using it as a thermostat it can be used for many simple automation, timing, or control tasks. The main disadvantage is a lack of communication or general input ports. However, scarcity of resources calls for creativity :-)
+The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit with basic I/O (analog input, relay) and UI elements (display, keys). Besides its primary use as a thermostat, it's suitable for many simple automation tasks like timing or control, and it's fully supported by TG9541/STM8EF.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
+
+
+## Technical desciption
 
 The board has the following features:
 
@@ -79,21 +82,24 @@ A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (t
 Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs, ADC1 has 3pF sampling capacity, and thus a correctly placed 4.7nF should be sufficient for 10 bit accuracy. This said, using the ADC without capacitor works too (after averaging I got the some conversion results). If you'd like to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
 
 Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
+
+## W1209 Forth Support
+
+The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks and with enough free space for many tasks.
  
-## LED & pushbutton character I/O
+### LED & pushbutton character I/O
 
 For sending FORTH output to the 7-seg LED I implemented the I/O word `E7S` which sends an ASCII char to a 4 char LED pattern buffer. In `W1209/globconfig.inc` it's assigned to the background task. You can even redirect the console I/O to the 7-seg LED (e.g. with `' E7S 'EMIT !`, but the 3 digits are just enough for showing ` ok`). Character output in the background task uses `E7S` by default which makes writing programs that show e.g. measured data very simple. The word `P7S` is at a level lower as it puts an 8 bit LED pattern to the buffer (increasing bit values represent the segments `A` to `DP` in this order). Please note that the 7S-LED multiplex uses the 5ms background task cycle.
 
 In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. The `?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation can be configured in `BKEYCHAR`). There is key repetition by default. At the lowest level, the word `BKEY` reads the board pushbuttons bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
 
-## Analog & digital I/O
+### Analog & digital I/O
 
 The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
 
 The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` will activate the relay.
 
 ## W1209 Example Forth Code
-
 
 ### W1209 UI with Keys and 7S-LED Display
 
@@ -103,12 +109,21 @@ The following program `ledmon` for the W1209 board is a minimal RAM monitor that
 FILE NVM
 \ W1209 background memory monitor - keys: set:'A', +:'B', -:'D'
 VARIABLE addr
-: inc   ( -- ) 1 addr +! ;
-: dec   ( -- ) -1 addr +! ;
-: cadr  ( -- )  DUP 66 = IF inc THEN 68 = IF dec THEN ;
-: disp  ( -- ) addr BKEY IF ? ELSE  @ C@ . THEN ;
-: ledmon  ( -- ) HEX ?KEY IF cadr ELSE disp THEN ;
-
+: inc   ( -- )
+  1 addr +! ;
+: dec   ( -- ) 
+  -1 addr +! ;
+: cadr  ( -- )
+  DUP 66 = IF 
+    inc THEN 
+  68 = IF dec THEN ;
+: disp  ( -- )
+  addr BKEY IF 
+    ? ELSE  @ C@ . THEN ;
+: ledmon  ( -- ) 
+  HEX ?KEY IF 
+    cadr ELSE 
+    disp THEN ;
 \ start word: initialization of ledmon background task
 : start   ( -- ) 
   128 addr !
@@ -129,9 +144,12 @@ The following small program demonstrates switching between analog input and comm
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
 FILE NVM
 VARIABLE U
-: adc   ( -- n ) 6 ADC! ADC@ 7 ADC! ;
-: lpf   ( n -- n ) U @ DUP 16 / - + DUP U ! ;      
-: measure   ( -- ) adc lpf 16 / . ;
+: adc   ( -- n ) 
+  6 ADC! ADC@ 7 ADC! ;
+: lpf   ( n -- n ) 
+  U @ DUP 16 / - + DUP U ! ;      
+: measure   ( -- ) 
+  adc lpf 16 / . ;
 : start   ( -- )
    0 U !
    [ ' measure ] LITERAL BG !
@@ -139,7 +157,7 @@ VARIABLE U
      ?KEY IF 13 = ELSE 0 THEN
    UNTIL
    0 BG ! ;
- ' start 'BOOT !
+' start 'BOOT !
 RAM HAND
 ```
 
