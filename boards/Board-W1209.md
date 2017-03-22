@@ -89,9 +89,23 @@ The [binary release](https://github.com/TG9541/stm8ef/releases) contains an imag
  
 ### LED & pushbutton character I/O
 
-For sending FORTH output to the 7-seg LED I implemented the I/O word `E7S` which sends an ASCII char to a 4 char LED pattern buffer. In `W1209/globconfig.inc` it's assigned to the background task. You can even redirect the console I/O to the 7-seg LED (e.g. with `' E7S 'EMIT !`, but the 3 digits are just enough for showing ` ok`). Character output in the background task uses `E7S` by default which makes writing programs that show e.g. measured data very simple. The word `P7S` is at a level lower as it puts an 8 bit LED pattern to the buffer (increasing bit values represent the segments `A` to `DP` in this order). Please note that the 7S-LED multiplex uses the 5ms background task cycle.
+Using 7S-LED display with STM8EF is straightforward: the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and the word `P7S` can be used for displaying an arbitrary pattern:
+  
+```
+\ display 0º on the 7S-LED display
+48 E7S $63 P7S
+```
+Through vectored I/O makes it's possible to redirect console I/O to the 7S-LED display:
 
-In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. The `?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation can be configured in `BKEYCHAR`). There is key repetition by default. At the lowest level, the word `BKEY` reads the board pushbuttons bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+```
+' E7S 'EMIT !
+```
+
+However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). On the W1209, a background task uses `E7S` through vectored I/O, which makes displaying measured data very simple.
+
+In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. `?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). There is key repetition by default.
+
+There is also a low level routine for reading keys: the word `BKEY` reads the board pushbuttons bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
 
 ### Analog & digital I/O
 
