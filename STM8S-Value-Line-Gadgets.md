@@ -71,6 +71,14 @@ W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, 
 
 [The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
 
+### W1401 thermostat board
+
+The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, relay, 6 digit 7S-LED display, 4 keys, and a buzzer. 
+
+![W1401](https://ae01.alicdn.com/kf/HTB1U6rGJVXXXXXbaXXXq6xXFXXXS/220V-10A-12V-10A-W1401-Intelligent-Digital-Temperature-Controller-With-NTC-Sensor-Three-Window-Synchronous-Display.jpg_220x220.jpg)
+
+[The page "Board W1401"](Board-W1401) contains more information.
+
 ### C0135 "STM8S103 Relay Control Board"
 
 A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). 
