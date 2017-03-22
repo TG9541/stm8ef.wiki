@@ -53,7 +53,7 @@ It's anybody's guess why the relay and the terminals are on the same side of the
 
 ## Serial communication through the analog header
 
-The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface I hacked a half-duplex single wire "communication bus" (the implementation uses STM8S TIM4 to produce a 0.104 ms ticker interrupt for TX timing). Half-duplex works surprisingly well for an interactive console (I had to hack the word `NUF?` a bit to avoid collisions). Future extensions might implement a LIN-style Master-Slave network.
+The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface a half-duplex single wire "communication bus" was implemented: TIM4 produces a 0.104 ms ticker interrupt RS232 timing. Half-duplex works surprisingly well for an interactive console.
 
 Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
 
@@ -79,7 +79,7 @@ GND----*----->>----------o CH349 GND
 
 A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
 
-Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs, ADC1 has 3pF sampling capacity, and thus a correctly placed 4.7nF should be sufficient for 10 bit accuracy. This said, using the ADC without capacitor works too (after averaging I got the some conversion results). If you'd like to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
+Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs ADC1 has 3pF sampling capacity and a correctly placed 4.7nF would have been sufficient for 10 bit accuracy. Using the ADC without capacitor works too, but some averaging of the conversion results is necessary. If you'd intend to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
 
 Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
 
