@@ -47,6 +47,7 @@ Defining new words is also simple: write `:` followed by the name of the new wor
 10 -2* .<enter> -20 ok
 
 ```
+The identifier for new words can be one or more printable character, and it can be equal to existing words or numbers (e.g. `: 5 7 ;` would replace create a word `5` that behaves like `7`).
 
 New words that are defined in `NVM` mode are added to the dictionary in the Flash memory, otherwise they are compiled to RAM.
 
