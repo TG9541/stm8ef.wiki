@@ -8,7 +8,7 @@ Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based v
 
 In order to control the LM2596 with the voltmeter µC some simple modifications of the board are required. The picture below shows a fully modified board.
 
-![CN2596-2 mod](https://cdn.hackaday.io/images/1423861489249343782.jpg)
+![CN2596-2 mod](https://cdn.hackaday.io/images/3620551490635873648.jpg)
 
 1. Prepare the board:
 
@@ -110,3 +110,8 @@ Through the saturation feature of @inter the following works, too:
 * -10000 mV -> 0.03V
 
 Especially at in a lower output voltage range, some drift is to be expected (results can be improved a bit with closed loop control, although there is no voltage reference source).
+
+## Usage as lab-test equipment
+
+Professional (and certifiable) programmable power supplies are expensive, and for [acceptance testing](http://istqbexamcertification.com/what-is-acceptance-testing/) they are necessary. However, [exploratory testing](http://istqbexamcertification.com/what-is-exploratory-testing-in-software-testing/) can greatly improve understanding failure modes, and improve the robustness of a product. The programmable power supply can be used to produce some of the test pulses defined in [ISO 7637-2:2011](https://www.iso.org/standard/50925.html). In a [log entry in Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) this possibility is explored.
+
