@@ -136,8 +136,8 @@ NRST----------->>----------o ST-LINK NRST
 GND------------>>-----*----o ST-LINK GND
                .      |
 ................      .----o serial GND
-
 ```
+An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
 
 ### Thermostats
 
