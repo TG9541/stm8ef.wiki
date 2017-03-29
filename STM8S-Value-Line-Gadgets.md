@@ -93,6 +93,8 @@ STM8S003F3 µC and ESP8266 SoC in the same package as the ESP-12. As it's not di
 
 @hexagon5un published an article about [building a WiFi connected IoT device with the ESP-14, MQTT, and STM8EF](http://hackaday.com/2017/02/13/hacking-on-the-weirdest-esp-module/) on Hackaday. The [project sources and docs](https://github.com/hexagon5un/hackaday_esp-14_power_meter) are here on GitHub.
 
+@RigTig develops a [100 cubic meter 3D printer](https://hackaday.io/project/13420-rigtigs-big-3d-printer) based on a networked array of ESP-14 units. The ESP8266 runs [Punyforth](https://github.com/zeroflag/punyforth) for network code, and the STM8S003F3P6 runs TG9541/STM8EF for the GCODE interpreter, and motor control. The [code repository](https://github.com/RigTig/RB3DP) also includes STM8EF math routines, and a nifty upload-tool written in Python.
+
 The ESP-14 has the following properties:
 
 * Independent power supply of both µC and SoC
