@@ -21,9 +21,9 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 ### 2. Add new components:
 
 * solder a C 100nF between LM317 pin 2 and GND on the backside of the PCB
-* solder a 10µF ceramics capacitor 0603 or 0804 over the now cut copper trace between the LM2596 heat sink GND and the adjacent pad of the 330R next to the trimmer
-* solder a 47R 0804 resistor to the pads of LED "IN"
-* solder a 1k8 0804 resistor to the pads of LED "OUT"
+* solder a 10µF ceramics capacitor 0603 or 0805 over the now cut copper trace between the LM2596 heat sink GND and the adjacent pad of the 330R next to the trimmer
+* solder a 47R 0805 resistor to the pads of LED "IN"
+* solder a 1k8 0805 resistor to the pads of LED "OUT"
 
 ### 3. Make new connections for controlling the LM2596:
 
