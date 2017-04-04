@@ -30,6 +30,8 @@ Of course, hobbyists who'd like to create their own hardware design often use an
 ## Supported Boards
 ### STM8S103F3P6 Breakout Board
 
+**TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N.
+
 For experimenting with the STM8S003F3 peripherals the STM8S103F3 breakout board, maybe with a $0.40 mini breadboard, is a must-have. It's very handy for testing I/O, STM8 peripherals, or interrupt routines.
 
 Low-cost boards ($0.70, without crystal) have the following features:
