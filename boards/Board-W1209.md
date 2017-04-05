@@ -95,7 +95,7 @@ Using 7S-LED display with STM8EF is straightforward: the I/O word `E7S` sends an
 \ display 0º on the 7S-LED display
 48 E7S $63 P7S
 ```
-Through vectored I/O makes it's possible to redirect console I/O to the 7S-LED display:
+Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
 
 ```
 ' E7S 'EMIT !
