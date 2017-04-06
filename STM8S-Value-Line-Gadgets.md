@@ -73,6 +73,15 @@ W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, 
 
 [The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
 
+### W1219 thermostat board
+
+The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 and W1491. It has an analog input, relay, 2x3 digit 7S-LED display (red and green), and 3 keys. 
+
+![W1219](https://ae01.alicdn.com/kf/HTB13vkTNVXXXXXkaFXXq6xXFXXXy/Galaxy-XH-W1219-dual-display-digital-temperature-controller-with-high-precision-temperature-control-switch-control-accuracy.jpg_220x220.jpg)
+
+[The page "Board W1219"](Board-W1219) contains more information.
+
+
 ### W1401 thermostat board
 
 The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, relay, 6 digit 7S-LED display, 4 keys, and a buzzer. 
@@ -164,6 +173,14 @@ If you're looking for STM8S based voltmeters, here is a starting point:
 * [3 Digit digital volt meter][O5] (search: STM8S003 LED)
 
 Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
+
+### Wireless Communication Boards
+
+The repository [al177/stm8ef](https://github.com/al177/stm8ef) contains work-in-progress for the HC12 Wireless Communication board based on the SI4463 bidirectional radio chip.  
+
+![HC12](https://ae01.alicdn.com/kf/HTB1f_i.KVXXXXXkaXXXq6xXFXXXX/HC12-SI4463-Wireless-Microcontroller-Serial-Module-Bluetooth-433m-Distance-1000M-Alternative.jpg_220x220.jpg).
+
+HC11, a similar module, is based on the CC1101 radio chip. Other boards based on STM8S003F3P6 provide an interface to NRF24L01+ modules.
 
 ### Spotting more Boards
 
