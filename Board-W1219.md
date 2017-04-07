@@ -15,7 +15,7 @@ The board has the following features:
 
 ## W1219 Board Support
 
-As of release STM8EF v2.2.8, support for the W1209 is work-in-progress.
+As of release STM8EF v2.2.8, support for the W1219 is work-in-progress.
 
 ## W1219 Hardware Description
 
