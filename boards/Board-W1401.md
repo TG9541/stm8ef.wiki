@@ -29,6 +29,31 @@ The following board features are supported:
 
 Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
 
+## Serial Communication Interface
+
+The W1401 board support provides a serial console by simulating a half-duplex communications interface on PD1/SWIM. The intended circuit for connecting a USB RS232 "TTL" adapter:
+
+```
+
+STM8 device    .      .----o serial TxD "TTL"
+               .      |      (e.g. "CH340 USB serial converter")
+               .     ---
+               .     / \  1N4148
+               .     ---
+ICP header pin .      |
+               .      *----o serial RxD "TTL
+               .      |
+(2) PD1/SWIM--->>-----*----o ST-LINK SWIM
+               .
+(3) NRST------->>----------o ST-LINK NRST
+               .
+(4) GND-------->>-----*----o ST-LINK GND
+               .      |
+................      .----o serial GND
+```
+
+An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
+
 ## W1401 Hardware Description
 
 The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and using the GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) is a bit complicated. The solution is to make the LED shift register clock pulses very short compared to the serial interface bit time. The code implements a 64ns clock pulse, which a CH340 serial interface chip filters out, and it's also possible to use a simple RC filter (e.g. 47R/10nF) to hide it from UARTs with different noise filter characteristics (e.g. the interrupt driven implementation in this project).
