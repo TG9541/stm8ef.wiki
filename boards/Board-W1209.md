@@ -53,6 +53,8 @@ It's anybody's guess why the relay and the terminals are on the same side of the
 
 ## Serial communication through the analog header
 
+**Note: there are indications that the communicating through the sensor header doesn't work with all serial "TTL" adapters. The author now recommends using a `PL2303` adapter.** It's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17) .
+
 The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface a half-duplex single wire "communication bus" was implemented: TIM4 produces a 0.104 ms ticker interrupt RS232 timing. Half-duplex works surprisingly well for an interactive console.
 
 Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
