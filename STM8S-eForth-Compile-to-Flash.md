@@ -11,45 +11,54 @@ As an example on how to work with the NVM mode, the following code snippet demon
 ```
 FILE ( non-interactive mode )
 NVM
-: mystart CR 3 FOR R@ . NEXT CR ." Hi!" CR ;
+: mystart ( -- )
+  CR 3 FOR 
+    R@ . NEXT 
+  CR ." Hi!" CR ;
 ' mystart 'BOOT !
-RAM 
+RAM HAND
+```
+
+`NVM` unlocks the Flash memory. `mystart` counts down from 3 to 0, and prints some text. After defining the  startup word `mystart`, `'` (tick) retrieves its address, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word. `RAM` stores dictionary pointers permanently, locks the Flash memory, and changes to RAM mode.
+
+When you run `COLD` (or the board is powered-cycled) the new start-up code prints the following:
+ 
+```
 COLD
  3 2 1 0
 Hi!
 ```
 
-`NVM` unlocks the Flash memory, and the core words `CONTEXT`, `CP`, and `OVERT` keep the vocabulary lists consistent. `RAM` locks the Flash memory and makes the pointers `LAST` and `CP` persistent. After defining the simple startup word `mystart`, `'` (tick) retrieves its address, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word.
-
-With a startup word it's also possible to initialize the application, e.g. for starting the background task. Here is a very simple example, that shows a running counter on the 3 digit 7S-LED display of a W1209:
+With a startup word it's also possible to initialize an application, e.g. for starting the background task. Here is a very simple example, that shows a running counter on the 3 digit 7S-LED display of a W1209:
 
 ```
-FILE \ non-interactive mode
-NVM
-: show TIM U. ;
-: startup [ ' show ] LITERAL BG ! CR ;
+FILE NVM \ non-interactive mode
+: show ( -- )
+  TIM U. ;
+: startup ( -- )
+  [ ' show ] LITERAL BG ! CR ;
 ' startup 'BOOT !
-RAM 
-HAND ok
+RAM HAND ok
 ```
 
-The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `startup` uses `[` and `]` to change to the interpreter, fetch the address of `show`, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. After that `RAM` changes the operating mode back to RAM, and makes the list pointers persistent. After the next reset, the background tasks starts running before control is given to the user.
+The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. `RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
 
 ## Forth VARIABLE in NVM mode
 
 In Forth, variables consist of a word in the dictionary, which use the word DOVAR in the "code field", and at least one RAM cell in the parameter field. The role of DOVAR is to put the address of the first RAM cell on the data stack. In STC (Subroutine Threaded Code, the Forth model STM8EF uses), the code field is the first "entry" of the parameter field. The problem with STC code in Flash is that the parameter field of a word is also in Flash, and thus can't be changed (it's basically a constant).
 
-Basic RAM memory management, and an extra level of indirection are required. 94d49aa implements RAM memory management, and a extra level of indirection for code in ROM by replacing `DOVAR` with `DOVAR @`. All this is transparent to the user, and it also works for arrays, e.g.:
+Release v2.2.8 introduces basic RAM memory management, and an extra level of indirection for code in ROM by replacing `DOVAR` with `DOVAR @`. This feature is transparent to the user (it "just works"), and it's also supports arrays, e.g.:
 
 ```
-: cells 2* ;
+: cells ( n -- 2*n )  \ number of Forth Cells to number of bytes
+  2* ;    
 NVM
 VARIABLE abc 9 cells ALLOT
 RAM
 abc 10 cells $55 FILL
 ```
 
-The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` switches to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate 10 cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array represented by the word `abc` is filled bytewise with the value 0xFF. 
+The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` switches to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate `(1+9)` cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array (in RAM) represented by the word `abc` is filled bytewise with the value 0xFF. The variable `abc` "survives" a reset, but the memory it points to is volatile (RAM).
 
 The feature works transparently with the following programming workflow:
 
@@ -60,9 +69,9 @@ The feature works transparently with the following programming workflow:
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
 6. return to 1. (reset), 2. (test your code, preferably automated), or to 4. (write more persistent code)
 
-Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)). The feature is now in `develop` for review and comment, and will be merged to `master` before release 15.
+Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)).
 
-The STM8S also offers EEPROM memory (128 bytes to 1 KiB depending on the variant) which can be used for storing data. There are no plans to automate EEPROM memory allocation since in most cases addresses need to stay the same when extending a program.
+The STM8S also offers EEPROM memory (128 bytes to 1 KiB depending on the variant) which can be used for storing data. There are currently no plans to automate EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases addresses need to stay the same when extending a program).
 
 ## Resetting the NVM to default
 
