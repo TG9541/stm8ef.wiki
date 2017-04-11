@@ -113,3 +113,30 @@ Especially at in a lower output voltage range, some drift is to be expected (res
 
 Professional (and certifiable) programmable power supplies are expensive, and for [acceptance testing](http://istqbexamcertification.com/what-is-acceptance-testing/) they are necessary. However, [exploratory testing](http://istqbexamcertification.com/what-is-exploratory-testing-in-software-testing/) can greatly improve understanding failure modes, and improve the robustness of a product. The programmable power supply can be used to produce some of the test pulses defined in [ISO 7637-2:2011](https://www.iso.org/standard/50925.html). A [log entry at Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) show-cases this possibility.
 
+## CN2596 Circuit Info
+
+STM8S003F3 supply volatage: about 3.1V (LM317)
+
+```
+Pin	STM	 Connected to
+1	PD4	 seg B
+2	PD5	 dig 1
+3	PD6	 dig 2
+4	NRST     (ICP pin 3)
+5	PA1	 seg F
+6	PA2	 seg A
+7	VSS	 GND (ICP pin 4)
+8	Vcap	 Cap
+9	VDD	 +3.1V (ICP pin 1)
+10	PA3	 dig 3
+11	PB5	 -
+12	PB4	 led "out"
+13	PC3	 led "In"
+14	PC4	 Vin (analog)
+15	PC5	 seg E / key "in"
+16	PC6	 seg D
+17	PC7	 seg P
+18      PD1/SWIM seg C (ICP pin 2)
+19	PD2      seg G
+20	PD3	 Vout (analog)
+```
