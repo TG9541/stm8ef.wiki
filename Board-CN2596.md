@@ -119,7 +119,7 @@ STM8S003F3 supply volatage: about 3.1V (LM317)
 
 ### LED Display CL3631AH
 
-As suggested in a [discussion on Hackaday] the 7S-LED display can be removed and the pads can be used as µC port breakout. Pin 6 (NC) can be used as a ground connection for an attached circuit board.
+As suggested in a [discussion on Hackaday](https://hackaday.io/project/19647-low-cost-programmable-power-supply#j-discussions-title) the 7S-LED display can be removed and the pads can be used as µC port breakout. Pin 6 (NC) can be used as a ground connection for an attached circuit board.
   
 ![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
 
