@@ -137,6 +137,6 @@ Pin	STM	 Connected to
 16	PC6	 seg D
 17	PC7	 seg P
 18      PD1/SWIM seg C (ICP pin 2)
-19	PD2      seg G
+19	PD2      seg G / key "out"
 20	PD3	 Vout (analog)
 ```
