@@ -117,6 +117,26 @@ Professional (and certifiable) programmable power supplies are expensive, and fo
 
 STM8S003F3 supply volatage: about 3.1V (LM317)
 
+Display:
+
+![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
+
+```
+Pin     LED      Connected to
+1       E        PC5 / key "in"
+2       D        PC6
+3       DP       PC7
+4       C        PD1
+5       G        PD2 / key "out"
+(6)     -
+7       B        PD4
+8       dig3     PA3
+9       dig2     PD6
+10      F        PA1
+11      A        PA2
+12      dig1     PD5
+```
+
 ```
 Pin	STM	 Connected to
 1	PD4	 seg B
