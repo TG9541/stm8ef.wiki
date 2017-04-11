@@ -117,8 +117,10 @@ Professional (and certifiable) programmable power supplies are expensive, and fo
 
 STM8S003F3 supply volatage: about 3.1V (LM317)
 
-Display:
+### LED Display CL3631AH
 
+As suggested in a [discussion on Hackaday] the 7S-LED display can be removed and the pads can be used as µC port breakout. Pin 6 (NC) can be used as a ground connection for an attached circuit board.
+  
 ![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
 
 ```
@@ -136,6 +138,8 @@ Pin     LED      Connected to
 11      A        PA2
 12      dig1     PD5
 ```
+
+### STM8S003F3P6
 
 ```
 Pin	STM	 Connected to
@@ -155,7 +159,7 @@ Pin	STM	 Connected to
 14	PC4	 Vin (analog)
 15	PC5	 seg E / key "in"
 16	PC6	 seg D
-17	PC7	 seg P
+17	PC7	 seg DP
 18      PD1/SWIM seg C (ICP pin 2)
 19	PD2      seg G / key "out"
 20	PD3	 Vout (analog)
