@@ -29,7 +29,52 @@ The following board features are supported:
 
 Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
 
-## Serial Console
+### Board UI Character IO
+
+The W1401 board provides 4 keys and 3 two digit 7S-LED displays. The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section.
+
+The 4 keys are mapped as follows:
+
+Key|?KEYB|BKEY
+-|-|-
+"^START"|"A" (0x41)|0x01
+"STARTv"|"B" (0x42)|0x02
+"^STOP"|"D" (0x44)|0x04
+"STOPv"|"H" (0x48)|0x08
+
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
+
+The 7S-LED group feature (implemented in [8ac0588](https://github.com/TG9541/stm8ef/commit/8ac05881e0335460ee42e5503928429e56a16a66)) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+
+
+### Board Digital Outputs
+
+The relay/red LED and the green LED are mapped to bits B0 and B1 of the `OUT!` word and `OUT` register. The following code shows how to set relay and green LED:
+
+```
+1 OUT! \ relay and red LED on, green LED off
+2 OUT! \ relay and red LED off, green LED on
+3 OUT! \ relay and and red LED on, green LED on
+```
+
+### Beeper
+
+The beeper is connected to the `PD4/BEEP` GPIO, and hence the frequency can be controlled through the `BEEP_CSR` register. 
+
+The following code gives an example:
+
+```
+FILE
+: BEEP_CSR $50F3 ;
+: beep $A0 OR BEEP_CSR C! ;
+: annoy TIM 100 / 10 MOD 20 + beep ;
+: silence 0 BG ! 31 beep ;
+' annoy BG !
+HAND
+```
+You'll find that the beeper is quite effective (enter `silence` to stop it).
+
+### Serial Console
 
 The board support provides half-duplex console access through PD1/SWIM on the ICP header. Please note that PD1 also is the clock pulse for the 7S-LED column shift register, and that up to 2 seconds after a serial transmissions the LED display is blanked to improve robustness of the communication. 
 
