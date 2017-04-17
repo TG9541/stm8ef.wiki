@@ -31,7 +31,7 @@ FILE
 HAND
 ```
 
-### Board Outputs
+### Board Digital Outputs
 
 The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `OUT` register. The following code shows how to set relay and LED.
 
