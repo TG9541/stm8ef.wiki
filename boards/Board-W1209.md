@@ -105,9 +105,22 @@ Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
 
 However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). On the W1209, a background task uses `E7S` through vectored I/O, which makes displaying measured data very simple.
 
-In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. `?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). There is key repetition by default.
+The 4 keys are mapped as follows:
 
-There is also a low level routine for reading keys: the word `BKEY` reads the board pushbuttons bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
+
+`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`).  There is key repetition by default. The word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+
+The 3 keys are mapped as follows:
+
+Key|?KEYB|BKEY
+-|-|-
+"SET"|"A" (0x41)|0x01
+"+"|"B" (0x42)|0x02
+"-"|"D" (0x44)|0x04
+
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
+
 
 ### Analog & digital I/O
 
