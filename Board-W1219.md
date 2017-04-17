@@ -1,13 +1,13 @@
 # W1219 Thermostat module
 
-The XH-W1219 (rarely W1219) mod is a thermostat board with 2x3 digits 7S-LED display (red and green). At a price of about $3.50 it's a bit more expensive than the W1401 board. STM8EF code that runs on an W1209 can be easily ported to the W1219 (The UI can use one of the two 3 digit 7S-LED displays).
+The XH-W1219 (rarely W1219) mod is a thermostat board with 2x3 digits 7S-LED display (red and green). At a price of about $3.50 it's more than double the price of a W1209, and a bit more expensive than the W1401 board.
 
 The board has the following features:
 
 * STM8S003F3P6
 * 2x3 digit 7S-LED display with 74HC164 as segment driver, 
 * 3 keys, 
-* 1 LED, 
+* 1 LED,
 * relay (rated 20A/125VAC), 
 * 10k NTC temperature sensor header
 
@@ -15,9 +15,89 @@ The board has the following features:
 
 ## W1219 Board Support
 
-As of release STM8EF v2.2.8, support for the W1219 is work-in-progress.
+Released with STM8EF v2.2.8 contains preliminary support for the W1219 board.
+
+### Analog Header
+
+The analog header is designed for a "China standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. It can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and after removing the 20k pull-up it can also be used for other purposes. However, keep in mind that there is no voltage reference, and that any analog input should use the internal 5V power supply ("ratiometric").
+
+The following code snippet way reads, and displays the sensor header's analog input on the red 7S-LED group, and the lower 3 digits of the timer ticker value on the green 7S-LED group:
+
+```
+FILE
+: ain 5 ADC! ADC@ ;
+: showAin ain . TIM U. CR;
+' showAin BG !
+HAND
+```
+
+### Board Outputs
+
+The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `OUT` register. The following code shows how to set relay and LED.
+
+```
+1 OUT! \ relay on, LED off
+2 OUT! \ relay off, LED on
+3 OUT! \ relay on, LED on
+```
+
+### Board UI Character IO
+
+STM8EF code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays). The 7S-LED group feature (implemented in [8ac0588](https://github.com/TG9541/stm8ef/commit/8ac05881e0335460ee42e5503928429e56a16a66)) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+
+### Serial Console
+
+The board support provides half-duplex console access through PD1/SWIM on the ICP header. An example picocom configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code). 
+
+The following sketch shows how to connect a serial interface adapter using the [SWIMCOM method](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards):
+
+```
+
+XH-W1219       .      
+               .      e.g. "CH340 USB serial converter"
+               .      .----o serial TxD "TTL"
+               .      |      
+ICP header     .     ---
+               .     / \  1N4148 
+VCC ----------[1]    ---  
+               .      |
+PD1/SWIM------<2>-----*----o serial RxD "TTL"
+               .
+NRST----------<3>
+               .
+GND-----------<4>----------o serial GND
+               .     
+................      
+
+```
 
 ## W1219 Hardware Description
+
+### STM8S003F3P6 Signals
+
+```
+Pin	STM	Connected to
+1	PD4	blue LED (anode)	
+2	PD5	AIN5 with pull-up (20k, 5.0V), sensor header pin 2
+3	PD6	key "-"
+4	NRST	(ICP header pin 3)
+5	PA1	key "+"
+6	PA2	key "set"
+7	VSS	GND
+8	Vcap	Cap
+9	VDD	
+10	PA3	relay R10-(R14-GND)-Q1
+11	PB5	(not connected)
+12	PB4	Dig6g grn.8  470R
+13	PC3	Dig5g grn.9  470R
+14	PC4	Dig4g grn.12 470R
+15	PC5	Dig3r red.8  47R
+16	PC6	Dig2r red.9  47R
+17	PC7	Dig1r red.12 47R
+18	PD1/SWIM (ICP header pin2)
+19	PD2     DSA-DSB 74HC164
+20	PD3	CP 74HC164
+```
 
 ### Red and Green 3 Digit 7S-LED Displays
 
@@ -50,30 +130,3 @@ Dig3g grn.8  STM8S.12 PB4 470R
 13 Q7 SegF
 14 VCC
 ```
-
-### STM8S003F3P6 Signals
-
-```
-Pin	STM	Connected to
-1	PD4	blue LED (anode)	
-2	PD5	AIN sensor header pin2
-3	PD6	key "-"
-4	NRST	
-5	PA1	key "+"
-6	PA2	key "set"
-7	VSS	GND
-8	Vcap	Cap
-9	VDD	
-10	PA3	R10-(R14-GND)-Q1 relay
-11	PB5	
-12	PB4	Dig6g grn.8  470R
-13	PC3	Dig5g grn.9  470R
-14	PC4	Dig4g grn.12 470R
-15	PC5	Dig3r red.8  47R
-16	PC6	Dig2r red.9  47R
-17	PC7	Dig1r red.12 47R
-18	PD1/SWIM
-19	PD2     DSA-DSB 74HC164
-20	PD3	CP 74HC164
-```
-
