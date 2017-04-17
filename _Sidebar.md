@@ -7,6 +7,7 @@
    * [[Board C0135]]
    * [[Board CN2596]]
    * [[Board W1209]]
+   * [[Board W1209WK]]
    * [[Board W1219]]
    * [[Board W1401]]
    * [[Board XH M188]]
