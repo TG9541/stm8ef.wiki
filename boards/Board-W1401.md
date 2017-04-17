@@ -29,30 +29,32 @@ The following board features are supported:
 
 Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
 
-## Serial Communication Interface
+## Serial Console
 
-The W1401 board support provides a serial console by simulating a half-duplex communications interface on PD1/SWIM. The intended circuit for connecting a USB RS232 "TTL" adapter:
+The board support provides half-duplex console access through PD1/SWIM on the ICP header. Please note that PD1 also is the clock pulse for the 7S-LED column shift register, and that up to 2 seconds after a serial transmissions the LED display is blanked to improve robustness of the communication. 
+
+An example picocom configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
+
+The following sketch shows how to connect a serial interface adapter using the [SWIMCOM method](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards):
+
 
 ```
-
-STM8 device    .      .----o serial TxD "TTL"
-               .      |      (e.g. "CH340 USB serial converter")
-               .     ---
-               .     / \  1N4148
-               .     ---
-ICP header pin .      |
-               .      *----o serial RxD "TTL
+XH-W1401       .      
+               .      e.g. "CH340 USB serial converter"
+               .      .----o serial TxD "TTL"
+               .      |      
+ICP header     .     ---
+               .     / \  1N4148 
+VCC ----------[1]    ---  
                .      |
-(2) PD1/SWIM--->>-----*----o ST-LINK SWIM
+PD1/SWIM------<2>-----*----o serial RxD "TTL"
                .
-(3) NRST------->>----------o ST-LINK NRST
+NRST----------<3>
                .
-(4) GND-------->>-----*----o ST-LINK GND
-               .      |
-................      .----o serial GND
+GND-----------<4>----------o serial GND
+               .     
+................   
 ```
-
-An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
 
 ## W1401 Hardware Description
 
