@@ -44,7 +44,7 @@ The relay and the red LED are controlled by GPIO `PA1` with the usual TUN as a b
 
 The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors.
 
-Most GPIOs (14 of them) are used for driving the LEDs (PA1 and PA2 are the only GPIOs not used for this). There are no current limiting resistors, and current limiting fully depends on the limits of the STM8S silicon. Long term damage due to electromigration or mechanical stress is to be expected because of this [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending) (adding some resistors would have been really easy).
+Most GPIOs (14 of them) are used for driving the LEDs (PA1 and PA2 are the only GPIOs not used for this). There are no current limiting resistors, and current limiting fully depends on the limits of the STM8S silicon. Long term damage due to electromigration or mechanical stress is to be expected because of this [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending) (adding some resistors would have been easy).
 
 ### Serial Console
 
@@ -53,6 +53,24 @@ Getting a serial console is maybe possible using PD1/SWIM, which also controls a
 Another option might be using the relay and the beeper output for TxD and RxD (untested). 
 
 ## W1209WK Hardware Description
+
+```
+  W1209WK 1st PCB, view on front side
+  .------------------------------------------------------.
+  |* VCC                    RED                        J3|    
+I |* GND             ---    ---    ---   * Sens     +UB *|
+C |* SWIM   ---     |   |  |   |  |   |  * VCC      GND *| 
+P |* NRST  |SET|     ---    ---    ---   J4      RelBas *| 
+  |         ---     |   |  |   |  |   |                  |
+|  * Sens            ---    ---    ---                     |
+|  * VCC             ---    ---    ---    * Beep           |
+  |J1               |   |  |   |  |   |                J2|
+  |         ---      ---    ---    ---    LED       GND *|
+  |        |F/C|    |   |  |   |  |   |             +UB *|
+  |         ---      ---    ---    ---    * VCC   RelLS *|
+  |                        BLUE                    Beep *|
+  '------------------------------------------------------'
+```
 
 ### STM8S003F3P6 Signals
 
@@ -63,7 +81,7 @@ Pin	STM	Connected to
 3	PD6	DIG3b
 4	NRST	(ICP header pin 3)
 5	PA1	beeper (C)
-6	PA2	relay, red LED
+6	PA2	relay, red LED, 
 7	VSS	(ICP pin2)
 8	Vcap	Cap
 9	VDD	(ICP pin1)
@@ -80,7 +98,7 @@ Pin	STM	Connected to
 20	PD3	E, Ain (sensor header)
 ```
 
-### Red and Green 3 Digit 7S-LED Displays
+### Red and Blue 3 Digit 7S-LED Displays
 
 Common Cathode type blue displays without any current limiting resistors!
 
