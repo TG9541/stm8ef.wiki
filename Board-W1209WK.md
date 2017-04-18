@@ -38,13 +38,19 @@ Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs 
 
 ### Board Digital Outputs
 
-The relay and the red LED are controlled by GPIO `PA1` with the usual TUN as a buffer for the relay.
+The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
 
 ### Board Keys and Displays
 
 The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors.
 
 Most GPIOs (14 of them) are used for driving the LEDs (PA1 and PA2 are the only GPIOs not used for this). There are no current limiting resistors, and current limiting fully depends on the limits of the STM8S silicon. Long term damage due to electromigration or mechanical stress is to be expected because of this [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending) (adding some resistors would have been easy).
+
+### Beeper
+
+The beeper on the 2nd PCB is connected to `PA1` with a not-too-small capacitor (located in the 1st PCB). 
+
+`PA1` emits a 500Hz square wave (duty cycle 1:1) to activate the beeper (which appears to be of the type "piezo passive").
 
 ### Serial Console
 
