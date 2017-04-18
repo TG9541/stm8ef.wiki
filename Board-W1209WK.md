@@ -4,13 +4,13 @@ The W1209WK is a thermostat module in a "voltmeter style" case for panel integra
 
 The board has the following features:
 
-* STM8S003F3P6
-* 2x3 digit 7S-LED display
-* 2 keys, 
-* 1 LED,
-* relay rated 5-15A/250VAC with red indicator LED, 
-* 10k NTC temperature sensor header
+* STM8S003F3P6, 5.0V 
+* 2x3 digit 7S-LED display (red and blue),
+* 2 keys on front panel, 
+* relay (rated 5-15A/250VAC) with red indicator LED, 
+* header for "10k NTC temperature sensor"
 
+The unit consists of two stacked PCBs:
 ![W1209WK](https://cloud.githubusercontent.com/assets/5466977/25104578/2a46b322-23c1-11e7-9abb-5797f748ec9e.jpg)
 
 ## W1219 Board Support
