@@ -40,6 +40,8 @@ Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs 
 
 The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
 
+**Note:** non of the W1209WK vendors makes any claims about the maximum voltage of the relay. Although it's rated 5-15A/250VAC no circuits with a higher voltage than rated as ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper traces to the N/O relay contacts is about 4mm, which indicates a [current limit of about 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html).
+
 ### Board Keys and Displays
 
 The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors.
