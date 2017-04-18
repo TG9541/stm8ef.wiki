@@ -5,31 +5,34 @@ The W1209WK is a thermostat module in a "voltmeter style" case for panel integra
 The board has the following features:
 
 * STM8S003F3P6, 5.0V 
-* 2x3 digit 7S-LED display (red and blue),
-* 2 keys on front panel, 
-* relay (rated 5-15A/250VAC) with red indicator LED, 
+* 2x3 digit 7S-LED display (red and blue)
+* 2 keys on front panel
+* piezo beeper
+* relay (rated 5-15A/250VAC) with red indicator LED
 * header for "10k NTC temperature sensor"
 
 The unit consists of two stacked PCBs:
 ![W1209WK](https://cloud.githubusercontent.com/assets/5466977/25104578/2a46b322-23c1-11e7-9abb-5797f748ec9e.jpg)
 
-## W1219 Board Support
+## W1209WK Board Support
 
-Released with STM8EF v2.2.8 contains preliminary support for the W1219 board.
+The board has some shortcomings (e.g. circuit-bending practices for LED driving, lack of accessible ports for communication). However, the possibility for support is considered.
 
 ### Analog Header
 
 The analog header has a somewhat unusual circuit: 
 
 ```
-           ----||---GND
-           |
-VCC---NTC--*--10k---GND
-           |
-           ----1k---PD3 (STM8S003F3P.20)
+             .---||--GND
+             |
+5.0V-<-NTC->-*--10k--GND
+             |
+             .---1k--*--PD3 (STM8S003F3P.20)
+                     |
+                     .--(SegE x PA3,PB4,PB5,PD4,PD5,PD6)
 ``` 
 
-Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better). Sampling will have to be synchronous to the 7S-LED MPX cycle while the LEDs are off.
+Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better). Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off.
 
 ### Board Digital Outputs
 
