@@ -32,7 +32,9 @@ The analog header has a somewhat unusual circuit:
                      .--(SegE x PA3,PB4,PB5,PD4,PD5,PD6)
 ``` 
 
-Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better). Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off.
+Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better, but the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) might be enough to compensate it). 
+
+Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.
 
 ### Board Digital Outputs
 
@@ -41,6 +43,8 @@ The relay and the red LED are controlled by GPIO `PA1` with the usual TUN as a b
 ### Board Keys and Displays
 
 The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors.
+
+Most GPIOs (14 of them) are used for driving the LEDs (PA1 and PA2 are the only GPIOs not used for this). There are no current limiting resistors, and current limiting fully depends on the limits of the STM8S silicon. Long term damage due to electromigration or mechanical stress is to be expected because of this [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending) (adding some resistors would have been really easy).
 
 ### Serial Console
 
