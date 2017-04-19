@@ -111,15 +111,45 @@ Because of the saturation feature of `@inter` the following works, too:
 
 Especially at in a lower output voltage range some drift is to be expected (results can be improved a bit with closed loop control, although there is no voltage reference source).
 
-## Usage as lab-test equipment
+### Usage as lab-test equipment
 
-Professional (and certifiable) programmable power supplies are expensive, and for [acceptance testing](http://istqbexamcertification.com/what-is-acceptance-testing/) they are necessary. However, [exploratory testing](http://istqbexamcertification.com/what-is-exploratory-testing-in-software-testing/) can greatly improve understanding failure modes, and improve the robustness of a product. The programmable power supply can be used to produce some of the test pulses defined in [ISO 7637-2:2011](https://www.iso.org/standard/50925.html). A [log entry at Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) show-cases this possibility.
+Professional (and certifiable) programmable power supplies are expensive, and for [acceptance testing](http://istqbexamcertification.com/what-is-acceptance-testing/) they are necessary. However, [exploratory testing](http://istqbexamcertification.com/what-is-exploratory-testing-in-software-testing/) can greatly improve understanding failure modes, and improve the robustness of a product. The programmable power supply can be used to produce some of the test pulses defined in [ISO 7637-2:2011](https://www.iso.org/standard/50925.html). A [log entry at Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) demonstrates this possibility.
 
-## CN2596 Circuit Info
+## CN2596-2 Circuit Info
 
-The STM8S003F3 has a supply voltage of about 3.1V (LM317).
+There is a blue, and a green variant of the board. The green variant has pads for an ICP (In Circuit Programming), which is a clear advantage. Also, there is a different blue "DCDC module with Voltmeter" available which is more difficult to modify (removal of the 7S-LED display is necessary). The LM317 of this variant is a SMD component, while it's a through-hole component on the "right" boards. However, after removing the 7S-LED display this blue variant can still be used with the [method described below](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#led-display-cl3631ah).
 
-### STM8S003F3P6
+### Power Supply and ICP
+
+The STM8S003F3 has a supply voltage of about 3.1V (LM317 with fixed voltage divider), which also serves as the "reference voltage source" for the voltmeter part. Note that there is no capacitor on the 3.1V side of the power supply. Retrofitting at a 1µF capacitor between pin2 of the LM317 and the GND plane is highly recommended!
+
+The green variant of the module has an ICP connector. Retrofitting a 100nF capacitor there is recommended.
+
+```
+Back of PCB, display top
+--------------
+  (1) VCC  <-- add 100nF between pad and GND plane!
+  (2) SWIM
+  (3) NRST
+  (4) GND
+
+```
+
+### Voltmeter Inputs
+
+The resolution is about 54mV/digit, and there is just enough noise for some averaging. This also means that the inputs have a range of about 56V.
+
+```
+: vIn ( -- n )
+  2 adc! adc@ 100 184 */ ;
+
+: vOut ( -- n )
+  4 adc! adc@ 100 184 */ ;
+```
+
+### STM8S003F3P6 Pin Assignment
+
+Pin assignments for blue and green variant (ICP connector of green variant in brackets):
 
 ```
 Pin	STM	 Connected to
@@ -145,7 +175,7 @@ Pin	STM	 Connected to
 20	PD3	 Vout (analog)
 ```
 
-### LED Display CL3631AH
+### LED Display Pin Assignment
 
 As suggested in a [discussion on Hackaday](https://hackaday.io/project/19647-low-cost-programmable-power-supply#j-discussions-title) the 7S-LED display can be removed and the pads can be used as µC port breakout. This option is maybe attractive for applications that require cheap, and easily available programmable power supply board, but no LED display. GPIOs with additional features (robust communication, SPI, ADC, timers) are readily available at the LED display pads. Pin 6 (NC) can be used as a ground connection for an attached (stacked) circuit board.
 
@@ -164,5 +194,7 @@ Pin     LED      Connected to
 11      A        PA2
 12      dig1     PD5
 ```
-  
+
+### 7S-LED Display CL3631AH Data
+
 ![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
