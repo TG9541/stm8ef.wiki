@@ -56,21 +56,21 @@ Also, it wasn't possible to get below 20mV output voltage (after all, a bias to 
 
 ```
 : @dif ( a -- n )     \ delta of value pairs
-  dup 2+ 2+ @ swap @ - ;
+  DUP 2+ 2+ @ SWAP @ - ;
 : @inter ( x a -- y ) \ find value pairs, interpolate
-  dup @ 1- >R 2+ dup begin 
-    3 pick over @ < not while 
-    nip dup 2+ 2+ next 
-      drop dup
-    else R> drop then \ eForth LEAVE idiom
-  over = if           \ pointers equal: saturation 
-    2+ @ nip 
-  else 
-    dup rot over @ - over 2+ @dif 
-    rot @dif */ swap 2+ @ + then ;
+  DUP @ 1- >R 2+ DUP BEGIN 
+    3 PICK OVER @ < NOT WHILE 
+    NIP DUP 2+ 2+ NEXT 
+      DROP DUP
+    ELSE R> DROP THEN \ eForth LEAVE idiom
+  OVER = IF           \ pointers equal: saturation 
+    2+ @ NIP 
+  ELSE 
+    DUP ROT OVER @ - OVER 2+ @dif 
+    ROT @dif */ SWAP 2+ @ + THEN ;
 ``` 
 
-@inter does a table lookup with interpolation. The input is the value and the address of a table with n value pairs (Xn, Yn) ordered by ascending values of X, and preceded by the number of n. @dif looks up two values returns the difference (X1-X0 or Y1-Y0 depending on the offset). Compiled, this code needs just 177 bytes.
+`@dif` looks up two values returns the difference (X1-X0 or Y1-Y0 depending on the offset). `@inter` does a table lookup with interpolation. The input is the value and the address of a table with n value pairs (Xn, Yn) ordered by ascending values of X, and preceded by the number of n (the sequence `R> ... BEGIN` is equivalent to `FOR`, and the `FOR .. WHILE .. NEXT .. ELSE .. THEN` is an eForth idiom for an extended `DO .. LEAVE .. LOOP` structure). Compiled, this code needs just 177 bytes, and is 'thread safe'.
 
 When representing the voltage in units of mV, and the following table with 14 grid points does the linearization:
 
@@ -84,6 +84,8 @@ CREATE vptab
 50 11000 , , 0 12000 , ,
 RAM HAND
 ```
+
+`CREATE` adds the (empty) word `vptab` to the dictionary which, when called, pushes the address of the byte following the word's dictionary entry on the stack. The following sequence of interpreted numbers and `,` attaches 14 pairs X/Y pairs of data to the word `vptab`.
 
 The mapping of output voltage to PWM is simple:
 
@@ -102,12 +104,12 @@ Here are more examples:
 * 3300 mV -> 3.35V
 * 2800 mV -> 2.83V
 
-Through the saturation feature of @inter the following works, too:
+Because of the saturation feature of `@inter` the following works, too:
 
 * 15000 mV -> 12.00V
 * -10000 mV -> 0.03V
 
-Especially at in a lower output voltage range, some drift is to be expected (results can be improved a bit with closed loop control, although there is no voltage reference source).
+Especially at in a lower output voltage range some drift is to be expected (results can be improved a bit with closed loop control, although there is no voltage reference source).
 
 ## Usage as lab-test equipment
 
@@ -115,29 +117,7 @@ Professional (and certifiable) programmable power supplies are expensive, and fo
 
 ## CN2596 Circuit Info
 
-STM8S003F3 supply volatage: about 3.1V (LM317)
-
-### LED Display CL3631AH
-
-As suggested in a [discussion on Hackaday](https://hackaday.io/project/19647-low-cost-programmable-power-supply#j-discussions-title) the 7S-LED display can be removed and the pads can be used as µC port breakout. Pin 6 (NC) can be used as a ground connection for an attached circuit board.
-  
-![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
-
-```
-Pin     LED      Connected to
-1       E        PC5 / key "in"
-2       D        PC6
-3       DP       PC7
-4       C        PD1
-5       G        PD2 / key "out"
-(6)     -
-7       B        PD4
-8       dig3     PA3
-9       dig2     PD6
-10      F        PA1
-11      A        PA2
-12      dig1     PD5
-```
+The STM8S003F3 has a supply voltage of about 3.1V (LM317).
 
 ### STM8S003F3P6
 
@@ -164,3 +144,25 @@ Pin	STM	 Connected to
 19	PD2      seg G / key "out"
 20	PD3	 Vout (analog)
 ```
+
+### LED Display CL3631AH
+
+As suggested in a [discussion on Hackaday](https://hackaday.io/project/19647-low-cost-programmable-power-supply#j-discussions-title) the 7S-LED display can be removed and the pads can be used as µC port breakout. This option is maybe attractive for applications that require cheap, and easily available programmable power supply board, but no LED display. GPIOs with additional features (robust communication, SPI, ADC, timers) are readily available at the LED display pads. Pin 6 (NC) can be used as a ground connection for an attached (stacked) circuit board.
+
+```
+Pin     LED      Connected to
+1       E        PC5 / key "in"
+2       D        PC6
+3       DP       PC7
+4       C        PD1
+5       G        PD2 / key "out"
+(6)     -
+7       B        PD4
+8       dig3     PA3
+9       dig2     PD6
+10      F        PA1
+11      A        PA2
+12      dig1     PD5
+```
+  
+![CL3631AH](http://img1.goepe.com/201312/1386551639_2323.jpg)
