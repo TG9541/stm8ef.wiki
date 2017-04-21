@@ -20,7 +20,7 @@ The board has some shortcomings (e.g. circuit-bending practices for LED driving,
 
 ### Analog Header
 
-The analog header has a somewhat unusual circuit: 
+The analog input for NTC sensors has a somewhat unusual design: 
 
 ```
              .---||--GND
@@ -108,7 +108,7 @@ Pin	STM	Connected to
 
 ### Red and Blue 3 Digit 7S-LED Displays
 
-Common Cathode type blue displays without any current limiting resistors!
+Common Cathode type red and blue displays are controlled by the STM8S003F3P6 without any current limiting resistors!
 
 ```
 Dig1r red.12 STM8S.10 PA3
