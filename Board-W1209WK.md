@@ -42,23 +42,35 @@ The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a b
 
 **Note:** non of the W1209WK vendors makes any claims about the maximum voltage of the relay. Although it's rated 5-15A/250VAC no circuits with a higher voltage than rated as ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper traces to the N/O relay contacts is about 4mm, which indicates a [current limit of about 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html).
 
-### Board Keys and Displays
+### Board Keys
 
-The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors.
+The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors. Since both GPIOs are also used for driving the 7S-LED display, reading the keys can only be done while non of the LED digits is active (this is aggravated by the lack of current limiting resistors).
 
-Most GPIOs (14 of them) are used for driving the LEDs (PA1 and PA2 are the only GPIOs not used for this). There are no current limiting resistors, and current limiting fully depends on the limits of the STM8S silicon. Long term damage due to electromigration or mechanical stress is to be expected because of this [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending) (adding some resistors would have been easy).
+Note that the key "C/F" won't work if an STLINK programming adapter is connected to `PD1/SWIM`. 
+
+### 7S-LED Displays
+
+Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode), and `PA1` (beeper) and `PA2` (relay) are the only GPIOs not used for driving LEDs directly. 
+
+There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.
 
 ### Beeper
 
-The beeper on the 2nd PCB is connected to `PA1` with a not-too-small capacitor (located in the 1st PCB). 
-
-`PA1` emits a 500Hz square wave (duty cycle 1:1) to activate the beeper (which appears to be of the type "piezo passive").
+The beeper on the 2nd PCB is connected to `PA1` with a not-too-small capacitor (located in the 1st PCB). `PA1` emits a 2000Hz square wave (duty cycle 1:1) to activate the beeper (which appears to be of the type "piezo passive").
 
 ### Serial Console
 
-Getting a serial console is maybe possible using PD1/SWIM, which also controls a 7S-LED display anode (DP), and a the front panel key "C/F". However, [[Board-CN2596]] already showed that reliable operation of the serial interface requires at least two 7S-LED segments to be lit while the serial interface is active (otherwise simulated serial port interrupts may be triggered by column MPX).
+Getting a serial console through `PD1/SWIM`, which is accessible on header pads is tricky:
+* `PD1` also controls the 7S-LED display segment DP
+*  the front panel key "C/F" connects `PD1` via 5k1 to GND. When a serial interface is connected, the key either doesn't work, or it disturbs the serial interface.
 
-Another option might be using the relay and the beeper output for TxD and RxD (untested). 
+[[Board-CN2596]] already showed that reliable operation of the serial interface requires at least two 7S-LED segments to be lit while the serial interface is active (otherwise simulated serial port interrupts may be triggered by column MPX). However, the W1209WK has 5.0V core supply, instead of the 3.1V of the CN2596! For reliable operation the column GPIOs have to be in state `high` or `input` which means that the display has to be dark while the serial interface is used.
+
+Another option might be using the only GPIOs not used by the 7S-LED display, which are `PA1` (beeper), and `PA2` (relay):
+* without separating the PCBs (which is easiest with two strong soldering irons and four hands) the [beeper signal](https://github.com/TG9541/stm8ef/wiki/Board-W1209WK/_edit#beeper) is only accessible on the beeper facing side of a capacitor. Coupling a serial interface through a capacitor with NRZ encoding only works if the DC level can be restored (tricky), or if [phase coding](https://en.wikipedia.org/wiki/Manchester_code) is used (requires interface hardware).
+* soldering a wire to the `PA2` facing side of the 5k1 resistors of LED and relay driver is possible. However, for communicating it's necessary to activate the relay (unless RxD and TxD signals are both inverted with additional hardware).
+
+The conclusion is that there are no easy options for serial communication.
 
 ## W1209WK Hardware Description
 
