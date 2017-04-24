@@ -141,6 +141,28 @@ FILE
 HAND
 ```
 
+### 7S-LED Display Character Output
+
+Data output to 7S-LED displays is supported by vectored I/O, and in [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default.
+
+Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
+
+*  `CR` moves the output to the first "tab" group without changing the display contents
+*  a `space` character moves the output to the next 7S-LED group if it was not preceded by a move, and clears the current 7S-LED group digits
+  
+The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
+
+```
+FILE
+: timer TIM 655 / ;
+: ain 5 ADC! ADC@ 100 1023 */ ;
+: show timer . ain . BKEY . CR ;
+' show bg !
+HAND
+```
+
+The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
+
 ### Recursion in STM8 eForth
 
 In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used in the new definition. While this is great for incremental testing, quite obviously such a property should be used with great care in production code, if at all. The downside is that it's difficult to define recursive functions (which should also be used with care). Older Forth implementations used the word SMUDGE for allowing re-use of old definitions while recursion was easy. More recent implementations, like eForth, delay linking of new definitions until the execution of `;`. Re-defining words works without "smudging" but recursion requires some extra effort.
