@@ -43,7 +43,7 @@ The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `
 
 ### Board UI Character IO
 
-STM8EF code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays). The 7S-LED group feature (implemented in [8ac0588](https://github.com/TG9541/stm8ef/commit/8ac05881e0335460ee42e5503928429e56a16a66)) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+STM8EF code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays), and the [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
 
 ### Serial Console
 
