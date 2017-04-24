@@ -27,7 +27,8 @@ Of course, hobbyists who'd like to create their own hardware design often use an
 [W1209]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board
 [ESP-14]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14 
 
-## Supported Boards
+## Breakout Boards
+
 ### STM8S103F3P6 Breakout Board
 
 **TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N.
@@ -65,6 +66,30 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 
 Note that for battery powered devices one might want to remove the 3.3V regulator and the power LED. When supplying the power with an ST-LINK adapter, make sure to use the 3.3V output (otherwise the 3.3 V regulator on the backside of the board will get very hot).
 
+### STM8S105K4T6 Breakout Board
+
+STM8S Access Line breakout boards are available from about $1.90. They can be used as a cheap replacement for the STM8S Discovery board. 
+
+* STM8S105K4T6 (16K Flash, 2K RAM, 1K EEPROM)
+* 8MHz crystal (or 16MHz HSI)
+* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector)
+* serial interface via `PD5` and `PD6`  
+* blue LED on `PE5` (low active)
+* reset switch
+* Micro USB connector for power supply (with 3.3V regulator, red "power LED")
+
+![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
+
+For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
+
+## Thermostats
+
+SmartClima thermostat units or boards like the (XH-)W1209 are likely to work, and at least the following boards are STM8 based: XH-W1209, XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
+
+![XH-W3002](https://ae01.alicdn.com/kf/HTB1mYxZPXXXXXXjapXXq6xXFXXXS/XH-W3002-microcomputer-digital-temperature-controller-temperature-control-switch-temperature-controller-digital-display-0-1-prec.jpg_220x220.jpg)
+
+Some SmartClima thermostat unit have a plastic housing or a front panel, e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys), or [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) (similar, maybe with "220V" power supply)
+
 ### W1209 thermostat board
 
 W1209 (actually XH-W1209 from [SmartClima][]), a very low cost thermostat unit, is a very interesting target for hacking. At price of about $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from its primary use as a thermostat it can be applied for many simple automation, timing, or control tasks. 
@@ -90,6 +115,9 @@ The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar t
 
 [The page "Board W1401"](Board-W1401) contains more information.
 
+
+## I/O Boards
+
 ### C0135 "STM8S103 Relay Control Board"
 
 A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). 
@@ -97,6 +125,14 @@ A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
 
 See [[Board C0135]] for a detailed description.
+
+## Wireless Communication Boards
+
+The repository [al177/stm8ef](https://github.com/al177/stm8ef) contains work-in-progress for the HC12 Wireless Communication board based on the SI4463 bidirectional radio chip.  
+
+![HC12](https://ae01.alicdn.com/kf/HTB1f_i.KVXXXXXkaXXXq6xXFXXXX/HC12-SI4463-Wireless-Microcontroller-Serial-Module-Bluetooth-433m-Distance-1000M-Alternative.jpg_220x220.jpg).
+
+HC11, a similar module, is based on the CC1101 radio chip. Other boards based on STM8S003F3P6 provide an interface to NRF24L01+ modules.
 
 ### ESP-14
 
@@ -117,6 +153,20 @@ Some more info is [here](https://gregwareblog.wordpress.com/category/esp8266/).
 @hexagon5un published an article on [building a WiFi connected IoT device with the ESP-14, MQTT, and STM8EF](http://hackaday.com/2017/02/13/hacking-on-the-weirdest-esp-module/) on Hackaday. The [project sources and docs](https://github.com/hexagon5un/hackaday_esp-14_power_meter) are here on GitHub.
 
 @RigTig develops an awesome [100 cubic meter 3D printer](https://hackaday.io/project/13420-rigtigs-big-3d-printer) based on a networked array of ESP-14 units. The ESP8266 runs [Punyforth](https://github.com/zeroflag/punyforth) for network code, and the STM8S003F3P6 runs TG9541/STM8EF for the GCODE interpreter, and motor control. The [code repository](https://github.com/RigTig/RB3DP) also includes STM8EF math routines, and a nifty upload-tool written in Python.
+
+## Voltmeters and Power Supplies
+
+There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
+
+![CN2596-2](https://ae01.alicdn.com/kf/HTB1IVdFOFXXXXXUXpXXq6xXFXXXO/1PCS-LM2596-DC-to-DC-Buck-Step-Down-Converter-Module-Voltage-Regulator-Red-Voltmeter.jpg_220x220.jpg)
+
+If you're looking for STM8S based voltmeters, here is a starting point:
+
+* Detailed description of a [3 digit voltmeter on Hackaday](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/52998-yet-another-voltmeter) in the scope of the TG9541/STM8EF
+* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
+* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
+
+Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
 
 ### XH-M188
 
@@ -152,35 +202,6 @@ GND------------>>-----*----o ST-LINK GND
 ```
 An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
 
-### Thermostats
-
-SmartClima thermostat units or boards like the (XH-)W1209 are likely to work, and at least the following boards are STM8 based: XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
-
-![XH-W3002](https://ae01.alicdn.com/kf/HTB1mYxZPXXXXXXjapXXq6xXFXXXS/XH-W3002-microcomputer-digital-temperature-controller-temperature-control-switch-temperature-controller-digital-display-0-1-prec.jpg_220x220.jpg)
-
-Some SmartClima thermostat unit have a plastic housing or a front panel, e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) 3 digits LED, 2 keys), or [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) (similar, maybe with "220V" power supply)
-
-### Voltmeters
-
-There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
-
-![CN2596-2](https://ae01.alicdn.com/kf/HTB1IVdFOFXXXXXUXpXXq6xXFXXXO/1PCS-LM2596-DC-to-DC-Buck-Step-Down-Converter-Module-Voltage-Regulator-Red-Voltmeter.jpg_220x220.jpg)
-
-If you're looking for STM8S based voltmeters, here is a starting point:
-
-* Detailed description of a [3 digit voltmeter on Hackaday](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/52998-yet-another-voltmeter) in the scope of the TG9541/STM8EF
-* [0.36inch 4 Digit Digital Panel Voltmeter 0-33V][O2], see [Hacking a cheap voltmeter](http://www.ba0sh1.com/2013/07/26/hacking-a-cheap-led-voltmeter/)
-* [3 Digit digital volt meter][O5] (search: STM8S003 LED)
-
-Sometimes the voltmeters are part of a different type of application, e.g. a power supply. The [[Page Board CN2596|Board-CN2596]] shows a very attractive target.
-
-### Wireless Communication Boards
-
-The repository [al177/stm8ef](https://github.com/al177/stm8ef) contains work-in-progress for the HC12 Wireless Communication board based on the SI4463 bidirectional radio chip.  
-
-![HC12](https://ae01.alicdn.com/kf/HTB1f_i.KVXXXXXkaXXXq6xXFXXXX/HC12-SI4463-Wireless-Microcontroller-Serial-Module-Bluetooth-433m-Distance-1000M-Alternative.jpg_220x220.jpg).
-
-HC11, a similar module, is based on the CC1101 radio chip. Other boards based on STM8S003F3P6 provide an interface to NRF24L01+ modules.
 
 ### Spotting more Boards
 
