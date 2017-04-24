@@ -1,6 +1,6 @@
 # W1401 Thermostat module
 
-The widely available W1401 (also XH-1401) is a cheap thermostat board with 3x2 digits 7S-LED display. There are variants with a front panel, and at a price of about $2.60 not much more expensive than the W1209 board. STM8EF code that runs on an W1209 can be easily ported to the W1401 (if the UI doesn't require a 3 digit 7S-LED display).
+The widely available W1401 (also XH-W1401) is a cheap thermostat board with 3x2 digits 7S-LED display. There are variants with a front panel, and at a price of about $2.60 not much more expensive than the W1209 board. STM8EF code that runs on an W1209 can be easily ported to the W1401 (if the UI doesn't require a 3 digit 7S-LED display).
 
 The board has the following features:
 
@@ -44,8 +44,7 @@ Key|?KEYB|BKEY
 
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
 
-The 7S-LED group feature (implemented in [8ac0588](https://github.com/TG9541/stm8ef/commit/8ac05881e0335460ee42e5503928429e56a16a66)) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
-
+The [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
 
 ### Board Digital Outputs
 
