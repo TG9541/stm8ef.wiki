@@ -37,10 +37,10 @@ The 4 keys are mapped as follows:
 
 Key|?KEYB|BKEY
 -|-|-
-"^START"|"A" (0x41)|0x01
-"STARTv"|"B" (0x42)|0x02
-"^STOP"|"D" (0x44)|0x04
-"STOPv"|"H" (0x48)|0x08
+"⇧ START"|"A" (0x41)|0x01
+"START ⇩"|"B" (0x42)|0x02
+"⇧ STOP"|"D" (0x44)|0x04
+"STOP ⇩"|"H" (0x48)|0x08
 
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
 
