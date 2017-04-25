@@ -70,7 +70,7 @@ Also, it wasn't possible to get below 20mV output voltage (after all, a bias to 
     ROT @dif */ SWAP 2+ @ + THEN ;
 ``` 
 
-`@dif` looks up two values returns the difference (X1-X0 or Y1-Y0 depending on the offset). `@inter` does a table lookup with interpolation. The input is the value and the address of a table with n value pairs (Xn, Yn) ordered by ascending values of X, and preceded by the number of n (the sequence `R> ... BEGIN` is equivalent to `FOR`, and the `FOR .. WHILE .. NEXT .. ELSE .. THEN` is an eForth idiom for an extended `DO .. LEAVE .. LOOP` structure). Compiled, this code needs just 177 bytes, and is 'thread safe'.
+`@dif` looks up two values returns the difference (X1-X0 or Y1-Y0 depending on the offset). `@inter` does a table lookup with interpolation. The input is the value and the address of a table with n value pairs (Xn, Yn) ordered by ascending values of X, and preceded by the number of n (the sequence `R> ... BEGIN` is equivalent to `FOR`, and the `FOR .. WHILE .. NEXT .. ELSE .. THEN` is an eForth idiom for an extended `DO .. LEAVE .. LOOP` structure). Compiled, this code needs just 177 bytes, and since it doesn't use global variables it's 'thread safe'.
 
 When representing the voltage in units of mV, and the following table with 14 grid points does the linearization:
 
@@ -85,7 +85,7 @@ CREATE vptab
 RAM HAND
 ```
 
-`CREATE` adds the (empty) word `vptab` to the dictionary which, when called, pushes the address of the byte following the word's dictionary entry on the stack. The following sequence of interpreted numbers and `,` attaches 14 pairs X/Y pairs of data to the word `vptab`.
+`CREATE` adds the (empty) word `vptab` to the dictionary which, when called, pushes the address of the byte following the word's dictionary entry on the stack. The following sequence of interpreted numbers and `,` attaches 14 pairs X/Y pairs of data to the word `vptab`. Of course, such lookup functions can be chained, or used to model most functional dependencies (e.g. as a function of time, state, or input).
 
 The mapping of output voltage to PWM is simple:
 
