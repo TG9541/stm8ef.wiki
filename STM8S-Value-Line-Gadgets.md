@@ -115,6 +115,21 @@ The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar t
 
 [The page "Board W1401"](Board-W1401) contains more information.
 
+### W1209WK Thermostat Bord
+
+The W1209WK is not fully supported. However, it may be useful for some applications.
+
+![W1209WK](https://ae01.alicdn.com/kf/HTB1mA5TQXXXXXbfXVXXq6xXFXXXR/-DC12V-50-110-Celsius-W1209WK-Digital-thermostat-Temperature-Control-Smart-Sensor.jpg_220x220.jpg)
+
+[The page "Board W1209WK"](Board-W1209WK) contains more information.
+
+### W1701 Thermostat Bord
+
+The W1701 won't be supported, but the enhancement issue contains the STM8S003F3 pin mapping, some Forth code, and a binary file.
+
+![W1209WK](https://ae01.alicdn.com/kf/HTB1CTAWPFXXXXb5XXXXq6xXFXXXM/Digital-temperature-control-switch-Thermostat-Adjustable-thermostat-temperature-switch-12V-cooling-controller-W1701.jpg_220x220.jpg)
+
+[Issue #23](https://github.com/TG9541/stm8ef/issues/23) contains more information.
 
 ## I/O Boards
 
