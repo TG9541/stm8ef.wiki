@@ -143,7 +143,7 @@ HAND
 
 ### 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by vectored I/O. In [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)). 
+Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)). 
 
 Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
 
