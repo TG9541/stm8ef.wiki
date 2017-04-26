@@ -2,7 +2,7 @@
 
 STM8EF offers a background task which runs input-processing-output code with a constant rate. However, for working with certain STM8S peripherals low-level interrupts are required. 
 
-For coding interrupts in Forth, a lightweight context switch was implemented where almost all aspects are under user control. The data stack is just 8 cells deep, but that should be sufficient for the use case (please read below).
+For coding interrupts in Forth, a lightweight context switch was implemented: almost all aspects are under user control, but a certain pattern has to be observed. By default the data stack is 8 cells deep, but that should be sufficient for the use case (please read below). Low-level interrupts run with the highest "software" priority (higher than the background task).
 
 Low level interrupt code depends on the following words:
 
