@@ -71,6 +71,7 @@ FILE
   here )
 HAND
 ```
+@RigTig wrote a nifty little [STM8EF Forth transfer tool](https://cdn.hackaday.io/files/13420574161280/loadserial.py) in Python, which uses the pace character for synchronization.
 
 The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8S eForth Compile to Flash]] without handshake:
 
