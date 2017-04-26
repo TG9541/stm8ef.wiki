@@ -44,10 +44,10 @@ Executing code in Forth is simple: put the data on the stack, write the name of 
 Defining new words is also simple: write `:` followed by the name of the new word, code (which may include words like `IF`, `THEN`, or `DO`), and `;` at the end:
 
 ```
-: *-2   ( w -- w )   \ multiply w by -2
-  -2 * ;
-
+: *-2   ( w -- w )  \ multiply w by -2<enter>
+  -2 * ;<enter> ok
 10 -2* .<enter> -20 ok
+
 ```
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The identifier for new words can be one or more printable character, and it can be equal to existing words or numbers, e.g. `: 5 7 ;` would create a word `5` that behaves like `7` (nobody would do that).
