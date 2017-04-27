@@ -21,7 +21,7 @@ I did a quick check:
 * the output voltage can be adjusted with the help of a trimmer potentiometer
 * the LED multiplex clock is about 16 PWM cycles
 
-Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the chip is, of course, read-protected.
+Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the STM8S is, of course, read-protected.
 
 The schematics of the XH-M188 is unknown, but it seems to be very simple. Besides the power supply (LM7805, SS54), and the output voltage regulator (LM358, TIP182), there is the "numerical control" circuit (STM8S003F3P6, 7S-LED 3361BS common anode, 3 keys with pull-up). The LED display is on a socket, providing access to 11 GPIOs by simply removing the LED display.
 
@@ -32,21 +32,21 @@ Pin	STM	Connected to
 1	PD4	7S-D (R12 470R)
 2	PD5	7S-E (R13 470R)
 3	PD6	7S-F (R2 470R)
-4	NRST	ICP on header pin 3 
+4	NRST	ICP pin 3 
 5	PA1	7S-G (R9 470R)
 6	PA2	7S-DP (R11 470R)
-7	VSS	GND, ICP header pin 4sou
+7	VSS	GND, ICP pin 4
 8	Vcap	C
-9	VDD	+5.0V, ICP header pin 1
+9	VDD	+5.0V, ICP pin 1
 10	PA3	7S-V3 (anode digit 3)
 11	PB5	Key "+" (R8 470R to +5V)
 12	PB4	Key "-" (R6 470R to +5V)
-13	PC3	(unknown)
+13	PC3	(n.c.)
 14	PC4	Key "on/off" (R3 470R to +5V)
 15	PC5	7S-V2 (anode digit 2)
 16	PC6	PWM (to LP-filter)
-17	PC7	8 7S-V1 (anode digit 1)
-18	PD1	7S-A (R1 470R), SWIM on ICP header pin 2  
+17	PC7	7S-V1 (anode digit 1)
+18	PD1	7S-A (R1 470R), SWIM ICP pin 2  
 19	PD2     7S-B (R5 470R) 
 20	PD3	7S-C (R10 470R)
 ```
