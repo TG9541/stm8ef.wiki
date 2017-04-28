@@ -166,7 +166,7 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 ### Recursion in STM8 eForth
 
-In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used in the new definition. While this is great for incremental testing, quite obviously such a property should be used with great care in production code, if at all. The downside is that it's difficult to define recursive functions (which should also be used with care). Older Forth implementations used the word SMUDGE for allowing re-use of old definitions while recursion was easy. More recent implementations, like eForth, delay linking of new definitions until the execution of `;`. Re-defining words works without "smudging" but recursion requires some extra effort.
+In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used inside the new definition. The downside is that it's difficult to define recursive functions. Some Forth implementations used the word `SMUDGE` for allowing re-use of old definitions. Other implementations, like eForth, delay linking the new word to the dictionary until `;` is executed. Using the old dictionary entry in the new one works without "smudging" but recursion requires an extra effort.
 
 The following example shows how to do recursion in eForth:
   
@@ -174,7 +174,7 @@ The following example shows how to do recursion in eForth:
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 ```
 
-The word `RECURSE` takes advantage of the fact that `last` contains the address of the code field of the new word from the execution of `:` on. 
+From the execution of `:` on, the word `last` provides the address of the code field of the new word. 
 
 The `fibunacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
@@ -185,4 +185,4 @@ FILE
 HAND ok
 ​15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
-Of course, on a µC recursion should be used with care: on a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications.
+On a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack, this is a very long time for most embedded applications. On a µC recursion should be used with care, but for [some algorithms](https://rosettacode.org/wiki/Category:Forth) it can be very useful.
