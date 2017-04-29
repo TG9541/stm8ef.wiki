@@ -46,7 +46,9 @@ The signals on headers J1 and J2 are also accessible on the rear PBB.
 
 Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode), and `PA1` (beeper) and `PA2` (relay) are the only GPIOs not used for driving LEDs directly. 
 
-There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.### Analog Header
+There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.
+
+### Analog Header
 
 The analog input for NTC sensors has a somewhat unusual design: 
 
