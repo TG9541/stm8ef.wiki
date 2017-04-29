@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat module in a "voltmeter style" case for panel integration with 2x3 digits 7S-LED display (red and blue) and two pushbuttons at the front. Please note that the W1209WK doesn't have much in common with the W1209. At a price of about $3.10 it may be attractive for some applications - it depends.
+The W1209WK is a thermostat module in a "voltmeter style" case for panel integration with 2x3 digits 7S-LED display (red and blue) and two pushbuttons on the front. Despite the name the W1209WK doesn't have much in common with the W1209. At a price of about $3.10 it may be attractive for some applications - it depends.
 
 The board has the following features:
 
@@ -16,9 +16,37 @@ The unit consists of two stacked PCBs:
 
 ## W1209WK Board Support
 
-The board has some shortcomings (e.g. circuit-bending practices for LED driving, lack of accessible ports for communication). However, the possibility for support is considered.
+The board has some shortcomings (e.g. circuit-bending practices for LED driving, lack of accessible ports for communication). However, the possibility of "board support" is considered (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK)).
 
-### Analog Header
+## W1209WK Hardware Description
+
+When removed from the case, the following signals are exposed on pads of the front PCB: 
+
+```
+  W1209WK 1st PCB, view on front side
+  .------------------------------------------------------.
+  |* VCC                    RED                        J3|    
+I |* GND             ---    ---    ---   * Sens     +UB *|
+C |* SWIM   ---     |   |  |   |  |   |  * VCC      GND *| 
+P |* NRST  |SET|     ---    ---    ---   J4      RelBas *| 
+  |         ---     |   |  |   |  |   |                  |
+|  * Sens            ---    ---    ---                     |
+|  * VCC             ---    ---    ---    * Beep           |
+  |J1               |   |  |   |  |   |                J2|
+  |         ---      ---    ---    ---    LED       GND *|
+  |        |F/C|    |   |  |   |  |   |             +UB *|
+  |         ---      ---    ---    ---    * VCC   RelLS *|
+  |                        BLUE                    Beep *|
+  '------------------------------------------------------'
+```
+
+The signals on headers J1 and J2 are also accessible on the rear PBB.
+
+### 7S-LED Displays
+
+Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode), and `PA1` (beeper) and `PA2` (relay) are the only GPIOs not used for driving LEDs directly. 
+
+There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.### Analog Header
 
 The analog input for NTC sensors has a somewhat unusual design: 
 
@@ -32,27 +60,21 @@ The analog input for NTC sensors has a somewhat unusual design:
                      .--(SegE x PA3,PB4,PB5,PD4,PD5,PD6)
 ``` 
 
-Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better, but the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) might be enough to compensate it). 
+Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better, but the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) might be enough to compensate it).
 
-Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.
+Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.  Even if the ADC sample happens 1ms after disabling the LEDs, an offset of several digits can be observed depending on the LED pattern. This is maybe linked to an over-sized capacitor in the circuit above (a delayed effect of the offset caused by LED over-current).
 
 ### Board Digital Outputs
 
 The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
 
-**Note:** non of the W1209WK vendors makes any claims about the maximum voltage of the relay. Although it's rated 5-15A/250VAC no circuits with a higher voltage than rated as ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper traces to the N/O relay contacts is about 4mm, which indicates a [current limit of about 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html).
+**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay. Although it's rated 5-15A/250VAC no circuits with a higher voltage than rated as ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper traces to the N/O relay contacts is about 4mm, which indicates a [current limit of about 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html).
 
 ### Board Keys
 
-The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors. Since both GPIOs are also used for driving the 7S-LED display, reading the keys can only be done while non of the LED digits is active (this is aggravated by the lack of current limiting resistors).
+The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors. Since both GPIOs are also used for driving the 7S-LED display, reading the keys can only be done while no LED digit is active (lack of current limiting resistors).
 
 Note that the key "C/F" won't work if an STLINK programming adapter is connected to `PD1/SWIM`. 
-
-### 7S-LED Displays
-
-Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode), and `PA1` (beeper) and `PA2` (relay) are the only GPIOs not used for driving LEDs directly. 
-
-There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.
 
 ### Beeper
 
@@ -72,25 +94,6 @@ Another option might be using the only GPIOs not used by the 7S-LED display, whi
 
 The conclusion is that there are no easy options for serial communication.
 
-## W1209WK Hardware Description
-
-```
-  W1209WK 1st PCB, view on front side
-  .------------------------------------------------------.
-  |* VCC                    RED                        J3|    
-I |* GND             ---    ---    ---   * Sens     +UB *|
-C |* SWIM   ---     |   |  |   |  |   |  * VCC      GND *| 
-P |* NRST  |SET|     ---    ---    ---   J4      RelBas *| 
-  |         ---     |   |  |   |  |   |                  |
-|  * Sens            ---    ---    ---                     |
-|  * VCC             ---    ---    ---    * Beep           |
-  |J1               |   |  |   |  |   |                J2|
-  |         ---      ---    ---    ---    LED       GND *|
-  |        |F/C|    |   |  |   |  |   |             +UB *|
-  |         ---      ---    ---    ---    * VCC   RelLS *|
-  |                        BLUE                    Beep *|
-  '------------------------------------------------------'
-```
 
 ### STM8S003F3P6 Signals
 
