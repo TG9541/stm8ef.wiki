@@ -6,6 +6,7 @@
 * [[STM8S Value Line Gadgets]]
    * [[Board C0135]]
    * [[Board CN2596]]
+   * [[Board HC12]]
    * [[Board W1209]]
    * [[Board W1209WK]]
    * [[Board W1219]]
