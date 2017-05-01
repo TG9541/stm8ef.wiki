@@ -33,6 +33,8 @@ GPIO3| 0x56 | 1 | 22 | Antenna 1 Switch used for antenna diversity.
 NIRQ| 0x5A | 1 | 26 | High when a sync word is detected. Returns to output low after the packet is received.  
 SDO| 0x4B | 1 | 11 | SPI. Serial data out. 
 
+Note: before transmit, the configuration of `GPIO2` and `GPIO3` is swapped, and swapped back again after transmission. This is not entirely surprising since *antenna diversity* has nothing to do with the RX/TX switch on the PCB.
+
 ### Startup Sequence
 
 HC12 init in default mode (verified values):
