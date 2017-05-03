@@ -156,11 +156,15 @@ See [[Board C0135]] for a detailed description.
 
 ## Wireless Communication Boards
 
-The repository [al177/stm8ef](https://github.com/al177/stm8ef) contains work-in-progress for the HC12 Wireless Communication board based on the SI4463 bidirectional radio chip.  
+The HC12 is a wireless Communication board based on the SI4463 bidirectional radio chip. HC11, a similar module, is based on the CC1101 radio chip. Other boards based on STM8S003F3P6 provide an interface to NRF24L01+ modules.
+
+### HC12
+
+Work-in-progress for the HC12 was taken from [al177/stm8ef](https://github.com/al177/stm8ef) into this repository.  
 
 ![HC12](https://ae01.alicdn.com/kf/HTB1f_i.KVXXXXXkaXXXq6xXFXXXX/HC12-SI4463-Wireless-Microcontroller-Serial-Module-Bluetooth-433m-Distance-1000M-Alternative.jpg_220x220.jpg).
 
-HC11, a similar module, is based on the CC1101 radio chip. Other boards based on STM8S003F3P6 provide an interface to NRF24L01+ modules.
+[The page "Board HC12"](Board-HC12) contains more information.
 
 ### ESP-14
 
