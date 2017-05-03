@@ -1,5 +1,7 @@
 # HC12 RF Modem Module
 
+The HC12 module is an RF RS232 radio link module based on the versatile "sub-GHz" Si4463 radio modem chip. The module is designed to operate in the 433MHz ISM band, and uses the Si4463 packet handler for data transfer.
+
 ### STM8S003F3 Pin Assignment
 
 List from [al177/stm8ef](https://github.com/al177/stm8ef/blob/HC12/HC12/boardcore.inc): 
@@ -37,7 +39,9 @@ Note: before transmit, the configuration of `GPIO2` and `GPIO3` is swapped, and 
 
 ### Startup Sequence
 
-HC12 init in default mode (verified values):
+The API and the configuration of the Si4463 depends on the chip revision, and the HC12 uses the revision `Si4463B1B`. Judging from the range of information offered on the Silicon Labs web site the `B1B` appears to be a "stable" product revision, and the HC12 module is not likely to apply a different revision anytime soon.
+
+Using a logic analyzer, the following Si4463 API calls were recorded HC12 init in default mode (9600 baud, default frequency). The values were verified by repeated read-out.
 
 ```
 0,0x02,0x01,0x00,0x01,0xC9,0xC3,0x80
