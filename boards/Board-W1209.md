@@ -1,115 +1,50 @@
 # W1209 Thermostat Board
 
-The W1209 (actually XH-W1209 from [SmartClima][]) is a very low cost thermostat unit with basic I/O (analog input, relay) and UI elements (display, keys). Besides its primary use as a thermostat, it's suitable for many simple automation tasks like timing or control, and it's one of the [[STM8S Value Line Gadgets]] supported by TG9541/STM8EF.
+The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O (analog input, relay) and UI elements (display, keys) which is also suitable for many simple automation tasks, e.g. timing and control. 
+
+The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
-
-## Technical desciption
-
-The board has the following features:
+The board has the following properties:
 
 * STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
-* 4 Pin SWIM interface (unpopulated, pins swapped), SWIM shared with 7S-LED segment E
+* 4 Pin SWIM interface (unpopulated, pins swapped), PD1/SWIM shared with 7S-LED segment "E"
 * UI: 3 keys, 3 digit 7S-LED display
-* 10k NTC temperature sensor with 50 cm cable 
-* Relay (12V solenoid, NO >5A) with red status LED
-
-The STM8S003F3 pins are connected as follows: 
-
-```
-Pin	STM	Connected to
-1	PD4	7S-Dig1 (200R)
-2	PD5	7S-A
-3	PD6	Rx,AIN6 ((5.0V-20k)-AIN6-(NTC10k||470nF)-GND)
-4	NRST	J2.3
-5	PA1	7S-B
-6	PA2	7S-F
-7	VSS	GND
-8	Vcap	C 
-9	VDD	+5.0V
-10	PA3	Relay (1:on) 2k/10k-NPN,Relay,LED
-11	PB5	7S-Dig2 (200R)
-12	PB4	7S-Dig3 (200R)
-13	PC3	Key "set"
-14	PC4	Key "+"
-15	PC5	Key "-"
-16	PC6	7S-G
-17	PC7	7S-C
-18	PD1	7S-E / SWIM J.2
-19	PD2	7S-DP
-20	PD3	7S-D
-```
-
-Someone has [published](http://mgslab.com/?p=337) the schematics:
-
-![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
-
-Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
-
-It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available that work around this oddity.  
-
-[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
-
-## Serial communication through the analog header
-
-**Note: there are indications that the communicating through the sensor header doesn't work with all serial "TTL" adapters. The author now recommends using a `PL2303` adapter.** It's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17) .
-
-The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface a half-duplex single wire "communication bus" was implemented: TIM4 produces a 0.104 ms ticker interrupt RS232 timing. Half-duplex works surprisingly well for an interactive console.
-
-Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
-
-```
-             .      .----o CH340 TxD
-     (5V)    .      |
-       |     .     ---
-       |     .     / \  1N4148
-      20k    .     ---
-       |     .      |
-PD6----*----->>-----*----o CH340 RxD
-       |     . J1.1 NTC header
-       X <- C1 removed, or replaced with max. 22nF
-       |     .
-       |     .
-GND----*----->>----------o CH349 GND
-             . J1.2 NTC header
-   W1209     .
-             .
-..............
-
-```
-
-A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
-
-Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs ADC1 has 3pF sampling capacity and a correctly placed 4.7nF would have been sufficient for 10 bit accuracy. Using the ADC without capacitor works too, but some averaging of the conversion results is necessary. If you'd intend to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
-
-Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
+* 10k NTC temperature sensor with a 50 cm cable 
+* Relay (12V solenoid, NO, >5A) with a red status LED
 
 ## W1209 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks and with enough free space for many tasks.
- 
+The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. As compiled Forth code is very dense, it provides enough free Flash space even for complex applications.
+  
 ### LED & pushbutton character I/O
 
-Using 7S-LED display with STM8EF is straightforward: the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and the word `P7S` can be used for displaying an arbitrary pattern:
+The 3-digits 7S-LED display and the 3 keys of the W1209 are fully supported by STM8EF vectored I/O:
+
+* the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and on the lower level the word `P7S` can be used to display an 8bit LED pattern:
   
 ```
 \ display 0º on the 7S-LED display
 48 E7S $63 P7S
 ```
-Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
-
+* Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
 ```
 ' E7S 'EMIT !
 ```
+However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). 
 
-However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). On the W1209, a background task uses `E7S` through vectored I/O, which makes displaying measured data very simple.
-
-The 4 keys are mapped as follows:
+* On the W1209, a background task uses `E7S` through vectored I/O, which makes displaying measured data very simple:
+```
+: showtimer TIM U. ;
+' showtimer BG !
+```
 
 In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
 
-`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`).  There is key repetition by default. The word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+
+`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). By default, there is key repetition.
 
 The 3 keys are mapped as follows:
 
@@ -120,7 +55,6 @@ Key|?KEYB|BKEY
 "-"|"D" (0x44)|0x04
 
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
-
 
 ### Analog & digital I/O
 
@@ -232,3 +166,75 @@ RAM HAND COLD
 ```
 
 The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-display) example, which contains an explanation of the background routine `task`, and the startup code `start`.
+
+
+## Serial communication through the analog header
+
+**Note: there are indications that the communicating through the sensor header doesn't work with all serial "TTL" adapters. The author now recommends using a `PL2303` adapter.** It's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17) .
+
+The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface a half-duplex single wire "communication bus" was implemented: TIM4 produces a 0.104 ms ticker interrupt RS232 timing. Half-duplex works surprisingly well for an interactive console.
+
+Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
+
+```
+             .      .----o CH340 TxD
+     (5V)    .      |
+       |     .     ---
+       |     .     / \  1N4148
+      20k    .     ---
+       |     .      |
+PD6----*----->>-----*----o CH340 RxD
+       |     . J1.1 NTC header
+       X <- C1 removed, or replaced with max. 22nF
+       |     .
+       |     .
+GND----*----->>----------o CH349 GND
+             . J1.2 NTC header
+   W1209     .
+             .
+..............
+```
+
+A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
+
+Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs ADC1 has 3pF sampling capacity and a correctly placed 4.7nF would have been sufficient for 10 bit accuracy. Using the ADC without capacitor works too, but some averaging of the conversion results is necessary. If you'd intend to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
+
+Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
+
+## Technical description
+
+The STM8S003F3 pins are connected as follows: 
+
+```
+Pin	STM	Connected to
+1	PD4	7S-Dig1 (200R)
+2	PD5	7S-A
+3	PD6	Rx,AIN6 ((5.0V-20k)-AIN6-(NTC10k||470nF)-GND)
+4	NRST	J2.3
+5	PA1	7S-B
+6	PA2	7S-F
+7	VSS	GND
+8	Vcap	C 
+9	VDD	+5.0V
+10	PA3	Relay (1:on) 2k/10k-NPN,Relay,LED
+11	PB5	7S-Dig2 (200R)
+12	PB4	7S-Dig3 (200R)
+13	PC3	Key "set"
+14	PC4	Key "+"
+15	PC5	Key "-"
+16	PC6	7S-G
+17	PC7	7S-C
+18	PD1	7S-E / SWIM J.2
+19	PD2	7S-DP
+20	PD3	7S-D
+```
+
+Someone has [published](http://mgslab.com/?p=337) the schematics:
+
+![W1209 schematics](http://mgslab.com/wp/wp-content/uploads/2015/12/schematic.jpg)
+
+Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
+
+It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available that work around this oddity.  
+
+[SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
