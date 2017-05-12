@@ -58,9 +58,9 @@ Pressing multiple keys leads to an ASCII code corresponding to the value of the 
 
 ### Analog & digital I/O
 
-The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
+The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. In the default configuration the Forth console communication works through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how switch between analog input, and serial communication.   
 
-The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` will activate the relay.
+The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` activates the relay, `0 OUT!` deactivates it.
 
 ## W1209 Example Forth Code
 
