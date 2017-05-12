@@ -16,7 +16,7 @@ The board has the following properties:
 
 ## W1209 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. As compiled Forth code is very dense, it provides enough free Flash space even for complex applications.
+The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. The default configuration provides more than 2.5KiB of free Flash space. Since compiled Forth code is very dense this is sufficient for complex control applications.
   
 ### LED & pushbutton character I/O
 
