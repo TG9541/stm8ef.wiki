@@ -18,6 +18,31 @@ The board has the following properties:
 
 The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. The default configuration provides more than 2.5KiB of free Flash space (compiled Forth code is very dense, and this is sufficient even for complex control applications). Special configurations provide up to 4.5KiB non volatile memory for applications. 
   
+
+### Analog & digital I/O
+
+The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
+
+```
+\ define word to read from Ain6, the sensor header
+: AIN 6 ADC! ADC@ ;
+
+\ measure and print the result
+AIN . 1010 ok
+```
+
+In the default configuration the Forth console communication works through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how switch between analog input, and serial communication. Note that it's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+
+The word `OUT!` puts a binary pattern to the outputs (the W1209 has just one relay). 
+
+```
+\ activate the relay
+1 OUT!
+
+\ deactivate the relay
+0 OUT!
+``` 
+
 ### LED & pushbutton character I/O
 
 The 3-digits 7S-LED display and the 3 keys of the W1209 are fully supported by STM8EF vectored I/O:
@@ -55,12 +80,6 @@ Key|?KEYB|BKEY
 "-"|"D" (0x44)|0x04
 
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
-
-### Analog & digital I/O
-
-The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. In the default configuration the Forth console communication works through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how switch between analog input, and serial communication.   
-
-The word `OUT!` puts a binary pattern to the outputs (the W1209 has just a relay). `1 OUT!` activates the relay, `0 OUT!` deactivates it.
 
 ## W1209 Example Forth Code
 
