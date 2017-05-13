@@ -2,8 +2,6 @@
 
 The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O, and UI elements (analog input, relay, display, keys) which is also suitable for many other SISO (Single Input Single Output) automation tasks, e.g. timing and control. 
 
-The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. To use it for interactive Forth programming some [simple modifications](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) are necessary. However, once a program works it can be copied to an unmodified device.
-
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
 The board has the following properties:
@@ -16,8 +14,11 @@ The board has the following properties:
 
 ## W1209 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. The default configuration provides more than 2.5KiB of free Flash space (compiled Forth code is very dense, and this is sufficient even for complex control applications). Special configurations provide up to 4.5KiB non volatile memory for applications. 
+The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. The default configuration provides more than 2.5KiB of free Flash space (compiled Forth code is very dense, and this is sufficient even for complex control applications). Special configurations provide up to 4.5KiB non volatile memory for applications.
+
+If you're new to STM8S programming please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section.
   
+The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. To use it for interactive Forth programming some [simple modifications](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) are necessary. However, the serial console can now be configured to work with any GPIO port, and programs, after developedment, can be copied to unmodified boards.
 
 ### Analog & digital I/O
 
