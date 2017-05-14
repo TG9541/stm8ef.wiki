@@ -1,6 +1,6 @@
 # C0135 "STM8S103 Relay Control Board"
 
-The C0135 is a "Nano PLC" of sorts, marketed as "Relay Module STM8S103" or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product at a price of sometimes below $8.00 but it also has some weak points (e.g. input terminals for unprotected 3.3V GPIOs). 
+The C0135 is a RS485 I/O module, marketed as "Relay Module STM8S103", "Relay-Board 4", or "C0135". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product at a price of sometimes below $8.00 but it also has some weak points (e.g. input terminals for unprotected 3.3V GPIOs). 
 
 On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135]. 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
@@ -90,7 +90,7 @@ Press `S2` to make some noise. It's noteworthy that the example above uses no mo
 
 ## C0135 Example Code: Simple Zone Control
 
-The following code demonstrates a simple zone control with values read from Ain4 at termainal `IN1` (3.3V translates to `1023`).
+The following code demonstrates a simple zone control with values read from Ain4 at terminal `IN1` (3.3V translates to `1023`).
 
 ```
 FILE NVM
@@ -117,6 +117,9 @@ FILE NVM
 RAM HAND
 
 ``` 
+The word `control` switches either relay1, relay2, or the LED by comparing the input value with the constants `400` and `600`. The autostart behavior defined in `start` makes `control` run in the background.
+
+Note that the compiled code in the example above fits in just 103 bytes. Embedded control "best practice" requires at least basic failure handling (cable break detection), scaling (e.g. using the [interpolation code](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) from the CN2596 page), and parameter handling. The complete code for such an application fits in less than 400 bytes, leaving plenty of space for features like data logging, or more advanced control algorithms.  
 
 ## Hardware Description
 
@@ -153,9 +156,9 @@ STM8EF now provides `C0135` board support (basically I/O words) in the [binary r
 
 Doing a design review with the engineer who made this board would be fun:
 
-* The inputs are "Arduino grade", and it's not advisable to use them for applications where robustness is required. Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for very careful use. If necessary, design your own protection circuit, and connected it with wires as short as possible. Even a simple header for the inputs (with 3.3V and GND) would have been a a far better design choice. 
+* The inputs are "Arduino grade", and it's not advisable to use them for applications where robustness is required. Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for very careful use. If necessary, design your own protection circuit, and connected it with wires as short as possible. Even a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for the advertised application. On the bright side, the inputs can be used for e.g. as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
 
-* The PCB space for opto-coupled relay drivers is "waste". A NPN transistor drive, like on the [[W1209|Board-W1209]], would have been sufficient, and the board space could have been used for basic input protection, or at least for placing the capacitors closer to the µC power supply (by the way, what's the purpose of a 220 µF electrolytic capacitor in the µC supply?).
+* The PCB space for opto-coupled relay drivers is "waste": the transistor alone would have been sufficient, and the board space could have been used for basic input protection, or at least for a better placement µC power supply capacitors (the purpose of the 220 µF electrolytic capacitor in the µC supply is also unclear).
 
 * The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with any risk of damaging the µC.
 
