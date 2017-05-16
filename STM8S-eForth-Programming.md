@@ -205,7 +205,9 @@ FILE
 
 : preorder ( xt tree -- )
   dup 0= if 2drop exit then
-  2dup >data swap execute 2dup >left recurse >right recurse ;
+  2dup >data swap execute
+  2dup >left recurse 
+       >right recurse ;
 
 : inorder ( xt tree -- )
   dup 0= if 2drop exit then
