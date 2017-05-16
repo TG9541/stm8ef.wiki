@@ -6,17 +6,17 @@ This Wiki provides information on the following topics:
 * [[STM8S Value Line Gadgets]] documents supported boards
 * general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C and assembly)
 
-The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets), where progress is tracked, and additional information is available.
+The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where progress is tracked, and additional information is available.
 
 ## About STM8EF
 
-TG9541/STM8EF is an extended version of Dr. C.H.Ting's [[eForth demo for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] that aims to be a very lightweight embedded "untethered" Forth system for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author, TG9541/STM8EF is published as Free Open Source Software (see [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md)).
+TG9541/STM8EF is an extended version of Dr. C.H.Ting's [[eForth demo for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]] that aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author, TG9541/STM8EF is published as Free Open Source Software (see [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md)).
 
-Many open-source embedded Forth systems provide a richer feature set than STM8EF (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). However, carefully designed embedded control features (e.g. background task, and interrupts) turn STM8EF into a powerful tool for very low cost STM8 Value Line devices.
+Many open-source embedded Forth systems provide richer feature sets than STM8EF (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). However, carefully designed embedded control features (e.g. background task, and interrupts) turn STM8EF into a powerful tool for very low cost STM8 Value Line devices.
 
 
 ## About eForth
-eForth is a notable implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and Dr. C.H. Ting. eForth based on a set of about 30 core words written in assembly language. Higher level Forth words, as well as interpreter and compiler, are implemented using Forth core words (Forth written in Forth).
+eForth is an implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and Dr. C.H. Ting. eForth based on a set of about 30 core words written in assembly language. Higher level Forth words, as well as interpreter and compiler, are implemented using Forth core words (Forth written in Forth).
 
 eForth has been ported to many µCs and µPs, and is [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]]. 
 
