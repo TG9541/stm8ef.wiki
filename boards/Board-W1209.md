@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O, and UI elements (analog input, relay, display, keys) which is also suitable for many other SISO (Single Input Single Output) automation tasks, e.g. timing and control. 
+The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O and UI elements (analog input, relay, display, keys). It's also suitable for many other SISO (Single Input Single Output) automation tasks, e.g. timing and control.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -53,7 +53,7 @@ The 3-digits 7S-LED display and the 3 keys of the W1209 are fully supported by S
 * the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and on the lower level the word `P7S` can be used to display an 8bit LED pattern:
   
 ```
-\ display 0º on the 7S-LED display
+\ display 0º on the 7S-LED display (48 is ASCII for "0")
 48 E7S $63 P7S
 ```
 * Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
@@ -72,7 +72,7 @@ In a background task the `?KEY` vector is assigned to `?KEYB` for reading board 
 
 On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
 
-`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). By default, there is key repetition.
+`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). `?KEYB` does key repetition by default.
 
 The 3 keys are mapped as follows:
 
@@ -85,6 +85,8 @@ Key|?KEYB|BKEY
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
 
 ## W1209 Example Forth Code
+
+This section contains simple Forth code examples for the W1209. More examples can be found in [[STM8S eForth Programming]].
 
 ### W1209 UI with Keys and 7S-LED Display
 
@@ -121,7 +123,7 @@ When the program is transferred through the serial interface, `FILE` first switc
 
 ### W1209 Switching between Sensor and RS232
 
-The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many SISO (single input single output) control, monitoring or timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
+The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many control, monitoring, and timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
 
 The following small program demonstrates switching between analog input and communication interface:
 
