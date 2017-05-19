@@ -83,10 +83,10 @@ Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool
 I observed the following: 
 
 * startup code, and linker features are hard coded
-* interrupt vectors can only be defined in `main.c`.
-* SDASSTM8 doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
-* conditional assembly with boolean expressions doesn't always work as expected (as a work-around I use arithmetic expressions)
-* I couldn't find a way for passing literals into SDASSTM8 on the command line. As a work-around I set the directory search path with the "-I" option, and keep code for variants in folders.
+* interrupt vectors can't be defined in assembly code, only in `main.c` (the STM8EF feature for [defining interrupts](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works differently)
+* SDASSTM8 doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
+* I couldn't find a way for passing literals into SDASSTM8 on the command line (a work-around is keeping code for variants in folders and setting the directory search path with the "-I" option).
 
 ## The Simulator
 
