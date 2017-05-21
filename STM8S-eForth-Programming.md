@@ -227,9 +227,8 @@ FILE
   dup 0= if exit then
   dup  >left recurse
   swap >right recurse max 1+ ;
- 
-variable tree
 
+\ Define this binary tree 
 \         1
 \        / \
 \       /   \
@@ -240,11 +239,13 @@ variable tree
 \  /       / \
 \ 7       8   9
 
+variable tree
 7 leaf 0      4 node
 5 leaf 2 node
 8 leaf 9 leaf 6 node
 0      3 node 1 node tree !
 
+\ run some examples with "." (print) as the node action
 cr ' . tree @ preorder    \ 1 2 4 7 5 3 6 8 9
 cr ' . tree @ inorder     \ 7 4 2 5 1 8 6 9 3
 cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
@@ -253,4 +254,4 @@ cr tree @ max-depth .     \ 4
 HAND
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. 
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible.
