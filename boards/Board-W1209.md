@@ -16,27 +16,29 @@ Please refer to [technical description](https://github.com/TG9541/stm8ef/wiki/Bo
 
 ## W1209 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the W1209 with set of features optimized for embedded control tasks. The default configuration provides more than 2.5KiB of free Flash space (compiled Forth code is very dense, and this is sufficient even for complex control applications). Special configurations provide up to 4.5KiB non volatile memory for applications.
+The [binary release](https://github.com/TG9541/stm8ef/releases) contains a hex file for the W1209 optimized for embedded control tasks. This default configuration provides a rather complete interactive Forth system, and more than 2.5KiB of free Flash memory (this is sufficient even for complex control applications since compiled Forth code is very dense). Special configurations provide up to 4.5KiB non volatile memory for applications.
 
 If you're new to STM8S programming please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section.
   
-The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. To use it for interactive Forth programming some [simple modifications](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) are necessary. However, the serial console can now be configured to work with any GPIO port, and after development programs can be copied to unmodified boards.
+The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. For use it for interactive Forth programming some [simple modifications](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) are necessary. However, the serial console can now be configured to work with any GPIO port, and once development is complete programs can be used on unmodified boards.
 
-### Analog & digital I/O
+### Analog Inputs
 
-The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
+The words `ADC!` and `ADC@` control the analog inputs: `ADC!` selects a channel, and `ADC@` the selected channel can be read. 
 
 ```
 \ define word to read from Ain6, the sensor header
-: AIN 6 ADC! ADC@ ;
+: AIN 6 ADC! ADC@ 0 ADC! ;
 
 \ measure and print the result
 AIN . 1010 ok
 ```
 
-In the default configuration the Forth console communication works through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how switch between analog input, and serial communication. Note that it's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+In the default W1209 Forth binary the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between analog input, and serial communication. It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
 
-The word `OUT!` puts a binary pattern to the outputs (the W1209 has just one relay). 
+### Digital Outputs
+
+The word `OUT!` puts a binary pattern to the outputs. The W1209 has just one output, the relay.
 
 ```
 \ activate the relay
@@ -46,9 +48,9 @@ The word `OUT!` puts a binary pattern to the outputs (the W1209 has just one rel
 0 OUT!
 ``` 
 
-### LED & pushbutton character I/O
+### LED & Pushbutton Character I/O
 
-The 3-digits 7S-LED display and the 3 keys of the W1209 are fully supported by STM8EF vectored I/O:
+The 3 digit 7S-LED display and the 3 keys of the W1209 are fully supported by STM8EF [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2):
 
 * the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and on the lower level the word `P7S` can be used to display an 8bit LED pattern:
   
@@ -86,7 +88,7 @@ Pressing multiple keys leads to an ASCII code corresponding to the value of the 
 
 ## W1209 Example Forth Code
 
-This section contains simple Forth code examples for the W1209. More examples can be found in [[STM8S eForth Programming]].
+This section contains simple Forth code examples for the W1209. More examples can be found in [[STM8S eForth Programming]]. This Wiki contains more useful code snippets, e.g. an easy to use [grid point interpolation](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) can be used for modeling arbitrary functions, e.g. for sensor linearization.
 
 ### W1209 UI with Keys and 7S-LED Display
 
