@@ -185,7 +185,9 @@ FILE
 HAND ok
 ​15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
-On a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack, this is a very long time for most embedded applications. 
+On a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications. 
+
+#### Tree Traversal
 
 On a µC recursion should be used with care, but for [some algorithms](https://rosettacode.org/wiki/Tree_traversal#Forth) it can be very useful:
 
@@ -250,3 +252,5 @@ cr tree @ max-depth .     \ 4
 
 HAND
 ```
+
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. 
