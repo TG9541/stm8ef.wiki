@@ -15,7 +15,7 @@ Both variants appear in many cheap Chinese boards (or modules):
 * [[CN2596|Board CN2596]] DC/DC converter for $1.60 uses an STM8S003F3 as a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] regulated power supply has an STM8S003F3 for the set-point UI
 * [[W1209|Board W1209]] thermostat unit for $1.50 features a relay, 3 digit LED display, 3 keys
-* many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|Board W1701]]
+* many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|B01](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
 Many of the cheap gadgets are the result of "cheap engineering". However, you can't beat the price, and many of the boards have "commodity status". For hobbyists using an ATMega328 Arduino clone, and breadboards, or "shields" is the default option but hacking mass-produced boards is fun, they are more reliable, and peripherals like keys, relays, and 7S-LED displays come at no additional cost! 
