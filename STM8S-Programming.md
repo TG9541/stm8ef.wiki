@@ -2,7 +2,7 @@
 
 This page contains notes from my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others.
 
-Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. 
+Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Someone suggested using a [Raspberry Pi for STM8EF development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502) - for Windows users this might be a smart idea.
 
 If you're a C programmer the lightweight eForth system in this repository can help you explore STM8 features, or it can be used to do something new (e.g. use it as a scripting engine for your C application) - [getting started is easy :-)](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board).
 
