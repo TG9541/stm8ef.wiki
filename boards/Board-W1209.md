@@ -4,27 +4,28 @@ The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
-The board has the following properties:
+The board has the following features:
 
-* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
-* 4 Pin SWIM interface (unpopulated, pins swapped), PD1/SWIM shared with 7S-LED segment "E"
-* UI: 3 keys, 3 digit 7S-LED display
+* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), no crystal
+* 5V operation
+* User interface: 3 keys, 3 digit 7S-LED display
 * 10k NTC temperature sensor with a 50 cm cable 
 * Relay (12V solenoid, NO, >5A) with a red status LED
+* ICP (in circuit programming) pads (PD1/SWIM shared w/ 7S-LED segment "E")
 
-Please refer to [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description) for details and schematics.
+A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
 ## W1209 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains a hex file for the W1209 optimized for embedded control tasks. This default configuration provides a rather complete interactive Forth system, and more than 2.5KiB of free Flash memory (this is sufficient even for complex control applications since compiled Forth code is very dense). Special configurations provide up to 4.5KiB non volatile memory for applications.
+The W1209 was one of the first [[STM8S Value Line Gadgets]] for interactive Forth programming supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. A [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
 
-If you're new to STM8S programming please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section. If you're new to Forth programming please refer to [[STM8S eForth Programming]]. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions.
-  
-The W1209 was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. For use it for interactive Forth programming some [simple modifications](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) are necessary. However, the serial console can now be configured to work with any GPIO port, and once development is complete programs can be used on unmodified boards.
+A hex file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with more than 2.5KiB free Flash memory, and special configurations provide up to 4.5KiB for applications (compiled Forth code is very dense - 1KiB is sufficient for typical applications).
+
+Please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section if you're new to STM8S programming. If you're new to Forth programming please refer to [[STM8S eForth Programming]] (if you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions).
 
 ### Analog Inputs
 
-The words `ADC!` and `ADC@` control the analog inputs: `ADC!` selects a channel, and `ADC@` the selected channel can be read. 
+Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (read a selected channel): 
 
 ```
 \ define word to read from Ain6, the sensor header
@@ -35,6 +36,8 @@ AIN . 1010 ok
 ```
 
 In the default W1209 Forth binary the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between analog input, and serial communication. It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+
+If more than one analog input must be read, it's also possible to use the GPIO `PC4/AIN2` (the `+` key) with a minor board modification.
 
 ### Digital Outputs
 
