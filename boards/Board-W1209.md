@@ -21,7 +21,10 @@ The W1209 was one of the first [[STM8S Value Line Gadgets]] for interactive Fort
 
 A hex file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with more than 2.5KiB free Flash memory, and special configurations provide up to 4.5KiB for applications (compiled Forth code is very dense - 1KiB is sufficient for typical applications).
 
-Please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section if you're new to STM8S programming. If you're new to Forth programming please refer to [[STM8S eForth Programming]] (if you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions).
+If you're new to STM8 or to Forth, please refer to the following sections 
+* [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
+* [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with STM8 programming
+* brief introduction to [[STM8S eForth Programming]]
 
 ### Analog Inputs
 
