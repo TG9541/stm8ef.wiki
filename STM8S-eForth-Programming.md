@@ -1,24 +1,24 @@
 # Practical STM8S eForth Programming
 
-Welcome to Forth! This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions.
+Welcome to Forth! This page covers practical Forth programming with STM8EF as a self-contained programming environment. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `5 3 7 + * <ENTER>` is the same as `5 * ( 3 + 7 ) =`.
 
-For flashing a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information. 
+For flashing a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is recommended. Please refer to [[STM8S Programming]] for more information. 
 
-For communicating with STM8EF you'll need a serial interface adapter. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
+For communicating with STM8EF a serial interface adapter and a serial terminal program is needed. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
 
 The following pages provide in-depth and technical information on specific topics:
 
-* [[STM8S eForth Compile to Flash]]
-* [[STM8S eForth Background Task]]
-* [[STM8S eForth Interrupts]]
+* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs   
+* [[STM8S eForth Background Task]]: Forth tasks that run in the background
+* [[STM8S eForth Interrupts]]: interrupt handlers in Forth
 
 Using Forth is easy, but if you want to learn more [Starting Forth](https://www.forth.com/starting-forth/) is the recommended starting point (most of the examples should work with STM8EF). If you want to extend your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the method of Forth programming.
 
 ## STM8EF Forth Properties and Core Words
 
-STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data), and that compiled code is executable machine code.
+STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
 
-An up-to date list of Forth words from `forth.asm` is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). 
+An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). 
 
 The listed words have a comment that describes their effect in an extended data-flow notation:
 
