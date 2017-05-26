@@ -1,8 +1,10 @@
 # Practical STM8S eForth Programming
 
-This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. 
-For programming STM8EF to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information. For communicating with STM8EF you'll need a serial interface adapter. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
+Welcome to Forth! This page covers practical eForth programming of STM8S µCs with STM8EF as a self-contained programming environment. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions.
 
+For flashing a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash). Please refer to [[STM8S Programming]] for more information. 
+
+For communicating with STM8EF you'll need a serial interface adapter. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
 
 The following pages provide in-depth and technical information on specific topics:
 
@@ -10,7 +12,7 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8S eForth Background Task]]
 * [[STM8S eForth Interrupts]]
 
-If you're new to Forth, [Starting Forth](https://www.forth.com/starting-forth/) is the recommended starting point (most of the examples should work with STM8EF). For beginners and experienced programmers alike,[Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method.
+Using Forth is easy, but if you want to learn more [Starting Forth](https://www.forth.com/starting-forth/) is the recommended starting point (most of the examples should work with STM8EF). If you want to extend your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the method of Forth programming.
 
 ## STM8EF Forth Properties and Core Words
 
