@@ -46,9 +46,9 @@ Executing code in Forth is simple: put the data on the stack, write the name of 
 Defining new words is also simple: write `:` followed by the name of the new word, code (which may include words like `IF`, `THEN`, or `DO`), and `;` at the end:
 
 ```
-: *-2   ( w -- w )  \ multiply w by -2<enter>
-  -2 * ;<enter> ok
-10 -2* .<enter> -20 ok
+: by-2   ( w -- w )  \ multiply w by -2<enter>
+  -2 * ; <enter> ok
+10 by-2 . <enter> -20 ok
 
 ```
 
@@ -58,7 +58,7 @@ New words that are defined in `NVM` mode are added to the dictionary in the Flas
 
 ## Transferring Forth Code
 
-STM8EF is an interactive programming environment with permanent program storage, but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it. The only storage eForth has for source code is a 80 bytes line buffer, and backspace `^h` is the only editing action. 
+While STM8EF stores compiled code on the target the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it (the only source code storage in STM8EF is a 80 bytes line buffer, and backspace `^h` is the only editing feature).
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
