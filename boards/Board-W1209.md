@@ -25,7 +25,8 @@ If you're new to STM8 or to Forth, please refer to the following sections
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 * a brief introduction to [[STM8S eForth Programming]] 
-Note that Forth is a very simple but extensible language. The standard TG9541/STM8EF package focuses on ease of use.
+
+Forth is a very simple but extensible language, and a standard TG9541/STM8EF board support package focuses on simplicity.
 
 ### Analog Inputs
 
