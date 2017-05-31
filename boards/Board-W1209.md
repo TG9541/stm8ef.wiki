@@ -24,7 +24,8 @@ A hex file for the W1209, optimized for embedded control tasks, is part of the [
 If you're new to STM8 or to Forth, please refer to the following sections 
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
-* a brief introduction to [[STM8S eForth Programming]] (Forth is very simple but extensible language)
+* a brief introduction to [[STM8S eForth Programming]] 
+Note that Forth is a very simple but extensible language. The standard TG9541/STM8EF package focuses on ease of use.
 
 ### Analog Inputs
 
@@ -38,7 +39,7 @@ Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (
 AIN . 1010 ok
 ```
 
-In the default W1209 Forth binary the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between analog input, and serial communication. It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+In the default W1209 Forth binary, the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between "analog input" and "serial communication". It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
 
 If more than one analog input must be read, it's also possible to use the GPIO `PC4/AIN2` (the `+` key) with a minor board modification.
 
