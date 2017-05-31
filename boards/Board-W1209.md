@@ -23,8 +23,8 @@ A hex file for the W1209, optimized for embedded control tasks, is part of the [
 
 If you're new to STM8 or to Forth, please refer to the following sections 
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
-* [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with STM8 programming
-* brief introduction to [[STM8S eForth Programming]]
+* STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
+* a brief introduction to [[STM8S eForth Programming]] (Forth is very simple but extensible language)
 
 ### Analog Inputs
 
