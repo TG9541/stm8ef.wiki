@@ -6,7 +6,7 @@ The code in this repository gives cheap Vallue Line and Access Line STM8S µCs s
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-Main target is the STM8S003F3 but the Access Line µC [STM8S103F3][S103] has almost the same datasheet as the Value Line [STM8S003F3][S003] (it's likely the same silicon, and [just the qualification is different](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6) (for hobby projects additional 512 bytes EEPROM can be used, and the specified number of Flash memory write-cycles can be ignored - commercial projects really shouldn't do that since the device would then be operated out-of-spec).
+Main target is the STM8S003F3 but the Access Line µC [STM8S103F3][S103] has almost the same datasheet as the Value Line [STM8S003F3][S003] (it's likely the same silicon, and [just the qualification is different](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6) (for hobby projects up to 512 bytes EEPROM can be used additionally, and the specified number of Flash memory write-cycles can be ignored - commercial projects really shouldn't do that since the device would then be operated out-of-spec).
 
 Both variants appear in many cheap Chinese boards (or modules):
 
