@@ -18,7 +18,7 @@ Using Forth is easy. [Starting Forth](https://www.forth.com/starting-forth/) pro
 
 ## Executing code and defining new words
 
-If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `5 3 7 + * <ENTER>` is the same as `5 * ( 3 + 7 ) =`.
+If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `5 3 7 + * <ENTER>` is the same as `5 * ( 3 + 7 ) =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)!).
 
 Executing code in Forth is simple: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.`), and press enter:
 
