@@ -26,7 +26,7 @@ Executing code in Forth is simple: put data on the stack, write the name of one 
 10 -2 * .<enter> -20 ok
 ```
 
-The examples above show Forth in the interpreter state. Defining new words is also simple: write `:` followed by the name of the new word, code (which may include words like `IF`, `THEN`, or `DO`), and `;` at the end:
+The examples above show Forth in the interpreter state. Defining new words is also simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
 
 ```
 : by-2   ( w -- w )  \ multiply w by -2<enter>
@@ -35,7 +35,7 @@ The examples above show Forth in the interpreter state. Defining new words is al
 
 ```
 
-The sequence `:`, `identifier`, code, and `;` is called a "colon definition". `:` brings Forth into compilation state. The identifier for new words can be one or more printable character, and it can be equal to existing words or numbers, e.g. `: 5 7 ;` would create a word `5` that behaves like `7` (nobody would do that).
+The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. The only requirement for identifiers for new words is that it must consist out of one or more printable character. It can be equal to existing words or numbers (note that the ability to redefine words is a powerful tool, akin to overloading methods in object oriented languages).
 
 In Forth there is no fundamental difference between compiler and interpreter. In fact, the interpreter has a similar role as the C preprocessor during compilation:
 
