@@ -20,13 +20,15 @@ Using Forth is easy. [Starting Forth](https://www.forth.com/starting-forth/) pro
 
 If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 * <ENTER>` is the same as `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)!).
 
-Executing code in Forth is simple: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.`), and press enter:
+Forth is a stack based language: most of the data flow between routines ("words") doesn't require any variables. Therefore executing code in Forth is simple: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.`), and press enter:
 
 ```
 10 -2 * .<enter> -20 ok
 ```
 
-The examples above show Forth in the interpreter state. Defining new words is also simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
+Forth has a console which can be used for interpreting code, and for defining new words. The examples above show the Forth console operating in the interpreter state. 
+
+Defining new words is also simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
 
 ```
 : by-2   ( w -- w )  \ multiply w by -2<enter>
@@ -35,7 +37,23 @@ The examples above show Forth in the interpreter state. Defining new words is al
 
 ```
 
-The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. The only requirement for identifiers for new words is that it must consist out of one or more printable character. It can be equal to existing words or numbers (note that the ability to redefine words is a powerful tool, akin to overloading methods in object oriented languages).
+The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
+
+The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of. The identifier of a new word can be equal to existing words or even numbers (note that the ability to redefine words is a powerful tool, akin to overloading methods in object oriented languages).
+
+Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
+
+```
+: test  ( n -- )   \ demonstrate if else then
+  IF 
+    ."  true" 
+  ELSE 
+    ."  false" 
+  THEN ; <enter> ok
+
+0 test false <enter> ok
+5 test true <enter> ok
+```
 
 In Forth there is no fundamental difference between compiler and interpreter. In fact, the interpreter has a similar role as the C preprocessor during compilation:
 
