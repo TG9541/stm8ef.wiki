@@ -8,25 +8,23 @@ The board has the following features:
 
 * STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), no crystal
 * 5V operation
-* User interface: 3 keys, 3 digit 7S-LED display
-* 10k NTC temperature sensor with a 50 cm cable 
-* Relay (12V solenoid, NO, >5A) with a red status LED
+* User interface: 3 keys, 3 digits 7S-LED display
+* 10k NTC temperature sensor with 50 cm cable 
+* Relay (12V operation, NO, 5A), red status LED
 * ICP (in circuit programming) pads (PD1/SWIM shared w/ 7S-LED segment "E")
 
-A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
+A discussion of hardware details, and schematics, is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
 ## W1209 Forth Support
 
-The W1209 was one of the first [[STM8S Value Line Gadgets]] for interactive Forth programming supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and it's still one of the primary targets. A [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
-
-A hex file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with more than 2.5KiB free Flash memory, and special configurations provide up to 4.5KiB for applications (compiled Forth code is very dense - 1KiB is sufficient for typical applications).
+The W1209 was one of the first [[STM8S Value Line Gadgets]] for interactive Forth programming supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and a hex file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with more than 2.5KiB free Flash memory, and special configurations provide up to 4.5KiB for applications (compiled Forth code is very dense - 1KiB is sufficient for typical applications).
 
 If you're new to STM8 or to Forth, please refer to the following sections 
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 * a brief introduction to [[STM8S eForth Programming]] 
 
-Forth is a very simple but extensible language, and a standard TG9541/STM8EF board support package focuses on simplicity.
+A [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
 
 ### Analog Inputs
 
