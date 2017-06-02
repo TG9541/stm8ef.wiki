@@ -37,7 +37,7 @@ There are several "core" words for manipulating data in the stack, e.g. `DUP` (d
 6 7 -2 <sp  ok
 SWAP
 .S
-6 -2 8 <sp  ok
+6 -2 7 <sp  ok
 ```
 
 The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). Note that the interpreter will reset the stack when there is an error (e.g. a word is invalid), and it will tell you when there was a stack "underflow" (more items consumed than produced).
