@@ -16,30 +16,52 @@ The following pages provide in-depth and technical information on specific topic
 
 Using Forth is easy. [Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to sharpen your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the method of Forth programming. However, it's possible to define what a Forth implementation can do in Forth, and its [self-refering](https://en.wikipedia.org/wiki/Self-reference) nature is the most powerful, and often puzzling, feature of advanced Forth programming.
 
-## Executing code and defining new words
+## Using the Forth Console
 
-If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 * <ENTER>` is the same as `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)!).
+Forth has a console which can be used for interpreting code. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 * <ENTER>` is the same as `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)!).
 
-Forth is a stack based language: most of the data flow between routines ("words") doesn't require any variables. Therefore executing code in Forth is simple: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.`), and press enter:
+Forth is a stack based language: for most of the data flow between routines ("words") there is no need to use variables. Code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
 
 ```
 10 -2 * .<enter> -20 ok
 ```
 
-Forth has a console which can be used for interpreting code, and for defining new words. The examples above show the Forth console operating in the interpreter state. 
+After typing `10 -2 * .` and starting the interpreter with `<enter>`, `10` and `-2` are pushed, `+` pops both numbers, adds them and pushes the result, and `.` pops and prints it. The interpreter then prints ` ok`, and goes to the next line (`CR`). When you see ` ok` in a Forth example it means that `<enter>` was pressed, and that the processing of the "phrase" was "OK".
 
-Defining new words is also simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
+There are several "core" words for manipulating data in the stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). A simple embedded Forth like STM8EF doesn't care about the type of data. All that's important is how many "cells" a word takes from the stack, and how many it puts there after execution. In STM8EF a cell is a 16 bit value (e.g. number, address, etc.) 32 bit values are represented by two consecutive cells.
+
+```
+6 7 -1 2 ok
+* DUP . -2 ok
+.S
+6 7 -2 <sp  ok
+SWAP
+.S
+6 -2 8 <sp  ok
+```
+
+The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). Note that the interpreter will reset the stack when there is an error (e.g. a word is invalid), and it will tell you when there was a stack "underflow" (more items consumed than produced).
+
+If you want to see the available words, simply type (`WORDS`). If you want know to know what they do [look here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#stm8ef-forth-properties-and-core-words).
+
+## Defining Words
+
+Forth has a console which can be used for interpreting code, and for defining new words. A Forth programmer breaks the problem down into small bits of code that can be tested easily.
+
+Defining new words is simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
 
 ```
 : by-2   ( w -- w )  \ multiply w by -2<enter>
-  -2 * ; <enter> ok
-10 by-2 . <enter> -20 ok
+  -2 * ; ok
+10 by-2 . -20 ok
 
 ```
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of. The identifier of a new word can be equal to existing words or even numbers (note that the ability to redefine words is a powerful tool, akin to overloading methods in object oriented languages).
+The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of. 
+
+STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Refer to [[STM8S eForth Compile to Flash]] for more information.
 
 Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
@@ -49,13 +71,13 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
     ."  true" 
   ELSE 
     ."  false" 
-  THEN ; <enter> ok
+  THEN ; ok
 
-0 test false <enter> ok
-5 test true <enter> ok
+0 test false ok
+5 test true ok
 ```
 
-In Forth there is no fundamental difference between compiler and interpreter. In fact, the interpreter has a similar role as the C preprocessor during compilation:
+In Forth there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
 ```
 : param ( -- n )   \ use the interpreter for calculating a parameter
@@ -63,9 +85,28 @@ In Forth there is no fundamental difference between compiler and interpreter. In
 param . 230 ok
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is passed to the immediate word `LITERAL`, which compiles it into the words `param`. Note that immediate words like `[` and `LITERAL` can be defined by labeling them as `IMMEDIATE` after compilation. Likewise they can be labeled as "compile only" which means that they won't be executed in interpreter state.
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is passed to the immediate word `LITERAL`, which puts it into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
-STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Refer to [[STM8S eForth Compile to Flash]] for more information.
+The identifier of a new word can be equal to existing words or even numbers (note that the ability to redefine words is akin to overloading methods in object oriented languages).
+
+## STM8EF Forth Properties and Core Words
+
+STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
+
+An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). 
+
+The listed words have a comment that describes their effect in an extended data-flow notation:
+
+```
+;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
+;       Push memory location to stack
+```
+
+`@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack. The second part is directed at the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
+
+Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary. 
+
+To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
 ## Transferring Forth Code
 
@@ -96,25 +137,6 @@ exec picocom \
     "$@" --imap igncr,lfcrlf --omap delbs \
     /dev/ttyUSB0
 ```
-
-## STM8EF Forth Properties and Core Words
-
-STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
-
-An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). 
-
-The listed words have a comment that describes their effect in an extended data-flow notation:
-
-```
-;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
-;       Push memory location to stack
-```
-
-`@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack. The second part is directed at the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
-
-Please note that depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary. 
-
-To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
 ## Example STM8S Forth Code
 
