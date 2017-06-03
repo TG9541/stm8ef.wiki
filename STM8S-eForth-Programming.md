@@ -2,7 +2,7 @@
 
 Welcome to Forth! 
 
-Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. This page covers practical Forth programming with STM8EF as a self-contained programming environment. 
+Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. This page covers practical Forth programming with STM8EF as a self-contained programming environment.
 
 For flashing a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information. 
 
@@ -308,4 +308,4 @@ cr tree @ max-depth .     \ 4
 HAND
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible.
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code above compile to 385 bytes, that's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
