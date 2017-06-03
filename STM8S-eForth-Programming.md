@@ -2,9 +2,9 @@
 
 Welcome to Forth! 
 
-Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. This page covers practical Forth programming with STM8EF as a self-contained programming environment.
+This page covers practical Forth programming of $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, character I/O redirection, just to name a few. Think "smart peripherals" with interactive development and debugging. 
 
-For flashing a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information. 
+Initially transfer of a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information. 
 
 STM8EF uses a serial interface for communication. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
 
@@ -14,7 +14,9 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8S eForth Background Task]]: Forth tasks that run in the background
 * [[STM8S eForth Interrupts]]: interrupt handlers in Forth
 
-Using Forth is easy. [Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to sharpen your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the method of Forth programming. However, it's possible to define what a Forth implementation can do in Forth, and its [self-refering](https://en.wikipedia.org/wiki/Self-reference) nature is the most powerful, and often puzzling, feature of advanced Forth programming.
+Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. 
+
+[Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to improve your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method. However, it's possible to define what a Forth implementation can do "in Forth", and its [self-refering](https://en.wikipedia.org/wiki/Self-reference) nature is the most powerful, and often puzzling, feature of advanced Forth programming.
 
 ## Using the Forth Console
 
@@ -220,7 +222,16 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 ### Recursion in STM8 eForth
 
-In Forth, it's assumed that if a word in the dictionary is overwritten by a new definition, the old definition can be used inside the new definition. The downside is that it's difficult to define recursive functions. Some Forth implementations used the word `SMUDGE` for allowing re-use of old definitions. Other implementations, like eForth, delay linking the new word to the dictionary until `;` is executed. Using the old dictionary entry in the new one works without "smudging" but recursion requires an extra effort.
+If an existing word in is re-defined in eForth the old definition can be used in the new definition, e.g.:
+
+```
+16 32 64 .S
+ 16 32 64 <sp  ok
+: .S BASE @ >R HEX .S R> BASE ! ; reDef .S ok
+ 10 20 40 <sp  ok
+```
+
+The downside is that it's difficult to define recursive functions: in eForth, linking the new word to the dictionary is delayed until `;` is executed.
 
 The following example shows how to do recursion in eForth:
   
