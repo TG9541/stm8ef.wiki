@@ -2,7 +2,7 @@
 
 Welcome to Forth! 
 
-This page covers practical Forth programming of $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, character I/O redirection, just to name a few. Think "smart peripherals" with interactive development and debugging. 
+This page covers practical Forth for $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, and character I/O redirection (just to [name a few](https://github.com/TG9541/stm8ef#overview)). Think "smart peripherals" with interactive development and debugging. 
 
 Initially transfer of a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information. 
 
