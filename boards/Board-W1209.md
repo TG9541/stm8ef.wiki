@@ -220,7 +220,7 @@ PD6----*----->>-----*----o CH340 RxD
        X <- C1 removed, or replaced with max. 22nF
        |     .
        |     .
-GND----*----->>----------o CH349 GND
+GND----*----->>----------o CH340 GND
              . J1.2 NTC header
    W1209     .
              .
