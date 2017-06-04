@@ -112,7 +112,7 @@ To list all Forth words available in a session (core, and user-defined) type `WO
 
 ## Transferring Forth Code
 
-While STM8EF stores compiled code on the target the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it (the only source code storage in STM8EF is a 80 bytes line buffer, and backspace `^h` is the only editing feature).
+STM8EF stores compiled code on the target but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it: the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature.
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
 
