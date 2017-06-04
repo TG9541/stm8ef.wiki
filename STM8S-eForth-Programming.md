@@ -241,16 +241,16 @@ The following example shows how to do recursion in eForth:
 
 From the execution of `:` on, the word `last` provides the address of the code field of the new word. 
 
-The `fibunacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
+The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
 ```
 FILE
-: fibunacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
-: fibnums FOR I fibunacci U. NEXT ; 
+: fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
+: fibnums FOR I fibonacci U. NEXT ; 
 HAND ok
 ​15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
-On a STM8S, the 27199 calls of `23 fibunacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications. 
+On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications. 
 
 #### Tree Traversal
 
