@@ -63,19 +63,19 @@ The 3 keys of the XH-M188 are supported by STM8EF [vectored I/O](https://github.
 
 In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
 
-On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'-'=1*, *'+'=2*, and *'on/off'=4*).
 
-`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). `?KEYB` does key repetition by default.
+`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'-' to A*, *'+' to B*, and *'on/off' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). `?KEYB` does key repetition by default.
 
 The 3 keys are mapped as follows:
 
 Key|?KEYB|BKEY
 -|-|-
-"SET"|"A" (0x41)|0x01
+"-"|"A" (0x41)|0x01
 "+"|"B" (0x42)|0x02
-"-"|"D" (0x44)|0x04
+"on/off"|"D" (0x44)|0x04
 
-Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "on/off" and "-" result in the code 0x45 (ASCII "E").
 
 ## Technical description
 
