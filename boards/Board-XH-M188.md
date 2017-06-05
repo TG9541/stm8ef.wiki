@@ -25,7 +25,7 @@ Due to a bug in the PMW code, every 16th cycle is only about half. This leads to
 
 ## Board Support
 
-@hexagon5un contributed board support code which is part of the binary release as of [v2.2.11](https://github.com/TG9541/stm8ef/releases/tag/v2.2.11).
+@hexagon5un contributed board support code which is part of the binary release as of [v2.2.11](https://github.com/TG9541/stm8ef/releases/tag/v2.2.11). There is also a [project on HackaDay.io](https://hackaday.io/project/25269-xh-m188-programmable-linear-power-supply) tracking the progress.
 
 ### Serial Console
 
