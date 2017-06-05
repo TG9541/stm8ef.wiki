@@ -29,9 +29,21 @@ Due to a bug in the PMW code, every 16th cycle is only about half. This leads to
 
 ### Serial Console
 
-In the default XH-M188 Forth binary, the Forth console communicates through pin1 (PD5/TxD) and pin10 (PD6/RxD) of the 7S-LED socket. By changing the settings in `globalconf.inc` in the board folder it's possible to use other GPIOs for the serial console, and it's also possible to use two serial interfaces concurrently.
+In the default XH-M188 Forth binary, the Forth console communicates through pin1 (PD5/TxD) and pin10 (PD6/RxD) of the 7S-LED socket. By changing the settings in [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/XH-M188/globalconf.inc) in the board folder it's possible to use other GPIOs for the serial console, and it's also possible to use two serial interfaces concurrently.
 
 Please refer to the [serial interface instructions](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board).
+
+### Voltage Control PWM Output
+
+From [`boardcore.inc`](https://github.com/TG9541/stm8ef/blob/master/XH-M188/boardcore.inc)
+
+```
+; PWM! ( pwm -- ) 
+; Set PWM duty cycle
+; Max seems to be around 3300 (3583 is full on)
+```
+
+Applications can use a [grid point function](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) to control the output voltage. Please refer to [this example](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-ecu-testing-homebrew-style).
 
 ### Analog Inputs
 
@@ -104,7 +116,7 @@ Note that my sample has problems with ICP programming unless a pull-up resistor 
 
 ### LED Display Pin Assignment
 
-The 7S-LED display can be removed and the pads can be used as µC port breakout. This option is attractive for applications that require cheap, and easily available programmable power supply board, but no LED display. GPIOs with additional features (robust communication, SPI, ADC, timers) are readily available at the LED display pads. Pin 6 (NC) can be connected to ground, and used as a ground connection for a stacked circuit board.
+The 7S-LED display can be removed and the socket can be used as a [µC port breakout](https://github.com/TG9541/stm8ef/wiki/Board-XH-M188#led-display-pin-assignment). This option is attractive for applications that require cheap, and easily available programmable power supply board, but no LED display. GPIOs with additional features (robust communication, SPI, ADC, timers) are readily available at the LED display pads. Pin 6 (NC) can be connected to ground, and used as a ground connection for a stacked circuit board.
 
 7S-LED Pin|segment| GPIO |pin STM8
 -|-|-|-
