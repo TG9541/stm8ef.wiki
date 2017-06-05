@@ -13,7 +13,7 @@ The module has the following features:
 * output voltage set-point by 4.5 kHz PWM with PC6/TIM1_CH1
 * L7805 5V regulator for "reference voltage"
 
-I did a quick check:
+### Out-of-the-Box Product properties:
 
 * the "numerical control" is limited to setting the PWM duty-cycle with "+" and "-" key
 * there is no digital feedback loop (analog control with LM358 and TIP142)
@@ -22,6 +22,53 @@ I did a quick check:
 * the LED multiplex clock is about 16 PWM cycles
 
 Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the STM8S is, of course, read-protected.
+
+## Board Support
+
+@hexagon5un contributed board support code which is part of the binary release as of [v2.2.11](https://github.com/TG9541/stm8ef/releases/tag/v2.2.11).
+
+### Serial Console
+
+In the default XH-M188 Forth binary, the Forth console communicates through pin1 (PD5/TxD) and pin10 (PD6/RxD) of the 7S-LED socket. By changing the settings in `globalconf.inc` in the board folder it's possible to use other GPIOs for the serial console, and it's also possible to use two serial interfaces concurrently.
+
+Please refer to the [serial interface instructions](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board).
+
+### Analog Inputs
+
+Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (read a selected channel): 
+
+```
+\ define word to read from Ain4, pin2 of the 7S-LED socket 
+: AIN 4 ADC! ADC@ ;
+
+\ measure and print the result
+AIN . 1010 ok
+```
+
+### Pushbutton Character I/O
+
+The 3 keys of the XH-M188 are supported by STM8EF [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2):
+
+In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
+
+On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'set'=1*, *'+'=2*, and *'-'=4*).
+
+`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'set' to A*, *'+' to B*, and *'-' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). `?KEYB` does key repetition by default.
+
+The 3 keys are mapped as follows:
+
+Key|?KEYB|BKEY
+-|-|-
+"SET"|"A" (0x41)|0x01
+"+"|"B" (0x42)|0x02
+"-"|"D" (0x44)|0x04
+
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
+
+############################  
+ 
+
+## Technical description
 
 The schematics of the XH-M188 is unknown, but it seems to be very simple. Besides the power supply (LM7805, SS54), and the output voltage regulator (LM358, TIP182), there is the "numerical control" circuit (STM8S003F3P6, 7S-LED 3361BS common anode, 3 keys with pull-up). The LED display is on a socket, providing access to 11 GPIOs by simply removing the LED display.
 
@@ -54,6 +101,27 @@ Pin	STM	Connected to
 Note that my sample has problems with ICP programming unless a pull-up resistor (e.g. 1k) is applied. This indicates generally poor PCB layout or insufficient decoupling (general neglect of the design rules in [AN2752][]). 
 
 [AN2752]: http://www.st.com/content/ccc/resource/technical/document/application_note/4f/b0/3b/48/33/8a/47/2f/CD00194637.pdf/files/CD00194637.pdf/jcr:content/translations/en.CD00194637.pdf
+
+### LED Display Pin Assignment
+
+The 7S-LED display can be removed and the pads can be used as µC port breakout. This option is attractive for applications that require cheap, and easily available programmable power supply board, but no LED display. GPIOs with additional features (robust communication, SPI, ADC, timers) are readily available at the LED display pads. Pin 6 (NC) can be connected to ground, and used as a ground connection for a stacked circuit board.
+
+7S-LED Pin|segment| GPIO |pin STM8
+-|-|-|-
+1 | E | PD5 | pin2 (470R)
+2 | D | PD4 |pin1 (470R)
+3 | DP | PA2 |pin6 (470R)
+4 | C | PD3 |pin20 (470R)
+5 | G | PA1 |pin5 (470R)
+(6)| - | -| -
+7 | B | PD2 | pin19 (470R)
+8 | V1 | PA3 |pin10
+9 | V2 | PC5 |pin15 
+10 | F | PD6 |pin3 (470R)
+11 | A | PD1/SWIM |pin18 (470R)
+12 | V3 | PC7 |pin17
+
+## Power Supply Properties
 
 The output voltage is controlled by the duty cycle of PC6/TIM_CH1. Please note that when PC6 is in input mode the output voltage goes to the maximum (e.g. software error, stuck-at reset). The design doesn't have any fail-safe properties, and consequently unprotected loads can get destroyed by over voltage.
 
