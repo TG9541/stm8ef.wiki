@@ -77,9 +77,6 @@ Key|?KEYB|BKEY
 
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
 
-############################  
- 
-
 ## Technical description
 
 The schematics of the XH-M188 is unknown, but it seems to be very simple. Besides the power supply (LM7805, SS54), and the output voltage regulator (LM358, TIP182), there is the "numerical control" circuit (STM8S003F3P6, 7S-LED 3361BS common anode, 3 keys with pull-up). The LED display is on a socket, providing access to 11 GPIOs by simply removing the LED display.
@@ -147,7 +144,7 @@ Display value and PC6/TIM1_CH1 duty cycle:
 
 The maximum output voltage seems to be 11.4 V (at the rated supply voltage of 15 V). The accuracy drops considerable from just below 11V. 
 
-All this doesn't mean that the board is good for nothing. At $4.75 it's a candidate for inexpensive lab equipment for home-brew test automation if certain precautions are taken. However, the only GPIO on a header is also used for the 7S-LED display, and this makes establishing a communication link tricky. As usual, I'll track the progress on working with this board on [hackaday.io][XH-M188-2].
+All this doesn't mean that the board is good for nothing. At $4.75 it's a candidate for inexpensive lab equipment for home-brew test automation if certain precautions are taken. However, the only GPIO on a header is also used for the 7S-LED display, and this makes establishing a communication link tricky.
 
 [XH-M188-1]: https://www.aliexpress.com/item/XH-M188-numerical-control-voltage-regulation-module-key-press-control-output-voltage-regulation-module-0V-adjust/32763619632.html?spm=2114.01010208.3.1.vF9L4h
 [XH-M188-2]: https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/50525-introducing-the-xh-m188-board-as-a-new-eforth-target
