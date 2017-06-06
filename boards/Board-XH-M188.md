@@ -21,11 +21,13 @@ The module has the following features:
 * the output voltage can be adjusted with the help of a trimmer potentiometer
 * the LED multiplex clock is about 16 PWM cycles
 
-Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). However, the resulting inaccuracy doesn't really matter since the "voltage reference" is a LM7805. The ROM code of the STM8S is, of course, read-protected.
+Due to a bug in the PMW code, every 16th cycle is only about half. This leads to an analog ripple with about 280 Hz, and more importantly to an offset (which can't be compensated with a trimmer). The ROM code of the STM8S is, of course, read-protected.
 
 ## Board Support
 
 @hexagon5un contributed board support code which is part of the binary release as of [v2.2.11](https://github.com/TG9541/stm8ef/releases/tag/v2.2.11). There is also a [project on HackaDay.io](https://hackaday.io/project/25269-xh-m188-programmable-linear-power-supply) tracking the progress.
+
+Correcting the firmware PWM routine, and supplying 15.2 V or more (to compensate for the output transistor's dropout) yields very accurate voltage output across the 0 V - 12 V range. 
 
 ### Serial Console
 
@@ -41,9 +43,12 @@ From [`boardcore.inc`](https://github.com/TG9541/stm8ef/blob/master/XH-M188/boar
 ; PWM! ( pwm -- ) 
 ; Set PWM duty cycle
 ; Max seems to be around 3300 (3583 is full on)
+
+; MV   ( millivolts -- )
+; Set PWM to desired voltage output.
 ```
 
-Applications can use a [grid point function](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) to control the output voltage. Please refer to [this example](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-ecu-testing-homebrew-style).
+The voltage output can be trimmed to be fairly accurate.  To match the default scaling, set the PWM to 1024 (`1024 PWM!`) and then adjust the trimpot until 5.000 V is output.  Thereafter, you can set the voltage like this: `7500 MV` for 7.500 V. YMMV, but my two samples are within ten millivolts of the desired value from 1.000 V to 12.000 V.
 
 ### Analog Inputs
 
