@@ -90,7 +90,7 @@ I observed the following:
 
 ## The Simulator
 
-The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), which as of [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers reasonable support for STM8S peripherals.
+The SDCC tool chain comprises the STM8 simulator `sstm8`, the STM8 variant of [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), which as of [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers reasonable support for STM8S peripherals.
 
 It's now possible to [test-drive STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in a simulated µC!
 
