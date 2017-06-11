@@ -90,12 +90,9 @@ I observed the following:
 
 ## The Simulator
 
-The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/), but the STM8 support didn't find its place in the SDCC docs, and it appears to be incomplete:
+The SDCC tool chain comprises the STM8 simulator `sstm8` which is based on [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), which as of [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers reasonable support for STM8S peripherals.
 
-* there is no support for basic peripherals (UART, timer, ports)
-* the memory interface doesn't implement SFRs and other special memory areas
-
-Of course, compared to the time-honored MCS51 architecture the STM8 is far more advanced, and a full simulation of the peripherals would amount to a lot of work. On the other hand, implementing basic UART support should be feasible, and that would allow testing interactive applications (e.g. the STM8EF core without interrupts). However, so far I had no success building the simulator.
+It's now possible to [test-drive STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in a simulated µC!
 
 ## The SDCC Tool Chain by Example
 
