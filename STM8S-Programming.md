@@ -74,15 +74,26 @@ Notable gaps in the documentation for STM8 include linker, the assembly-C-interf
 
 ## SDCC: using the Assembler
 
-The SDCC tool chain uses a somewhat outdated fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. Due to longstanding licensing concerns the ASXXXX fork is now so much out of sync with the upstream development that plans to update SDCC to ASXXXX V4.x appear to be dormant (ASXXXXX has moved on to V5.x in the meantime).
+The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. 
 
 There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
-Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 architecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
+Due to longstanding licensing concerns the ASXXXX fork was out of sync with the upstream development, new features from the more recent versions of ASxxxx were added selectively (e.g. the macro feature). However, it's not documented which of the later ASxxxx 4.0 or 5.0 features were added, and which are missing. 
 
-I observed the following: 
+Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 tarchitecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
 
-* startup code, and linker features are hard coded
+In the `SDAS V2.0.0` of `SDCC V3.6.0` I observed the following: 
+
+* According to the file `stm8pst.c`, compared with [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) at least the following directives are missing:
+  * the conditional assembly directives `.ifdef`, `.ifndef, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`, 
+  * the immediate conditional assembly directives `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
+  * `.define`, and `.undefine`
+  * `.4byte`, `.quad`, `.blk4`, and `.bank`
+  * `.msg`, `.assume`, and `.error` 
+  * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
+* New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
+
+* startup code, and linker features for STM8 are hard coded
 * interrupt vectors can't be defined in assembly code, only in `main.c` (the STM8EF feature for [defining interrupts](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works differently)
 * SDASSTM8 doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
 * conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
