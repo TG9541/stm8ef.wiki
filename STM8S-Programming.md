@@ -85,7 +85,7 @@ Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool
 In the `SDAS V2.0.0` of `SDCC V3.6.0` I observed the following: 
 
 * According to the file `stm8pst.c`, compared with [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) at least the following directives are missing:
-  * the conditional assembly directives `.ifdef`, `.ifndef, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`, 
+  * the conditional assembly directives `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
   * the immediate conditional assembly directives `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
   * `.define`, and `.undefine`
   * `.4byte`, `.quad`, `.blk4`, and `.bank`
