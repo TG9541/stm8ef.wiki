@@ -82,28 +82,40 @@ Due to longstanding licensing concerns the ASXXXX fork was out of sync with the 
 
 Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 tarchitecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
 
-In the `SDAS V2.0.0` of `SDCC V3.6.0` I observed the following: 
+In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I observed the following: 
 
+* `SDASSTM8` doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
+* conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
 * According to the file `stm8pst.c`, compared with [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) at least the following directives are missing:
-  * the conditional assembly directives `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
-  * the immediate conditional assembly directives `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
+  * `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
+  * `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
   * `.define`, and `.undefine`
   * `.4byte`, `.quad`, `.blk4`, and `.bank`
   * `.msg`, `.assume`, and `.error` 
   * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
-* New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
-
 * startup code, and linker features for STM8 are hard coded
-* interrupt vectors can't be defined in assembly code, only in `main.c` (the STM8EF feature for [defining interrupts](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works differently)
-* SDASSTM8 doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
-* conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
-* I couldn't find a way for passing literals into SDASSTM8 on the command line (a work-around is keeping code for variants in folders and setting the directory search path with the "-I" option).
+* in `SDCC V3.6.0` can only be defined in `main.c` (this has changed in the development version `SDCC V3.6.6`). Note that the STM8EF feature for [defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works nonetheless)
+
+It's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around for selecting configurations is keeping code (with defines) in folders, and using the directory search path with the "-I" option for their application.
 
 ## The Simulator
 
 The SDCC tool chain comprises the STM8 simulator `sstm8`, the STM8 variant of [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), which as of [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers reasonable support for STM8S peripherals.
 
-It's now possible to [test-drive STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in a simulated µC!
+As of `SDCC V3.6.6` (rev. 9923) it's possible to [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
+
+Run `sstm8` in a first terminal window:
+```
+./sstm8 -g -w -tS103 -Suart=1,port=10000 out/MINDEV/MINDEV.ihx
+```
+
+For interacting with the Forth console in the simulated µC use telnet in a second terminal:
+```
+telnet localhost 10000
+```
+
+Note that `CTRL-h` works as `backspace`.
 
 ## The SDCC Tool Chain by Example
 
