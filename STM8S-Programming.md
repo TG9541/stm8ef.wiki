@@ -99,11 +99,11 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 
 It's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around for selecting configurations is keeping code (with defines) in folders, and using the directory search path with the "-I" option for their application.
 
-## The Simulator
+## SDCC: the Simulator uCsim
 
-The SDCC tool chain comprises the STM8 simulator `sstm8`, the STM8 variant of [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), which as of [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers reasonable support for STM8S peripherals.
+The SDCC tool chain comprises the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development code [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers support for STM8S peripherals like UART, and Flash control.
 
-As of `SDCC V3.6.6` (rev. 9923) it's possible to [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
+Starting from `SDCC V3.6.6` (rev. 9923) it's possible to [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
 
 Run `sstm8` in a first terminal window:
 ```
