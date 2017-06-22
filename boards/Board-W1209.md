@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 is a low cost thermostat module with I/O and UI elements (analog input, relay, display, keys). If you want to "hack" the W1209 you've come to the right place: it can be re-programmed for performing other automation tasks, e.g. timing, or control!
+The W1209 is a low cost "hackable" thermostat module. It offers I/O and UI elements (analog input, relay, display, keys) and can be re-programmed for simple automation tasks, e.g. timing, or control!
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
