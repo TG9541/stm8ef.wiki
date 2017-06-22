@@ -6,19 +6,19 @@ At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competi
 
 `STM8EF` gives cheap "Vallue Line" and "Access Line" devices something next to an operating system: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even writing character I/O drivers (e.g. for adding a keyboard and a display) is a simple task.
 
-The main targets of `STM8EF` are cheap STM8S "Value Line" [STM8S003F3][S003], and low-end "Access Line" [STM8S103F3][S103] devices (both are essentially the same chip [with different qualification](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6)) but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for supporting other STM8 devices.  
+`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for supporting other STM8 devices.  
 
 Both low-end variants appear in many cheap Chinese boards (or modules):
 
 * a simple [STM8S103F3 breakout board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) costs less than $0.70
-* [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI SoC (ESP8266) for about $2.10 uses an STM8S003F3 as an I/O extender
-* [[CN2596|Board CN2596]] DC/DC converter for $1.60 uses an STM8S003F3 as a 7S-LED voltmeter driver
+* [[W1209|Board W1209]] thermostat modules for about $1.50 offer a relay, a 3 digit LED display, and 3 input keys
+* certain [[CN2596|Board CN2596]] DC/DC converters for about $1.60 use an STM8S003F3 as a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] regulated power supply has an STM8S003F3 for the set-point UI
-* [[W1209|Board W1209]] thermostat unit for $1.50 features a relay, 3 digit LED display, 3 keys
-* many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|B01](https://github.com/TG9541/stm8ef/issues/23)
+* the ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI module with [STM8S003F3U6][S003] "I/O extender" costs below $2.10
+* many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
-Many of the "cheap gadgets" are the result of "cheap engineering". However, you can't beat the price, and many of the boards have "commodity status". For hobbyists using an ATMega328 Arduino clone, and breadboards, or "shields" is the default option but hacking mass-produced boards is fun. They are much more reliable than the average hobby solution, and peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
+Many of the "cheap gadgets" are the result of "cheap engineering" but you can't beat the price, and many of the boards have "commodity status". Of course, for most hobbyists using an ATMega328 Arduino clone with "shields" is the default option but however cheap, the STM8 boards are still more reliable than the average hobby solution, and peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
 
@@ -36,7 +36,7 @@ Besides the boards described below there are many STM8S breakout boards availabl
 
 **TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N.
 
-For experimenting with the STM8S003F3 peripherals a [STM8S103F3][S103] breakout board, together with a $0.40 mini breadboard, is a must-have. Since the two µCs behave the same it can be used for testing I/O, STM8 peripherals, and interrupt routines.
+[STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM. For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board (together with a $0.40 mini breadboard) is a "must-have". 
 
 The $0.70 boards have the following features:
 
@@ -48,7 +48,7 @@ The $0.70 boards have the following features:
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
-Note that for battery powered devices one might want to remove the 3.3V regulator and the power LED. When supplying the power with an ST-LINK adapter only 3.3V can be used (otherwise the 3.3 V regulator on the backside of the board will get very hot).
+Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. When supplying the power with an ST-LINK adapter only 3.3V can be used (otherwise the 3.3 V regulator on the backside of the board will overheat!).
 
 The MINDEV binary uses the regular UART port for communication:
 
