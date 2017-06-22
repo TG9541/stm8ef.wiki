@@ -1,6 +1,8 @@
 # W1401 Thermostat module
 
-The widely available W1401 (also XH-W1401) is a cheap thermostat board with 3x2 digits 7S-LED display. There are variants with a front panel, and at a price of about $2.60 not much more expensive than the W1209 board. STM8EF code that runs on an W1209 can be easily ported to the W1401 (if the UI doesn't require a 3 digit 7S-LED display).
+The W1401 is a "hackable" thermostat module with I/O and UI elements (analog input, relay, display, keys). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control.
+
+The  widely available board (sometimes branded XH-W1401) has 3x2 digits 7S-LED display. If the UI doesn't require a 3 digit 7S-LED display STM8EF code that runs on an W1209 can be easily ported to the W1401.
 
 The board has the following features:
 
@@ -16,9 +18,9 @@ The board has the following features:
 
 ## W1401 Board Support
 
-Starting from release STM8EF v2.2.7 the source code for W1401 in the `master` branch is ready for applications. For a quick start, there is also a W1401 binary in the [GitHub release section](https://github.com/TG9541/stm8ef/releases). 
+Starting with release STM8EF v2.2.7 the source code in the `master` branch is ready for applications, and there is a W1401 HEX binary in the [releases section](https://github.com/TG9541/stm8ef/releases). 
 
-The following board features are supported:
+The following board features are currently supported:
 
 * serial interface through PD1/SWIM
 * 7S-LED through vectored I/O (auto-off with time delay while the serial interface active)
