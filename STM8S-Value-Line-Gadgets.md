@@ -1,29 +1,30 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-Compared to other low-end µCs the STM8S Value Line [STM8S003F3P6][S003] not only has a competitive price (less than $0.20) but also powerful on-chip peripherals, and an excellent value/price ratio.
-
-The code in this repository gives cheap Vallue Line and Access Line STM8S µCs something akin to an operating system: [REPL console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), interpreter, compiler, and a "dictionary" of words (user programs, routines, functions, operators, symbols). I/O words like `EMIT` (character output) are "vectored" which means that writing character device drivers is easy (e.g. for adding a keyboard and a display).
+At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competitive price, and compared to other low-cost µCs it also has powerful on-chip peripherals and a generous number of port pins: its value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-Main target is the STM8S003F3 but the Access Line µC [STM8S103F3][S103] has almost the same datasheet as the Value Line [STM8S003F3][S003] (it's likely the same silicon, and [just the qualification is different](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6) (for hobby projects up to 512 bytes EEPROM can be used additionally, and the specified number of Flash memory write-cycles can be ignored - commercial projects really shouldn't do that since the device would then be operated out-of-spec).
+`STM8EF` gives cheap "Vallue Line" and "Access Line" devices something next to an operating system: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even writing character I/O drivers (e.g. for adding a keyboard and a display) is a simple task.
 
-Both variants appear in many cheap Chinese boards (or modules):
+The main targets of `STM8EF` are cheap STM8S "Value Line" [STM8S003F3][S003], and low-end "Access Line" [STM8S103F3][S103] devices (both are essentially the same chip [with different qualification](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6)) but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for supporting other STM8 devices.  
 
-* a simple STM8S103F3 breakout board costs less than $0.70
-* [ESP-14][] WIFI SoC (ESP8266) for about $2.10 uses an STM8S003F3 as an I/O extender
+Both low-end variants appear in many cheap Chinese boards (or modules):
+
+* a simple [STM8S103F3 breakout board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) costs less than $0.70
+* [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI SoC (ESP8266) for about $2.10 uses an STM8S003F3 as an I/O extender
 * [[CN2596|Board CN2596]] DC/DC converter for $1.60 uses an STM8S003F3 as a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] regulated power supply has an STM8S003F3 for the set-point UI
 * [[W1209|Board W1209]] thermostat unit for $1.50 features a relay, 3 digit LED display, 3 keys
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [[W1701|B01](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
-Many of the cheap gadgets are the result of "cheap engineering". However, you can't beat the price, and many of the boards have "commodity status". For hobbyists using an ATMega328 Arduino clone, and breadboards, or "shields" is the default option but hacking mass-produced boards is fun, they are more reliable, and peripherals like keys, relays, and 7S-LED displays come at no additional cost! 
+Many of the "cheap gadgets" are the result of "cheap engineering". However, you can't beat the price, and many of the boards have "commodity status". For hobbyists using an ATMega328 Arduino clone, and breadboards, or "shields" is the default option but hacking mass-produced boards is fun. They are much more reliable than the average hobby solution, and peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
+[S105]: http://www.st.com/content/ccc/resource/technical/document/datasheet/e1/a6/12/61/ea/f1/4b/b3/CD00200092.pdf/files/CD00200092.pdf/jcr:content/translations/en.CD00200092.pdf
 [W1209]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board
 [ESP-14]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14 
 
