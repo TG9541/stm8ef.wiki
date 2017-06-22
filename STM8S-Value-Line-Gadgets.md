@@ -10,11 +10,11 @@ At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competi
 
 Both low-end variants appear in many cheap Chinese boards (or modules):
 
-* a simple [STM8S103F3 breakout board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) costs less than $0.70
-* [[W1209|Board W1209]] thermostat modules for about $1.50 offer a relay, a 3 digit LED display, and 3 input keys
-* certain [[CN2596|Board CN2596]] DC/DC converters for about $1.60 use an STM8S003F3 as a 7S-LED voltmeter driver
-* [[XH-M188|Board XH-M188]] regulated power supply has an STM8S003F3 for the set-point UI
-* the ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI module with [STM8S003F3U6][S003] "I/O extender" costs below $2.10
+* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) for below $0.70
+* [[W1209|Board W1209]] thermostat modules for about $1.50 with relay, 3 digit 7S-LED, and 3 keys
+* [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 as a 7S-LED voltmeter
+* [[XH-M188|Board XH-M188]] linear power supply with STM8S003F3 as a set-point UI
+* ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI modules with [STM8S003F3U6][S003] "I/O extender" for about $2.10
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
 
@@ -74,11 +74,11 @@ For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, yo
 
 ### STM8S105K4T6 Breakout Board
 
-STM8S Access Line breakout boards are available from about $1.90. They can be used as a cheap alternative to a STM8S Discovery board.
+STM8S Access Line breakout boards are available from about $1.70. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
 
 The board shown below has the following features:
 
-* STM8S105K4T6 (16K Flash, 2K RAM, 1K EEPROM)
+* [STM8S105K4T6][S105] (16K Flash, 2K RAM, 1K EEPROM)
 * 8MHz crystal (or 16MHz HSI)
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector)
 * serial interface via `PD5` and `PD6`  
@@ -88,7 +88,7 @@ The board shown below has the following features:
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
-For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
+For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) currently isn't supported.
 
 ## Thermostats
 
