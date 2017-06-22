@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O and UI elements (analog input, relay, display, keys). It's also suitable for many other SISO (Single Input Single Output) automation tasks, e.g. timing and control.
+The W1209 thermostat module (alias XH-W1209 from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) is a very low cost thermostat unit with basic I/O and UI elements (analog input, relay, display, keys). It's also suitable for many other SISO (Single Input Single Output) automation tasks, e.g. timing and control.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -17,9 +17,9 @@ A discussion of hardware details, and schematics, is in [technical description](
 
 ## W1209 Forth Support
 
-The W1209 was one of the first [[STM8S Value Line Gadgets]] for interactive Forth programming supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef), and a hex file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with more than 2.5KiB free Flash memory, and special configurations provide up to 4.5KiB for applications (compiled Forth code is very dense - 1KiB is sufficient for typical applications).
+The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming. A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with about 2.5KiB free Flash memory. Note that compiled Forth code is very dense - 1KiB is already sufficient for typical applications, and special configurations provide more than 4.5KiB.
 
-If you're new to STM8 or to Forth, please refer to the following sections 
+If you're new to STM8 or to Forth, please refer to the following sections
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 * a brief introduction to [[STM8S eForth Programming]] 
