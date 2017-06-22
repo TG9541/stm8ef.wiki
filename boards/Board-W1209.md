@@ -1,10 +1,10 @@
 # W1209 Thermostat Board
 
-The W1209 is a low cost thermostat module with I/O and UI elements (analog input, relay, display, keys). If you want to "hack" the W1209, this is the right place to start: with a new software it can be used for many SISO (Single Input Single Output) automation tasks, e.g. timing, or control!
+The W1209 is a low cost thermostat module with I/O and UI elements (analog input, relay, display, keys). If you want to "hack" the W1209 you've come to the right place: it can be re-programmed for performing other automation tasks, e.g. timing, or control!
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
-The W1209 (also XH-W1209) from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) has the following features:
+The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) has the following features:
 
 * STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), no crystal
 * 5V operation
@@ -17,7 +17,7 @@ A discussion of hardware details, and schematics, is in [technical description](
 
 ## W1209 Forth Support
 
-The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming. A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with about 2.5KiB free Flash memory. Note that compiled Forth code is very dense - 1KiB is already sufficient for typical applications, and special configurations provide more than 4.5KiB.
+The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming. A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
 
 If you're new to STM8 or to Forth, please refer to the following sections
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
