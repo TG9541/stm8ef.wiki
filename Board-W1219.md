@@ -1,11 +1,11 @@
 # W1219 Thermostat module
 
-The XH-W1219 (rarely W1219) mod is a thermostat board with 2x3 digits 7S-LED display (red and green). At a price of about $3.50 it's more than double the price of a W1209, and a bit more expensive than the W1401 board.
+The XH-W1219 is a "hackable" thermostat module with 2x3 digits 7S-LED display. It offers I/O and UI elements, and can be re-programmed for simple automation tasks, e.g. timing, or control. At about $3.50 it's a bit more expensive than a W1209, or a W1401 board.
 
 The board has the following features:
 
 * STM8S003F3P6
-* 2x3 digit 7S-LED display with 74HC164 as segment driver, 
+* 2x3 digit red and green 7S-LED display with 74HC164 segment driver, 
 * 3 keys, 
 * 1 LED,
 * relay (rated 20A/125VAC), 
