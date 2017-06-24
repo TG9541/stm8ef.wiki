@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. It's widely available and at a price of just below $1.50 it can be used for "set and forget" applications.
+The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. It's widely available and at a price of just below $1.50 it can be used for interactive, and for "set and forget" applications.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -10,18 +10,18 @@ The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/the
 * ICP (In Circuit Programming) pads. PD1/SWIM shared w/ 7S-LED segment "E".
 * User interface: 3 keys, and 3 digits 7S-LED display
 * Relay (12V operation, NO, 5A) with red status LED
-* Sensor input with XH2.54 2p connector and 20k pull-up to 5V (e.g. for resistive transducers like NTC or LDR)
-* 10k NTC temperature sensor with 50 cm cable 
+* Sensor input with a XH2.54 2p male connector and 20k pull-up to 5V
+* 10k NTC temperature sensor with a XH2.54 2p female connector, and a 50 cm cable
 
-A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
+Instead of the NTC temperature sensor other types of resistive transducers can be used (e.g. for measuring light, pressure, strain, or angle). A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
 ## W1209 Forth Support
 
 The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming. A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
 
 If you're new to STM8 or to Forth, please refer to the following sections
-* [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
+* [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * a brief introduction to [[STM8S eForth Programming]] 
 
 A [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
