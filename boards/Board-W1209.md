@@ -1,19 +1,19 @@
 # W1209 Thermostat Board
 
-The W1209 is a low cost "hackable" thermostat module. It offers I/O and UI elements (analog input, relay, display, keys) and can be re-programmed for simple automation tasks, e.g. timing, or control!
+The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. It's widely available and at a price of just below $1.50 it can be used for "set and forget" applications.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
 The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) has the following features:
 
-* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), no crystal
-* 5V operation
-* User interface: 3 keys, 3 digits 7S-LED display
+* STM8S003F3P6 (8K Flash, 1K RAM, 128 bytes EEPROM), 5V operation, no crystal
+* ICP (In Circuit Programming) pads. PD1/SWIM shared w/ 7S-LED segment "E".
+* User interface: 3 keys, and 3 digits 7S-LED display
+* Relay (12V operation, NO, 5A) with red status LED
+* Sensor input with XH2.54 2p connector and 20k pull-up to 5V (e.g. for resistive transducers like NTC or LDR)
 * 10k NTC temperature sensor with 50 cm cable 
-* Relay (12V operation, NO, 5A), red status LED
-* ICP (in circuit programming) pads (PD1/SWIM shared w/ 7S-LED segment "E")
 
-A discussion of hardware details, and schematics, is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
+A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
 ## W1209 Forth Support
 
