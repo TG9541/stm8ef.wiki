@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. It's widely available and at a price of just below $1.50 it can be used for interactive, and for "set and forget" applications.
+The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At a street price of just below $1.50 it can be used for interactive, and for "set and forget" control applications.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
