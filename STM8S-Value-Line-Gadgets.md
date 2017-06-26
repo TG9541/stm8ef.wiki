@@ -90,6 +90,8 @@ The board shown below has the following features:
 
 For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
 
+@barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).  
+
 ## Thermostats
 
 Many of the cheapest boards are thermostat modules. Most of them have relays, 7S-LED displays, and keys. 
