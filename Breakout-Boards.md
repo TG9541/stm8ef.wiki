@@ -24,7 +24,7 @@ For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "
 
 Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. When supplying the power with an ST-LINK adapter only 3.3V can be used (otherwise the 3.3 V regulator on the backside of the board will overheat!). 
 
-The MINDEV binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the regular UART port for communication: 
+The `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication: 
 
 ```
 Pin	STM	Connect to
@@ -56,12 +56,25 @@ The board shown below has the following features:
 * 8MHz crystal (or 16MHz HSI)
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector)
 * serial interface via `PD5` and `PD6`  
-* blue LED on `PE5` (low active)
+* blue LED on `PE5` (low active, mapped to bit0 of `OUT!`) 
 * reset switch
 * Micro USB connector for power supply (with 3.3V regulator, red "power LED")
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
-For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
+The `STM8S105K4` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication:
+
+```
+Pin	STM	Connect to
+13	PD5	serial interface "TTL" RxD 
+14	PD6	serial interface "TTL" TxD 
+1	GND	serial interface "GND"
+```
+
+For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported (if you need this please issue a feature request).
 
 @barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).
+
+[S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
+[S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
+[S105]: http://www.st.com/content/ccc/resource/technical/document/datasheet/e1/a6/12/61/ea/f1/4b/b3/CD00200092.pdf/files/CD00200092.pdf/jcr:content/translations/en.CD00200092.pdf
