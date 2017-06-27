@@ -1,10 +1,8 @@
-# Breakout Boards
-
 There are many STM8S breakout boards available. The code in this repository contains some board configurations that work with most STM8S003, STM8S103, and STM8S105 boards. 
 
 ## Getting Started
 
-For such a board, an STLink V2 programmer, a "TTL" serial interface, a $0.50 mini breadboard, and some patch cables, Chinese suppliers will charge you about $5.
+For a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.50 mini breadboard, and some patch cables, Chinese suppliers will charge you about $5. Of course, you can also use one of the supported [[STM8S Value Line Gadgets]], but you'll need the programmer and the serial interface, anyway.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
@@ -14,11 +12,7 @@ For programming the binary follow the description on the [STM8S Programming](htt
 
 ## STM8S103F3P6 Breakout Board
 
-**TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N.
-
-[STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM.
-
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The most frequently offered $0.65 boards have the following features:
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.65 boards provide the following features:
 
 * STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
@@ -70,4 +64,4 @@ The board shown below has the following features:
 
 For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
 
-@barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).  
+@barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).
