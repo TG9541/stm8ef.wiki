@@ -36,9 +36,9 @@ Besides the boards described below there are many STM8S breakout boards availabl
 
 **TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N.
 
-[STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM. For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board (together with a $0.40 mini breadboard) is a "must-have". 
+[STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM.
 
-The $0.70 boards have the following features:
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The most frequently offered $0.65 boards have the following features:
 
 * STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
@@ -47,19 +47,6 @@ The $0.70 boards have the following features:
 * red LED on port B5 for "blinking LED experiment"
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
-
-Note that for battery powered devices one might want to remove the 3.3V regulator, and the power LED. When supplying the power with an ST-LINK adapter only 3.3V can be used (otherwise the 3.3 V regulator on the backside of the board will overheat!).
-
-The MINDEV binary uses the regular UART port for communication:
-
-```
-Pin	STM	Connect to
-1	PD5	serial interface "TTL" RxD 
-2	PD6	serial interface "TTL" TxD 
-7	GND	serial interface "GND"
-```
-
-Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used (see section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards)).
 
 The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
 
@@ -71,6 +58,8 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 ```
 
 For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
+
+The page [[Breakout Boards]] contains more information.
 
 ### STM8S105K4T6 Breakout Board
 
@@ -121,7 +110,6 @@ The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar t
 ![W1219](https://ae01.alicdn.com/kf/HTB13vkTNVXXXXXkaFXXq6xXFXXXy/Galaxy-XH-W1219-dual-display-digital-temperature-controller-with-high-precision-temperature-control-switch-control-accuracy.jpg_220x220.jpg)
 
 [The page "Board W1219"](Board-W1219) contains more information.
-
 
 ### W1401 thermostat board
 
