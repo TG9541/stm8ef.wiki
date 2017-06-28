@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat module in a "voltmeter style" case for panel integration with 2x3 digits 7S-LED display (red and blue) and two pushbuttons on the front. Despite the name the W1209WK doesn't have much in common with the W1209. At a price of about $3.10 it may be attractive for some applications - it depends.
+The W1209WK is a thermostat module in a "voltmeter style" case for front panel integration. Despite the name, the circuit design is much inferior to the W1209. At a price of about $3.10 it's maybe OK for some applications that require a front panel UI.
 
 The board has the following features:
 
@@ -11,16 +11,17 @@ The board has the following features:
 * relay (rated 5-15A/250VAC) with red indicator LED
 * header for "10k NTC temperature sensor"
 
-The unit consists of two stacked PCBs:
-![W1209WK](https://cloud.githubusercontent.com/assets/5466977/25104578/2a46b322-23c1-11e7-9abb-5797f748ec9e.jpg)
-
 ## W1209WK Board Support
 
-The board has some shortcomings (e.g. circuit-bending practices for LED driving, lack of accessible ports for communication). However, the possibility of "board support" is considered (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK)).
+The board has some shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK with working code).
 
 ## W1209WK Hardware Description
 
-When removed from the case, the following signals are exposed on pads of the front PCB: 
+The electronics assembly of the thermostat consists of two stacked PCBs:
+
+![W1209WK](https://cloud.githubusercontent.com/assets/5466977/25104578/2a46b322-23c1-11e7-9abb-5797f748ec9e.jpg)
+
+After removing the electronics assembly from the case, the following signals can be accessed through pads on the front PCB: 
 
 ```
   W1209WK 1st PCB, view on front side
@@ -44,13 +45,13 @@ The signals on headers J1 and J2 are also accessible on the rear PBB.
 
 ### 7S-LED Displays
 
-Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode), and `PA1` (beeper) and `PA2` (relay) are the only GPIOs not used for driving LEDs directly. 
+Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode). The GPIOs `PA1` (beeper) and `PA2` (relay) are the only GPIOs which don't also double as LEDs drivers! 
 
-There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit behavior of the STM8S silicon! Text book knowledge suggests that electromigration or mechanical stress will lead to long term damage, and I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending). Adding at least one resistor per digit would have been cheap and easy.
+There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit protection of the STM8S silicon! Text book knowledge suggests that [electromigration](https://en.wikipedia.org/wiki/Electromigration) may lead to long term damage. I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending), not electronics engineering. A zero-cost alternative would have been 3.3V operation, but adding at least one resistor per digit wouldn't have been too much to ask. 
 
 ### Analog Header
 
-The analog input for NTC sensors has a somewhat unusual design: 
+The analog input for NTC sensors has a very unusual design: 
 
 ```
              .---||--GND
@@ -64,13 +65,13 @@ The analog input for NTC sensors has a somewhat unusual design:
 
 Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better, but the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) might be enough to compensate it).
 
-Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.  Even if the ADC sample happens 1ms after disabling the LEDs, an offset of several digits can be observed depending on the LED pattern. This is maybe linked to an over-sized capacitor in the circuit above (a delayed effect of the offset caused by LED over-current).
+Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.  Even if the ADC conversion is triggered 1ms after disabling the LEDs, depending on the LED display pattern, an offset of several digits can be observed. This is maybe linked to an over-sized capacitor in the circuit above (a delayed effect of the voltage offset caused by the GPIO over-current).
 
 ### Board Digital Outputs
 
 The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
 
-**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay. Although it's rated 5-15A/250VAC no circuits with a higher voltage than rated as ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper traces to the N/O relay contacts is about 4mm, which indicates a [current limit of about 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html).
+**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay N/O contact. Although the relay is rated 5-15A/250VAC only ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper trace to the N/O relay contacts is about 4mm, which implies a [current limit of no more than 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html)!
 
 ### Board Keys
 
@@ -80,15 +81,15 @@ Note that the key "C/F" won't work if an STLINK programming adapter is connected
 
 ### Beeper
 
-The beeper on the 2nd PCB is connected to `PA1` with a not-too-small capacitor (located in the 1st PCB). `PA1` emits a 2000Hz square wave (duty cycle 1:1) to activate the beeper (which appears to be of the type "piezo passive").
+The beeper on the 2nd PCB is connected to `PA1` through a capacitor (located in the 1st PCB). `PA1` emits a 2000Hz square wave (duty cycle 1:1) to activate the beeper (which appears to be of the type "piezo passive"). The experimental firmware uses the LED-MXP interrupt for generating a 1KHz signal.
 
 ### Serial Console
 
-Getting a serial console through `PD1/SWIM`, which is accessible on header pads is tricky:
-* `PD1` also controls the 7S-LED display segment DP
-*  the front panel key "C/F" connects `PD1` via 5k1 to GND. When a serial interface is connected, the key either doesn't work, or it disturbs the serial interface.
+Getting a serial console through `PD1/SWIM` (the only GPIO accessible on header pads) is tricky:
+* `PD1` also controls the 7S-LED display segment `DP`
+*  the front panel key "C/F" connects `PD1` to GND via 5k1. When a [serial interface](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards) is connected, the "C/F" key either doesn't work, or it jams the serial interface when pressed.
 
-[[Board-CN2596]] already showed that reliable operation of the serial interface requires at least two 7S-LED segments to be lit while the serial interface is active (otherwise simulated serial port interrupts may be triggered by column MPX). However, the W1209WK has 5.0V core supply, instead of the 3.1V of the CN2596! For reliable operation the column GPIOs have to be in state `high` or `input` which means that the display has to be dark while the serial interface is used.
+[[Board-CN2596]] already showed that reliable operation of the serial interface requires at least two 7S-LED segments to be lit while the serial interface is active (otherwise simulated serial port interrupts may be triggered by column MPX). However, the W1209WK has a 5.0V core supply, instead of the 3.1V of the CN2596! For reliable operation the column GPIOs have to be in state `high` or `input` which means that the display has to be dark while the serial interface is used.
 
 Another option might be using the only GPIOs not used by the 7S-LED display, which are `PA1` (beeper), and `PA2` (relay):
 * without separating the PCBs (which is easiest with two strong soldering irons and four hands) the [beeper signal](https://github.com/TG9541/stm8ef/wiki/Board-W1209WK/_edit#beeper) is only accessible on the beeper facing side of a capacitor. Coupling a serial interface through a capacitor with NRZ encoding only works if the DC level can be restored (tricky), or if [phase coding](https://en.wikipedia.org/wiki/Manchester_code) is used (requires interface hardware).
