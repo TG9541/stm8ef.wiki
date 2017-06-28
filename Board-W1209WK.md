@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat for front panel mounting. The circuit analysis below shows that its performance is inferior to the W1209. However, at a price starting from $3.10 it's maybe OK for certain applications that require  "voltmeter style" mounting options.
+The W1209WK is a thermostat for front panel mounting. A circuit analysis reveals that its performance is inferior to the W1209, with which, despite the name, it doesn't have much in common. At a price starting from $3.10 it's suitable for certain applications that require a "voltmeter style" mounting option.
 
 The board has the following features:
 
