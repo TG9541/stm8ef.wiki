@@ -1,24 +1,25 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competitive price, and compared to other low-cost µCs it also has powerful on-chip peripherals and a generous number of port pins: its value/price ratio is excellent!
+At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competitive price, and compared with other low-cost µCs it also has powerful on-chip peripherals, and a generous number of port pins. Its value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-`STM8EF` gives cheap "Vallue Line" and "Access Line" devices something next to an operating system: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even writing character I/O drivers (e.g. for adding a keyboard and a display) is a simple task.
+`TG9541/STM8EF` provides cheap "Value Line" and "Access Line" devices with something next to an operating system: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even writing character I/O drivers (e.g. for adding a keyboard and a display) is a simple task.
 
-`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for supporting other STM8 devices.  
+`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for other STM8 devices.  
 
-Both low-end variants appear in many cheap Chinese boards (or modules):
+Especially in China, many cheap control boards are made with these low-cost microcontrollers:
 
-* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) for below $0.70
 * [[W1209|Board W1209]] thermostat modules for about $1.50 with relay, 3 digit 7S-LED, and 3 keys
-* [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 as a 7S-LED voltmeter
+* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for below $0.70
+* [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 in a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] linear power supply with STM8S003F3 as a set-point UI
 * ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI modules with [STM8S003F3U6][S003] "I/O extender" for about $2.10
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
-* many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]] and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]
+* Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs
+* many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Many of the "cheap gadgets" are the result of "cheap engineering" but you can't beat the price, and many of the boards have "commodity status". Of course, for most hobbyists using an ATMega328 Arduino clone with "shields" is the default option but however cheap, the STM8 boards are still more reliable than the average hobby solution, and peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
+Many of the mentioned "cheap gadgets" are the result of "cheap engineering" but as some have "commodity status" you can't beat the price. However cheap, the STM8 boards are still more reliable than the average (more expensive) hobby solution (e.g. using an ATMega328 Arduino clone and "shields"). Peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
 
@@ -30,7 +31,7 @@ The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] con
 
 ## Breakout Boards
 
-Besides the boards described below there are many STM8S breakout boards available. The code in this repository contains some board configurations that work with most, if not all STM8S003, STM8S103, and STM8S105 boards. 
+Besides the boards described below there are many STM8S breakout boards available. The code in this repository contains board configurations that work with most, if not all STM8S003, STM8S103, and STM8S105 breakout boards. 
 
 ### STM8S103F3P6 Breakout Board
 
@@ -48,18 +49,7 @@ For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
-The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
-
-```
-\ Blinky using the background task
-\ To stop it type 0 BG !
-: blinky TIM $40 AND 0= OUT! ;
-' blinky BG !
-```
-
-For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
-
-The page [[Breakout Boards]] contains more information.
+The page [[Breakout Boards]] contains details.
 
 ### STM8S105K4T6 Breakout Board
 
@@ -77,13 +67,11 @@ The board shown below has the following features:
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
-For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported.
-
-@barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).  
+The page [[Breakout Boards]] contains more information.
 
 ## Thermostats
 
-Many of the cheapest boards are thermostat modules. Most of them have relays, 7S-LED displays, and keys. 
+Many of the cheapest boards are thermostat modules. Most provide a 7S-LED displays, keys, a sensor input, and a relay (some have two outputs, or use MOSFETs). 
 
 [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/) thermostat units or boards like the (XH-)W1209 are likely to work. The design of most thermostat boards is simple, and once the schematics is known they can be used for many simple control tasks.
 
@@ -243,16 +231,9 @@ If you apply the code to any STM8 based target, the author would be happy to hea
 
 ## Recommended Tools
 
-If you have the patience to wait 2 to 8 weeks "Free Shipping" from China takes, a $5 investment into the following items is enough to get you started:
+If you have the patience to wait 2 to 8 weeks "Free Shipping" from China takes, a $5 investment will [get you started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
 
-* an STM8S103F3P6 breakout board ($0.70), and some single row pin headers ($0.60) if not bundled with the board
-* a cheap USB ST-Link-V2 dongle ($2.00), or any STM8S/STM32 ST Discovery Board
-* a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 clone ($0.60 to $0.75). An Arduino board may work, too.
-* a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
-
-The ICP (in circuit programming) port of most boards is unpopulated, and even breakout boards are shipped with unsoldered header pins. Basic soldering skills are assumed (if not, please consider getting in touch with a maker group near you for basic training), and soldering tools should be available (I don't recommend buying a $4.00 soldering iron, but I guess it's better than nothing).
-
-For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) (about $5.00) with [Sigrok](http://sigrok.org/wiki/Main_Page) can be very useful.
+The ICP (in circuit programming) port of most boards is unpopulated, and even breakout boards are shipped with unsoldered header pins. Basic soldering skills are required (please consider getting in touch with a maker group near you for basic training), and soldering tools need to be available (I don't recommend buying a $3.00 soldering iron, but it's better than nothing).
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
