@@ -13,7 +13,7 @@ The board has the following features:
 
 ## W1209WK Board Support
 
-The board has some shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK with working code).
+The board has some shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK) with working code).
 
 ## W1209WK Hardware Description
 
