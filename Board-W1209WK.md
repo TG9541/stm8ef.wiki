@@ -45,7 +45,7 @@ The signals on headers J1 and J2 are also accessible on the rear PBB.
 
 ### 7S-LED Displays
 
-Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode). The GPIOs `PA1` (beeper) and `PA2` (relay) are the only GPIOs which don't also double as LEDs drivers! 
+Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode). The GPIOs `PA1` (beeper) and `PA2` (relay) are the only GPIOs which don't double as LEDs drivers! 
 
 There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit protection of the STM8S silicon! Text book knowledge suggests that [electromigration](https://en.wikipedia.org/wiki/Electromigration) may lead to long term damage. I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending), not electronics engineering. A zero-cost alternative would have been 3.3V operation, but adding at least one resistor per digit wouldn't have been too much to ask. 
 
@@ -71,13 +71,13 @@ Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs 
 
 The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
 
-**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay N/O contact. Although the relay is rated 5-15A/250VAC only ELV ([Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage)) should ever be connected to the module! The width of the copper trace to the N/O relay contacts is about 4mm, which implies a [current limit of no more than 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html)!
+**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay N/O contact. Although the relay is rated 5-15A/250VAC only [Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage) should ever be connected to the module! The width of the copper trace to the N/O relay contacts is about 4mm, which implies a [current limit of no more than 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html)!
 
 ### Board Keys
 
 The W1209WK has two keys, "SET" and "C/F". The keys switch GND to `PD1/SWIM` ("C/F") and `PC7` ("SET") with 5k1 resistors. Since both GPIOs are also used for driving the 7S-LED display, reading the keys can only be done while no LED digit is active (lack of current limiting resistors).
 
-Note that the key "C/F" won't work if an STLINK programming adapter is connected to `PD1/SWIM`. 
+Note that the key "C/F" won't work if an STLINK programming adapter is conNected. Refer to [serial console](https://github.com/TG9541/stm8ef/wiki/Board-W1209WK#serial-console) for more information.
 
 ### Beeper
 
