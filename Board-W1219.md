@@ -2,7 +2,6 @@
 
 The XH-W1219 thermostat module with its STM8S µC and I/O (sensor input, keys, double display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At about $3.30 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
 
-
 The board has the following features:
 
 * STM8S003F3P6
@@ -18,6 +17,8 @@ The board has the following features:
 
 A HEX file for the XH-W1219, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with ample free Flash memory for typical control applications.
 
+Most Forth programs written for the W1209 should work on the XH-W1219 with only minor modifications (e.g. `6 ADC!` instead of `6 ADC!`).
+
 ### Analog Header
 
 The analog header is designed for a "China standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. It can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and after removing the 20k pull-up it can also be used for other purposes. However, please keep in mind that there is no voltage reference, and that any analog input signal should be formed with the internal 5V power supply as the reference ("ratiometric input").
@@ -27,7 +28,7 @@ The following code snippet reads and displays the sensor header's analog input o
 ```
 FILE
 : ain 5 ADC! ADC@ ;
-: showAin ain . TIM U. CR;
+: showAin ain . TIM 65 / U. CR ;
 ' showAin BG !
 HAND
 ```
