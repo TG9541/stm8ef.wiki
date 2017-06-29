@@ -75,7 +75,7 @@ Many of the cheapest boards are thermostat modules. Most provide a 7S-LED displa
 
 [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/) thermostat units or boards like the (XH-)W1209 are likely to work. The design of most thermostat boards is simple, and once the schematics is known they can be used for many simple control tasks.
 
-At least the following common types are STM8 based: XH-W1209, XH-W1210, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
+At least the following common types are STM8 based: XH-W1209, XH-W1210, XH-W1215, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
 ![XH-W3002](https://ae01.alicdn.com/kf/HTB1mYxZPXXXXXXjapXXq6xXFXXXS/XH-W3002-microcomputer-digital-temperature-controller-temperature-control-switch-temperature-controller-digital-display-0-1-prec.jpg_220x220.jpg)
 
@@ -89,7 +89,7 @@ The W1209 (actually XH-W1209) is a very low cost thermostat unit and a very inte
 
 ![W1209](https://ae01.alicdn.com/kf/HTB18T1wPpXXXXXnXXXXq6xXFXXXJ/-50-110-Digital-thermostat-Temperature-Control-Switch-12V-waterproof-sensor.jpg_220x220.jpg)
 
-[The page "Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
+The page ["Board W1209"](Board-W1209) contains a detailed hardware description, and programming examples.
 
 ### W1219 thermostat board
 
@@ -97,11 +97,11 @@ The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar t
 
 ![W1219](https://ae01.alicdn.com/kf/HTB13vkTNVXXXXXkaFXXq6xXFXXXy/Galaxy-XH-W1219-dual-display-digital-temperature-controller-with-high-precision-temperature-control-switch-control-accuracy.jpg_220x220.jpg)
 
-[The page "Board W1219"](Board-W1219) contains more information.
+The page ["Board W1219"](Board-W1219) contains more information.
 
 ### W1401 thermostat board
 
-The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, relay, 6 digit 7S-LED display, 4 keys, and a buzzer. 
+The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, relay, 3x2 digit 7S-LED display, 4 keys, and a buzzer. 
 
 ![W1401](https://ae01.alicdn.com/kf/HTB1U6rGJVXXXXXbaXXXq6xXFXXXS/220V-10A-12V-10A-W1401-Intelligent-Digital-Temperature-Controller-With-NTC-Sensor-Three-Window-Synchronous-Display.jpg_220x220.jpg)
 
@@ -113,13 +113,15 @@ The W1209WK is not fully supported. However, it may be useful for some applicati
 
 ![W1209WK](https://ae01.alicdn.com/kf/HTB1mA5TQXXXXXbfXVXXq6xXFXXXR/-DC12V-50-110-Celsius-W1209WK-Digital-thermostat-Temperature-Control-Smart-Sensor.jpg_220x220.jpg)
 
-[The page "Board W1209WK"](Board-W1209WK) contains more information.
+The page ["Board W1209WK"](Board-W1209WK) contains more information.
 
 ### W1701 Thermostat Bord
 
-There are no plans for supporting the W1701 but the [enhancement issue #23](https://github.com/TG9541/stm8ef/issues/23) contains the STM8S003F3 pin mapping, some Forth code for reading the DIP switches and controlling the output, and a binary file.
+The W1701 is a very basic thermostat board (no LED display, DIP switch as input), and unless you need a board that's a bit smaller than a W1209 (or DIP switches) the latter is a better choice.
 
 ![W1209WK](https://ae01.alicdn.com/kf/HTB1CTAWPFXXXXb5XXXXq6xXFXXXM/Digital-temperature-control-switch-Thermostat-Adjustable-thermostat-temperature-switch-12V-cooling-controller-W1701.jpg_220x220.jpg)
+
+There are no plans for supporting the W1701. However, [issue #23](https://github.com/TG9541/stm8ef/issues/23) contains the STM8S003F3 pin mapping, some Forth code for reading the DIP switches and controlling the output, and a binary file.
 
 ## I/O Boards
 
