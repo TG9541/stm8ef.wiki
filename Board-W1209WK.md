@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat for front panel mounting. A circuit analysis reveals that its performance is inferior to the W1209, with which, despite the name, it doesn't have much in common. At a price starting from $3.10 it's suitable for certain applications that require a "voltmeter style" mounting option.
+The W1209WK is a thermostat for front panel mounting. Due to the lousy circuit design its performance is inferior to the W1209 (see analysis below). At a price starting from $3.10 it's maybe suitable for certain applications that require a "voltmeter style" mounting option. 
 
 The board has the following features:
 
@@ -13,7 +13,9 @@ The board has the following features:
 
 ## W1209WK Board Support
 
-The board has some shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK) with working code).
+The board has shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK) with working code).
+
+If you need a well made board with 2x3 digits consider using the [[W1219|Board W1219]].
 
 ## W1209WK Hardware Description
 
