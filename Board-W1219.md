@@ -1,6 +1,7 @@
 # W1219 Thermostat module
 
-The XH-W1219 is a "hackable" thermostat module with 2x3 digits 7S-LED display. It offers I/O and UI elements, and can be re-programmed for simple automation tasks, e.g. timing, or control. At about $3.50 it's a bit more expensive than a W1209, or a W1401 board.
+The XH-W1219 thermostat module with its STM8S µC and I/O (sensor input, keys, double display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At about $3.30 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
+
 
 The board has the following features:
 
@@ -11,17 +12,17 @@ The board has the following features:
 * relay (rated 20A/125VAC), 
 * 10k NTC temperature sensor header
 
-![XH-W1219-front](https://ae01.alicdn.com/kf/HTB1JzwWNVXXXXabapXXq6xXFXXXY/202454044/HTB1JzwWNVXXXXabapXXq6xXFXXXY.jpg?size=227310&height=947&width=750&hash=03005f735090d60ca238803ceab1ca3b)
+![XH-W1219-front](http://www.smartclima.com/wp-content/uploads/2017/02/Digital-Thermostat-XH-W1219-4.jpg)
 
 ## W1219 Board Support
 
-Released with STM8EF v2.2.8 contains preliminary support for the W1219 board.
+A HEX file for the XH-W1219, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with ample free Flash memory for typical control applications.
 
 ### Analog Header
 
-The analog header is designed for a "China standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. It can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and after removing the 20k pull-up it can also be used for other purposes. However, keep in mind that there is no voltage reference, and that any analog input should use the internal 5V power supply ("ratiometric").
+The analog header is designed for a "China standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. It can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and after removing the 20k pull-up it can also be used for other purposes. However, please keep in mind that there is no voltage reference, and that any analog input signal should be formed with the internal 5V power supply as the reference ("ratiometric input").
 
-The following code snippet way reads, and displays the sensor header's analog input on the red 7S-LED group, and the lower 3 digits of the timer ticker value on the green 7S-LED group:
+The following code snippet reads and displays the sensor header's analog input on the upper (red) 7S-LED display, and the timer ticker on the lower (green) 7S-LED display:
 
 ```
 FILE
@@ -43,7 +44,7 @@ The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `
 
 ### Board UI Character IO
 
-STM8EF code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays), and the [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+STM8EF code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays), and the [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies using 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
 
 ### Serial Console
 
