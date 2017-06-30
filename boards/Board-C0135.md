@@ -1,15 +1,17 @@
 # "STM8S103 Relay Control Board"
 
-The C0135 is a RS485 I/O module, marketed as "Relay Module STM8S103", "Relay-Board 4", or "C0135". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface, and at sometimes below $8.00 it's an interesting board. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs).
+The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface, and at sometimes below $8.00 it's an interesting board. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
 
-The C0135 board has the following characteristics:
+Note that the board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135" now, you'll still find the board - maybe because of this page.
 
-* STM8S103F3P6, SWIM interface (header pins to be retrofitted)
-* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
+The C0135 relay board has the following characteristics:
+
+* STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
 * 3.3V internal supply voltage (not "5V" as often advertised!)
+* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
 * Unprotected input, two of them with analog input option
 * RS485 interface (e.g. MODBUS)
-* RX/TX with 3.3V level on 4 pin header
+* RX/TX with 3.3V level on 4 pin header (pins unpopulated)
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
 
