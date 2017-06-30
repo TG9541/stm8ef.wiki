@@ -21,7 +21,7 @@ On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C01
 
 The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 with set of features optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash space. Special configurations provide up to 4.5KiB non volatile memory for applications.
 
-If you're new to STM8S programming please refer to the [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools), and to the [getting started](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) section.
+If you're new to STM8S programming, please refer to the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section.
   
 ### Analog Inputs
 
