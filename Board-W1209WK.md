@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat for front panel mounting. Due to the lousy circuit design its performance is inferior to the W1209 (see analysis below). At a price starting from $3.10 it's maybe suitable for certain applications that require a "voltmeter style" mounting option. 
+The W1209WK is a thermostat for front panel mounting. Due to a lousy circuit design its performance is inferior to the W1209 (see analysis below). At a price starting from $3.10 it's maybe suitable for certain applications that require a "voltmeter style" mounting option. 
 
 The board has the following features:
 
@@ -13,7 +13,7 @@ The board has the following features:
 
 ## W1209WK Board Support
 
-The board has shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO drivers limit the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK) with working code).
+The board has shortcomings, e.g. reduced accuracy caused by a questionable sensor input design, circuit-bending grade LED driving (the GPIO protection limits the LED current!), lack of accessible ports for communication, or a PCB track spacing unacceptable for anything >= 42V. However, the possibility of "board support" is considered: please write a [feature request](https://github.com/TG9541/stm8ef/issues) if you'd like to give it a try (currently there is a [branch](https://github.com/TG9541/stm8ef/tree/W1209WK) with working code).
 
 If you need a well made board with 2x3 digits consider using the [[W1219|Board W1219]].
 
@@ -49,11 +49,11 @@ The signals on headers J1 and J2 are also accessible on the rear PBB.
 
 Most GPIOs (14 out of 16) are used for driving segments (anode) or columns (cathode). The GPIOs `PA1` (beeper) and `PA2` (relay) are the only GPIOs which don't double as LEDs drivers! 
 
-There are no current limiting resistors: at a supply voltage of 5.0V, the LED current is only limited by the short circuit protection of the STM8S silicon! Text book knowledge suggests that [electromigration](https://en.wikipedia.org/wiki/Electromigration) may lead to long term damage. I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending), not electronics engineering. A zero-cost alternative would have been 3.3V operation, but adding at least one resistor per digit wouldn't have been too much to ask. 
+There are no current limiting resistors: at the supply voltage of 5.0V, LED current is only limited by the short circuit protection of the STM8S silicon! Text book knowledge suggests that [electromigration](https://en.wikipedia.org/wiki/Electromigration) may lead to long term damage. I'd like to rate this as [circuit-bending](https://en.wikipedia.org/wiki/Circuit_bending), not electronics engineering. A zero-cost alternative would have been 3.3V operation, but adding at least one resistor per digit wouldn't have been too much to ask.
 
 ### Analog Header
 
-The analog input for NTC sensors has a very unusual design: 
+The analog input for NTC sensors has a very unusual design, to say the least: 
 
 ```
              .---||--GND
@@ -65,15 +65,15 @@ The analog input for NTC sensors has a very unusual design:
                      .--(SegE x PA3,PB4,PB5,PD4,PD5,PD6)
 ``` 
 
-Please note that `PD3` also controls segment E of the 7S-LED display, and that there is no sampling-buffer capacitor at `PD3` (the 1k resistor doesn't make it any better, but the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) might be enough to compensate it).
+`PD3` also controls segment E of the 7S-LED display. There is no ADC sampling-buffer capacitor at `PD3` (the capacitor with 1k resistor doesn't make it better). Most likely the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) is enough to prevent the worst.
 
-Sampling will have to be synchronous to the 7S-LED MPX cycle while all the LEDs are off. Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values.  Even if the ADC conversion is triggered 1ms after disabling the LEDs, depending on the LED display pattern, an offset of several digits can be observed. This is maybe linked to an over-sized capacitor in the circuit above (a delayed effect of the voltage offset caused by the GPIO over-current).
+Sampling must be synchronous to the 7S-LED MPX cycle (measure while all the LEDs are off). Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values. However.  even if the ADC conversion is triggered 1ms after disabling the LEDs, depending on the LED display pattern, an offset of several digits can be observed. This is maybe linked to the over-sized capacitor at the sensor input (a delayed effect of the voltage offset caused by the GPIO protection).
 
 ### Board Digital Outputs
 
-The relay and the red LED are controlled by GPIO `PA2` with the usual TUN as a buffer for the relay.
+The relay and the red LED are controlled by GPIO `PA2` with the usual NPN transistor for the relay.
 
-**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay N/O contact. Although the relay is rated 5-15A/250VAC only [Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage) should ever be connected to the module! The width of the copper trace to the N/O relay contacts is about 4mm, which implies a [current limit of no more than 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html)!
+**Note:** none of the W1209WK vendors makes any claims about the maximum voltage of the relay N/O contact. Although the relay is rated 5-15A/250VAC, voltage higher than [Extra-Low-Voltage](https://en.wikipedia.org/wiki/Extra-low_voltage) should never be connected to the module! The width of the copper trace to the N/O relay contacts is about 4mm, which implies a [current limit of no more than 8A](http://www.desmith.net/NMdS/Electronics/TraceWidth.html)!
 
 ### Board Keys
 
