@@ -100,9 +100,11 @@ FILE NVM
 \ simple zone control with C0135 using IN1 and two relays
 \ active LED indicates neutral zone 
 \ e.g. heating relay1, cooling relay2 
-: ain ADC! ADC@ ;
-: ain1 4 ain ;
 
+: ain ( n -- )   \ read Ain n
+  ADC! ADC@ ;
+: ain1 ( -- )    \ read IN1 
+  4 ain ;
 : control ( -- )
   ain1 DUP 400 < IF
     DROP 1       \ relay 1 e.g. "heating" 
