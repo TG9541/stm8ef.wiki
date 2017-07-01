@@ -4,7 +4,7 @@ There are many STM8S breakout boards available. The code in this repository cont
 
 For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.65 boards provide the following features:
 
-* STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
+* [STM8S103F3P6][S103] (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
 * a reset switch
 * a Micro USB connector for power supply (with 3.3V regulator, and blue or red "power LED")
