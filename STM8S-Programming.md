@@ -1,19 +1,27 @@
 # STM8 Development tools
 
-This page contains notes from my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others.
+Noye: this page contains some of my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others.
 
-Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Someone suggested using a [Raspberry Pi for STM8EF development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502) - for Windows users this might be a smart idea.
+Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Someone suggested using a [Raspberry Pi for STM8EF development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502) - for some Windows users this might be a good solution.
 
 If you're a C programmer the lightweight eForth system in this repository can help you explore STM8 features, or it can be used to do something new (e.g. use it as a scripting engine for your C application) - [getting started is easy](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
 
-## STM8FLASH
-For flashing a STM8 device you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
+## Flashing the STM8
+
+In a circuit, STM8 devices can be flashed in several ways:
+1. [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface
+2. [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code, or with a user defined method
+ 
+After initial programming with ICP the TG9541/STM8EF code uses IAP methods for flashing data or Forth code. Under certain conditions (the GPIO PD1/SWIM is input mode) programming is even possible if the NRST pin isn't accessible (at least after some retries).
+
+### STM8FLASH
+For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
 The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purposes it's fine.
 
-### STM8FLASH Installation
+#### STM8FLASH Installation
 
 The following steps for installing stm8flash should work:
  
