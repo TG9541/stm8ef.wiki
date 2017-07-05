@@ -1,6 +1,6 @@
 # W1209WK Thermostat module
 
-The W1209WK is a thermostat module for front panel mounting. The lousy circuit design makes its performance inferior to the W1209 (see analysis below), and designing applications more difficult. At a price starting from $3.10 it's maybe suitable for certain use cases that require the "voltmeter style" mounting option. 
+The W1209WK is a thermostat module for front panel mounting. A bad circuit design makes its performance inferior to other thermostats (e.g. W1209), and it's difficult to repurpose. At a price starting from $3.10 it's maybe suitable for certain use cases that require the "voltmeter style" mounting option.
 
 The board has the following features:
 
@@ -67,7 +67,7 @@ The analog input for NTC sensors has a very unusual design, to say the least:
 
 `PD3` also controls segment E of the 7S-LED display. There is no ADC sampling-buffer capacitor at `PD3` (the capacitor with 1k resistor doesn't make it better). Most likely the [capacitance of the LEDs](http://www.edn.com/design/led/4368392/An-LED-s-intrinsic-capacitance-works-in-a-650-mV-LRC-circuit) is enough to prevent the worst.
 
-Sampling must be synchronous to the 7S-LED MPX cycle (measure while all the LEDs are off). Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values. However.  even if the ADC conversion is triggered 1ms after disabling the LEDs, depending on the LED display pattern, an offset of several digits can be observed. This is maybe linked to the over-sized capacitor at the sensor input (a delayed effect of the voltage offset caused by the GPIO protection).
+Sampling must be synchronous to the 7S-LED MPX cycle (measure while all the LEDs are off). Note that the original firmware used 7:1 multiplex with 1ms active time per LED column which leaves 1ms for reading analog values. However.  even if the ADC conversion is triggered 1ms after disabling the LEDs, a variable offset (up to several digits) depending on the LED display pattern. This is due to the voltage offset caused by the missing LED current limitation, which leads to an offset from the GPIO protection. The capacitor at the sensor input retains that error.
 
 ### Board Digital Outputs
 
