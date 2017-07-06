@@ -1,6 +1,6 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface, and at sometimes below $8.00 it's an interesting board. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
+The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of about $8.00 it's an interesting board for small control applications. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
 
 Note that the board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135" now, you'll still find the board - maybe because of this page.
 
