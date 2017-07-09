@@ -9,12 +9,17 @@ If you're a C programmer the lightweight eForth system in this repository can he
 ## Flashing the STM8
 
 In a circuit, STM8 devices can be flashed in several ways:
-1. [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface
-2. [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code, or with a user defined method
+
+* [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface,
+* [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
+* or IAP with a user defined method (that's what STM8EF does)
  
-After initial programming with ICP the TG9541/STM8EF code uses IAP methods for flashing data or Forth code. Under certain conditions (the GPIO PD1/SWIM is input mode) programming is even possible if the NRST pin isn't accessible (at least after some retries).
+After the initial programming with ICP `TG9541/STM8EF` code uses IAP for writing Forth code into the Flash memory.
+
+Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO PD1/SWIM is input mode ICP programming works anyway (at least after some retries).
 
 ### STM8FLASH
+
 For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
