@@ -1,14 +1,14 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-At less than $0.20, the STM8S Value Line [STM8S003F3P6][S003] has a very competitive price, and compared with other low-cost µCs it also has powerful on-chip peripherals, and a generous number of port pins. Its value/price ratio is excellent!
+For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-`TG9541/STM8EF` provides cheap "Value Line" and "Access Line" devices with something next to an operating system: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even writing character I/O drivers (e.g. for adding a keyboard and a display) is a simple task.
+`TG9541/STM8EF` is something next to an operating system for cheap "Value Line" and "Access Line" devices: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Writing character I/O drivers (e.g. for adding a keyboard and a display) is simple. Even interactive programming of interrupt handlers is possible!
 
 `STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for other STM8 devices.  
 
-Especially in China, many cheap control boards are made with these low-cost microcontrollers:
+Many cheap Chinese control boards based on low-cost STM8 microcontrollers:
 
 * [[W1209|Board W1209]] thermostat modules for about $1.50 with relay, 3 digit 7S-LED, and 3 keys
 * [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for below $0.70
@@ -19,9 +19,9 @@ Especially in China, many cheap control boards are made with these low-cost micr
 * Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Many of the mentioned "cheap gadgets" are the result of "cheap engineering" but as some have "commodity status" you can't beat the price. However cheap, the STM8 boards are still more reliable than the average (more expensive) hobby solution (e.g. using an ATMega328 Arduino clone and "shields"). Peripherals like keys, relays, and 7S-LED displays don't cost anything extra!
+Many "cheap gadgets" are the product of "not so great engineering". However, some have "commodity status", and you can't beat the price. However cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. using an ATMega328 Arduino clone and "shields").
 
-The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get you started.
+The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get started.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
@@ -31,39 +31,25 @@ The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] con
 
 ## Breakout Boards
 
-Besides the boards described below there are many STM8S breakout boards available. The code in this repository contains board configurations that work with most, if not all STM8S003, STM8S103, and STM8S105 breakout boards. 
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM.
+
+Besides the boards described below there are many STM8S breakout boards available. The code in this repository contains board configurations that work with most, if not all STM8S003, STM8S103, and STM8S105 breakout boards.
 
 ### STM8S103F3P6 Breakout Board
 
 **TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N. More information is [here](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
 
-[STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM.
-
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The most frequently offered $0.65 boards have the following features:
-
-* STM8S103F3P6 (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
-* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
-* a reset switch
-* a Micro USB connector for power supply (with 3.3V regulator, and blue or red "power LED")
-* red LED on port B5 for "blinking LED experiment"
+The most common STM8S103F3P6 $0.65 boards have no crystal.
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
-The page [[Breakout Boards]] contains details.
+The page [[Breakout Boards]] contains details. 
 
 ### STM8S105K4T6 Breakout Board
 
-STM8S Access Line breakout boards are available from about $1.70. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
+"Access Line" breakout boards are a bit more expensive (from about $1.70). They can be used when more memory or more I/O pins are required, or as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html).
 
-The board shown below has the following features:
-
-* [STM8S105K4T6][S105] (16K Flash, 2K RAM, 1K EEPROM)
-* 8MHz crystal (or 16MHz HSI)
-* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector)
-* serial interface via `PD5` and `PD6`  
-* blue LED on `PE5` (low active)
-* reset switch
-* Micro USB connector for power supply (with 3.3V regulator, red "power LED")
+The board shown below has an 8MHz crystal, with which the STM8S only runs at half the rated speed. However, the internal 16MHz HSI oscillator can be used instead.
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
