@@ -4,19 +4,18 @@ For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provide powerful on-ch
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-`TG9541/STM8EF` is something next to an operating system for cheap "Value Line" and "Access Line" devices: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Writing character I/O drivers (e.g. for adding a keyboard and a display) is simple. Even interactive programming of interrupt handlers is possible!
+`TG9541/STM8EF` provides something akin to an operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Writing character I/O drivers (e.g. for adding a keyboard and a display) is simple. Even interactive programming of interrupt handlers is possible!
 
 `STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for other STM8 devices.  
 
-Many cheap Chinese control boards based on low-cost STM8 microcontrollers:
+Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 
-* [[W1209|Board W1209]] thermostat modules for about $1.50 with relay, 3 digit 7S-LED, and 3 keys
-* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for below $0.70
+* [[W1209|Board W1209]] thermostat modules with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
+* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
 * [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 in a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] linear power supply with STM8S003F3 as a set-point UI
 * ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI modules with [STM8S003F3U6][S003] "I/O extender" for about $2.10
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
-* Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
 Many "cheap gadgets" are the product of "not so great engineering". However, some have "commodity status", and you can't beat the price. However cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. using an ATMega328 Arduino clone and "shields").
@@ -210,6 +209,7 @@ It's best if the serial port pins are easily accessible on headers, but that onl
 
 There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
 
+* Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs
 * [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
