@@ -18,7 +18,7 @@ Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Many "cheap gadgets" are the product of "not so great engineering". However, some have "commodity status", and you can't beat the price. However cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. using an ATMega328 Arduino clone and "shields").
+Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. However cheap the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get started.
 
