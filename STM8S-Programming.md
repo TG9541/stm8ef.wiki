@@ -18,13 +18,17 @@ After the initial programming with ICP `TG9541/STM8EF` code uses IAP for writing
 
 Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO PD1/SWIM is input mode ICP programming works anyway (at least after some retries).
 
-### STM8FLASH
+### ST-LINK Utility for Windows
+
+For Windows please follow the instructions on the STMicroelectronics [ST-LINK/V2](http://www.st.com/en/development-tools/st-link-v2.html) page.
+
+### STM8FLASH for Linux Systems
 
 For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purposes it's fine.
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). There are some limitations, like programming Flash memory > 32 KiB, but for our purposes it's fine. It has been reported to work on a Raspberry Pi.
 
 #### STM8FLASH Installation
 
