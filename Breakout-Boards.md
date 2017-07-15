@@ -67,15 +67,15 @@ For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please not
 
 ## Getting Started
 
-For a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.50 mini breadboard, and some patch cables, Chinese suppliers will charge you about $5. Of course, you can also use one of the supported [[STM8S Value Line Gadgets]], but you'll need the programmer and the serial interface, anyway.
+For a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables, Chinese suppliers will charge you about $5. Of course, you can also use one of the supported [[STM8S Value Line Gadgets]], but you'll need the programmer and the serial interface, anyway.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
 ![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![Breadboard](https://ae01.alicdn.com/kf/HTB1oZ52RpXXXXcsXVXXq6xXFXXXy/Quality-mini-bread-board-breadboard-8-5CM-x-5-5CM-400-holes.jpg_220x220.jpg)|![Patch Wires](https://ae01.alicdn.com/kf/HTB1TlUVOpXXXXcgXXXXq6xXFXXXj/40pcs-New-Dupont-Wire-Jumper-Cable-10cm-2-54mm-Male-Male-1P-For-Arduino-For-Raspberry.jpg_220x220.jpg)
 
-* an STM8S103F3P6 breakout board ($0.70), and some single row pin headers ($0.60) if not bundled with the board
+* an STM8S103F3P6 breakout board (if not bundled with the board add some single row pin headers)
 * a cheap USB ST-Link-V2 dongle ($2.00), or any STM8S/STM32 ST Discovery Board
-* a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 clone ($0.60 to $0.75). The serial interface of an Arduino UNO board can be used, too.
+* a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.60 to $0.75). The serial interface of an Arduino UNO board can be used, too.
 * a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
 * For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) (about $5.00) with [Sigrok](http://sigrok.org/wiki/Main_Page) can be very useful.
 
