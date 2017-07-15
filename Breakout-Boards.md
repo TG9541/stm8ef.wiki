@@ -1,4 +1,4 @@
-There are many STM8S breakout boards available. The code in this repository contains some board configurations that work with most STM8S003, STM8S103, and STM8S105 boards. 
+The code in this repository, and the [binary releases](https://github.com/TG9541/stm8ef/releases), contain the configurations **MINDEV** (for STM8Sx03F3 variants) and **STM8S105K4** (for STM8Sx05 variants) that should work with most breakout boards. As of `STM8EF v2.2.12`, STM8Sx07 variants have not been tested.
 
 ## STM8S103F3P6 Breakout Board
 
