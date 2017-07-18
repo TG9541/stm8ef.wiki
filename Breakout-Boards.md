@@ -1,10 +1,10 @@
-The code in this repository, and the [binary releases](https://github.com/TG9541/stm8ef/releases), should work with most breakout boards. The configurations **MINDEV** for STM8Sx03F3, and **STM8S105K4** for STM8Sx05 devices, provide a starting point. It's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features). 
+The code in this repository, and the configurations **MINDEV** for STM8Sx03F3, and **STM8S105K4** for STM8Sx05 devices in the [binary releases](https://github.com/TG9541/stm8ef/releases) fit most breakout boards. It's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features). 
 
 ## Getting Started
 
-When buying from Chinese suppliers, set aside about $5 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables. Since delivery may take anywhere from 10 to 60 days, local suppliers with a local stock are also a good option. 
+When buying from Chinese suppliers, set aside $5 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables. Since delivery from China may take anywhere from 10 to 60 days local suppliers with own stock are also a good option. 
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], but you'll need a programmer and a serial interface, too.
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with a matching STM8 Discovery board (which also provides an ST-LINK interface). An Arduino Uno board can double as a serial interface adapter.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
