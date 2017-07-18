@@ -1,12 +1,8 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
+For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provides powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
-
-`TG9541/STM8EF` provides something akin to an operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Writing character I/O drivers (e.g. for adding a keyboard and a display) is simple. Even interactive programming of interrupt handlers is possible!
-
-`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are also supported, and there is a plug-in system for other STM8 devices.  
 
 Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 
@@ -19,6 +15,10 @@ Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
 Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. However cheap the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
+
+[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something next to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even interrupt handlers can be programmed interactively! In most cases a serial terminal is used for interacting with the µC but writing character I/O drivers (e.g. for adding keyboard and display) is possible. 
+
+`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get started.
 
