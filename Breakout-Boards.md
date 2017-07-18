@@ -2,7 +2,7 @@ The code in this repository, and the configurations **MINDEV** for STM8Sx03F3, a
 
 ## Getting Started
 
-When buying from Chinese suppliers, set aside $5 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables. Since delivery from China may take anywhere from 10 to 60 days local suppliers with own stock are also a good option. 
+When buying from Chinese suppliers, set aside $5 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables. Since delivery from China may take anywhere from 10 to 60 days local suppliers with own stock are also a good option.
 
 You can also start with one of the supported [[STM8S Value Line Gadgets]], or with a matching STM8 Discovery board (which also provides an ST-LINK interface). An Arduino Uno board can double as a serial interface adapter.
 
@@ -40,12 +40,12 @@ For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "
 
 The `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication: 
 
-```
-Pin	STM	Connect to
-1	PD5	serial interface "TTL" RxD 
-2	PD6	serial interface "TTL" TxD 
-7	GND	serial interface "GND"
-```
+
+Pin STM8S103F3P6| Port |Connect to
+-|-|-
+2|PD5|serial interface "TTL" RxD 
+3|PD6|serial interface "TTL" TxD 
+7|GND|serial interface "GND"
 
 Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used (see section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards)).
 
@@ -86,12 +86,11 @@ The board shown below has the following features:
 
 The `STM8S105K4` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication:
 
-```
-Pin	STM	Connect to
-13	PD5	serial interface "TTL" RxD 
-14	PD6	serial interface "TTL" TxD 
-1	GND	serial interface "GND"
-```
+Pin STM8S105K4|Port|Connect to
+-|-|-
+13|PD5|serial interface "TTL" RxD 
+14|PD6|serial interface "TTL" TxD 
+1|GND|serial interface "GND"
 
 #### Building STM8S105K4
 
@@ -126,7 +125,7 @@ For the units in the photo the following components were used:
 
 To program the `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle with an ST-LINK/V2 interface use the following pins: 
 
-Pin|STM|Connect to
+Pin STM8S003F3P6|Port|Connect to
 -|-|-
 4|NRST|ST-LINK/V2 NRST 
 7|VSS|ST-LINK/V2 GND or 0V
@@ -137,7 +136,7 @@ Pin|STM|Connect to
 
 The `MINDEV` binary uses the UART port for communication 
 
-Pin|STM|Connect to
+Pin STM8S003F3P6|Port|Connect to
 -|-|-
 2|PD5|serial interface "TTL" RxD 
 3|PD6|serial interface "TTL" TxD 
