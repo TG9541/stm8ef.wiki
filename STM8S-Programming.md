@@ -20,7 +20,7 @@ Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO PD1/SW
 
 ### ST-LINK Utility for Windows
 
-For Windows please follow the instructions on the STMicroelectronics [ST-LINK/V2](http://www.st.com/en/development-tools/st-link-v2.html) page.
+For Windows please follow the instructions on the STMicroelectronics [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
 
 ### STM8FLASH for Linux Systems
 
