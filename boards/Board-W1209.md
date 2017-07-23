@@ -24,7 +24,7 @@ If you're new to STM8 or to Forth, please refer to the following sections
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * a brief introduction to [[STM8S eForth Programming]] 
 
-A [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
+Up to STM8EF v2.2.12, a [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, the upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins, and by building a custom binary, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
 
 ### Analog Inputs
 
@@ -38,7 +38,9 @@ Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (
 AIN . 1010 ok
 ```
 
-In the default W1209 Forth binary, the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between "analog input" and "serial communication". It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+With the current default W1209 Forth binary the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between "analog input" and "serial communication". 
+
+However, full-duplex communication through the easily accessible key pins is the new candidate solution. It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
 
 If more than one analog input must be read, it's also possible to use the GPIO `PC4/AIN2` (the `+` key) with a minor board modification.
 
