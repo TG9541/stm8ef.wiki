@@ -17,14 +17,16 @@ Instead of the NTC temperature sensor other types of resistive transducers can b
 
 ## W1209 Forth Support
 
-The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming. A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
+The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming: with the help of a simple serial terminal program the W1209 works as a programming system. Code compiled into RAM or Flash ROM, and tested directly on the target!
 
 If you're new to STM8 or to Forth, please refer to the following sections
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * a brief introduction to [[STM8S eForth Programming]] 
 
-Up to STM8EF v2.2.12, a [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header. However, the upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins, and by building a custom binary, serial communication can be configured to work with any GPIO port, and applications can be flashed to unmodified boards.
+A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
+
+The upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins. Up to STM8EF v2.2.12, a [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header.
 
 ### Analog Inputs
 
