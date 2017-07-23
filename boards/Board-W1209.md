@@ -283,6 +283,7 @@ Pin	STM	Connected to
 19	PD2	7S-DP
 20	PD3	7S-D
 ```
+![STM8S003F3P6](https://user-images.githubusercontent.com/5466977/28499339-9d925c12-6fb3-11e7-9eae-8b008cb069ee.png)
 
 Someone has [published](http://mgslab.com/?p=337) the schematics:
 
