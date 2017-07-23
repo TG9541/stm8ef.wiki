@@ -142,27 +142,50 @@ The following small program demonstrates switching between analog input and comm
 ```
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
 FILE NVM
-VARIABLE U
-: adc   ( -- n ) 
-  6 ADC! ADC@ 7 ADC! ;
+VARIABLE wLPF
+
+\ Convert voltage at sensor header
+: sample   ( -- n ) 
+  6 ADC! ADC@ 7 ADC!
+;
+
+\ low pass filter
 : lpf   ( n -- n ) 
-  U @ DUP 16 / - + DUP U ! ;      
+  wLPF @ DUP 16 / - + DUP wLPF ! 
+;
+
+\ scale 10bit adc to 0 .. 5.00
+: scale ( n -- n )
+  500 1023 /* 
+; 
+
+\ fixed point output "0.00"
+: U.2 ( n -- )
+  <# # # 46 hold # #> space type 
+;
+
+\ put it all together
 : measure   ( -- ) 
-  adc lpf 16 / . ;
+  sample lpf scale U.2 
+;
+
+\ set autostart and background routine
 : start   ( -- )
-   0 U !
+   0 wLPF !
    [ ' measure ] LITERAL BG !
    BEGIN
      ?KEY IF 13 = ELSE 0 THEN
    UNTIL
-   0 BG ! ;
+   0 BG ! 
+;
+
 ' start 'BOOT !
 RAM HAND
 ```
 
-The word `adc` reads ADC6 (and switches then to the non existent ADC7 to free up RxD), `U` is a symbol for address 0 in the scratch-pad RAM that serves as the state variable of an LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `.` (in a background task this goes to the 7S-LED display).
+The word `sample` reads ADC6 (and switches then to the non existent ADC7 to free up RxD), `wLPF` is the state variable of of the LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `U.2` (in a background task this goes to the 7S-LED display).
 
-The initialization part in `start` resets the LPF state variable `U` and then sets `measure` as the background task. All the foreground task has to do is checking if ASCII CR (13) appears on the serial port (which indicates that the sensor has been exchanged by a serial terminal and someone has pressed the enter key). It exits the loop, stops the background task, and drops to the Forth prompt.
+The initialization part in `start` resets the LPF state variable `wLPF` and then sets `measure` as the background task. All the foreground task has to do is checking if ASCII CR (13) appears on the serial port (which indicates that the sensor has been exchanged by a serial terminal and someone has pressed the enter key). It exits the loop, stops the background task, and drops to the Forth prompt.
 
 Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the initialization routine, and `RAM` stores the dictionary pointers to Flash.
 
