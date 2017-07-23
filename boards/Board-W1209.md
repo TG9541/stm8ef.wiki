@@ -199,8 +199,31 @@ RAM HAND COLD
 
 The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-display) example, which contains an explanation of the background routine `task`, and the startup code `start`.
 
+## Serial Communication
 
-## Serial communication through the analog header
+The W1209 doesn't have a serial communication port but that doesn't mean that one can't have a serial console.
+
+
+### Serial Communication through the Key Pins
+
+This is the preferred method with the W1209-FD binary in the [v2.2.13.snapshot pre-release](https://github.com/TG9541/stm8ef/files/1167629/stm8ef-bin.v2.2.13.snapshot.zip).
+
+For connecting to a deployed board clips can be used. For a development board a fixed serial cable is a better option.
+
+![W1209-FD serial interface](https://user-images.githubusercontent.com/5466977/28498768-adbc6d16-6fa5-11e7-8a98-c3e8494bcf5d.png)
+
+In the image above the following connections are visible:
+
+TTY com port|W1209-FD|clip color|wire color
+-|-|-|-
+GND|GND at any key|blue clip|white wire
+TxD|key "+" (PC4, RxD)|red clip|purple wire
+RxD|key "-" (PC5, TxD)|yellow clip|blue wire
+-|key "set" (PC3)|-|grey wire
+
+Using a "pogo pin" programming cable makes soldering a pin header to the ICP pads unnecessary. When clips are used no W1209 circuit board modification is required for debugging or configuring the application software.
+
+### Serial Communication through the Analog Header
 
 **Note: there are indications that the communicating through the sensor header doesn't work with all serial "TTL" adapters. The author now recommends using a `PL2303` adapter.** It's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17) .
 
