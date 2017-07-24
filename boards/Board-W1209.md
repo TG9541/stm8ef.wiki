@@ -17,7 +17,7 @@ Instead of the NTC temperature sensor other types of resistive transducers can b
 
 ## W1209 Forth Support
 
-The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming: with the help of a simple serial terminal program the W1209 works as a programming system. Code compiled into RAM or Flash ROM, and tested directly on the target!
+The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported by [TG9541/stm8ef](https://github.com/TG9541/stm8ef) for interactive programming: with the help of a serial terminal program the W1209 runs its own programming system. This means that code can be compiled into RAM or Flash ROM, and tested, directly in the target!
 
 If you're new to STM8 or to Forth, please refer to the following sections
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
@@ -26,7 +26,7 @@ If you're new to STM8 or to Forth, please refer to the following sections
 
 A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
 
-The upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins. Up to STM8EF v2.2.12, a [simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header.
+The upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins. Alternatively, [a simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header.
 
 ### Analog Inputs
 
