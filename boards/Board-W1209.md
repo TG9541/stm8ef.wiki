@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At a street price of just below $1.50 it can be used for interactive, and for "set and forget" control applications.
+The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At a retail price of just below $1.50 it can also be used for "set and forget" control applications.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -142,43 +142,20 @@ The following small program demonstrates switching between analog input and comm
 ```
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
 FILE NVM
-VARIABLE wLPF
-
-\ Convert voltage at sensor header
-: sample   ( -- n ) 
-  6 ADC! ADC@ 7 ADC!
-;
-
-\ low pass filter
+VARIABLE U
+: adc   ( -- n ) 
+  6 ADC! ADC@ 7 ADC! ;
 : lpf   ( n -- n ) 
-  wLPF @ DUP 16 / - + DUP wLPF ! 
-;
-
-\ scale 10bit adc to 0 .. 5.00
-: scale ( n -- n )
-  500 1023 /* 
-; 
-
-\ fixed point output "0.00"
-: U.2 ( n -- )
-  <# # # 46 hold # #> space type 
-;
-
-\ put it all together
+  U @ DUP 16 / - + DUP U ! ;      
 : measure   ( -- ) 
-  sample lpf scale U.2 
-;
-
-\ set autostart and background routine
+  adc lpf 16 / . ;
 : start   ( -- )
-   0 wLPF !
+   0 U !
    [ ' measure ] LITERAL BG !
    BEGIN
      ?KEY IF 13 = ELSE 0 THEN
    UNTIL
-   0 BG ! 
-;
-
+   0 BG ! ;
 ' start 'BOOT !
 RAM HAND
 ```
