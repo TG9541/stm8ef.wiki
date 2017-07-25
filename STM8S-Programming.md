@@ -112,15 +112,15 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
   * `.msg`, `.assume`, and `.error` 
   * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
 * startup code, and linker features for STM8 are hard coded
-* in `SDCC V3.6.0` can only be defined in `main.c` (this has changed in the development version `SDCC V3.6.6`). Note that the STM8EF feature for [defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works nonetheless)
+* in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Note that the STM8EF feature for [defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works anyway)
 
-It's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around for selecting configurations is keeping code (with defines) in folders, and using the directory search path with the "-I" option for their application.
+For selecting a configuration it's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around consists of having configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
 ## SDCC: the Simulator uCsim
 
-The SDCC tool chain comprises the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development code [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) offers support for STM8S peripherals like UART, and Flash control.
+The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
 
-Starting from `SDCC V3.6.6` (rev. 9923) it's possible to [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
+Thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on basic Flash control is provided, and programming Forth code to simulated Flash memory works.
 
 Run `sstm8` in a first terminal window:
 ```
@@ -131,6 +131,8 @@ For interacting with the Forth console in the simulated µC use telnet in a seco
 ```
 telnet localhost 10000
 ```
+
+The from [`STM8EF v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on a tool is provided to compile Forth code (with `#include` from library code) in a STM8S binary in uCsim (see `forth` target in the `Makefile`).
 
 Note that `CTRL-h` works as `backspace`.
 
