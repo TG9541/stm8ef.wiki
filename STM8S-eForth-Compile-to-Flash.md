@@ -91,7 +91,7 @@ Most of the functionality relies on the words `HERE`, `CONTEXT`, and `OVERT`, wh
 
 In `CREATE`, temporarily switching to `] ... [` is necessary. This is possible because `VARIABLE` and `CREATE` can't be used in compiler mode.
 
-In `,`, `C,`, and `$,"` the default `CP` is used instead of the "INTERPRETER - COMPILER" mode dependent word `HERE`.
+In `,`, `C,`, and `$,"` the default `CP` is used instead of the "INTERPRETER - COMPILER" mode dependent word `HERE` (this means in NVM mode they write to the Flash ROM, and to RAM otherwise). 
 
 ## Example Session with NVM
 
