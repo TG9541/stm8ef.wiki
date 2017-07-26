@@ -131,7 +131,7 @@ VARIABLE addr
 RAM HAND
 ```
 
-When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector.
+When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled to the Flash memory. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector. `RAM` "finalizes" the dictionary in the Flash ROM so that at the next cold start the new words are known, and switches back to volatile dictionary mode. The technical background is discussed [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash#technical-background-of-compile-to-flash).
 
 ### W1209 Switching between Sensor and RS232
 
