@@ -320,3 +320,27 @@ HAND
 ```
 
 Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code above compile to 385 bytes, that's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
+
+### CREATE..DOES>
+
+TG9541/STM8EF supports `CREATE..DOES>`:
+
+```
+: star ( -- )
+  42 EMIT
+;
+
+: .row ( c -- )
+  CR 1 7 FOR 
+    2DUP AND IF STAR ELSE SPACE THEN 2* 
+  NEXT 2DROP
+;
+
+: SHAPE ( 8 times n -- )
+  CREATE 7 FOR C, NEXT
+  DOES> DUP 7 FOR DUP R@ + C@ .row NEXT DROP CR
+;
+
+AA AA FE FE 38 38 38 FE SHAPE castle 
+7F 46 16 1E 16 06 0F 00 SHAPE F
+```
