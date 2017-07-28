@@ -1,6 +1,8 @@
-# Background task
+# Background Task
 
 TG9541/STM8EF supports a background task, a very simple to use feature for simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed, and tested, interactively. It is sufficient for most "Ladder Logic" or Arduino-style embedded control applications. A "task word" is called in a 5ms cycle (it shouldn't exceed 4ms runtime else the interactive console gets slowed down or stalls). It provides a complete context switch for the Forth virtual machine. As the design goal never was full multitasking the background task doesn't provide multitasking features like semaphores. Resource sharing with the foreground task (usually the console) must be managed on the application layer (usually through exclusive access). There is a trade-off: no interpreter and parser words that influence the console are allowed in a background task.
+
+## Background Task Properties
 
 The background task feature has the following properties:
 
@@ -12,7 +14,10 @@ The background task feature has the following properties:
 
 Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task operation can be inspected, and parameters can be altered.
 
-The following code demonstrates non-interactive use of the 
+## Background Task Examples
+
+The following code demonstrates non-interactive use of the Background Task:
+
 ```
 FILE
 \ blinky using the background task timer to flash all board outputs 
@@ -25,12 +30,14 @@ HAND
 $80 timemask ! \ interactive: slower flashing
 ```
 
-Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board>
+Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). 
+
+The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board:
 
 ```
 FILE
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
-: monaddr ( -- a ) 0 ;   \  
+VARIABLE monaddr  
 : inc ( -- ) 1 monaddr +! ;                            \ increment monaddr
 : dec ( -- ) -1 monaddr +! ;                           \ decrement monaddr
 : cadr ( -- ) DUP 66 = IF inc THEN 68 = IF dec THEN ;  \ react on keys "+" and "-"
