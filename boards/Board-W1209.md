@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At a retail price of just below $1.50 it can also be used for "set and forget" control applications.
+The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for tasks like timing, control, or counting. The price is as low as $1.50, and it can even be used for "set and forget" control applications.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -11,9 +11,9 @@ The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/the
 * User interface: 3 keys, and 3 digits 7S-LED display
 * Relay (12V operation, NO, 5A) with red status LED
 * Sensor input with a XH2.54 2p male connector and 20k pull-up to 5V
-* 10k NTC temperature sensor with a XH2.54 2p female connector, and a 50 cm cable
+* 10k NTC temperature sensor with 50 cm cable and XH2.54 2p connector
 
-Instead of the NTC temperature sensor other types of resistive transducers can be used (e.g. for measuring light, pressure, strain, or angle). A discussion of hardware details and schematics is in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
+Instead of the NTC temperature sensor other types of resistive transducers can be used (e.g. for measuring light, pressure, strain, or angle). Hardware details and schematics are discussed in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
 ## W1209 Forth Support
 
@@ -24,7 +24,7 @@ If you're new to STM8 or to Forth, please refer to the following sections
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
 * a brief introduction to [[STM8S eForth Programming]] 
 
-A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with enough free Flash memory for typical control applications (special configurations provide more free memory).
+A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with sufficient free  memory for typical control applications (special configurations provide more free memory).
 
 The upcoming STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-key-pins) through the pushbutton pins. Alternatively, [a simple hardware modification](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) provides a serial console through the sensor header.
 
@@ -48,7 +48,7 @@ If more than one analog input must be read, it's also possible to use the GPIO `
 
 ### Digital Outputs
 
-The word `OUT!` puts a binary pattern to the outputs. The W1209 has just one output, the relay.
+The word `OUT!` puts a binary pattern to the outputs. The W1209 has just one output, the relay (but the key pins can be turned into outputs, too).
 
 ```
 \ activate the relay
