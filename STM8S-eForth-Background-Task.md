@@ -1,27 +1,28 @@
 # Background task
 
-Since [2dbf807](https://github.com/TG9541/stm8ef/commit/2dbf807ecd92d5cbd07ea09fdd13bf6b7586c53a) stm8ef supports a background task. The design goal never was full multitasking but simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed and tested interactively. This is sufficient for most "Ladder Logic" or Arduino-style embedded control applications, and allows interactive testing. A "task word" is called in a 5ms cycle (it shouldn't exceed 4ms runtime else the interactive console gets slowed down or stalls).
+TG9541/STM8EF supports a background task, a very simple to use feature for simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed, and tested, interactively. It is sufficient for most "Ladder Logic" or Arduino-style embedded control applications. A "task word" is called in a 5ms cycle (it shouldn't exceed 4ms runtime else the interactive console gets slowed down or stalls). It provides a complete context switch for the Forth virtual machine. As the design goal never was full multitasking the background task doesn't provide multitasking features like semaphores. Resource sharing with the foreground task (usually the console) must be managed on the application layer (usually through exclusive access). There is a trade-off: no interpreter and parser words that influence the console are allowed in a background task.
 
 The background task feature has the following properties:
 
 * the variable `BG` holds the address of a background task word
 * fast preemptive context switch of eForth VM with dedicated data stack and pad
-* trade-off: no interpreter and parser words allowed in background task
-* background task's own `BASE` and `HLD` get initialized with every run
+* the background task's own `BASE` and `HLD` get initialized with every run
 * `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and pushbuttons)
 * cyclic increment of 16 bit timer ticker variable `TIM`
 
-Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task can be inspected, and parameters can be altered.
+Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task operation can be inspected, and parameters can be altered.
 
 The following code demonstrates non-interactive use of the 
 ```
 FILE
 \ blinky using the background task timer to flash all board outputs 
-: timemask $40 ;
+VARIABLE timemask ;
+$40 timemask !
 : blinky timemask TIM OVER AND = OUT! ; 
 
-' blinky BG ! \ set background word
+' blinky BG !  \ set background word, start flashing
 HAND
+$80 timemask ! \ interactive: slower flashing
 ```
 
 Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board>
