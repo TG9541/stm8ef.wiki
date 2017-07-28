@@ -74,9 +74,13 @@ The 3 digit 7S-LED display and the 3 keys of the W1209 are fully supported by ST
 ```
 However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). 
 
-* On the W1209, a background task uses `E7S` through vectored I/O, which makes displaying measured data very simple:
+* On the W1209, the [background task](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Background-Task) by default displays data on the 7S-LED display (`E7S` is used through vectored I/O). This makes displaying measured data very simple:
+
 ```
-: showtimer TIM U. ;
+\ display the ticker value
+: showtimer ( -- ) 
+  TIM U. 
+;  
 ' showtimer BG !
 ```
 
