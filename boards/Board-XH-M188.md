@@ -56,31 +56,17 @@ Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (
 
 ```
 \ define word to read from Ain4, pin2 of the 7S-LED socket 
-: AIN 4 ADC! ADC@ ;
+: 4 ADC! ;
 
 \ measure and print the result
-AIN . 1010 ok
+ADC@ . 1010 ok
 ```
 
 ### Pushbutton Character I/O
 
-The 3 keys of the XH-M188 are supported by STM8EF [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2):
+The 3 keys of the XH-M188 are supported by STM8EF [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2): In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
 
-In a background task the `?KEY` vector is assigned to `?KEYB` for reading board keys in the same way as `?RX` does in the foreground task for reading characters from the serial interface. 
-
-On a lower level, the word `BKEY` reads the board pushbuttons as a bit-field (with *'-'=1*, *'+'=2*, and *'on/off'=4*).
-
-`?KEYB` does a simple translation of the key bit-field value to the characters 'A' to 'G' (with *'-' to A*, *'+' to B*, and *'on/off' to D*, the translation is defined by `BKEYCHAR` in `boardcore.inc`). `?KEYB` does key repetition by default.
-
-The 3 keys are mapped as follows:
-
-Key|?KEYB|BKEY
--|-|-
-"-"|"A" (0x41)|0x01
-"+"|"B" (0x42)|0x02
-"on/off"|"D" (0x44)|0x04
-
-Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "on/off" and "-" result in the code 0x45 (ASCII "E").
+In a foreground task, `?KEYB` detects a button press event, and returns true once when a button is pressed. The word `BKEY` reads the board pushbuttons as a bit-field (with *'-'=1*, *'+'=2*, and *'on/off'=4*). Between these two, it should be possible to read and react to user input.
 
 ## Technical description
 
