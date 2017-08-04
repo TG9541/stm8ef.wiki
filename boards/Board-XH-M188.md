@@ -48,7 +48,7 @@ From [`boardcore.inc`](https://github.com/TG9541/stm8ef/blob/master/XH-M188/boar
 ; Set PWM to desired voltage output.
 ```
 
-The voltage output can be trimmed to be fairly accurate.  To match the default scaling, set the PWM to 1024 (`1024 PWM!`) and then adjust the trimpot until 5.000 V is output.  Thereafter, you can set the voltage like this: `7500 MV` for 7.500 V. YMMV, but my two samples are within ten millivolts of the desired value from 1.000 V to 12.000 V.
+Once the (sub-par) code in the original firmware is replaced, the voltage output can be trimmed to be fairly accurate.  To match the default scaling, set it to 5.000 V (`5000 MV`) and then adjust the trimpot until 5.000 V is output. YMMV, but my two samples are within ten millivolts of the desired value from 1.000 V to 12.000 V.
 
 ### Analog Inputs
 
