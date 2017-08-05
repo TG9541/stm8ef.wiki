@@ -3,6 +3,7 @@
    * [[STM8EF Compile to Flash|STM8S eForth Compile to Flash]]
    * [[STM8EF Interrupts|STM8S eForth Interrupts]]
    * [[STM8EF Background Task|STM8S eForth Background Task]]
+   * [[STM8EF Alias Words|STM8S eForth Alias Words]]
 * [[STM8S Value Line Gadgets]]
    * [[Breakout Boards]]
    * [[Board C0135]]
