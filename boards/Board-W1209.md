@@ -2,6 +2,8 @@
 
 The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for tasks like timing, control, or counting. The price is as low as $1.50, and it can even be used for "set and forget" control applications.
 
+*NEW*: there is now a special [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)!
+
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
 The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) has the following features:
