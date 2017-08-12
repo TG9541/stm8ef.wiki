@@ -1,10 +1,24 @@
 # STM8 Low Density Devices
 
-In the STM8 family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are part of the product lines "Value Line", "Access Line", and "Performance Line". A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's basically the same silicon with a different spec (e.g. number of Flash write cycles), and with a specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to 640 bytes may be available).
+In the STM8 family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are part of the product lines "Value Line", "Access Line", and "Performance Line". 
+
+## Common Features of Low Density Devices
+
+A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's basically the same silicon with a different spec (e.g. number of Flash write cycles), and with a specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to 640 bytes may be available).
+
+There is a new STM8S [low-density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) was published, the "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
+
+In the STM8S001J3 datasheet there is an information that doesn't appear in the STM8S003 datasheet:
+> Note: The PA2, PB0, PB1, PB2, PB3, PB6, PB7, PC1, PC2, PC7, PD0, PD2, PD4, PD7, PE5 and PF4 GPIOs should be configured after device reset in output push-pull mode with output low-state to reduce the device’s consumption and to improve its EMC immunity. The GPIOs mentioned above are not connected to pins, and they are in input-floating mode after a device reset.
+
+Only 32 pin devices provide the GPIOs mentioned in the note (e.g. LQFP32 STM8S003K3). The advice is thus also applicable to STM8S003F3 (i.e. PB1, PB2, PB3, PB6, PB7, PC1, PC2, PD0, PD7, PE5 and PF4).
+
+## STM8S001J3
 
 The latest member of the STM8S00x "Value Line" is the [STM8S001J3](http://www.st.com/content/ccc/resource/technical/document/datasheet/group3/18/df/6e/12/9c/ca/41/75/DM00390996/files/DM00390996.pdf/jcr:content/translations/en.DM00390996.pdf) in a SO8N package, which is very easy to work with.
 
-The STM8S001J3 datasheet contains the following lines:
+
+The STM8S001J3 datasheet contains the following information:
 
 > Note: As several pins provide a connection to multiple GPIOs, the mode selection for any of those GPIOs impacts all the other GPIOs connected to the same pin. The user is responsible for the proper setting of the GPIO modes in order to avoid conflicts between GPIOs bonded to the same pin (including their alternate functions). For example, pull-up enabled on PD1 is also seen on PC6, PD3 and PD5. Push-pull configuration of PC3 is also seen on PC4 and PC5, etc.
 
@@ -27,11 +41,5 @@ Pin|GPIO|Features
 
 The Alternate Function options if the STM8S001J3 are identical with STM8S003F3 and STM8S103F3 with the notable exception of PA3: mapping `UART1_TX` to this GPIO was impossible with the TSSOP20 samples tested so far.
 
-It should be possible to combine up to 4 GPIOs for push-pull of up to 80mA load (pin 8).
+It should be possible to combine up to 4 GPIOs (pin 8) for push-pull of up to 80mA load within the specification.
 
-Together with the new device also a new STM8S [low-density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) was published, the "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
-
-In the STM8S001J3 datasheet there is an information that doesn't appear in the STM8S003 datasheet:
-> Note: The PA2, PB0, PB1, PB2, PB3, PB6, PB7, PC1, PC2, PC7, PD0, PD2, PD4, PD7, PE5 and PF4 GPIOs should be configured after device reset in output push-pull mode with output low-state to reduce the device’s consumption and to improve its EMC immunity. The GPIOs mentioned above are not connected to pins, and they are in input-floating mode after a device reset.
-
-Only 32 pin devices provide the GPIOs mentioned in the note (e.g. LQFP32 STM8S003K3). The advice is thus also applicable to STM8S003F3 (i.e. PB1, PB2, PB3, PB6, PB7, PC1, PC2, PD0, PD7, PE5 and PF4).
