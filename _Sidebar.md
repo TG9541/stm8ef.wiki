@@ -15,3 +15,4 @@
    * [[Board W1401]]
    * [[Board XH M188]]
 * [[STM8S Programming]]
+   * [[STM8S Low Density Devices]]
