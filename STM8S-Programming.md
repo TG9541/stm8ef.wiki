@@ -28,7 +28,7 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). Since [83040e2](https://github.com/vdudouyt/stm8flash/commit/83040e2e5b88fa036ee33bf0288f0de3b8ddd308) the earlier Flash size limitation (32KiB devices max.) has been removed. STM8FLASH has been reported to work on the Raspberry Pi, and on Mac-OS.
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). With [commit 83040e2](https://github.com/vdudouyt/stm8flash/commit/83040e2e5b88fa036ee33bf0288f0de3b8ddd308) the Flash size limitation (only 32KiB devices) was removed. STM8FLASH has been reported to work on the Raspberry Pi, and on Mac-OS.
 
 #### STM8FLASH Installation
 
