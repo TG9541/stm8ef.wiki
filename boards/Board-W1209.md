@@ -209,10 +209,24 @@ RAM HAND COLD
 
 The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-display) example, which contains an explanation of the background routine `task`, and the startup code `start`.
 
+## Flashing the STM8EF Binary
+
+The [binary release]( contains two STM8EF binaries, providing different COM-port potioms: W1209 and W1209-FD. For programming one of them to a new W1209 board follow these steps:
+1. connect an ST-LINK (V2) programmer
+1. [erase the locked factory programming]https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults)
+1. [program a pre-build or a custom made binary](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8)
+
+
+
+The ST-LINK programmer should be connected to the ICP pads next to the 7S-LED display. 
+
+### Step 3: Programming the W1209
+
+It's safest to power the W1209 board by the programmer during this operations.
+
 ## Serial Communication
 
 The W1209 doesn't have a serial communication port but that doesn't mean that one can't have a serial console.
-
 
 ### Serial Communication through the Key Pins
 
