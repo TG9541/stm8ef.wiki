@@ -216,13 +216,14 @@ The [binary release]( contains two STM8EF binaries, providing different COM-port
 1. [erase the locked factory programming]https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults)
 1. [program a pre-build or a custom made binary](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8)
 
+### Step 1: Connect to the W1209 ICP
 
+The ST-LINK programmer should be connected to the ICP pads next to the 7S-LED display. In some cases it's also possible to connect GND and SWIM only but NRST is required for erasing the factory programming, and it's safest to power the W1209 board through the programmer.
 
-The ST-LINK programmer should be connected to the ICP pads next to the 7S-LED display. 
 
 ### Step 3: Programming the W1209
 
-It's safest to power the W1209 board by the programmer during this operations.
+
 
 ## Serial Communication
 
