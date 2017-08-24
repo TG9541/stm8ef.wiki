@@ -2,7 +2,7 @@
 
 The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for tasks like timing, control, or counting. The price is as low as $1.50, and it can even be used for "set and forget" control applications.
 
-**NEW: there is now a special [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)!**
+**There is now a special [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)!**
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -213,17 +213,23 @@ The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-
 
 The [binary release]( contains two STM8EF binaries, providing different COM-port potioms: W1209 and W1209-FD. For programming one of them to a new W1209 board follow these steps:
 1. connect an ST-LINK (V2) programmer
-1. [erase the locked factory programming]https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults)
+1. [erase the locked factory programming](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults)
 1. [program a pre-build or a custom made binary](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8)
 
-### Step 1: Connect to the W1209 ICP
+The ST-LINK programmer should be connected to the ICP (in circuit programming) pads next to the 7S-LED display. In many cases it's possible to connect GND and SWIM only but NRST is required for erasing the factory programming, and it's safest to power the W1209 board through the programmer.
 
-The ST-LINK programmer should be connected to the ICP pads next to the 7S-LED display. In some cases it's also possible to connect GND and SWIM only but NRST is required for erasing the factory programming, and it's safest to power the W1209 board through the programmer.
+Programmer|W1209
+-|-
++5V|Pin 1 (square pad)
+SWIM|Pin 2
+NRST|Pin 3
+GND|Pin 4
 
+For a development board, where it's to be expected that the STM8EF image needs to be re-flashed, or where a resulting application binary needs to be read, retrofitting a 4 pin programming header is often the best option. It's also possible to use a "pogo pin" device for these operations.
 
-### Step 3: Programming the W1209
+A new W1209 board is likely to be locked. When unlocking it following the link above the Flash ROM contents is wiped. Note that the usually unless you have access to the original W1209 binary there is no way to undo that!
 
-
+Programming the W1209 using the methods described in the links above is simple and straightforward. After Programming the 7S-LED display should show the text "4th".
 
 ## Serial Communication
 
