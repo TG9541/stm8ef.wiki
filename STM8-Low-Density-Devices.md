@@ -18,7 +18,7 @@ Only 32 pin devices provide the GPIOs mentioned in the note (e.g. LQFP32 STM8S00
 The latest member of the STM8S00x "Value Line" is the [STM8S001J3](http://www.st.com/content/ccc/resource/technical/document/datasheet/group3/18/df/6e/12/9c/ca/41/75/DM00390996/files/DM00390996.pdf/jcr:content/translations/en.DM00390996.pdf) in a SO8N package, which has about the same dimensions as the TSSOP20 but, due to the reduced pin count, is very easy to solder.
 
 
-A note in the STM8S001J3 datasheet suggests that the STM8S001 is part of the "low density family" and doesn't rely on a special silicon with more alternative pin functions:
+A note in the STM8S001J3 datasheet suggests that the STM8S001 is a member of the "low density family" and doesn't rely on a special silicon with more alternative pin functions:
 
 > Note: As several pins provide a connection to multiple GPIOs, the mode selection for any of those GPIOs impacts all the other GPIOs connected to the same pin. The user is responsible for the proper setting of the GPIO modes in order to avoid conflicts between GPIOs bonded to the same pin (including their alternate functions). For example, pull-up enabled on PD1 is also seen on PC6, PD3 and PD5. Push-pull configuration of PC3 is also seen on PC4 and PC5, etc.
 
@@ -41,6 +41,6 @@ Pin|GPIO|Features
 8|PD3 | TIM2_CH2, TIM2_CH2, ADC_ETR
 8|PD5 | UART1_TX, AIN5
 
-The Alternate Function options if the STM8S001J3 are identical with STM8S003F3 and STM8S103F3 with the notable exception of PA3: mapping `UART1_TX` to this GPIO wasn't possible with the TSSOP20 samples tested so far. As the option byte configuration used for activating this function is "forbidden" in the STM8S003 datasheet it wouldn't be surprising if it would work some day.
+The Alternate Function options if the STM8S001J3 are identical with STM8S003F3 and STM8S103F3 with the notable exception of PA3: mapping `UART1_TX` to this GPIO wasn't possible with the TSSOP20 samples tested so far. The OPT settings used for activating this PA3 mapping is "forbidden" in the STM8Sx03 datasheet but it wouldn't be surprising if it worked in a future revision.
 
 
