@@ -1,25 +1,26 @@
 # Compile to Flash
 
-A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM. A Forth for embedded devices stores the core vocabulary or in ROM, and by default user defined words are stored in RAM (which means new Forth words won't survive a power-cycle).
+A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM. A Forth for embedded devices stores the core dictionary in the ROM. Many µCs have harvard architecture (MCS51, AVR), and running code from RAM requires workarounds. Technically, STM8 also has harvard architecture, but an internal bus bridge makes it appear like a "von Neumann" system, and running code from the data memory works from the outset. Dr. C.H. Ting's original STM8EF used to store user defined words are stored in RAM , which means that new Forth words don't survive a power-cycle.
 
-STM8EF offers the **NVM** mode for compiling user Forth words to Flash memory using the STM8S *IAP* feature (In Application Programming). When programming a STM8EF device, it's possible to switch between the modes **RAM** and **NVM**. Words added in **RAM** mode are useful for interpreter use cases, like testing.
+The improved STM8EF implements a mode for compiling user Forth words to Flash memory using the STM8S *IAP* (In Application Programming) feature, the **NVM** mode. In STM8EF it's possible to switch between the modes **RAM** and **NVM**. 
 
-## Forth Applications in Flash
+When changing modes, STM8EF swaps the top of the dictionary between, and both word lists are linked with each other. Words added in **RAM** mode can be very useful as a scratchpad, e.g. for defining temporary `immediate` words, or for unit testing.
+
+## Creating Forth Applications in Flash
 
 As an example on how to work with the NVM mode, the following code snippet demonstrate how to define a new greeting word, and then set it as the start word in persistent memory.
 
 ```
-FILE ( non-interactive mode )
 NVM
 : mystart ( -- )
   CR 3 FOR 
     R@ . NEXT 
   CR ." Hi!" CR ;
 ' mystart 'BOOT !
-RAM HAND
+RAM
 ```
 
-`NVM` unlocks the Flash memory. `mystart` counts down from 3 to 0, and prints some text. After defining the  startup word `mystart`, `'` (tick) retrieves its address, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word. `RAM` stores dictionary pointers permanently, locks the Flash memory, and changes to RAM mode.
+`NVM` unlocks Flash memory IAP write access, and makes `here` point to the top of the dictionary in the non-volatile memory. `mystart` implements a new start-up word (it counts down from 3 to 0, and prints some text). `'` (tick) retrieves the address of the code of `mystart`, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word. `RAM` than switches back to volatile memory mode, and it thereby stores the dictionary pointers permanently, and locks the Flash memory.
 
 When you run `COLD` (or the board is powered-cycled) the new start-up code prints the following:
  
