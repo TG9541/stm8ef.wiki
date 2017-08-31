@@ -5,7 +5,7 @@ Alias words is a unique TG95451/STM8EF feature that allows "retrofitting" dictio
 * create minimal Forth core binaries by leaving out all non-essential parts of the dictionary
 * extract addresses from a the `forth.rst` list file in the out folder
 * [create alias words](https://github.com/TG9541/stm8ef/issues/26#issuecomment-304434734) from extracted addresses when, and compile them into RAM as needed
-* compile new words using the alias word](https://github.com/TG9541/stm8ef/issues/27#issuecomment-304463949)
+* compile new words [using an alias word](https://github.com/TG9541/stm8ef/issues/27#issuecomment-304463949)
 
 Creating an alias works like this:
 
