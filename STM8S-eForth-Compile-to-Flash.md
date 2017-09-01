@@ -8,22 +8,25 @@ STM8EF maintains two different instances of `CP` (context pointer). When changin
 
 ## Forth VARIABLE in NVM mode
 
-In Forth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the parameter field. The role of DOVAR is to put the address of the first RAM cell on the data stack. In STC (Subroutine Threaded Code, the Forth model used by STM8EF), the code field is the first "entry" in the parameter field. In `NVM` mode the parameter field of a defined word is also in Flash (which makes it a constant).
+In Forth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
-From release v2.2.8 on, basic RAM memory management is supported, and there is an extra level of indirection for code in ROM (by replacing `DOVAR` with `DOVAR @`). This feature is transparent to the user (it "just works"), and it's also supports arrays, e.g.:
+From release v2.2.8 on, there is an extra level of indirection for code in ROM (by replacing `DOVAR` with `DOVAR @`), and a basic RAM memory management makes this feature transparent to the user (it "just works"). 
+
+Arrays in RAM are also supported, e.g.:
 
 ```
-: cells ( n -- 2*n )  \ number of Forth Cells to number of bytes
-  2* ;    
+: CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
+
 NVM
-VARIABLE abc 9 cells ALLOT
+VARIABLE abc 9 CELLS ALLOT
 RAM
+
 abc 10 cells $55 FILL
 ```
 
 The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate `(1+9)` cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array (in RAM) represented by the word `abc` is filled bytewise with the value 0xFF. The variable `abc` "survives" a reset, but the memory it points to is volatile (RAM).
 
-The following programming workflow is required to make the feature appear transparent to the user:
+The following programming workflow is assumed:
 
 1. start a session by flashing the µC, or reset
 2. optionally write some test code in `RAM` mode, define and use `RAM` mode helper words like [IVEC!](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#low-level-interrupts-in-forth), or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
