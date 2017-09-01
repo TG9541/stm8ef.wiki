@@ -35,7 +35,7 @@ The following programming workflow is assumed:
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
 6. return to 1. (reset), 2. (test your code, preferably automated), or to 4. (write more persistent code)
 
-Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16), and preview binaries are available ([stm8ef-bin.zip](https://github.com/TG9541/stm8ef/files/801873/stm8ef-bin.zip)).
+Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16).
 
 The STM8S also offers EEPROM memory (128 bytes up to 2 KiB depending on the variant) which can be used for storing data. There are currently no plans to automate EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases EEPROM addresses need to stay the same when extending a program).
 
