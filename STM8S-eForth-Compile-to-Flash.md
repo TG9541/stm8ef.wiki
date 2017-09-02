@@ -48,9 +48,9 @@ Requirements, assumptions and technical details of the feature are described in 
 
 The STM8S also offers EEPROM memory (128 bytes up to 2 KiB depending on the variant) which can be used for storing data. There are currently no plans to automate EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases EEPROM addresses need to stay the same when extending a program).
 
-## Creating Forth Applications in Flash
+## Creating Autostart Forth Applications
 
-As an example on how to work with the NVM mode, the following code snippet demonstrate how to define a new greeting word, and then set it as the start word in persistent memory.
+Thanks to the STM8 IAP feature, in `NVM` it's possible to write to random Flash memory addressed. This means that also constants (e.g. the startup code vector) can be modified. As an example, the following code snippet demonstrates how to define a new greeting word, and set it as the start word in persistent memory.
 
 ```
 NVM
