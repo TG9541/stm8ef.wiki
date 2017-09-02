@@ -12,7 +12,7 @@ In a circuit, STM8 devices can be flashed in several ways:
 
 * [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface,
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
-* or IAP with a user defined method (that's what STM8EF does)
+* or IAP with a user defined method ([that's what STM8EF does](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash))
  
 After the initial programming with ICP `TG9541/STM8EF` code uses IAP for writing Forth code into the Flash memory.
 
@@ -244,11 +244,17 @@ stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx
 ```
 ## Time Critical Code
 
-The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 32bit (4 bytes, aligned at 32bit boundaries) in one clock cycle and fills a  pre-fetch buffer. In linear code, this makes the execution time independent of the instruction length. However, after a branch the pipeline is flushed, and the time for code execution then depends heavily on the location of instructions relative to a 32bit boundary: after moving a group of "spin loop" instructions by just one byte, I observed large execution time changes!
+The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 4 bytes (aligned at 32bit boundaries) in one clock cycle filling a pre-fetch buffer. In linear code, this makes the execution time less dependent on the instruction length. However, after a branch, the pipeline is flushed, and code execution time then depends heavily on the location of instructions relative to a 32bit boundary. When moving a group of "spin loop" instructions by just one byte large execution time changes can be observed!
 
-The STM8 uses Harvard architecture (separate instruction and data buses) bit the core bus interface hides that and provides a linear memory layout to the program. However, access to RAM doesn't have the advantage of a 32bit fetch, and the performance of code run in RAM (or in the EEPROM!) is much lower than when it's run in Flash memory: code has to be fetched byte-by-byte instead of 32bit at a time. On the bright side, the runtime is independent from the location. When testing Forth code in RAM one has to be careful with conclusions about the performance in Flash. 
+The STM8 uses Harvard architecture (separate instruction and data buses) bit the core bus interface hides that and provides a linear memory layout to the program. However, access to RAM doesn't have the advantage of a 32 bit fetch, and the performance of code run in RAM (or in the EEPROM) is inferior to Flash memory. 
 
-For code in ROM, my advise is to always use a hardware timer for time critical code.
+For writing code where the exact execution time is crucial the following approaches can be taken:
+
+* for coarse granularity (e.g. 100µs) use a timer 
+* copy (small) routines to RAM or EEPROM for execution
+* in Flash, unroll loops, or align code carefully on 32bit boundaries
+
+STM8EF uses a timer for optional UART simulation code. There are several examples for [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that bit-banging on the STM8S is feasible, but so far non is known to be usable. Examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o) are rare.
 
 ## STM8 16 bit register access
 
