@@ -1,16 +1,24 @@
-# Compile to Flash
+# Compile to Flash Memory
 
-A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM whereas a Forth for embedded devices usually store in the ROM memory. Many low-end µCs are based on "Harvard architecture" (e.g. PIC16, MCS51, or AVR), and hence running machine code from RAM isn't possible. STM8 is also, technically, a Harvard architecture device but running code from the data memory works with a minor speed penalty (an internal bus bridge creates a unified address space which makes it look like a "von Neumann" system).  
+A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM where data can be written at any time. eForth takes advantage of that in the following the way:
+* the interpreter copies strings to the `head` of the dictionary for address look-up
+* the dictionary entries are be modified after completion (`COMPILE-ONLY`, `IMMEDIATE`)
+* when compiling, the target address of structure words (e.g. `IF`) is written to a random memory location (e.g. `THEN`)
+* eForth `VARIABLE` stores values in-line in the dictionary
 
-Dr. C.H. Ting's original STM8EF used RAM to store user defined words are stored in RAM to the effect that new Forth words didn't survive the next a power-cycle. The improved STM8EF implements a mode for compiling user Forth words to Flash memory using the STM8S IAP (In Application Programming) feature, the `NVM` mode. In STM8EF it's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently). 
+Small embedded devices store the Forth dictionary in the ROM memory. Many low-end µCs are based on "Harvard architecture" (e.g. PIC16, MCS51, or AVR), and hence directly running machine code from RAM isn't possible. STM8 is also a Harvard architecture device but an internal bus bridge creates a unified address space which makes it look like a "von Neumann" system, and running code from the data memory works with a minor speed penalty. 
+
+Dr. C.H. Ting's original STM8EF used RAM to store user defined words are stored in RAM to the effect that new Forth words didn't survive the next a power-cycle. However, the STM8 bus bridge makes it possible to write directly to Flash memory: the IAP (In Application Programming) feature stalls the CPU while erase and write operations are performed automatically.
+
+The improved STM8EF implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently). 
 
 STM8EF maintains two different instances of `CP` (context pointer). When changing modes, STM8EF swaps the active `CP`, but the dictionary is maintained in a single list. Words added in `RAM` mode can be very useful as a scratch pad, e.g. for defining temporary `immediate` words, for [[alias words|STM8S eForth Alias Words]], or for unit testing. 
 
 ## Forth VARIABLE in NVM mode
 
-In Forth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
+In eForth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
-From release v2.2.8 on, there is an extra level of indirection for code in ROM (by replacing `DOVAR` with `DOVAR @`), and a basic RAM memory management makes this feature transparent to the user (it "just works"). 
+From STM8EF release v2.2.8 on, there is an extra level of indirection for code in ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned in `COLD`) makes the feature transparent to the user (it "just works"). 
 
 Arrays in RAM are also supported, e.g.:
 
