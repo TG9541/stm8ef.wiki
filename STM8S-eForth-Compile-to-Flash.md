@@ -2,10 +2,10 @@
 
 A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM where data can be written at any time. eForth takes advantage of that in the following the way:
 * the dictionary entries are be modified after completion (`COMPILE-ONLY`, `IMMEDIATE`)
-* when compiling, the target address of structure words (e.g. `IF`) is written to a random memory location (e.g. `THEN`)
-* eForth `VARIABLE` stores values in-line in the dictionary
-* the interpreter copies strings to the `head` of the dictionary for address look-up
-* the `PAD` RAM area for formatted character is defined relative to `head` (which assumed to be in RAM memory)
+* the branch target of structure words (e.g. `IF`) is written to a non-sequential memory location by the "closing" structure word (e.g. `THEN`)
+* an eForth `VARIABLE` provides in-line memory locations in the dictionary (no other memory management is required)
+* the eForth interpreter `EVAL` uses `PACK$` through `TOKEN`. Hereby words from the input stream are copied to the `head` of the dictionary for address look-up (this is nifty but it assumes that the dictionary is in RAM)
+* the `PAD` RAM area for formatted character is defined relative to `head` (which assumes that the dictionary is in RAM)
 
 Small embedded devices store the Forth dictionary in the ROM memory. Many low-end µCs are based on "Harvard architecture" (e.g. PIC16, MCS51, or AVR), and hence directly running machine code from RAM isn't possible. STM8 is also a Harvard architecture device but an internal bus bridge creates a unified address space which makes it look like a "von Neumann" system, and running code from the data memory works with a minor speed penalty. 
 
