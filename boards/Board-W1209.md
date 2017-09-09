@@ -36,15 +36,13 @@ Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (
 
 ```
 \ define word to read from Ain6, the sensor header
-: AIN 6 ADC! ADC@ 0 ADC! ;
+: AIN 6 ADC! ADC@ ;
 
 \ measure and print the result
 AIN . 1010 ok
 ```
 
-With the current default W1209 Forth binary the Forth console communicates through the sensor header. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates how to switch between "analog input" and "serial communication". 
-
-However, full-duplex communication through the easily accessible key pins is the new candidate solution. It's also possible to communicate through other GPIOs (please refer to [serial communication](https://github.com/TG9541/stm8ef/wiki/Board-W1209#serial-communication-through-the-analog-header) for details).
+The former default W1209 Forth binary used the sensor header as a serial interface for the Forth console. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates switching between "analog input" and "serial communication". 
 
 If more than one analog input must be read, it's also possible to use the GPIO `PC4/AIN2` (the `+` key) with a minor board modification.
 
@@ -141,7 +139,7 @@ When the program is transferred through the serial interface, `FILE` first switc
 
 ### W1209 Switching between Sensor and RS232
 
-The W1209 is a very cheap control board with one analogue input, one relay output, and basic UI elements. It's sufficient for many control, monitoring, and timer applications. The only problem is that the serial interface uses the same GPIO pin as the analog input. However, often it's sufficient to use the serial interface off-line (i.e. either the control application, or the diagnostics).
+The (former default) W1209 binary implements a half-duplex serial interface through the analog input. This makes using the serial interface "off-line" (i.e. either the control application, or the diagnostics) very simple.
 
 The following small program demonstrates switching between analog input and communication interface:
 
@@ -150,7 +148,7 @@ The following small program demonstrates switching between analog input and comm
 FILE NVM
 VARIABLE U
 : adc   ( -- n ) 
-  6 ADC! ADC@ 7 ADC! ;
+  6 ADC! ADC@ 0 ADC! ;
 : lpf   ( n -- n ) 
   U @ DUP 16 / - + DUP U ! ;      
 : measure   ( -- ) 
@@ -166,7 +164,7 @@ VARIABLE U
 RAM HAND
 ```
 
-The word `sample` reads ADC6 (and switches then to the non existent ADC7 to free up RxD), `wLPF` is the state variable of of the LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `U.2` (in a background task this goes to the 7S-LED display).
+The word `sample` reads ADC6 (and then switches to the non existent ADC0 to re-enable the serial input), `wLPF` is the state variable of of the LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `U.2` (in a background task this goes to the 7S-LED display).
 
 The initialization part in `start` resets the LPF state variable `wLPF` and then sets `measure` as the background task. All the foreground task has to do is checking if ASCII CR (13) appears on the serial port (which indicates that the sensor has been exchanged by a serial terminal and someone has pressed the enter key). It exits the loop, stops the background task, and drops to the Forth prompt.
 
@@ -174,7 +172,7 @@ Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the i
 
 ## W1209 pulse generator
 
-For transient response test of a DCDC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
+For transient response test of a DC/DC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
 
 ```
 FILE NVM
