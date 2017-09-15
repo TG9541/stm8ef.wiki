@@ -2,25 +2,26 @@ The code in this repository, and the configurations **MINDEV** for STM8Sx03F3, a
 
 ## Getting Started
 
-When buying from Chinese suppliers, set aside $5 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a $0.65 mini breadboard, and some patch cables. Since delivery from China may take anywhere from 10 to 60 days local suppliers with own stock are also a good option.
+When buying from Chinese suppliers, set aside $4.00 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Since budget delivery from China may take anywhere from 14 to 60 days local suppliers with own stock may be worth the premium.
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with a matching STM8 Discovery board (which also provides an ST-LINK interface). An Arduino Uno board can double as a serial interface adapter.
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Some Arduino boards can be used as a serial interface adapter.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
 ![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![Breadboard](https://ae01.alicdn.com/kf/HTB1oZ52RpXXXXcsXVXXq6xXFXXXy/Quality-mini-bread-board-breadboard-8-5CM-x-5-5CM-400-holes.jpg_220x220.jpg)|![Patch Wires](https://ae01.alicdn.com/kf/HTB1TlUVOpXXXXcgXXXXq6xXFXXXj/40pcs-New-Dupont-Wire-Jumper-Cable-10cm-2-54mm-Male-Male-1P-For-Arduino-For-Raspberry.jpg_220x220.jpg)
 
 * an STM8S103F3P6 breakout board (if not bundled with the board add some single row pin headers)
-* a cheap USB ST-Link-V2 dongle ($2.00), or any STM8S/STM32 ST Discovery Board
-* a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.60 to $0.75). The serial interface of an Arduino UNO board can be used, too.
+* a cheap USB ST-Link-V2 dongle ($1.80), or any STM8S/STM32 ST Discovery Board
+* a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.50 to $0.80)
 * a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
-* For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) (about $5.00) with [Sigrok](http://sigrok.org/wiki/Main_Page) can be very useful.
 
-For programming the binary use the `Makefile` (e.g. `make BOARD=MINDEV flash`). For installing the programmer `stm8flash` follow the description on the [STM8S Programming](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash-installation) page. Note that most likely [resetting the Flash protection](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults) is necessary. 
+For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) (about $5.00) with [Sigrok](http://sigrok.org/wiki/Main_Page) can be very useful.
+
+For programming the binary use the `Makefile` (e.g. `make BOARD=MINDEV flash`). For installing the programmer `stm8flash` follow the description on the [STM8S Programming](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash-installation) page. Please note that most [resetting the Flash protection](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults) is often necessary. 
 
 ## STM8S103F3P6 Breakout Board
 
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.65 boards provide the following features:
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.60 boards provide the following features:
 
 * [STM8S103F3P6][S103] (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
 * 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
@@ -66,7 +67,7 @@ For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, yo
 
 ### STM8S105K4T6 Breakout Board
 
-STM8S Access Line breakout boards are available from about $1.70. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
+STM8S Access Line breakout boards are available from about $1.60. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
 
 The board shown below has the following features:
 
