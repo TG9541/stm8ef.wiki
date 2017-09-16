@@ -75,13 +75,13 @@ Hi!
 With a startup word it's also possible to initialize an application, e.g. for starting the background task. Here is a very simple example, that shows a running counter on the 3 digit 7S-LED display of a W1209:
 
 ```
-FILE NVM \ non-interactive mode
+NVM
 : show ( -- )
   TIM U. ;
 : startup ( -- )
   [ ' show ] LITERAL BG ! CR ;
 ' startup 'BOOT !
-RAM HAND ok
+RAM
 ```
 
 The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. `RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
