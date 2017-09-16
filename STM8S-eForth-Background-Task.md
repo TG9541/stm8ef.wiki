@@ -19,14 +19,12 @@ Control tasks are often non-interactive and use analog or digital I/O. Developin
 The following code demonstrates non-interactive use of the Background Task:
 
 ```
-FILE
 \ blinky using the background task timer to flash all board outputs 
 VARIABLE timemask ;
 $40 timemask !
 : blinky timemask TIM OVER AND = OUT! ; 
 
 ' blinky BG !  \ set background word, start flashing
-HAND
 $80 timemask ! \ interactive: slower flashing
 ```
 
@@ -35,7 +33,6 @@ Due to dedicated character I/O support background tasks can also be used for imp
 The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board:
 
 ```
-FILE
 ( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
 VARIABLE monaddr  
 : inc ( -- ) 1 monaddr +! ;                            \ increment monaddr
@@ -46,7 +43,6 @@ VARIABLE monaddr
 
 128 monaddr !  \ set address
 ' ledmon BG !  \ start in background
-HAND
 ```
 
 The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
@@ -160,7 +156,7 @@ HEX 300 F0 DUMP
  3F0  95 30  0  C 95 6D  0  0  0 10 89 78 91 8B 91 CD  _____|_____x___M
 ```
 
-Conclusion: 
+Conclusions:
 
 * for simple background code the BSPP area with 16 cells (32 bytes) is sufficient
 * working without a dedicated `USR` area works for simple tasks 
