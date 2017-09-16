@@ -114,10 +114,26 @@ To list all Forth words available in a session (core, and user-defined) type `WO
 
 STM8EF stores compiled code on the target but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it: the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature.
 
-Instead, source code should be stored on a host computer, and transferred to the µC line-by-line (e.g. with the help of [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)).
+Instead, source code should be stored on a host computer, and transferred to the µC line-by-line. This can be done using any of the following tools:
+* [ascii-xfr](https://linux.die.net/man/1/ascii-xfr) (flat files, no synchronization)
+* [loadserial.py](https://github.com/TG9541/stm8ef/blob/master/tools/loadserial.py) (flat files, synchronization)
+* [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) using the STM8EF plugin (`#include` and `#require`, synchronization)
+* [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh) using uCsim (`#include` and `#require`, synchronization, simulated STM8S)
 
-For transferring programs (or interpreted sequences), STM8EF can be switched to `FILE` mode which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode.
+### Using `e4thcom`
 
+The transfer method used in `e4thcom` is recommended as of [release v2.2.25](https://github.com/TG9541/stm8ef/releases). Please refer to the documentation provided on the e4thcom page.
+
+From the Linux command line, e4thcom can be started in the following way:
+
+```
+e4thcom-0.6.1/e4thcom-0.6.1 -t stm8ef -d ttyUSB0
+```
+`stm8ef` stands for `stm8ef.efc`, the e4thcom configuration file. This configuration file is available on the e4thcom website.
+
+### Using `FILE .. HAND`
+
+STM8EF can be configured to support a `FILE` mode, which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode. 
 The general pattern is this:
 
 ```
@@ -149,15 +165,13 @@ The following section contains some simple idioms, patterns, and example program
 The following example defines a simple greeting word. It's also possible to initialize background tasks, or to run complex embedded control applications. 
 
 ```
-FILE
 NVM
 : mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
 ' mystart 'BOOT !
 RAM
-HAND
 ```
 
-`FILE` goes to non-interactive mode for ASCII-transfer in the terminal emulator. `NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer, and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
+`NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer, and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
 
 On reset or through cold start STM8EF now shows the following behavior:
 
@@ -176,9 +190,7 @@ The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 
 The following example shows how to read AIN3, which is an alternative function of PD2:
 
 ```
-FILE
 : conv ADC! ADC@ ;
-HAND ok
 3 conv . 771 ok
 ```
 `ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
@@ -192,10 +204,8 @@ The STM8SEF board support provides the word `OUT!` for setting the binary state 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
 ```
-FILE
 : task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
 ' task BG !
-HAND
 ```
 
 ### 7S-LED Display Character Output
@@ -204,18 +214,16 @@ Data output to 7S-LED displays is supported by [vectored I/O](https://github.com
 
 Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
 
-*  `CR` moves the output to the first "tab" group without changing the display contents
-*  a `space` character moves the output to the next 7S-LED group if it was not preceded by a move, and clears the current 7S-LED group digits
+* `CR` moves the output to the first "tab" group without changing the display contents
+* a `space` character moves the output to the next 7S-LED group if it was not preceded by a move, and clears the current 7S-LED group digits
   
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
 ```
-FILE
 : timer TIM 655 / ;
 : ain 5 ADC! ADC@ 100 1023 */ ;
 : show timer . ain . BKEY . CR ;
 ' show bg !
-HAND
 ```
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
@@ -244,11 +252,9 @@ From the execution of `:` on, the word `last` provides the address of the code f
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
 ```
-FILE
 : fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
 : fibnums FOR I fibonacci U. NEXT ; 
-HAND ok
-​15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
+15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
 On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications. 
 
@@ -257,7 +263,6 @@ On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics
 On a µC recursion should be used with care, but for [some algorithms](https://rosettacode.org/wiki/Tree_traversal#Forth) it can be very useful:
 
 ```
-FILE
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 
 \ binary tree (dictionary)
@@ -315,8 +320,6 @@ cr ' . tree @ preorder    \ 1 2 4 7 5 3 6 8 9
 cr ' . tree @ inorder     \ 7 4 2 5 1 8 6 9 3
 cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
-
-HAND
 ```
 
 Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code above compile to 385 bytes, that's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
