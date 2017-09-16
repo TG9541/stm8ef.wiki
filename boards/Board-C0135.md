@@ -71,7 +71,6 @@ The C0135 board doesn't have a 7S-LED display, but there is some support for cha
 The following code rotates a bit pattern through the relays and the LED while the key `S2` is pressed using the key repetition feature:
 
 ```
-FILE
 VARIABLE bitval
 : 5BitRol ( a -- ) \ rotate the lower 5 bits in variable "a" 
   DUP @ 2* DUP $20 AND IF 
@@ -86,7 +85,6 @@ VARIABLE bitval
 
 ' task BG !
 5 bitval !
-HAND
 ```
 
 `5BitRol` rotates the lower 5 bits of the bit pattern in the cell (variable) represented by address `a`. `task` is designed as a background task that reads the board keys and executes code if key `S2` is pressed. The conditional code rotates the bit pattern in `VARIABLE` bitval and stores the result to the output register with `OUT!`. `' task BG !` activates the background task by storing the address of `task` to the background task variable `BG`. `5 bitval !` stores a pattern with 2 active bits. Press `S2` to make some noise.
@@ -98,7 +96,7 @@ The example above uses just 98 bytes.
 The following code demonstrates a simple zone control with values read from Ain4 at terminal `IN1` (3.3V translates to `1023`).
 
 ```
-FILE NVM
+NVM
 \ simple zone control with C0135 using IN1 and two relays
 \ active LED indicates neutral zone 
 \ e.g. heating relay1, cooling relay2 
@@ -121,8 +119,7 @@ FILE NVM
 : start   ( -- ) 
   [ ' control ] LITERAL BG ! ;
 ' start 'BOOT !
-RAM HAND
-
+RAM
 ``` 
 The word `control` switches either relay1, relay2, or the LED by comparing the input value with the constants `400` and `600`. The autostart behavior defined in `start` makes `control` run in the background. 
 
