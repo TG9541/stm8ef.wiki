@@ -75,14 +75,14 @@ Also, it wasn't possible to get below 20mV output voltage (after all, a bias to 
 When representing the voltage in units of mV, and the following table with 14 grid points does the linearization:
 
 ```
-FILE NVM
+NVM
 CREATE vptab
 14 ,
 469 20 , , 451 500 , , 434 1010 , , 401 2000 , ,
 367 3010 , , 333 3990 , , 297 5010 , , 261 5990 , ,
 222 7010 , , 183 7990 , , 141 8990 , , 97 9990 , ,
 50 11000 , , 0 12000 , ,
-RAM HAND
+RAM
 ```
 
 `CREATE` adds the (empty) word `vptab` to the dictionary which, when called, pushes the address of the byte following the word's dictionary entry on the stack. The following sequence of interpreted numbers and `,` attaches 14 pairs X/Y pairs of data to the word `vptab`. Of course, such lookup functions can be chained, or used to model most functional dependencies (e.g. as a function of time, state, or input).
@@ -90,9 +90,9 @@ RAM HAND
 The mapping of output voltage to PWM is simple:
 
 ```
-FILE NVM
+NVM
 : mV vptab @inter pwm ;
-RAM HAND
+RAM
 ```
 
 On the console, typing eg. `7500 mV` results in an output voltage of 7.53V, which is quite accurate (for being a hack). 
