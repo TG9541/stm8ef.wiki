@@ -65,13 +65,11 @@ The beeper is connected to the `PD4/BEEP` GPIO, and hence the frequency can be c
 The following code gives an example:
 
 ```
-FILE
 : BEEP_CSR $50F3 ;
 : beep $A0 OR BEEP_CSR C! ;
 : annoy TIM 100 / 10 MOD 20 + beep ;
 : silence 0 BG ! 31 beep ;
 ' annoy BG !
-HAND
 ```
 You'll find that the beeper is quite effective (enter `silence` to stop it).
 
