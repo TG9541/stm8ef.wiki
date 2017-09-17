@@ -26,11 +26,9 @@ The analog header is designed for a "China standard 10k NTC sensor", and it has 
 The following code snippet reads and displays the sensor header's analog input on the upper (red) 7S-LED display, and the timer ticker on the lower (green) 7S-LED display:
 
 ```
-FILE
 : ain 5 ADC! ADC@ ;
 : showAin ain . TIM 65 / U. CR ;
 ' showAin BG !
-HAND
 ```
 
 ### Board Digital Outputs
