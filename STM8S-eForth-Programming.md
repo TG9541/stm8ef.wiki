@@ -122,16 +122,17 @@ Instead, source code should be stored on a host computer, and transferred to the
 
 ### Using `e4thcom`
 
-The transfer method used in `e4thcom` is recommended as of [release v2.2.25](https://github.com/TG9541/stm8ef/releases). Please refer to the documentation provided on the e4thcom page.
+The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases). `e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp. X86 Linux, and Rasberry Pi binaries are provided. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
 
-From the Linux command line, e4thcom can be started in the following way:
+On the Linux command line, e4thcom can be started in the following way:
 
 ```
 e4thcom-0.6.1/e4thcom-0.6.1 -t stm8ef -d ttyUSB0
 ```
-`stm8ef` stands for `stm8ef.efc`, the e4thcom configuration file. This configuration file is available on the e4thcom website.
 
-### Using `FILE .. HAND`
+Note that `stm8ef` stands for `stm8ef.efc`, the e4thcom configuration file which is available on the e4thcom page. 
+
+### Using `FILE ... HAND`
 
 STM8EF can be configured to support a `FILE` mode, which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode. 
 The general pattern is this:
