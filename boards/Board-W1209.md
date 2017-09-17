@@ -109,7 +109,7 @@ This section contains simple Forth code examples for the W1209. More examples ca
 The following program `ledmon` for the W1209 board is a minimal RAM monitor that runs in the background:
 
 ```
-FILE NVM
+NVM
 \ W1209 background memory monitor - keys: set:'A', +:'B', -:'D'
 VARIABLE addr
 : inc   ( -- )
@@ -132,10 +132,10 @@ VARIABLE addr
   128 addr !
   [ ' ledmon ] LITERAL BG ! ;
 ' start 'BOOT !
-RAM HAND
+RAM
 ```
 
-When the program is transferred through the serial interface, `FILE` first switches to non-interactive mode, and `NVM` then activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled to the Flash memory. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector. `RAM` "finalizes" the dictionary in the Flash ROM so that at the next cold start the new words are known, and switches back to volatile dictionary mode. The technical background is discussed [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash#technical-background-of-compile-to-flash).
+`NVM` activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled to the Flash memory. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector. `RAM` "finalizes" the dictionary in the Flash ROM so that at the next cold start the new words are known, and switches back to volatile dictionary mode. The technical background is discussed [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash#technical-background-of-compile-to-flash).
 
 ### W1209 Switching between Sensor and RS232
 
@@ -145,7 +145,7 @@ The following small program demonstrates switching between analog input and comm
 
 ```
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
-FILE NVM
+NVM
 VARIABLE U
 : adc   ( -- n ) 
   6 ADC! ADC@ 0 ADC! ;
@@ -161,7 +161,7 @@ VARIABLE U
    UNTIL
    0 BG ! ;
 ' start 'BOOT !
-RAM HAND
+RAM
 ```
 
 The word `sample` reads ADC6 (and then switches to the non existent ADC0 to re-enable the serial input), `wLPF` is the state variable of of the LPF (a Q12.4 fractional number, i.e. fixed point arithmetics), `lpf` is a 1st order low-pass-filter with k=1.0625. The word `measure` samples the ADC, applies the LPF, scales fixed point to integer, and displays the result with `U.2` (in a background task this goes to the 7S-LED display).
@@ -175,7 +175,7 @@ Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the i
 For transient response test of a DC/DC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
 
 ```
-FILE NVM
+NVM
 \ W1209 pulse generator relay output 50% duty cycle
 \ keys "+", "-": variable frequency Tmin = 2*25ms
 \ key "SET": pulse on/off
@@ -202,7 +202,7 @@ VARIABLE onoff    \ bool
     0 onoff !
     [ ' task ] LITERAL BG ! ;
 ' start 'BOOT ! \ set startup routine
-RAM HAND COLD
+RAM COLD
 ```
 
 The code is similar to the [`ledmon`](Board-W1209#w1209-ui-with-keys-and-7s-led-display) example, which contains an explanation of the background routine `task`, and the startup code `start`.
