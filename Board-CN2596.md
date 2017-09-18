@@ -16,7 +16,7 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 * remove LED "OUT"
 * interrupt the connection between LM2596 pin 5 (!ON/OFF) and GND (i.e. cut the pin in the middle, and de-solder the lower half)
 * carefully cut the copper trace between the LM2596 heat sink GND and the 330R next to the trimmer.
-* cut the copper trace between LM317 pin2 and anode pad of LED "IN". Expose some of the copper of the trace near said pad.
+* cut the copper trace between LM317 pin2 and anode pad of LED "IN". Expose some of the copper of the trace near the LED pad.
 
 ### 2. Add new components:
 
@@ -25,10 +25,10 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 * solder a 47R 0805 resistor to the pads of LED "IN"
 * solder a 1k8 0805 resistor to the pads of LED "OUT"
 
-### 3. Make new connections for controlling the LM2596:
+### 3. Add wires for LM2596 control:
 
 * add a wire between the cathode pad of LED "OUT" (PB4) and LM2596 pin 5
-* add a wire between the copper trace near the anode pad of LED "IN" (PC3) to the 330R pad, where also the 10µF capacitor is connected
+* add a wire between the copper trace near the anode pad of LED "IN" (PC3) to the 330R pad (where the 10µF capacitor is connected)
 * connect (pin 2 || pin 3) of the trimmer to pin 1 of the voltage adjust trimmer on the board
 
 ### 4. Add a SWIM connector and program the µC:
