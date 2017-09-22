@@ -14,6 +14,9 @@ TG9541/STM8EF is an extended version of Dr. C.H.Ting's [[eForth demo for the STM
 
 Many open-source embedded Forth systems provide richer feature sets than STM8EF (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 or MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). However, carefully designed embedded control features (e.g. background task, and interrupts) turn STM8EF into a powerful tool for very low cost STM8 Value Line devices.
 
+TG9541/STM8EF has received valuable contributions from several people, not all of which have been tracked by GitHub - thanks a lot :-)
+
+[![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
 
 ## About eForth
 eForth is an implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and Dr. C.H. Ting. eForth based on a set of about 30 core words written in assembly language. Higher level Forth words, as well as interpreter and compiler, are implemented using Forth core words (Forth written in Forth).
