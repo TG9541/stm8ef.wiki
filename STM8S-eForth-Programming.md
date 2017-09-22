@@ -122,15 +122,37 @@ Instead, source code should be stored on a host computer, and transferred to the
 
 ### Using `e4thcom`
 
-The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases). `e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp. X86 Linux, and Rasberry Pi binaries are provided. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
+`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided. The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases).
 
-On the Linux command line, e4thcom can be started in the following way:
+![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
+
+From the Linux command line, e4thcom can be started in the following way:
 
 ```
-e4thcom-0.6.1/e4thcom-0.6.1 -t stm8ef -d ttyUSB0
+e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0
 ```
 
-Note that `stm8ef` stands for `stm8ef.efc`, the e4thcom configuration file which is available on the e4thcom page. 
+e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode. 
+
+In transfer mode, e4thcom looks in the source code for the following pseudo-words:
+
+```
+#include <filename> \ unconditional uploading
+#require <filename> \ conditional uploading
+```
+
+Conditional uploading checks for a marker word equal to `<filename>` (e.g. `math/double.fs`), and uploads the file if the marker is not there. After successful upload it creates the marker as a dummy word. Source files can include other source files.
+
+`e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` is the directory from which e4thcom was started).
+
+The author suggests the following organization for source code:
+
+* project-specific source code in `cwd`
+* hardware-specific in `cwd/mcu`
+* target-forth-specific in `cwd/target`
+* target-independent code in `cwd/lib`.
+
+`TG9541/STM8EF` the directories `lib` and `mcu` which are also included in the binary release. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
 
 ### Using `FILE ... HAND`
 
