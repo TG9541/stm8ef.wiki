@@ -2,9 +2,9 @@ The code in this repository, and the configurations **MINDEV** for STM8Sx03F3, a
 
 ## Getting Started
 
-When buying from Chinese suppliers, set aside $4.00 for a basic breakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Since budget delivery from China may take anywhere from 14 to 60 days local suppliers with own stock may be worth the premium.
+For ordering from Chinese suppliers set aside about $4.00 for a beakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on your pacience local suppliers may be worth the premium.
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Some Arduino boards can be used as a serial interface adapter.
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Some Arduino boards can be used as a serial interface.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
