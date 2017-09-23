@@ -16,7 +16,9 @@ Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 
 Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. No matter how cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
-[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something akin to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Even interrupt handlers can be programmed interactively! In most cases a serial terminal is used for interacting with the console but but all it takes for adding a keyboard and a display is writing character I/O drivers (e.g. in Forth)!
+[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something akin to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Even interrupt handlers can be programmed interactively! 
+
+In most cases a [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) is used for interacting with the console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth)!
 
 `STM8EF` primarily targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
 
