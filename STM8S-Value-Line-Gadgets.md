@@ -14,11 +14,11 @@ Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. However cheap the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
+Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. No matter how cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
-[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something next to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (with interpreter and compiler), a "dictionary" of words (e.g. user programs, routines, functions, or constants), an autostart feature, and easy to use multitasking. Even interrupt handlers can be programmed interactively! In most cases a serial terminal is used for interacting with the µC but writing character I/O drivers (e.g. for adding keyboard and display) is possible. 
+[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something akin to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Even interrupt handlers can be programmed interactively! In most cases a serial terminal is used for interacting with the console but but all it takes for adding a keyboard and a display is writing character I/O drivers (e.g. in Forth)!
 
-`STM8EF` targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
+`STM8EF` primarily targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
 
 The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get started.
 
