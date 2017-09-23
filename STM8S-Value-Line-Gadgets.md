@@ -7,7 +7,7 @@ For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provides powerful on-c
 Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 
 * [[W1209|Board W1209]] thermostat modules with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
-* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
+* [STM8S103F3 breakot boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
 * [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 in a 7S-LED voltmeter driver
 * [[XH-M188|Board XH-M188]] linear power supply with STM8S003F3 as a set-point UI
 * ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI modules with [STM8S003F3U6][S003] "I/O extender" for about $2.10
@@ -20,9 +20,9 @@ Many "cheap gadgets" are the product of "not so great" engineering. However, som
 
 In most cases a [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) is used for interacting with the console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth)!
 
-`STM8EF` primarily targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
+This STM8 eForth primarily targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
 
-The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the necessary items to get started.
+The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the essential items for getting started.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
@@ -32,25 +32,25 @@ The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] con
 
 ## Breakout Boards
 
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [with different specs](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of specified EEPROM.
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of EEPROM is guaranteed.
 
-Besides the boards described below there are many STM8S breakout boards available. The code in this repository contains board configurations that work with most, if not all STM8S003, STM8S103, and STM8S105 breakout boards.
+Other than the boards described below, many other STM8S breakout boards are available. The code in this repository contains configurations that work with most (if not all) STM8S003, STM8S103, and STM8S105 breakout boards.
 
 ### STM8S103F3P6 Breakout Board
-
-**TL;DR** (Quick start): download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N. More information is [here](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
 
 The most common STM8S103F3P6 $0.65 boards have no crystal.
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
+For a quick start, download the latest [stm8ef-bin.x.x.x.zip](https://github.com/TG9541/stm8ef/releases), extract the `MINDEV.ihx` and program it to the breakout board with ST-LINK, connect a USB-TTL interface to PD5 and PD6, and start a terminal program at 9600,8,1,N. More information is available [here](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
+
 The page [[Breakout Boards]] contains details. 
 
 ### STM8S105K4T6 Breakout Board
 
-"Access Line" breakout boards are a bit more expensive (from about $1.70). They can be used when more memory or more I/O pins are required, or as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html).
+"Access Line" breakout boards are a bit more expensive (from about $1.65). They can be used when more memory or I/O pins are required, or as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html).
 
-The board shown below has an 8MHz crystal, with which the STM8S only runs at half the rated speed. However, the internal 16MHz HSI oscillator can be used instead.
+The board shown below has an 8MHz crystal: when using it the STM8S only runs at 50% of the rated speed. The internal 16MHz HSI oscillator can be used instead.
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
@@ -58,9 +58,9 @@ The page [[Breakout Boards]] contains more information.
 
 ## Thermostats
 
-Many of the cheapest boards are thermostat modules. Most provide a 7S-LED displays, keys, a sensor input, and a relay (some have two outputs, or use MOSFETs). 
+Many of the cheapest boards are thermostat modules. Many provide a 7S-LED displays, keys, a sensor input, and a relay (some have two outputs, other provode MOSFETs). 
 
-[SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/) thermostat units or boards like the (XH-)W1209 are likely to work. The design of most thermostat boards is simple, and once the schematics is known they can be used for many simple control tasks.
+[SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/) thermostat units or boards like the (XH-)W1209 are likely to work. The design of most thermostat boards is simple, and once the schematics is known they can be used for other control tasks.
 
 At least the following common types are STM8 based: XH-W1209, XH-W1210, XH-W1215, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
@@ -72,7 +72,7 @@ There are also thermostat units that look like they were designed for installati
 
 ### W1209 thermostat board
 
-The W1209 (actually XH-W1209) is a very low cost thermostat unit and a very interesting target for hacking: for less than $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys), and apart from its primary use as a thermostat it can be applied for many simple automation, timing, or control tasks. 
+The W1209 (actually XH-W1209) is a very low cost thermostat unit, and an interesting target for hacking: for less than $1.50 it's a rather complete µC board with I/O (analog input, relay, display, keys). Other than its intended usage as a thermostat it can be applied to many simple automation, timing, or control tasks. 
 
 ![W1209](https://ae01.alicdn.com/kf/HTB18T1wPpXXXXXnXXXXq6xXFXXXJ/-50-110-Digital-thermostat-Temperature-Control-Switch-12V-waterproof-sensor.jpg_220x220.jpg)
 
@@ -80,7 +80,7 @@ The page ["Board W1209"](Board-W1209) contains a detailed hardware description, 
 
 ### W1219 thermostat board
 
-The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 and W1491. It has an analog input, relay, 2x3 digit 7S-LED display (red and green), and 3 keys. 
+The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 and W1401. It has an analog input, a relay, 2x3 digit 7S-LED displays (red and green), and 3 keys. 
 
 ![W1219](https://ae01.alicdn.com/kf/HTB13vkTNVXXXXXkaFXXq6xXFXXXy/Galaxy-XH-W1219-dual-display-digital-temperature-controller-with-high-precision-temperature-control-switch-control-accuracy.jpg_220x220.jpg)
 
@@ -88,7 +88,7 @@ The page ["Board W1219"](Board-W1219) contains more information.
 
 ### W1401 thermostat board
 
-The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, relay, 3x2 digit 7S-LED display, 4 keys, and a buzzer. 
+The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar to the W1209 at a slightly higher price. It has an analog input, a relay, 3x2 digit 7S-LED displays, 4 keys, and a buzzer. 
 
 ![W1401](https://ae01.alicdn.com/kf/HTB1U6rGJVXXXXXbaXXXq6xXFXXXS/220V-10A-12V-10A-W1401-Intelligent-Digital-Temperature-Controller-With-NTC-Sensor-Three-Window-Synchronous-Display.jpg_220x220.jpg)
 
@@ -96,7 +96,7 @@ The W1401 (XH-W1401 from [SmartClima][]) is a low cost thermostat unit similar t
 
 ### W1209WK Thermostat Bord
 
-The W1209WK is not fully supported. However, it may be useful for some applications.
+The W1209WK is not fully supported. However, it has been reverse engineered, and it's maybe useful for some applications.
 
 ![W1209WK](https://ae01.alicdn.com/kf/HTB1mA5TQXXXXXbfXVXXq6xXFXXXR/-DC12V-50-110-Celsius-W1209WK-Digital-thermostat-Temperature-Control-Smart-Sensor.jpg_220x220.jpg)
 
@@ -104,7 +104,7 @@ The page ["Board W1209WK"](Board-W1209WK) contains more information.
 
 ### W1701 Thermostat Bord
 
-The W1701 is a very basic thermostat board (no LED display, DIP switch as input), and unless you need a board that's a bit smaller than a W1209 (or DIP switches) the latter is a better choice.
+The W1701 is a very basic thermostat board (no LED display, DIP switches as inputs). Unless you need a board that's a bit smaller than a W1209 (or that provides DIP switches) the W1209 is likely a better choice.
 
 ![W1209WK](https://ae01.alicdn.com/kf/HTB1CTAWPFXXXXb5XXXXq6xXFXXXM/Digital-temperature-control-switch-Thermostat-Adjustable-thermostat-temperature-switch-12V-cooling-controller-W1701.jpg_220x220.jpg)
 
@@ -112,11 +112,11 @@ There are no plans for supporting the W1701. However, [issue #23](https://github
 
 ## I/O Boards
 
-There are several relay I/O or just relay boards. Most of them should be trivial to use, some might require some reverse engineering.
+There are several relay I/O or just relay boards. Most of them are easy to use, some might require reverse engineering.
 
 ### C0135 "STM8S103 Relay Control Board"
 
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. It's an interesting product for a price from $8.99, but of course, it also has shortcomings (like input terminals connected to unprotected 3.3V port pins!). 
+A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of less than $8.99 it's an interesting product. Of course, it also has shortcomings, e.g. the input terminals are connected to unprotected 3.3V port pins! 
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
 
@@ -178,12 +178,13 @@ See [[Board XH-M188]] for a detailed description.
 
 ## Other Target Boards
 
-Most STM8S003F3P6 based boards are marketed for a specific narrow use-case, not as an embedded control development platform. As such, most often they don't have the serial interface pins broken out to headers, but for production purposes, a 4 pin programming interface is often available. 
+Most STM8S003F3P6 based boards are marketed for a specific narrow use-case, not as an embedded control development platform. As such, most often they don't have the serial interface pins broken out to headers, but a 4 pin programming interface is often available for production purposes. 
 
-The binary release contains the image SWIMCOM, which simulates a half-duplex communications interface on PD1/SWIM. The intended circuit for connecting a USB RS232 "TTL" adapter:
+The binary release contains the image SWIMCOM, which simulates a 2-wire half-duplex communications interface on PD1/SWIM. 
+
+The recommended circuit for connection to a USB RS232 "TTL" adapter is this:
 
 ```
-
 STM8 device    .      .----o serial TxD "TTL"
                .      |      (e.g. "CH340 USB serial converter")
                .     ---
@@ -200,7 +201,7 @@ GND------------>>-----*----o ST-LINK GND
                .      |
 ................      .----o serial GND
 ```
-An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
+An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code). e4thcom fully supports STM8EF 2 wire connections.
 
 
 ### Spotting more Boards
