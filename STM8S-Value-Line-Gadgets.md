@@ -1,10 +1,10 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] provides powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
+For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
+Many cheap Chinese control boards are based on low-cost STM8S µCs:
 
 * [[W1209|Board W1209]] thermostat modules with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
 * [STM8S103F3 breakot boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
@@ -14,15 +14,11 @@ Many cheap Chinese control boards are based on low-cost STM8S microcontrollers:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Many "cheap gadgets" are the product of "not so great" engineering. However, some have commodity status, and you can't beat the price. No matter how cheap, the STM8 boards are still more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
+Most "cheap gadgets" are the result of "not so great" engineering. However, many boards are a "commodity", and you can't beat the price. No matter how cheap, they are till more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
-[TG9541/STM8EF](https://github.com/TG9541/stm8ef) provides something akin to an interactive operating system for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Even interrupt handlers can be programmed interactively! 
+[TG9541/STM8EF](https://github.com/TG9541/stm8ef) is akin to an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. All that can also be used as building blocks for your application, and even interrupt handlers can be programmed interactively! A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) is used for interacting with the Forth console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth)!
 
-In most cases a [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) is used for interacting with the console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth)!
-
-This STM8 eForth primarily targets cheap [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices, but midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.  
-
-The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a small "shopping list" with the essential items for getting started.
+Many boards are easy to reverse-engineer, and this Wiki presents the result. In the [releases section](https://github.com/TG9541/stm8ef/releases), for some popular boards binaries are provided. The section [[recommended tools|STM8S-Value-Line-Gadgets#Recommended-Tools]] contains a "shopping list" to get you started.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
@@ -178,7 +174,9 @@ See [[Board XH-M188]] for a detailed description.
 
 ## Other Target Boards
 
-Most STM8S003F3P6 based boards are marketed for a specific narrow use-case, not as an embedded control development platform. As such, most often they don't have the serial interface pins broken out to headers, but a 4 pin programming interface is often available for production purposes. 
+This STM8 eForth primarily targets [STM8S "Value Line"][S003], and [low-end "Access Line"][S103] devices. Midrange "Access Line" [STM8S105][S105] µCs are supported, and there is a plug-in system for other STM8 devices.
+
+Most STM8S based boards were designed for a narrow use-case, not as an embedded control development platform. As such, most often they don't have the serial interface pins broken out to headers, but a 4 pin programming interface is often available for production purposes. 
 
 The binary release contains the image SWIMCOM, which simulates a 2-wire half-duplex communications interface on PD1/SWIM. 
 
@@ -201,7 +199,8 @@ GND------------>>-----*----o ST-LINK GND
                .      |
 ................      .----o serial GND
 ```
-An example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code). e4thcom fully supports STM8EF 2 wire connections.
+
+[e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) fully supports STM8EF 2 wire connections, and an example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-file--hand).
 
 
 ### Spotting more Boards
