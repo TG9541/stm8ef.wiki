@@ -4,9 +4,9 @@ This Wiki provides information on the following topics:
  
 * [[STM8 eForth Programming|STM8S eForth Programming]] with how-tos and documentation (e.g. interrupts, start-up code)
 * [[STM8S Value Line Gadgets]] documents supported boards
-* general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C and assembly)
+* general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C, the assembler, and the simulator uCsim)
 
-The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where progress is tracked, and additional information is available.
+The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where progress and use cases can be discussed with the maker community.
 
 ## About STM8EF
 
