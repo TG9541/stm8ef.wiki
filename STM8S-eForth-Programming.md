@@ -1,36 +1,42 @@
 # Practical STM8S eForth Programming
 
-Welcome to Forth! 
+Welcome to Forth!
 
-This page covers practical Forth for $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, and character I/O redirection (just to [name a few](https://github.com/TG9541/stm8ef#feature-overview)). Think "smart peripherals" with interactive development and debugging. 
+This page covers practical Forth for $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, and character I/O redirection (just to [name a few](https://github.com/TG9541/stm8ef#feature-overview)). Think "smart peripherals" with interactive development and debugging.
 
-Initially transfer of a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information. 
+Initially transfer of a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information.
 
 STM8EF uses a serial interface for communication. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
 
 The following pages provide in-depth and technical information on specific topics:
 
-* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs   
+* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs
 * [[STM8S eForth Background Task]]: Forth tasks that run in the background
 * [[STM8S eForth Interrupts]]: interrupt handlers in Forth
 
-Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. 
+Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use.
 
 [Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to improve your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method. However, it's possible to define what a Forth implementation can do "in Forth", and its [self-refering](https://en.wikipedia.org/wiki/Self-reference) nature is the most powerful, and often puzzling, feature of advanced Forth programming.
 
 ## Using the Forth Console
 
-Forth has a console which can be used for interpreting code. If you've ever used a [RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 * <ENTER>` is the same as `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)!).
+The Forth console can be used for interpreting (and compiling) code interactively. If you've familiar to using a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
-Forth is a stack based language: for most of the data flow between routines ("words") there is no need to use variables. Code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
+Code units in Forth are called words. If you want to see the available words, simply type (`WORDS`). If you want know what they do [look here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#stm8ef-forth-properties-and-core-words).
+
+Forth is a stack based language: there is no need to use variables or registers for most of the data flow between sub-routines ("words"), and the order of the commands encodes data flow. The advantage that is that words can simply be chained.
+
+Code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
 
 ```
 10 -2 * .<enter> -20 ok
 ```
 
-After typing `10 -2 * .` and starting the interpreter with `<enter>`, `10` and `-2` are pushed, `+` pops both numbers, adds them and pushes the result, and `.` pops and prints it. The interpreter then prints ` ok`, and goes to the next line (`CR`). When you see ` ok` in a Forth example it means that `<enter>` was pressed, and that the processing of the "phrase" was "OK".
+After typing `10 -2 * .` and starting the interpreter with `<enter>`, `10` and `-2` are pushed, `+` pops both numbers, adds them and pushes the result, and `.` pops and prints it. The interpreter then prints ` ok`, and waits for new input.
 
-There are several "core" words for manipulating data in the stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). A simple embedded Forth like STM8EF doesn't care about the type of data. All that's important is how many "cells" a word takes from the stack, and how many it puts there after execution. In STM8EF a cell is a 16 bit value (e.g. number, address, etc.) 32 bit values are represented by two consecutive cells.
+On the lowest level, there are "core" words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). On a higher level there are words that manipulate data, text, or code. The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and that's why both can be extended interactively (even on an 8bit µC with 8KiB Flash and 1KiB RAM!).
+
+A simple Forth like STM8EF doesn't care about the data types. All that's important is how many "cells" a word takes from the data stack, and how many it pushes back. In STM8EF a cell is a 16 bit value (e.g. number, address, etc.). 32 bit values are represented by two consecutive cells.
 
 ```
 6 7 -1 2 ok
@@ -42,9 +48,8 @@ SWAP
 6 -2 7 <sp  ok
 ```
 
-The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). Note that the interpreter will reset the stack when there is an error (e.g. a word is invalid), and it will tell you when there was a stack "underflow" (more items consumed than produced).
+The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" (more items consumed than produced) after execution `DROP DROP DROP 0 0 0` may cause an underflow but it won't trigger an error because the stack is balanced).
 
-If you want to see the available words, simply type (`WORDS`). If you want know to know what they do [look here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#stm8ef-forth-properties-and-core-words).
 
 ## Defining Words
 
@@ -59,9 +64,9 @@ Defining new words is simple: write `:` followed by the name of the new word (wh
 
 ```
 
-The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
+The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state.
 
-The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of. 
+The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of.
 
 STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Refer to [[STM8S eForth Compile to Flash]] for more information.
 
@@ -69,15 +74,17 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 
 ```
 : test  ( n -- )   \ demonstrate if else then
-  IF 
-    ."  true" 
-  ELSE 
-    ."  false" 
+  IF
+    ."  true"
+  ELSE
+    ."  false"
   THEN ; ok
 
 0 test false ok
 5 test true ok
 ```
+
+In Forth, code is also data, and the compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like artithmetics in `2 3 4 + *`.
 
 In Forth there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
@@ -95,7 +102,7 @@ The identifier of a new word can be equal to existing words or even numbers (not
 
 STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
 
-An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md). 
+An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
 
 The listed words have a comment that describes their effect in an extended data-flow notation:
 
@@ -106,7 +113,7 @@ The listed words have a comment that describes their effect in an extended data-
 
 `@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack. The second part is directed at the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
 
-Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary. 
+Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary.
 
 To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
@@ -132,7 +139,7 @@ From the Linux command line, e4thcom can be started in the following way:
 e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0
 ```
 
-e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode. 
+e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode.
 
 In transfer mode, e4thcom looks in the source code for the following pseudo-words:
 
@@ -156,12 +163,12 @@ The author suggests the following organization for source code:
 
 ### Using `FILE ... HAND`
 
-STM8EF can be configured to support a `FILE` mode, which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode. 
+STM8EF can be configured to support a `FILE` mode, which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode.
 The general pattern is this:
 
 ```
 FILE
-( lines 
+( lines
   with instructions
   here )
 HAND
@@ -185,7 +192,7 @@ The following section contains some simple idioms, patterns, and example program
 
 ### Defining Start-up Code
 
-The following example defines a simple greeting word. It's also possible to initialize background tasks, or to run complex embedded control applications. 
+The following example defines a simple greeting word. It's also possible to initialize background tasks, or to run complex embedded control applications.
 
 ```
 NVM
@@ -204,11 +211,11 @@ COLD
 Hi!
 ```
 
-The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`. 
+The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
 
 ### Reading an Analog Port
 
-The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC. 
+The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC.
 
 The following example shows how to read AIN3, which is an alternative function of PD2:
 
@@ -218,7 +225,7 @@ The following example shows how to read AIN3, which is an alternative function o
 ```
 `ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
 
-Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD6 which are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level). 
+Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD6 which are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
 
 ### Setting Board Outputs
 
@@ -233,13 +240,13 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 
 ### 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)). 
+Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)).
 
 Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
 
 * `CR` moves the output to the first "tab" group without changing the display contents
 * a `space` character moves the output to the next 7S-LED group if it was not preceded by a move, and clears the current 7S-LED group digits
-  
+
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
 ```
@@ -250,6 +257,35 @@ The following code displays different data (all scaled to a range of 0..99) on t
 ```
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
+
+### Native eForth Loop Structure
+
+STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf).
+
+Loop structures like `DO ( condition ) IF LEAVE THEN +LOOP` are usefull for things dictionary search. The `FOR .. NEXT` loop, provided by eForth, runs "from start downto 0".
+
+However, in eForth a similar loop structure can be implemented with an intricate combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+
+```
+: myLoop
+   FOR
+      DUP I = NOT WHILE
+      I . \ limit not reached
+   NEXT
+      ."  end"
+   ELSE
+      ."  limit"
+      R> DROP \ remove the FOR loop counter
+   THEN
+   DROP    \ drop limit
+;
+```
+
+In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
+
+`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). `ELSE` then uses this address to make `WHILE` exit to the code blockdelimited by `THEN`.
+
+However, `DO .. LEAVE .. +LOOP` is available in TG9541/STM8EF as an extension of the original eForth vocabulary.
 
 ### Recursion in STM8 eForth
 
@@ -265,21 +301,21 @@ If an existing word in is re-defined in eForth the old definition can be used in
 The downside is that it's difficult to define recursive functions: in eForth, linking the new word to the dictionary is delayed until `;` is executed.
 
 The following example shows how to do recursion in eForth:
-  
+
 ```
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 ```
 
-From the execution of `:` on, the word `last` provides the address of the code field of the new word. 
+From the execution of `:` on, the word `last` provides the address of the code field of the new word.
 
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
 ```
 : fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
-: fibnums FOR I fibonacci U. NEXT ; 
+: fibnums FOR I fibonacci U. NEXT ;
 15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
-On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications. 
+On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications.
 
 #### Tree Traversal
 
@@ -289,7 +325,7 @@ On a µC recursion should be used with care, but for [some algorithms](https://r
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 
 \ binary tree (dictionary)
-\ https://rosettacode.org/wiki/Tree_traversal#Forth 
+\ https://rosettacode.org/wiki/Tree_traversal#Forth
 \ minor modifications for eForth
 
 : node ( l r data -- node ) here >r , , , r> ;
@@ -301,7 +337,7 @@ On a µC recursion should be used with care, but for [some algorithms](https://r
 : preorder ( xt tree -- )
   dup 0= if 2drop exit then
   2dup >data swap execute
-  2dup >left recurse 
+  2dup >left recurse
        >right recurse ;
 
 : inorder ( xt tree -- )
@@ -321,7 +357,7 @@ On a µC recursion should be used with care, but for [some algorithms](https://r
   dup  >left recurse
   swap >right recurse max 1+ ;
 
-\ Define this binary tree 
+\ Define this binary tree
 \         1
 \        / \
 \       /   \
@@ -357,8 +393,8 @@ TG9541/STM8EF supports `CREATE..DOES>`:
 ;
 
 : .row ( c -- )
-  CR 1 7 FOR 
-    2DUP AND IF STAR ELSE SPACE THEN 2* 
+  CR 1 7 FOR
+    2DUP AND IF STAR ELSE SPACE THEN 2*
   NEXT 2DROP
 ;
 
@@ -367,6 +403,6 @@ TG9541/STM8EF supports `CREATE..DOES>`:
   DOES> DUP 7 FOR DUP R@ + C@ .row NEXT DROP CR
 ;
 
-AA AA FE FE 38 38 38 FE SHAPE castle 
+AA AA FE FE 38 38 38 FE SHAPE castle
 7F 46 16 1E 16 06 0F 00 SHAPE F
 ```
