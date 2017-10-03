@@ -7,6 +7,23 @@ Alias words is a unique TG95451/STM8EF feature that allows "retrofitting" dictio
 * [create alias words](https://github.com/TG9541/stm8ef/issues/26#issuecomment-304434734) from extracted addresses when, and compile them into RAM as needed
 * compile new words [using an alias word](https://github.com/TG9541/stm8ef/issues/27#issuecomment-304463949)
 
+## Defining Alias Words
+
+A definer for Alias Words may look like this:
+
+```
+: ALIAS [COMPILE] : [COMPILE] [ OVERT $CC C, , ;
+```
+
+Using `ALIAS` creating alias words is akin to defining a constant:
+
+```
+' . ALIAS .. ok
+56 .. 56 ok
+```
+
+## Alias Words Technical Background
+
 Creating an alias works like this:
 
 ```
@@ -14,9 +31,13 @@ stm8eForth v2.2
 : .. [ OVERT $CC C, ' . , ok
 4 .. 4 ok
 ```
-In this example an alias `..` is created for the "print number" word `.` (in the normal use case the address comes from the STM8EF build script). The idiom `: name [ OVERT` creates an empty dictionary entry, and then leaves compile mode. The sequence `$CC C,` writes a `JP` (jump) STM8 opcode to code field of the new word, and `' . ,` completes the `JP` with the address of the word `.`. By typing `4 ..` it can be demonstrated that the word `..` works as expected.
+In this example an alias `..` is created for the "print number" word `.` (in the normal use case the address comes from the STM8EF build script). The idiom `: name [ OVERT` creates an empty dictionary entry, and then leaves compile mode. The sequence `$CC C,` writes a `JP` (jump) STM8 opcode to code field of the new word, and `' . ,` completes the `JP` with the address of the word `.`. Typing `4 ..` demonstrates that the word `..` works as expected.
 
-When the alias `..` is used, the TG9541/STM8EF implementation of `NAME>` detects that the code field of `..` starts with a the opcode `JP`, not `CALL` or another instruction. The following code demonstrates that the alias feature is completely transparent to the application:
+When the alias `..` is used, the TG9541/STM8EF implementation of `NAME>` detects that the code field of `..` starts with a the opcode `JP` ($CC), not any other instruction. `NAME>` then returns the value of the jump target not the address of the jump.
+
+Running the code directly, of course, would do the same. The advantage is that aliases can be removed from the dictionary (e.g. defined in RAM), and compiled code in the Flash memory will continue to use the "aliased code".
+
+The following code demonstrates that the alias feature is completely transparent to the application:
 
 ```
 : ..test .. ; ok
