@@ -50,6 +50,24 @@ SWAP
 
 The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" (more items consumed than produced) after execution `DROP DROP DROP 0 0 0` may cause an underflow but it won't trigger an error because the stack is balanced).
 
+## STM8EF Forth Properties and Core Words
+
+STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
+
+An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
+
+The listed words have a comment that describes their effect in an extended data-flow notation:
+
+```
+;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
+;       Push memory location to stack
+```
+
+`@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack (a list of stack comment conventions is [here](http://www.forth.org/forth_style.html)). The second part is meant for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
+
+Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible), or included in the binary release for a particular variant (board). The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary.
+
+To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
 ## Defining Words
 
@@ -63,10 +81,11 @@ Defining new words is simple: write `:` followed by the name of the new word (wh
 10 by-2 . -20 ok
 
 ```
+In Forth, there is next to no syntax checking because there is no syntax to speak of.
 
-The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state.
+The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-The only requirement for identifiers for new words is that it must consist out of one or more printable character, and that the words used in the definition are already known. There is next to no syntax checking because there is no syntax to speak of.
+The there are few requirements for an identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc. Words can be redefined, but definitions based using the old word will continue to do so.
 
 STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Refer to [[STM8S eForth Compile to Flash]] for more information.
 
@@ -84,7 +103,7 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 5 test true ok
 ```
 
-In Forth, code is also data, and the compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like artithmetics in `2 3 4 + *`.
+In Forth, code is also data, and the compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like arithmetics in `2 3 4 + *`.
 
 In Forth there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
@@ -94,28 +113,7 @@ In Forth there is no fundamental difference between compiler and interpreter. In
 param . 230 ok
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is passed to the immediate word `LITERAL`, which puts it into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
-
-The identifier of a new word can be equal to existing words or even numbers (note that the ability to redefine words is akin to overloading methods in object oriented languages).
-
-## STM8EF Forth Properties and Core Words
-
-STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
-
-An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
-
-The listed words have a comment that describes their effect in an extended data-flow notation:
-
-```
-;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
-;       Push memory location to stack
-```
-
-`@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack. The second part is directed at the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
-
-Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible) or included in a binary release for a board. The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary.
-
-To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then stored on the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
 ## Transferring Forth Code
 
@@ -383,9 +381,27 @@ cr tree @ max-depth .     \ 4
 
 Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code above compile to 385 bytes, that's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
 
-### CREATE..DOES>
+### Defining *Defining Words* with `CREATE .. DOES>`
 
-TG9541/STM8EF supports `CREATE..DOES>`:
+As an extension of eForth TG9541/STM8EF supports defining *defining words` with `CREATE..DOES>`. *Defining words*, like `CREATE`, `VARIABLE`, or `:` define a class of new words. One may think of `defining words` as a class in a language like Java with just one method besides the constructor.
+
+Here is the definition of the *defining word* `CONSTANT` as an example:
+```
+: CONSTANT CREATE , DOES> @ ;
+```
+
+New constants can now be defined with in the following way:
+
+```
+10000 CONSTANT ONE
+31415 CONSTANT PI
+: circumference ( n -- C )
+   2* PI ONE */ ;
+\ test
+500 circ . 3141 ok
+```
+
+Here is a more complex example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
 
 ```
 : star ( -- )
