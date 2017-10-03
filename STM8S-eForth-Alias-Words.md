@@ -1,6 +1,6 @@
 # Alias Words
 
-Alias words is a unique TG95451/STM8EF feature that allows "retrofitting" dictionary entries for previously unlinked Forth code in the Flash ROM. The feature was proposed by @RigTig in issue #26 and #27:
+Alias Words is a unique feature of TG95451/STM8EF that allows "retrofitting" dictionary entries for previously unlinked Forth code in the Flash ROM. The feature was proposed by @RigTig in issue #26 and #27:
 
 * create minimal Forth core binaries by leaving out all non-essential parts of the dictionary
 * extract addresses from a the `forth.rst` list file in the out folder
@@ -24,14 +24,14 @@ Using `ALIAS` creating alias words is akin to defining a constant:
 
 ## Alias Words Technical Background
 
-Creating an alias works like this:
+Creating an Alias works like this:
 
 ```
 stm8eForth v2.2
 : .. [ OVERT $CC C, ' . , ok
 4 .. 4 ok
 ```
-In this example an alias `..` is created for the "print number" word `.` (in the normal use case the address comes from the STM8EF build script). The idiom `: name [ OVERT` creates an empty dictionary entry, and then leaves compile mode. The sequence `$CC C,` writes a `JP` (jump) STM8 opcode to code field of the new word, and `' . ,` completes the `JP` with the address of the word `.`. Typing `4 ..` demonstrates that the word `..` works as expected.
+In this example an alias `..` is created for `.` "print number" (in the standard use case the address comes from the STM8EF build script). The idiom `: name [ OVERT` creates an empty dictionary entry, and then leaves compile mode. The sequence `$CC C,` writes a `JP` (jump) STM8 opcode to code field of the new word, and `' . ,` completes the `JP` with the address of the word `.`. Typing `4 ..` demonstrates that the word `..` works as expected.
 
 When the alias `..` is used, the TG9541/STM8EF implementation of `NAME>` detects that the code field of `..` starts with a the opcode `JP` ($CC), not any other instruction. `NAME>` then returns the value of the jump target not the address of the jump.
 
@@ -48,3 +48,23 @@ The following code demonstrates that the alias feature is completely transparent
  123  CD 8A D2 81  0  1  4 64 75 6D 70 74 74  0  0  0  M_R____dumptt___ ok
 ```
 The code of the words `..test` (with the alias `..`), and `.test` (with the original `.`) is identical (`CD 8A D2 81`, `CALL 8AD2   RET`).
+
+## Other Use Cases for Alias Words
+
+Another use case for Alias Words is safeguarding a word before overwriting it in the dictionary. 
+
+Consider this example:
+
+```
+stm8eForth v2.2
+: ALIAS [COMPILE] : [COMPILE] [ OVERT $CC C, , ; ok
+nvm hex ok
+: a 1 ; ok                                      
+' a . 9336 ok                                   
+' a ALIAS old-a ok                              
+: a 2 ; reDef a ok                              
+a old-a . . 1 2 ok
+ram cold
+stm8eForth v2.2
+hex ' old-a . 9336 ok
+```
