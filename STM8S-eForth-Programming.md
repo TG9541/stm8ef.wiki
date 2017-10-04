@@ -71,16 +71,16 @@ To list all Forth words available in a session (core, and user-defined) type `WO
 
 ## Defining Words
 
-Forth has a console which can be used for interpreting code, and for defining new words. A Forth programmer breaks the problem down into small bits of code that can be tested easily.
+Forth has a console which can be used for interpreting code, and for defining new words. A Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.  
 
-Defining new words is simple: write `:` followed by the name of the new word (which may include "structure words" like `IF`, `THEN`, or `DO`) and `;` at the end:
+Defining new words is simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
 ```
-: by-2   ( w -- w )  \ multiply w by -2<enter>
+: by-2   ( w -- w )  \ multiply w by -2
   -2 * ; ok
 10 by-2 . -20 ok
-
 ```
+
 In Forth, there is next to no syntax checking because there is no syntax to speak of.
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
@@ -256,13 +256,13 @@ The following code displays different data (all scaled to a range of 0..99) on t
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
 
-### Native eForth Loop Structure
+### eForth Counted Loop with `FOR .. NEXT`
 
 STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf).
 
-Loop structures like `DO ( condition ) IF LEAVE THEN +LOOP` are usefull for things dictionary search. The `FOR .. NEXT` loop, provided by eForth, runs "from start downto 0".
+Loop structures like `DO ( condition ) IF LEAVE THEN +LOOP` are useful for things like dictionary search. The `FOR .. NEXT` loop, provided by eForth, runs "from start down-to 0".
 
-However, in eForth a similar loop structure can be implemented with an intricate combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+However, in eForth a similar loop structure can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
 ```
 : myLoop
@@ -281,7 +281,7 @@ However, in eForth a similar loop structure can be implemented with an intricate
 
 In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
 
-`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). `ELSE` then uses this address to make `WHILE` exit to the code blockdelimited by `THEN`.
+`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). `ELSE` then uses this address to make `WHILE` exit to the code block delimited by `THEN`.
 
 However, `DO .. LEAVE .. +LOOP` is available in TG9541/STM8EF as an extension of the original eForth vocabulary.
 
