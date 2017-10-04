@@ -383,9 +383,9 @@ Note that the example traversal code (e.g. `preorder`) accepts the address of an
 
 ### Defining *Defining Words* with `CREATE .. DOES>`
 
-As an extension of eForth TG9541/STM8EF supports defining *defining words` with `CREATE..DOES>`. *Defining words*, like `CREATE`, `VARIABLE`, or `:` define a class of new words. One may think of `defining words` as a class in a language like Java with just one method besides the constructor.
+As an extension of eForth TG9541/STM8EF supports defining *defining words* with `CREATE..DOES>`.  *Defining words*, like `CREATE`, `VARIABLE`, or `:`, can be compared to classes in an OOP language, like Java, with a single method besides the constructor.
 
-Here is the definition of the *defining word* `CONSTANT` as an example:
+As an example, the definition of the *defining word* `CONSTANT`:
 ```
 : CONSTANT CREATE , DOES> @ ;
 ```
