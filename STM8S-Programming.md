@@ -104,7 +104,7 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 * `SDASSTM8` doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
 * New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
 * conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
-* According to the file `stm8pst.c`, compared with [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) at least the following directives are missing:
+* at least the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in by comparing `stm8pst.c`:
   * `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
   * `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
   * `.define`, and `.undefine`
@@ -113,6 +113,7 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
   * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
 * startup code, and linker features for STM8 are hard coded
 * in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Note that the STM8EF feature for [defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works anyway)
+* in recent SDCC development revisions (e.g. 9933) the start-up code uses unused interrupt vector memory 0x806C .. 0x807f
 
 For selecting a configuration it's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around consists of having configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
