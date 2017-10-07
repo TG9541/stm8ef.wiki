@@ -22,7 +22,7 @@ Forth is a very simple but extensible language, and a typical TG9541/STM8EF boar
 
 The Forth console can be used for interpreting (and compiling) code interactively. If you've familiar to using a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
-Code units in Forth are called words. If you want to see the available words, simply type (`WORDS`). If you want know what they do [look here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#stm8ef-forth-properties-and-core-words).
+The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and both can be extended interactively (even on an STM8 with 8K Flash and 1K RAM).
 
 Forth is a stack based language: there is no need to use variables or registers for most of the data flow between sub-routines ("words"), and the order of the commands encodes data flow. The advantage that is that words can simply be chained.
 
@@ -34,9 +34,9 @@ Code execution in Forth follows a simple pattern: put data on the stack, write t
 
 After typing `10 -2 * .` and starting the interpreter with `<enter>`, `10` and `-2` are pushed, `+` pops both numbers, adds them and pushes the result, and `.` pops and prints it. The interpreter then prints ` ok`, and waits for new input.
 
-On the lowest level, there are "core" words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). On a higher level there are words that manipulate data, text, or code. The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and that's why both can be extended interactively (even on an 8bit µC with 8KiB Flash and 1KiB RAM!).
+On the lowest level, there are "core" words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). On a higher level there are words that manipulate data, text, or code. https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/
 
-A simple Forth like STM8EF doesn't care about the data types. All that's important is how many "cells" a word takes from the data stack, and how many it pushes back. In STM8EF a cell is a 16 bit value (e.g. number, address, etc.). 32 bit values are represented by two consecutive cells.
+A simple Forth like STM8EF doesn't care about data types. All that's important is how many items a Forth word takes from the data stack, and how much it pushes back.
 
 ```
 6 7 -1 2 ok
@@ -48,26 +48,24 @@ SWAP
 6 -2 7 <sp  ok
 ```
 
-The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" (more items consumed than produced) after execution `DROP DROP DROP 0 0 0` may cause an underflow but it won't trigger an error because the stack is balanced).
+The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack. However, `DROP DROP DROP 0 0 0` will cause an underflow if there were initially less than 3 items on the stack, but it won't trigger an error because the stack is balanced.
 
 ## STM8EF Forth Properties and Core Words
 
 STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
 
-An up-to date list of Forth words from `forth.asm`, the glossary, is located in [docs/words.md](https://github.com/TG9541/stm8ef/blob/master/docs/words.md).
+Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
-The listed words have a comment that describes their effect in an extended data-flow notation:
+The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
 
 ```
 ;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
 ;       Push memory location to stack
 ```
 
-`@` (read) gets address `a` from the stack, reads the 16bit value at `a` and puts its value `n` back on the stack (a list of stack comment conventions is [here](http://www.forth.org/forth_style.html)). The second part is meant for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
+`@` (read) gets address `a` from the stack, reads the 16bit cell at the 16bit address `a` and puts the value `n` on the stack (the Forth stack comment conventions are described [here](http://www.forth.org/forth_style.html)). The second part is meant for the assembly programmer: after execution of `@` the register `Y` contains the `TOS` (top of stack) value . The `Z` (zero), and `N` (negative) flags correspond to `n`.
 
 Depending on the board configuration in `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible), or included in the binary release for a particular variant (board). The words declared in `boardcore.inc` are also missing from the list even if they're part of the dictionary.
-
-To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
 
 ## Defining Words
 
