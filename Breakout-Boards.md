@@ -1,10 +1,12 @@
-The code in this repository, and the configurations **MINDEV** for STM8Sx03F3, and **STM8S105K4** for STM8Sx05 devices in the [binary releases](https://github.com/TG9541/stm8ef/releases) fit most breakout boards. It's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features). 
+The configurations **MINDEV** (*low density*, STM8Sx03F3, STM8Sx03K3), and **STM8S105K4** (*medium, density* STM8Sx05 devices), in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most, if not all, breakout boards. The binary releases also contain configurations with a 2-wire serial interface: **STM8S001J3**, and **SWIMCOM** (*low density*, STM8Sx03F3, STM8Sx03K3).
+
+However, it's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features).
 
 ## Getting Started
 
-For ordering from Chinese suppliers set aside about $4.00 for a beakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on your pacience local suppliers may be worth the premium.
+For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on how patient you are, ordering from local suppliers may be worth the premium.
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Some Arduino boards can be used as a serial interface.
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Many Arduino boards, and USB interfaces for certain "historic" mobile phones, can be used as serial interface adapters.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
@@ -15,9 +17,9 @@ Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 * a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.50 to $0.80)
 * a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
 
-For testing timing critical routines (e.g. interrupt driven communication) a [simple logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) (about $5.00) with [Sigrok](http://sigrok.org/wiki/Main_Page) can be very useful.
+For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
 
-For programming the binary use the `Makefile` (e.g. `make BOARD=MINDEV flash`). For installing the programmer `stm8flash` follow the description on the [STM8S Programming](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash-installation) page. Please note that most [resetting the Flash protection](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults) is often necessary. 
+For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
 
 ## STM8S103F3P6 Breakout Board
 
@@ -31,13 +33,7 @@ For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
-#### Limitations
-
-* for battery powered devices one might want to remove the 3.3V regulator, and the power LED. When supplying the power with an ST-LINK adapter only 3.3V can be used (otherwise the 3.3 V regulator on the backside of the board will overheat!). 
-
-* when ports B4 and B5 are used as an I2C interface, the LED at B5 may have a negative impact on the bus performance.
-
-#### Serial Interface
+### Serial Interface
 
 The `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication: 
 
@@ -50,7 +46,12 @@ Pin STM8S103F3P6| Port |Connect to
 
 Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used (see section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards)).
 
-#### Simple Demo
+### Limitations of common STM8S103F3P6 Breakout Boards 
+
+* for battery powered devices it might be necessary to remove the 3.3V regulator, and the power LED. When using an ST-LINK adapter for power supplying only 3.3V may be used (otherwise the 3.3 V regulator on the backside of the board will overheat!).
+* when the I2C interface on ports B4 and B5 is used, the LED at B5 may have a negative impact on the bus performance.
+
+### Simple Demo
 
 The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
 
@@ -61,11 +62,11 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 ' blinky BG !
 ```
 
-#### Building MINDEV
+### Building MINDEV
 
 For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
 
-### STM8S105K4T6 Breakout Board
+## STM8S105K4T6 Breakout Board
 
 STM8S Access Line breakout boards are available from about $1.60. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
 
@@ -83,7 +84,7 @@ The board shown below has the following features:
 
 @barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).
 
-#### Serial Interface
+### Serial Interface
 
 The `STM8S105K4` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication:
 
@@ -93,13 +94,13 @@ Pin STM8S105K4|Port|Connect to
 14|PD6|serial interface "TTL" TxD 
 1|GND|serial interface "GND"
 
-#### Building STM8S105K4
+### Building STM8S105K4
 
 For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported (if you need this please issue a feature request).
 
-### Homemade Breakout Boards
+## Homemade STM8S003F3P6 Breakout Board
 
-Even with modest SMT soldering skills it's easy to make plain STM8S003F3 boards using standard TSSOP breakout PCBs (e.g. for experimenting with battery operation and power saving modes). At a quantity of 10, unit can be made with parts for about $0.35.
+Even with modest SMT soldering skills it's easy to make plain STM8S003F3 boards using standard TSSOP breakout PCBs (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts for $0.35.
 
 ![Homemade STM8S003F3 Breakout](https://user-images.githubusercontent.com/5466977/28246358-8b02e86e-6a18-11e7-9375-c586723007c0.jpg)
 
@@ -112,7 +113,7 @@ Pin TSOP | Pin STM8S003F3P6| circuit| component | note
 13|8|VCAP - VSS | 1µF 0603|
 12|9|VDD - VSS | 100nF 0603 | 0805 in photo
 
-For the units in the photo the following components were used:
+For the units in the photo the following parts were used:
 
 #| Component| lot of| $/piece
 -|-|-|-
@@ -122,7 +123,7 @@ For the units in the photo the following components were used:
 1| 1uF ceramics capacitor 0603| 100|	0.01
 0.5| 40 pin 2.54mm header |10|0.03
 
-#### Power Supply and ICP Programming
+### Power Supply and ICP Programming
 
 To program the `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle with an ST-LINK/V2 interface use the following pins: 
 
@@ -133,7 +134,7 @@ Pin STM8S003F3P6|Port|Connect to
 9|VDD | ST-LINK/V2 5V or 2.9V to 5.5V 
 18|PD1/SWIM|ST-LINK/V2 SWIM
 
-#### Serial Interface
+### Serial Interface
 
 The `MINDEV` binary uses the UART port for communication 
 
@@ -143,7 +144,33 @@ Pin STM8S003F3P6|Port|Connect to
 3|PD6|serial interface "TTL" TxD 
 7|GND|serial interface "GND"
 
-Special configurations can use any GPIO (or two GPIOs on the same port) as a serial interface.
+Special STM8 eForth board configurations can use any GPIO (or two GPIOs on the same port) as a serial interface.
+
+## Homemade STM8S001J3M3 Breakout Board
+
+The STM8S001J3M3 is the newest member of the STM8S *low density* family.
+
+ST provided a [reference design](https://community.st.com/docs/DOC-1565-my-project) in the form of a small breakout board.
+
+One of the PCBs, and two STM8S001J3M3 controllers were provided for testing. Populating the breakout board is simple (2 pcs 1µF 0603 and 1 pcs 100nF 0603 are required):
+
+![stm8s001j3m3-breakout](https://user-images.githubusercontent.com/5466977/31315055-d1cd1eac-ac0f-11e7-89d4-184a421e783f.jpg)
+
+However, it's also possible to use a standard SO8N to 8pin DIP converter PCB for experimenting with the STM8S001J3M3:
+
+![stm8s001j3m3-breakout-dip8](https://user-images.githubusercontent.com/5466977/31315372-d47069ae-ac17-11e7-815c-0fe855c34c20.jpg)
+
+In order to protect Vcap pin3 was removed from the header, and a 1µF capacacitor was soldered beween the free pad of pin3 (Vcap) and pin2 (Vss). A 100nF 0603 capacitor was soldered between a coper trace to Vdd (pin4) and the SO8N pad of pin2 (Vss).
+
+
+### Serial Interface
+
+The `STM8S001J3.ihx` binary uses UART1_TX in bi-directional half-duplex mode (2-wire mode). Using the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef#2-wire-communication), and a good serial interface adapter (e.g. PL2303, not CH340/CH341) this works fully transparent with e4thcom. 
+
+Pin STM8S001J3M3|Port|Connect to
+-|-|-
+2|GND|serial interface "GND"
+8|PD1,PD5|SWIM, serial interface "TTL" RxD/TxD
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
