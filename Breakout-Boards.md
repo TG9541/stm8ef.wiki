@@ -148,7 +148,7 @@ Special STM8 eForth board configurations can use any GPIO (or two GPIOs on the s
 
 ## Homemade STM8S001J3M3 Breakout Board
 
-The STM8S001J3M3 is the newest member of the STM8S *low density* family.
+The STM8S001J3M3 is the latest member of the STM8S *low density* family. As described [here](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) it behaves very much like an STM8S003x3 chip with 1 to 4 GPIOs bonded to the same pin. Out of 8 pins, 3 are used for the power supply (Vss, Vdd, and Vcap, and since NRST was sacrificed, 5 pins are connected to GPIOs. 
 
 ST provided a [reference design](https://community.st.com/docs/DOC-1565-my-project) in the form of a small breakout board.
 
@@ -160,17 +160,21 @@ However, it's also possible to use a standard SO8N to 8pin DIP converter PCB for
 
 ![stm8s001j3m3-breakout-dip8](https://user-images.githubusercontent.com/5466977/31315372-d47069ae-ac17-11e7-815c-0fe855c34c20.jpg)
 
-In order to protect Vcap pin3 was removed from the header, and a 1µF capacacitor was soldered beween the free pad of pin3 (Vcap) and pin2 (Vss). A 100nF 0603 capacitor was soldered between a coper trace to Vdd (pin4) and the SO8N pad of pin2 (Vss).
+In order to protect the chip from short circuit, pin3 was removed from the header, and a 1µF capacacitor was soldered beween the free pad of pin3 (Vcap) and pin2 (Vss). A 100nF 0603 capacitor was soldered between a coper trace to Vdd (pin4) and the SO8N pad of pin2 (Vss).
 
 
 ### Serial Interface
 
-The `STM8S001J3.ihx` binary uses UART1_TX in bi-directional half-duplex mode (2-wire mode). Using the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef#2-wire-communication), and a good serial interface adapter (e.g. PL2303, not CH340/CH341) this works fully transparent with e4thcom. 
+It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, bit that's not recommended: as soon as pin8 operates as `UART1_TX` it's no longer possible to access `PD1/SWIM` for programming the chip (using the Forth console it's possible to disable the UART, though). Using the `SWIMCOM` binary it's possible to use `PD1/SWIM` for serial communication, which is much safer.
+
+A better option is the `STM8S001J3.ihx` binary which uses UART1_TX in bi-directional half-duplex mode (2-wire mode). Using the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef#2-wire-communication), and a good serial interface adapter (e.g. PL2303, not CH340/CH341) this works fully transparent with e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
 2|GND|serial interface "GND"
 8|PD1,PD5|SWIM, serial interface "TTL" RxD/TxD
+
+It's also possible to remap `UART1_TX` to pad5 `PA3`, which can be done using the `OPT!` word in the library.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
