@@ -1,3 +1,5 @@
+Breakout boards, demo boards, and prototyping oriented products like Arduino, are the primary way for learning to know a µC architecture, for testing new design ideas, and for first stages of software-hardware integration in so called [PiL test](http://ieeexplore.ieee.org/document/7530751/?reload=true) (alternatives are virtual hardware, as implemented in the [STM8EF test automation](https://github.com/TG9541/stm8ef/blob/master/.travis.yml)).
+ 
 The configurations **MINDEV** (*low density*, STM8Sx03F3, STM8Sx03K3), and **STM8S105K4** (*medium, density* STM8Sx05 devices), in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most, if not all, breakout boards. The binary releases also contain configurations with a 2-wire serial interface: **STM8S001J3**, and **SWIMCOM** (*low density*, STM8Sx03F3, STM8Sx03K3).
 
 However, it's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features).
