@@ -54,17 +54,17 @@ The page [[Breakout Boards]] contains more information.
 
 ## Thermostats
 
-Many of the cheapest boards are thermostat modules. Many provide a 7S-LED displays, keys, a sensor input, and a relay (some have two outputs, other provode MOSFETs). 
+Some of the cheapest boards are thermostat modules. Most thermostats provide a 7S-LED displays, keys, a sensor input, and a relay (some have two relays, others use MOSFETs). 
 
 [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/) thermostat units or boards like the (XH-)W1209 are likely to work. The design of most thermostat boards is simple, and once the schematics is known they can be used for other control tasks.
 
-At least the following common types are STM8 based: XH-W1209, XH-W1210, XH-W1215, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
+At least the following common thermostat types are STM8 based: XH-W1209, XH-W1210, XH-W1215, XH-W1219, XH-W1301, XH-W1302, XH-W1304, XH-W1308, XH-W1313, XH-W1401, XH-W1403, XH-W1403, XH-W1411, XH-W1501, XH-W1503, XH-W1504, XH-W1505, XH-W1601, XH-W1701, XH-W1702, XH-W1711, XH-W2100, XH-W2101, XH-W3001, and XH-W3002.
 
 ![XH-W3002](https://ae01.alicdn.com/kf/HTB1mYxZPXXXXXXjapXXq6xXFXXXS/XH-W3002-microcomputer-digital-temperature-controller-temperature-control-switch-temperature-controller-digital-display-0-1-prec.jpg_220x220.jpg)
 
 Some thermostat types have a front panel, or a plastic case (e.g. [XH-W3002 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) with 3 LED digits,a and 2 keys, or the similar [XH-W3001 thermostat](https://www.aliexpress.com/item/XH-W3001-digital-thermostat-temperature-switch-microcomputer-temperature-controller-temperature-control-switch-temperature-contr/32759153318.html) with "220V" power supply).
 
-There are also thermostat units that look like they were designed for installation in industrial control panels, e.g. XH-W2024.
+There are also thermostat units that were designed for installation in industrial control panels, e.g. XH-W2024.
 
 ### W1209 thermostat board
 
@@ -112,7 +112,7 @@ There are several relay I/O or just relay boards. Most of them are easy to use, 
 
 ### C0135 "STM8S103 Relay Control Board"
 
-A "Nano PLC" of sorts, also marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of less than $8.99 it's an interesting product. Of course, it also has shortcomings, e.g. the input terminals are connected to unprotected 3.3V port pins! 
+A "Nano PLC" marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of less than $8.99 it's an interesting product. Of course, it also has shortcomings, e.g. the input terminals are connected to unprotected 3.3V port pins! 
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
 
@@ -201,7 +201,6 @@ GND------------>>-----*----o ST-LINK GND
 ```
 
 [e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-e4thcom) fully supports STM8EF 2 wire connections, and an example `picocom` configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#using-file--hand).
-
 
 ### Spotting more Boards
 
