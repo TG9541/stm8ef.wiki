@@ -1,8 +1,8 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module with its STM8S µC and I/O (sensor input, keys, display, relay) can be re-programmed for tasks like timing, control, or counting. The price is as low as $1.50, and it can even be used for "set and forget" control applications.
+The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price as low as $1.30 it can be used for "set and forget" applications.
 
-**There is now a special [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)!**
+There is a Forth for it: an interactive programming environment unlike others, and **there is a [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)**.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
@@ -13,7 +13,7 @@ The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/the
 * User interface: 3 keys, and 3 digits 7S-LED display
 * Relay (12V operation, NO, 5A) with red status LED
 * Sensor input with a XH2.54 2p male connector and 20k pull-up to 5V
-* 10k NTC temperature sensor with 50 cm cable and XH2.54 2p connector
+* [10k NTC temperature sensor](https://github.com/TG9541/W1209/wiki/W1209-Sensor), typically with 50 cm cable and XH2.54 2p female connector
 
 Instead of the NTC temperature sensor other types of resistive transducers can be used (e.g. for measuring light, pressure, strain, or angle). Hardware details and schematics are discussed in [technical description](https://github.com/TG9541/stm8ef/wiki/Board-W1209#technical-description).
 
