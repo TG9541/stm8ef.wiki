@@ -12,7 +12,9 @@ Alias Words is a unique feature of TG95451/STM8EF that allows "retrofitting" dic
 A definer for Alias Words may look like this:
 
 ```
-: ALIAS [COMPILE] : [COMPILE] [ OVERT $CC C, , ;
+: ALIAS ( "name" xt -- ) \ M.Mahlow's solution
+   : $CC C, , [compile] [ OVERT 
+;
 ```
 
 Using `ALIAS` creating alias words is akin to defining a constant:
@@ -24,7 +26,7 @@ Using `ALIAS` creating alias words is akin to defining a constant:
 
 ## Alias Words Technical Background
 
-Creating an Alias works like this:
+Aliases are simply dictionary entries followed by a `JMP` instruction:
 
 ```
 stm8eForth v2.2
@@ -53,11 +55,14 @@ The code of the words `..test` (with the alias `..`), and `.test` (with the orig
 
 Another use case for Alias Words is safeguarding a word before overwriting it in the dictionary. 
 
-Consider this example:
+Consider this example (using e4thcom):
 
 ```
 stm8eForth v2.2
-: ALIAS [COMPILE] : [COMPILE] [ OVERT $CC C, , ; ok
+#r ALIAS  Uploading: ./lib/ALIAS
+\ STM8eForth : ALIAS                                                   MM-170929
+\ ------------------------------------------------------------------------------
+\ ...
 nvm hex ok
 : a 1 ; ok                                      
 ' a . 9336 ok                                   
