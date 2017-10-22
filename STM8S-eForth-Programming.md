@@ -152,10 +152,35 @@ The author suggests the following organization for source code:
 
 * project-specific source code in `cwd`
 * hardware-specific in `cwd/mcu`
-* target-forth-specific in `cwd/target`
+* symlink to (or copy of) target specific words or aliases in `cwd/target`
 * target-independent code in `cwd/lib`.
 
 `TG9541/STM8EF` the directories `lib` and `mcu` which are also included in the binary release. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
+
+### Using `codeload.py`
+
+The code transfer command line tool `codeload.py` written in Python 2.7 emulates the features of e4thcom. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives.
+
+```
+thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
+usage: codeload.py [-h] [-p port] [-t tracefile] [-q]
+                   {serial,telnet,dryrun} [files [files ...]]
+
+positional arguments:
+  {serial,telnet,dryrun}
+                        transfer method
+  files                 name of one or more files to transfer
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p port, --port port  PORT for transfer, default: /dev/ttyUSB0,
+                        localhost:10000
+  -t tracefile, --trace tracefile
+                        write source code (with includes) to tracefile
+  -q, --quiet           don't print status messages to stdout
+```
+
+`codeload.py` is intended to be platform independent. However, up to bbf69e1 it has only be tested on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (positive or negative).
 
 ### Using `FILE ... HAND`
 
@@ -307,6 +332,8 @@ From the execution of `:` on, the word `last` provides the address of the code f
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
 ```
+#require RECURSE
+
 : fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
 : fibnums FOR I fibonacci U. NEXT ;
 15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
@@ -315,10 +342,10 @@ On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics
 
 #### Tree Traversal
 
-On a µC recursion should be used with care, but for [some algorithms](https://rosettacode.org/wiki/Tree_traversal#Forth) it can be very useful:
+On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth) recursion can be very useful:
 
 ```
-: RECURSE last @ NAME> CALL, ; IMMEDIATE
+#require RECURSE
 
 \ binary tree (dictionary)
 \ https://rosettacode.org/wiki/Tree_traversal#Forth
