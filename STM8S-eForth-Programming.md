@@ -4,21 +4,20 @@ Welcome to Forth!
 
 This page covers practical Forth for $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, and character I/O redirection (just to [name a few](https://github.com/TG9541/stm8ef#feature-overview)). Think "smart peripherals" with interactive development and debugging.
 
-Initially transfer of a Forth system to the µC an ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed. Please refer to [[STM8S Programming]] for more information.
+Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. An ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed for the transfer of a Forth system to the µC. Please refer to [[STM8S Programming]] for more information..
 
-STM8EF uses a serial interface for communication. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
+[Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to improve your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method. However, it's possible to define what a Forth implementation can do "in Forth", and [self-reference](https://en.wikipedia.org/wiki/Self-reference) is the most powerful, and often puzzling, feature of Forth programming.
 
 The following pages provide in-depth and technical information on specific topics:
 
-* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs
+* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
 * [[STM8S eForth Background Task]]: Forth tasks that run in the background
 * [[STM8S eForth Interrupts]]: interrupt handlers in Forth
-
-Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use.
-
-[Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to improve your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method. However, it's possible to define what a Forth implementation can do "in Forth", and its [self-refering](https://en.wikipedia.org/wiki/Self-reference) nature is the most powerful, and often puzzling, feature of advanced Forth programming.
+* [[STM8S eForth Alias Words]]: temporary dictionary entries for headerless words
 
 ## Using the Forth Console
+
+STM8 eForth uses a serial interface for console access (9600N81, TTL level). Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details
 
 The Forth console can be used for interpreting (and compiling) code interactively. If you've familiar to using a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
