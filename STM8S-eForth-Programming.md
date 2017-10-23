@@ -117,10 +117,10 @@ param . 230 ok
 STM8EF stores compiled code on the target but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it: the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature.
 
 Instead, source code should be stored on a host computer, and transferred to the µC line-by-line. This can be done using any of the following tools:
-* [ascii-xfr](https://linux.die.net/man/1/ascii-xfr) (flat files, no synchronization)
-* [loadserial.py](https://github.com/TG9541/stm8ef/blob/master/tools/loadserial.py) (flat files, synchronization)
 * [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) using the STM8EF plugin (`#include` and `#require`, synchronization)
+* [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py) (`#include` and `#require`, synchronization)
 * [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh) using uCsim (`#include` and `#require`, synchronization, simulated STM8S)
+* [ascii-xfr](https://linux.die.net/man/1/ascii-xfr) (flat files, no synchronization, last resort)
 
 ### Using `e4thcom`
 
@@ -140,7 +140,10 @@ In transfer mode, e4thcom looks in the source code for the following pseudo-word
 
 ```
 #include <filename> \ unconditional uploading
-#require <filename> \ conditional uploading
+#require <filename> \ conditional uploading if there is no word like <filename> in the dictionary
+\res MCU: STM8S103  \ load the STM8S103.efr symbol/address file
+\res export PA_ODR  \ get address for symbol PA_ODR, create `hex 5000 CONSTANT PA_ODR`
+\\ ignore the rest of the file
 ```
 
 Conditional uploading checks for a marker word equal to `<filename>` (e.g. `math/double.fs`), and uploads the file if the marker is not there. After successful upload it creates the marker as a dummy word. Source files can include other source files.
