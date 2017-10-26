@@ -1,13 +1,13 @@
 # W1401 Thermostat module
 
-The W1401 is a "hackable" thermostat module with I/O and UI elements (analog input, relay, display, keys). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control.
+The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's widely available at a price as low as $2.30, about a dollar more than the W1209. 
 
-The  widely available board (sometimes branded XH-W1401) has 3x2 digits 7S-LED display. If the UI doesn't require a 3 digit 7S-LED display STM8EF code that runs on an W1209 can be easily ported to the W1401.
+The board has 3 2-digit 7S-LED displays (without decimal point). If application doesn't require a 3 digit 7S-LED display STM8 eForth code that runs on a W1209 can be ported to the W1401 easily.
 
 The board has the following features:
 
 * STM8S003F3P6
-* 3x2 digit 7S-LED display with 74HC164 as segment driver, 
+* 3x2 digit 7S-LED display with 74HC164 as a segment driver, 
 * 4 keys, 
 * 2 LEDs, 
 * relay (rated 250VAC), 
