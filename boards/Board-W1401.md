@@ -1,28 +1,28 @@
 # W1401 Thermostat module
 
-The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's widely available at a price as low as $2.30, about a dollar more than the W1209. 
+The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's widely available at a price as low as $2.30, about a dollar more than the W1209. The relay is rated 250VAC, and, unlike other thermostats, the PCB design looks good enough to actually consider using it for switching mains voltage.
 
-The board has 3 2-digit 7S-LED displays (without decimal point). If application doesn't require a 3 digit 7S-LED display STM8 eForth code that runs on a W1209 can be ported to the W1401 easily.
+The board has 3 2-digit 7S-LED displays without decimal point (retrofitting is possible).
 
 The board has the following features:
 
 * STM8S003F3P6
-* 3x2 digit 7S-LED display with 74HC164 as a segment driver, 
-* 4 keys, 
-* 2 LEDs, 
-* relay (rated 250VAC), 
+* 3x2 digit 7S-LED display with 74HC164 as a segment driver
+* 4 keys 
+* 2 LEDs
+* relay (rated 250VAC)
 * buzzer
-* 10k NTC temperature sensor header
+* sensor header with 20k pull-up (for 10k NTC)
 
 ![XH-W1209-front](http://www.smartclima.com/wp-content/uploads/2015/01/Digital-Thermostat-Module-Model-XH-W1401.jpg)
 
 ## W1401 Board Support
 
-Starting with release STM8EF v2.2.7 the source code in the `master` branch is ready for applications, and there is a W1401 HEX binary in the [releases section](https://github.com/TG9541/stm8ef/releases). 
+Starting from release STM8EF v2.2.7 the source code in the `master` branch is ready for applications, and there is a W1401 HEX binary in the [releases section](https://github.com/TG9541/stm8ef/releases). 
 
 The following board features are currently supported:
 
-* serial interface through PD1/SWIM
+* 2-wire serial interface through PD1/SWIM
 * 7S-LED through vectored I/O (auto-off with time delay while the serial interface active)
 * board keys through vectored I/O
 * relay/red LED, and green LED through `OUT!`
