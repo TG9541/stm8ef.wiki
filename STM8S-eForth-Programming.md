@@ -77,13 +77,9 @@ Defining new words is simple: write `:` followed by the name of the new word, a 
 10 by-2 . -20 ok
 ```
 
-In Forth, there is next to no syntax checking because there is no syntax to speak of.
-
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-The there are few requirements for an identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc. Words can be redefined, but definitions based using the old word will continue to do so.
-
-STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Refer to [[STM8S eForth Compile to Flash]] for more information.
+In Forth, there is next to no syntax checking (there isn't much syntax anyway). The there are few requirements for an identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc. Words can be redefined, but definitions based using the old word will continue to do so. There are words that can only be used during compilation (e.g. `;` which ends a colon definition).
 
 Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
@@ -99,17 +95,19 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 5 test true ok
 ```
 
-In Forth, code is also data, and the compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like arithmetics in `2 3 4 + *`.
+In Forth, code is also data, and the compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like the data in-between arithmetics words in `2 3 4 + *`.
 
 In Forth there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
 ```
 : param ( -- n )   \ use the interpreter for calculating a parameter
-  [ -622 37 100 */ ] LITERAL ; \ keep the result
+  [ -622 37 100 */ ] LITERAL ; \ store the result of the calculation
 param . 230 ok
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then stored on the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+
+STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Please refer to [[STM8S eForth Compile to Flash]] for more information.
 
 ## Transferring Forth Code
 
