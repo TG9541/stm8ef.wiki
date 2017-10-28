@@ -405,32 +405,36 @@ Note that the example traversal code (e.g. `preorder`) accepts the address of an
 
 As an extension of eForth TG9541/STM8EF supports defining *defining words* with `CREATE..DOES>`.  *Defining words*, like `CREATE`, `VARIABLE`, or `:`, can be compared to classes in an OOP language, like Java, with a single method besides the constructor.
 
-As an example, the definition of the *defining word* `CONSTANT`:
+As an example, the definition of the *defining word* `VALUE`:
 ```
-: CONSTANT CREATE , DOES> @ ;
+: VALUE CREATE , DOES> @ ;
 ```
 
-New constants can now be defined with in the following way:
+New VALUE instances can now be defined with in the following way:
 
 ```
-10000 CONSTANT ONE
-31415 CONSTANT PI
+10000 VALUE ONE
+31415 VALUE PI
 : circumference ( n -- C )
    2* PI ONE */ ;
 \ test
 500 circ . 3141 ok
 ```
+The clause between `CREATE` and `DOES>` is executed during "define time", whereas the clause between `DOES>` and `;` is the runtime part of the new word (note: `DOES>` replaces the normal runtime code of `CREATE` at compile time). 
 
-Here is a more complex example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
+For prototyping and for high-level code, `CREATE .. DOES>` is useful, and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time, and run time words are better.
+
+Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
 
 ```
-: star ( -- )
+DECIMAL
+: HASH ( -- )
   42 EMIT
 ;
 
 : .row ( c -- )
   CR 1 7 FOR
-    2DUP AND IF STAR ELSE SPACE THEN 2*
+    2DUP AND IF HASH ELSE SPACE THEN 2*
   NEXT 2DROP
 ;
 
@@ -439,6 +443,21 @@ Here is a more complex example from [Forth.com](https://www.forth.com/starting-f
   DOES> DUP 7 FOR DUP R@ + C@ .row NEXT DROP CR
 ;
 
-AA AA FE FE 38 38 38 FE SHAPE castle
+HEX AA AA FE FE 38 38 38 FE SHAPE castle
 7F 46 16 1E 16 06 0F 00 SHAPE F
+```
+
+The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The runtime part prints the each of these bytes as a bit pattern:
+
+```
+F<enter>
+#######
+ ##   #
+ ## #
+ ####
+ ## #
+ ##
+####
+    
+ ok
 ```
