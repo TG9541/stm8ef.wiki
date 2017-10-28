@@ -280,11 +280,9 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 ### eForth Counted Loop with `FOR .. NEXT`
 
-STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf).
+STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf). Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP` are useful for tasks like dictionary search. 
 
-Loop structures like `DO ( condition ) IF LEAVE THEN +LOOP` are useful for things like dictionary search. The `FOR .. NEXT` loop, provided by eForth, runs "from start down-to 0".
-
-However, in eForth a similar loop structure can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+Although STM8 eForth optionally provides this structure the eForth core implements a `FOR .. NEXT` loop which runs "from start down-to 0". However, in eForth, a loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with the "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
 ```
 : myLoop
@@ -303,9 +301,7 @@ However, in eForth a similar loop structure can be implemented with an "idiomati
 
 In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
 
-`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). `ELSE` then uses this address to make `WHILE` exit to the code block delimited by `THEN`.
-
-However, `DO .. LEAVE .. +LOOP` is available in TG9541/STM8EF as an extension of the original eForth vocabulary.
+`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). `ELSE` then uses this address to make `WHILE` exit to the code block delimited by `THEN`. Note that the `ELSE` clause must remove the loop counter from the return stack.
 
 ### Recursion in STM8 eForth
 
