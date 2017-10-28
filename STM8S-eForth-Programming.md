@@ -1,12 +1,12 @@
 # Practical STM8S eForth Programming
 
-Welcome to Forth!
+Forth is a very simple but highly extensible programming language. It's possible to define what a Forth implementation can do "in Forth": [self-reference](https://en.wikipedia.org/wiki/Self-reference) is the most powerful feature of the language.
 
-This page covers practical Forth for $0.20 STM8S µCs with features like interactivity, Flash programming, multitasking, interrupt handlers, and character I/O redirection (just to [name a few](https://github.com/TG9541/stm8ef#feature-overview)). Think "smart peripherals" with interactive development and debugging.
+STM8 eForth runs on a target µC, and the main use case is embedded control with integrated interactive development and debugging. It has features like interactive programming and testing, multitasking, interrupt handlers, character I/O redirection, [and more](https://github.com/TG954/stm8ef#feature-overview). 
 
-Forth is a very simple but extensible language, and a typical TG9541/STM8EF board support package focuses on simplicity of use. An ST-LINK adapter and [STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#stm8flash) is needed for the transfer of a Forth system to the µC. Please refer to [[STM8S Programming]] for more information..
+TG9541/STM8EF board support packages focus on ease of use. For getting started, a supported board (or just a bare µC), an inexpensive ST-LINK adapter, and a serial interface adapter are needed (please refer to [[STM8S Programming]] for more information).
 
-[Starting Forth](https://www.forth.com/starting-forth/) provides a friendly introduction (most of the examples work with STM8EF). If you want to improve your skills [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie is a very good introduction into the Forth programming method. However, it's possible to define what a Forth implementation can do "in Forth", and [self-reference](https://en.wikipedia.org/wiki/Self-reference) is the most powerful, and often puzzling, feature of Forth programming.
+This page provides a Forth walk-through. Recommendations for further reading are [Starting Forth](https://www.forth.com/starting-forth/), which provides a friendly introduction to the programming language (most of the examples work with STM8EF), and [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie as a introduction to the Forth programming method. 
 
 The following pages provide in-depth and technical information on specific topics:
 
@@ -17,25 +17,23 @@ The following pages provide in-depth and technical information on specific topic
 
 ## Using the Forth Console
 
-STM8 eForth uses a serial interface for console access (9600N81, TTL level). Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details
+STM8 eForth uses a terminal emulation program, and a standard serial interface for accessing the console. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
 
-The Forth console can be used for interpreting (and compiling) code interactively. If you've familiar to using a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions in Forth: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
+The Forth console can be used for interpreting and compiling code interactively. If you've familiar with using [HP RPN calculators](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
-The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and both can be extended interactively (even on an STM8 with 8K Flash and 1K RAM).
+The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and, even on an STM8 with 8K Flash and 1K RAM, both can be extended interactively.
 
-Forth is a stack based language: there is no need to use variables or registers for most of the data flow between sub-routines ("words"), and the order of the commands encodes data flow. The advantage that is that words can simply be chained.
+Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. The advantage that is that words be simply chained, and form a phrase.
 
-Code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
+Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
 
 ```
 10 -2 * .<enter> -20 ok
 ```
 
-After typing `10 -2 * .` and starting the interpreter with `<enter>`, `10` and `-2` are pushed, `+` pops both numbers, adds them and pushes the result, and `.` pops and prints it. The interpreter then prints ` ok`, and waits for new input.
+After typing `10 -2 * .` pressing `<enter>` starts the evaluation. `10` and `-2` are pushed to the stack, `+` pops both numbers, adds them and pushes the result, and `.` pops the result and prints it. After printing ` ok`, the interpreter waits for new input (Read Evaluate Print Loop). A simple Forth like STM8EF is typeless, and all information on the stack is represented as 16bit numbers. 
 
-On the lowest level, there are "core" words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap elements), `DROP` (remove), `ROT` (rotate top 3). On a higher level there are words that manipulate data, text, or code. https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/
-
-A simple Forth like STM8EF doesn't care about data types. All that's important is how many items a Forth word takes from the data stack, and how much it pushes back.
+On the lowest level of Forth there are words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements). On a higher level there are words that manipulate data, text, or code. Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for further reading.
 
 ```
 6 7 -1 2 ok
@@ -46,8 +44,9 @@ SWAP
 .S
 6 -2 7 <sp  ok
 ```
+The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). 
 
-The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack. However, `DROP DROP DROP 0 0 0` will cause an underflow if there were initially less than 3 items on the stack, but it won't trigger an error because the stack is balanced.
+It's important how many items a Forth interpreter loop takes from the data stack, and how much it pushes back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack (note: running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but it won't trigger an error).
 
 ## STM8EF Forth Properties and Core Words
 
