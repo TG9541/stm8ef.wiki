@@ -95,13 +95,13 @@ The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net
 
 There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
-Due to longstanding licensing concerns the ASXXXX fork was out of sync with the upstream development, new features from the more recent versions of ASxxxx were added selectively (e.g. the macro feature). However, it's not documented which of the later ASxxxx 4.0 or 5.0 features were added, and which are missing. 
+Due to licensing concerns the ASXXXX fork was out of sync with the upstream development, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, there is no documentation which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. 
 
-Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation for the MCS51 tarchitecture, which the docs claim it is a variant of, doesn't fully apply. I had to analyze the SDCC sources and to experiment with generated C code to figure out how to code, and how to write a Makefile.   
+Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation centers on the MCS51 architecture. It was necessary to analyze the SDCC sources, and to experiment with generated C code, to figure out how to code, and how to write a Makefile.   
 
-In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I observed the following: 
+In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I made the following observations: 
 
-* `SDASSTM8` doesn't pass all of the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* `SDASSTM8` doesn't pass all the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
 * New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
 * conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
 * at least the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in by comparing `stm8pst.c`:
