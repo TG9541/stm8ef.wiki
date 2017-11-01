@@ -1,4 +1,4 @@
-# Practical STM8S eForth Programming
+# Practical STM8 eForth Programming
 
 Forth is a very simple but highly extensible programming language. It's possible to define what a Forth implementation can do "in Forth" ([self-reference](https://en.wikipedia.org/wiki/Self-reference) is the most powerful feature of the language).
 
