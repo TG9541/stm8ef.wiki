@@ -13,7 +13,7 @@ Dr. C.H. Ting's original STM8EF used RAM to store user defined words are stored 
 
 The improved STM8EF implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently). 
 
-STM8EF maintains two different instances of `CP` (context pointer). When changing modes, STM8EF swaps the active `CP`, but the dictionary is maintained in a single list. Words added in `RAM` mode can be very useful as a scratch pad, e.g. for defining temporary `immediate` words, for [[alias words|STM8S eForth Alias Words]], or for unit testing. 
+STM8EF maintains two different instances of `CP` (context pointer). When changing modes, STM8EF swaps the active `CP`, but the dictionary is maintained in a single list. Words added in `RAM` mode can be very useful as a scratch pad, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing. 
 
 ## Forth VARIABLE in NVM mode
 
