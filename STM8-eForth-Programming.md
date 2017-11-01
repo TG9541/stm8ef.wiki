@@ -107,7 +107,7 @@ param . 230 ok
 
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
-STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Please refer to [[STM8S eForth Compile to Flash]] for more information.
+STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## Transferring Forth Code
 
@@ -181,21 +181,9 @@ optional arguments:
 
 `codeload.py` is intended to be platform independent. However, up to bbf69e1 it has only be tested on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (positive or negative).
 
-### Using `FILE ... HAND`
+### Using `picocom` and `ascii-xfr`
 
-STM8EF can be configured to support a `FILE` mode, which basically replaces the ` OK` prompt by a "pace character" (ASCII `VT` - a serial ASCII transfer program can use this to synchronize with the compilation progress). After the transfer, the word `HAND` can be used to switch back to interactive mode.
-The general pattern is this:
-
-```
-FILE
-( lines
-  with instructions
-  here )
-HAND
-```
-@RigTig wrote a nifty little [STM8EF Forth transfer tool](https://cdn.hackaday.io/files/13420574161280/loadserial.py) in Python, which uses the pace character for synchronization.
-
-The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8S eForth Compile to Flash]] without handshake:
+The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8 eForth Compile to Flash]] without handshake:
 
 ```
 #!/bin/sh
@@ -206,7 +194,7 @@ exec picocom \
     /dev/ttyUSB0
 ```
 
-## Example STM8S Forth Code
+## Example STM8 Forth Code
 
 The following section contains some simple idioms, patterns, and example programs. [[Board-W1209]] contains some more examples for startup code with an interactive background task that uses W1209 I/O.
 
@@ -260,7 +248,7 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 
 ### 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8S-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)).
+Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)).
 
 Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
 
