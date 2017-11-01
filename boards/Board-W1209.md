@@ -24,7 +24,7 @@ The W1209 thermostat was one of the first [[STM8S Value Line Gadgets]] supported
 If you're new to STM8 or to Forth, please refer to the following sections
 * STM8S [programming hands-on](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board)
 * [recommended tools](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#recommended-tools) for STM8
-* a brief introduction to [[STM8S eForth Programming]] 
+* a brief introduction to [[STM8 eForth Programming]] 
 
 A HEX file for the W1209, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with sufficient free  memory for typical control applications (special configurations provide more free memory). The binary can be [programmed to the W1209 board](https://github.com/TG9541/stm8ef/wiki/Board-W1209#flashing-the-stm8ef-binary) using an inexpensive ST-LINK adapter.
 
@@ -74,7 +74,7 @@ The 3 digit 7S-LED display and the 3 keys of the W1209 are fully supported by ST
 ```
 However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). 
 
-* On the W1209, the [background task](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Background-Task) by default displays data on the 7S-LED display (`E7S` is used through vectored I/O). This makes displaying measured data very simple:
+* On the W1209, the [background task](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Background-Task) by default displays data on the 7S-LED display (`E7S` is used through vectored I/O). This makes displaying measured data very simple:
 
 ```
 \ display the ticker value
@@ -102,7 +102,7 @@ Pressing multiple keys leads to an ASCII code corresponding to the value of the 
 
 ## W1209 Example Forth Code
 
-This section contains simple Forth code examples for the W1209. More examples can be found in [[STM8S eForth Programming]]. This Wiki contains more useful code snippets, e.g. an easy to use [grid point interpolation](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) can be used for modeling arbitrary functions, e.g. for sensor linearization.
+This section contains simple Forth code examples for the W1209. More examples can be found in [[STM8 eForth Programming]]. This Wiki contains more useful code snippets, e.g. an easy to use [grid point interpolation](https://github.com/TG9541/stm8ef/wiki/Board-CN2596#code-for-power-supply-control) can be used for modeling arbitrary functions, e.g. for sensor linearization.
 
 ### W1209 UI with Keys and 7S-LED Display
 
@@ -135,7 +135,7 @@ VARIABLE addr
 RAM
 ```
 
-`NVM` activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled to the Flash memory. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector. `RAM` "finalizes" the dictionary in the Flash ROM so that at the next cold start the new words are known, and switches back to volatile dictionary mode. The technical background is discussed [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash#technical-background-of-compile-to-flash).
+`NVM` activates [[IAP mode|STM8S eForth Compile to Flash]]). The words that compose `ledmon` are then compiled to the Flash memory. The word `start` is the initialization code that sets `addr` to the initial RAM address for the monitor and starts the background task by setting `BG` to the address of `ledmon`. Finally, the address of `start` is used as the boot routine by storing it to the `'BOOT` vector. `RAM` "finalizes" the dictionary in the Flash ROM so that at the next cold start the new words are known, and switches back to volatile dictionary mode. The technical background is discussed [here](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#technical-background-of-compile-to-flash).
 
 ### W1209 Switching between Sensor and RS232
 
