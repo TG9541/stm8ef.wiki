@@ -10,10 +10,10 @@ This page provides a Forth walk-through. Recommendations for further reading are
 
 The following pages provide in-depth and technical information on specific topics:
 
-* [[STM8S eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
-* [[STM8S eForth Background Task]]: Forth tasks that run in the background
-* [[STM8S eForth Interrupts]]: interrupt handlers in Forth
-* [[STM8S eForth Alias Words]]: temporary dictionary entries for headerless words
+* [[STM8 eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
+* [[STM8 eForth Background Task]]: Forth tasks that run in the background
+* [[STM8 eForth Interrupts]]: interrupt handlers in Forth
+* [[STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
 
 ## Using the Forth Console
 
