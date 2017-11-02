@@ -14,10 +14,11 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8 eForth Background Task]]: Forth tasks that run in the background
 * [[STM8 eForth Interrupts]]: interrupt handlers in Forth
 * [[STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
+* [[STM8 eForth Code Transfer]]: methods and tools for interactive and non-interactive programming
 
 ## Using the Forth Console
 
-STM8 eForth uses a terminal emulation program, and a standard serial interface for accessing the console. Please refer to the [hardware section](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets) for details.
+STM8 eForth uses a terminal emulation program, and a standard serial interface for accessing the console. Please refer to [[STM8 eForth Code Transfer]] for details.
 
 The Forth console can be used for interpreting and compiling code interactively. If you've familiar with using [HP RPN calculators](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
@@ -109,90 +110,6 @@ param . 230 ok
 
 STM8EF starts in mode `RAM`, and new words are compiled to volatile memory. After switching to `NVM` mode, words are stored in (non volatile) Flash memory. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
-## Transferring Forth Code
-
-STM8EF stores compiled code on the target but the µC doesn't contain enough memory for storage of source code. Hence it makes little sense to have a editor for Forth screens in it: the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature.
-
-Instead, source code should be stored on a host computer, and transferred to the µC line-by-line. This can be done using any of the following tools:
-* [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) using the STM8EF plugin (`#include` and `#require`, synchronization)
-* [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py) (`#include` and `#require`, synchronization)
-* [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh) using uCsim (`#include` and `#require`, synchronization, simulated STM8S)
-* [ascii-xfr](https://linux.die.net/man/1/ascii-xfr) (flat files, no synchronization, last resort)
-
-### Using `e4thcom`
-
-`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided. The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases).
-
-![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
-
-From the Linux command line, e4thcom can be started in the following way:
-
-```
-e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0
-```
-
-e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode.
-
-In transfer mode, e4thcom looks in the source code for the following pseudo-words:
-
-```
-#include <filename> \ unconditional uploading
-#require <filename> \ conditional uploading if there is no word like <filename> in the dictionary
-\res MCU: STM8S103  \ load the STM8S103.efr symbol/address file
-\res export PA_ODR  \ get address for symbol PA_ODR, create `hex 5000 CONSTANT PA_ODR`
-\\ ignore the rest of the file
-```
-
-Conditional uploading checks for a marker word equal to `<filename>` (e.g. `math/double.fs`), and uploads the file if the marker is not there. After successful upload it creates the marker as a dummy word. Source files can include other source files.
-
-`e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` is the directory from which e4thcom was started).
-
-The author suggests the following organization for source code:
-
-* project-specific source code in `cwd`
-* hardware-specific in `cwd/mcu`
-* symlink to (or copy of) target specific words or aliases in `cwd/target`
-* target-independent code in `cwd/lib`.
-
-`TG9541/STM8EF` the directories `lib` and `mcu` which are also included in the binary release. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
-
-### Using `codeload.py`
-
-The code transfer command line tool `codeload.py` written in Python 2.7 emulates the features of e4thcom. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives.
-
-```
-thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
-usage: codeload.py [-h] [-p port] [-t tracefile] [-q]
-                   {serial,telnet,dryrun} [files [files ...]]
-
-positional arguments:
-  {serial,telnet,dryrun}
-                        transfer method
-  files                 name of one or more files to transfer
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -p port, --port port  PORT for transfer, default: /dev/ttyUSB0,
-                        localhost:10000
-  -t tracefile, --trace tracefile
-                        write source code (with includes) to tracefile
-  -q, --quiet           don't print status messages to stdout
-```
-
-`codeload.py` is intended to be platform independent. However, up to bbf69e1 it has only be tested on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (positive or negative).
-
-### Using `picocom` and `ascii-xfr`
-
-The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8 eForth Compile to Flash]] without handshake:
-
-```
-#!/bin/sh
-#    "$@" --imap lfcrlf --emap crcrlf --omap delbs \
-exec picocom \
-    --send-cmd="ascii-xfr -s -c10 -l500" \
-    "$@" --imap igncr,lfcrlf --omap delbs \
-    /dev/ttyUSB0
-```
 
 ## Example STM8 Forth Code
 
