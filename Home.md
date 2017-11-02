@@ -2,7 +2,7 @@
 
 This Wiki provides information on the following topics:
  
-* [[STM8 eForth Programming|STM8S eForth Programming]] with how-tos and documentation (e.g. interrupts, start-up code)
+* [[STM8 eForth Programming]] with how-tos and documentation (e.g. interrupts, start-up code)
 * [[STM8S Value Line Gadgets]] documents supported boards
 * general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C, the assembler, and the simulator uCsim)
 
