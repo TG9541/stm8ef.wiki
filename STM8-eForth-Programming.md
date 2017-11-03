@@ -6,7 +6,9 @@ STM8 eForth runs on a target µC, and the main use case is embedded control with
 
 TG9541/STM8EF board support packages focus on ease of use. For getting started, a supported board (or just a bare µC), an inexpensive ST-LINK adapter, and a serial interface adapter are needed (please refer to [[STM8S Programming]] for more information).
 
-This page provides a Forth walk-through. Recommendations for further reading are [Starting Forth](https://www.forth.com/starting-forth/), which provides a friendly introduction to the programming language (most of the examples work with STM8EF), and [Thinking Forth](http://thinking-forth.sourceforge.net/) by Leo Brodie as a introduction to the Forth programming method. 
+This page provides a Forth walk-through. Recommendations for further reading are [Starting Forth](https://www.forth.com/starting-forth/), which provides a friendly introduction to the programming language (most of the examples work with STM8EF), and [Thinking Forth][brodie2] by Leo Brodie as a introduction to the Forth programming method. 
+
+[brodie2]: http://thinking-forth.sourceforge.net/
 
 The following pages provide in-depth and technical information on specific topics:
 
@@ -14,17 +16,17 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8 eForth Background Task]]: Forth tasks that run in the background
 * [[STM8 eForth Interrupts]]: interrupt handlers in Forth
 * [[STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
-* [[STM8 eForth Code Transfer]]: methods and tools for interactive and non-interactive programming
+* [[STM8 eForth Programming Tools]]: methods and tools for interactive and non-interactive programming
 
 ## Using the Forth Console
 
-STM8 eForth uses a terminal emulation program, and a standard serial interface for accessing the console. Please refer to [[STM8 eForth Code Transfer]] for details.
+STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case). Please refer to the [[hardware pages|STM8S Value Line Gadgets]], and [[Programming Tools|STM8 eForth Programming Tools]], for details. 
 
 The Forth console can be used for interpreting and compiling code interactively. If you've familiar with using [HP RPN calculators](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write mathematical expressions: `3 7 + 5 *` is equivalent to `( 3 + 7 ) * 5 =` ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)).
 
-The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and, even on an STM8 with 8K Flash and 1K RAM, both can be extended interactively.
+The Forth console (the interpreter) is written in Forth. The compiler is based on the interpreter, and even on an STM8 with 8K Flash and 1K RAM both can be extended interactively, all while using less than half of the memory resources.
 
-Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. The advantage that is that words be simply chained, and form a phrase.
+Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. The advantage that is that words be simply chained to form a phrase, and phrases can be compiled to new words.
 
 Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter:
 
@@ -45,15 +47,16 @@ SWAP
 .S
 6 -2 7 <sp  ok
 ```
-The word `.S` is a debugging word: it prints (`.`) the contents of the Stack ("S"). 
+The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S"). 
 
-It's important how many items a Forth interpreter loop takes from the data stack, and how much it pushes back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack (note: running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but it won't trigger an error).
+A Forth interpreter loop run takes a number (0..n) of items from from the stack, and pushes (0..m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack. Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but it won't trigger an error.
+For performance reasons in standard Forth words don't test the stack (but Forth can be extended to do that).
 
-## STM8EF Forth Properties and Core Words
+## STM8 eForth Properties and Core Words
 
-STM8EF is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
+STM8 eForth is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
 
-Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. `words` and `WORDS` means the same).
+Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. using `words` or `WORDS` does the same).
 
 The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
 
@@ -68,7 +71,7 @@ Depending on the board configuration in `globalconf.inc` only a subset of the wo
 
 ## Defining Words
 
-Forth has a console which can be used for interpreting code, and for defining new words. A Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.  
+Forth has a console which can be used for interpreting code, and for defining new words. A Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words. Although this may look like a bottom-up approach to programming, iterations of refactoring lead to building an hierarchy of domain specific vocabularies that finally create a problem oriented "domain specific language" (refer to [Thinking Forth][brodie2] for details).
 
 Defining new words is simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
