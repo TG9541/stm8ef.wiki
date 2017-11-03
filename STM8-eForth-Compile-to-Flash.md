@@ -1,25 +1,27 @@
 # Compile to Flash Memory
 
-A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM where data can be written at any time. eForth takes advantage of that in the following the way:
-* the dictionary entries are be modified after completion (`COMPILE-ONLY`, `IMMEDIATE`)
-* the branch target of structure words (e.g. `IF`) is written to a non-sequential memory location by the "closing" structure word (e.g. `THEN`)
-* an eForth `VARIABLE` provides in-line memory locations in the dictionary (no other memory management is required)
+A Forth on a PC keeps the dictionary (the repository of compiled Forth code) in RAM where data can be written at any time. 
+
+The original eForth takes advantage of that in the following the way:
+* the dictionary headers can be modified (`COMPILE-ONLY`, `IMMEDIATE`)
+* the branch target of "structure words" (e.g. `IF`) is written by the "closing structure word" (e.g. `THEN`) to a memory location stored on the stack
+* eForth `VARIABLE` provides in-line RAM memory in the dictionary (no particular memory management is required)
 * the eForth interpreter `EVAL` uses `PACK$` through `TOKEN`. Hereby words from the input stream are copied to the `head` of the dictionary for address look-up (this is nifty but it assumes that the dictionary is in RAM)
 * the `PAD` RAM area for formatted character is defined relative to `head` (which assumes that the dictionary is in RAM)
 
-Small embedded devices store the Forth dictionary in the ROM memory. Many low-end µCs are based on "Harvard architecture" (e.g. PIC16, MCS51, or AVR), and hence directly running machine code from RAM isn't possible. STM8 is also a Harvard architecture device but an internal bus bridge creates a unified address space which makes it look like a "von Neumann" system, and running code from the data memory works with a minor speed penalty. 
+Small embedded devices store the Forth dictionary in the ROM memory. Many low-end µCs are based on "Harvard architecture" (e.g. PIC16, MCS51, or AVR), and hence directly running machine code from RAM isn't possible. STM8 uses a modified Harvard architecture: an internal bus bridge creates a unified address space which makes it behave like a  "von Neumann" system, and running code from the data memory works with a minor speed penalty.
 
-Dr. C.H. Ting's original STM8EF used RAM to store user defined words are stored in RAM to the effect that new Forth words didn't survive the next a power-cycle. However, the STM8 bus bridge makes it possible to write directly to Flash memory: the IAP (In Application Programming) feature stalls the CPU while erase and write operations are performed automatically.
+Dr. C.H. Ting's original STM8EF used RAM to store user defined words where new Forth words don't "survive" the next a power-cycle. However, the STM8 bus bridge makes it possible to write directly to Flash memory: the IAP (In Application Programming) feature stalls the CPU while erase and write operations are performed automatically.
 
 The improved STM8EF implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently). 
 
-STM8EF maintains two different instances of `CP` (context pointer). When changing modes, STM8EF swaps the active `CP`, but the dictionary is maintained in a single list. Words added in `RAM` mode can be very useful as a scratch pad, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing. 
+STM8EF maintains two different instances of `CP` (context pointer). When changing modes, STM8EF swaps the active `CP`, but the dictionary is maintained in a single list. Words added in `RAM` mode can be very useful as a scratch pad, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing.
 
 ## Forth VARIABLE in NVM mode
 
 In eForth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
-From STM8EF release v2.2.8 on, there is an extra level of indirection for code in ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned in `COLD`) makes the feature transparent to the user (it "just works"). 
+From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned in `COLD`) makes the feature transparent to the user (it "just works"). 
 
 Arrays in RAM are also supported, e.g.:
 
@@ -37,8 +39,8 @@ The word `cells` is a helper word for using the `CELLS` idiom for address calcul
 
 The following programming workflow is assumed:
 
-1. start a session by flashing the µC, or reset
-2. optionally write some test code in `RAM` mode, define and use `RAM` mode helper words like [IVEC!](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#low-level-interrupts-in-forth), or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
+1. start a session by flashing the µC, or by typing `COLD` or `RESET`
+2. optionally write some test code in `RAM` mode, define and use temporary `RAM` mode helper words, or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
 3. run `COLD`
 4. run `NVM` to define words or variables in Flash memory
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
