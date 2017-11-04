@@ -2,7 +2,7 @@
 
 The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price as low as $1.30 it can be used for "set and forget" applications.
 
-There is a Forth for it: an interactive programming environment unlike others, and **there is a [GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)**.
+There is a Forth for the W1209, an interactive programming environment, and a **[GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209)**.
 
 ![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
 
