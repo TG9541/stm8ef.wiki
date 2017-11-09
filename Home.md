@@ -19,7 +19,7 @@ Carefully designed embedded control features (e.g. background task, RAM and Flas
 [![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
 
 ## About eForth
-eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]], and Dr. C.H. Ting. eForth is based on a set of about 30 core words written in assembly language (or in C), and higher level Forth words, like interpreter and compiler, were implemented using Forth core words (Forth written in Forth). Since only the core words must be rewritten target, eForth has been ported to many µCs and µPs. 
+eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting. eForth is based on a set of about 30 core words written in assembly or in C. Higher level words, e.g. for interpreter and compiler, are implemented with the core words (Forth written in Forth). As eForth was designed with portability in mind it has been ported to many µCs and µPs.
 
 ## About Forth
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others. 
