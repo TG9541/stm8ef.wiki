@@ -157,7 +157,7 @@ Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD
 
 ### Setting Board Outputs
 
-The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 8 relays, LEDs or other digital output devices (new board support packages should extend provide a new mapping).
+The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 16 relays, LEDs or other digital output devices (new board support packages should the mapping in `board.fs` or in `boardcore.inc`).
 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
