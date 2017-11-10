@@ -1,0 +1,1 @@
+Please continue to [[STM8 eForth Programming]] (it's no longer just about STM8S eForth Programming).
