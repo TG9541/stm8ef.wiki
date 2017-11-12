@@ -1,0 +1,53 @@
+# Test Automation
+
+## Continuous Integration Framework
+
+STM8 eForth test automation is part of a continuous integration process which uses the GitHub "protected branches" feature (`master` is protected), [Travis-CI](https://travis-ci.org/) (free for FOSS projects). It uses a [Docker image](https://hub.docker.com/r/tg9541/docker-sdcc/) with the tool chain, which includes [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/), for building, testing, and deploying STM8 eForth binaries to [GitHub Releases](https://github.com/TG9541/stm8ef/releases).
+
+Besides the STM8 eForth repository, the relevant configuration items are:
+
+* [Test board configuration](https://github.com/TG9541/stm8ef/tree/master/test)
+* [Travis-CI configuration](https://github.com/TG9541/stm8ef/blob/master/.travis.yml)
+* [Travis-CI STM8EF test result](https://travis-ci.org/TG9541/stm8ef)
+* [docker-sdcc Dockerfile](https://github.com/TG9541/docker-sdcc)
+
+The test automation is part of the STM8 eForth Framework, and its designed to reduce the effort of reproducing the build, and test process.
+
+The required steps are:
+
+1. fork the STM8 eForth repository
+2. create a Travis-CI account
+3. link your fork to your Travis-CI account
+4. create a set of [secure credentials for deployment](https://docs.travis-ci.com/user/deployment/releases/)
+5. copy the credentials into your [.travis.yml](https://github.com/TG9541/stm8ef/blob/e338f7dc833b7460d86d5faf995b30e04e9df3c9/.travis.yml#L19)
+
+Feel free to file a "support ticket" in the issue tracker if you need more information.
+
+## Using `utils/tester.fs`
+
+The library file [utils/tester.fs](https://github.com/TG9541/stm8ef/blob/master/lib/utils/tester.fs) provides a facility for testing Forth words.
+
+As an example, the core word `SWAP` can be tested with the following code:
+```
+#require utils/tester.fs
+
+T{ 511 1 SWAP -> 1 511 }T
+```
+
+`T{` is just `syntactic sugar`, `511 1 SWAP` is what we want to test, `->` saves stack depth and result values, and `}T` compares the saved results with the expected values on the stack.
+
+It's also possible to run regression tests on words that output text to the console. The following example tests `.( ..)` (comment-print):
+
+```
+#require utils/tester.fs
+
+T{e .( abc123) e-> 6 444 }T
+```
+
+`T{e` redirects the console output to a test output word that counts characters, and sums up their ordinal value, `.( abc123)` is the phrase under test, `e->` restores the console output vector, and puts the result of the test output word to the stack. `}T` compares the results with the expected values.
+
+A practical way for getting the compare values is to first run the test with dummy values, and then copy the expected result to the test code. For automated regression tests that's sufficient. 
+
+Please note that effectiveness of the test is limited by the fact that swapped characters can't be detected. Calculating a CRC instead of a sum would fix that.
+
+Please refer to [test/board.fs](https://github.com/TG9541/stm8ef/blob/master/test/board.fs) for the collection of tests currently run against the STM8 eForth core.
