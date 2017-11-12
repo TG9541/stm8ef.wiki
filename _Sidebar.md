@@ -5,7 +5,7 @@
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
    * [[Using Alias Words|STM8 eForth Alias Words]]
    * [[Programming Tools|STM8 eForth Programming Tools]]
-   * [[Test Automation|STM8 eForth Test Automation]]
+   * [[Build and Test Automation|STM8 eForth Build and Test Automation]]
 * [[STM8S Value Line Gadgets]]
    * [[Breakout Boards]]
    * [[Board C0135]]
