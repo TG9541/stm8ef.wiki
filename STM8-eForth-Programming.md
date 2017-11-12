@@ -18,7 +18,7 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8 eForth Background Task]]: Forth tasks that run in the background
 * [[STM8 eForth Interrupts]]: interrupt handlers in Forth
 * [[STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
-* [[STM8 eForth Programming Tools]]: methods and tools for interactive and non-interactive programming
+* [[STM8 eForth Programming Tools]]: methods and tools for programming
 * [[STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
 TG9541/STM8EF board support packages focus on ease of use. For getting started, a supported board (or just a bare µC), an inexpensive ST-LINK adapter, and a serial interface adapter are needed. For flashing the Forth binary on your board  refer to [[STM8S Programming]], and for connecting the board to your PC refer to [[STM8 eForth Programming Tools]].
