@@ -44,7 +44,7 @@ The following programming workflow is assumed:
 3. run `COLD`
 4. run `NVM` to define words or variables in Flash memory
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
-6. return to 1. (reset), 2. (test your code, preferably automated), or to 4. (write more persistent code)
+6. return to 2. (test your code, preferably automated), to 3. (`COLD`) to renew the RAM pool, or to 4. (write more persistent code)
 
 Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16).
 
