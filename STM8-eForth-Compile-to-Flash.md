@@ -41,10 +41,12 @@ The following programming workflow is assumed:
 
 1. start a session by flashing the µC, or by typing `COLD` or `RESET`
 2. optionally write some test code in `RAM` mode, define and use temporary `RAM` mode helper words, or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
-3. run `COLD`
+3. optionally run `COLD` to readjust the RAM pool
 4. run `NVM` to define words or variables in Flash memory
 5. run `RAM` to make pointers to the newly defined words, and also to variable RAM allocation persistent
 6. return to 2. (test your code, preferably automated), to 3. (`COLD`) to renew the RAM pool, or to 4. (write more persistent code)
+
+If you need to reserve more than 32 bytes of memory, it's advisable to cycle through the steps 3 to 6 before you write to any variable that uses RAM outside the 32 byte pool area.
 
 Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16).
 
