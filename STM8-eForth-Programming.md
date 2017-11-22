@@ -1,8 +1,16 @@
 # Practical STM8 eForth Programming
 
-Forth is a very simple but highly extensible programming language. It's possible to define what a Forth implementation can do "in Forth" ([self-reference](https://en.wikipedia.org/wiki/Self-reference) is the most powerful feature of the language). The Forth console (the interpreter) is written in Forth. The compiler is embedded in the interpreter, and both can be extended interactively.
+Forth is a very simple but highly extensible programming language.
 
-STM8 eForth runs on a target µC which enables embedded control with integrated interactive development and debugging, and it provides operating system features like multitasking, interrupt handlers, character I/O redirection, [and more](https://github.com/TG9541/stm8ef#feature-overview). Even on an STM8S003F3 with 8K Flash and 1K RAM about half of the memory resources are available for the application.
+A program can be as simple as this:
+
+```
+: hello ." Hello World!" ;
+```
+
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): it's possible to define what a Forth implementation can do "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
+
+STM8 eForth runs on the target µC, and turns it into an integrated interactive development and debugging tool for embedded control. It provides operating system features like multitasking, interrupt handlers, character I/O redirection. Even on an STM8S003F3 with 8K Flash and 1K RAM little more than half of the memory resources are available for the application.
 
 This page provides a Forth walk-through. Recommendations for further reading are:
 
