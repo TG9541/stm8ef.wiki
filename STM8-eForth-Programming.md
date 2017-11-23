@@ -75,23 +75,6 @@ The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S
 A Forth interpreter loop run takes a number (0 .. n) of items from from the stack, and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack. Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error.
 For performance reasons a simple Forth, like STM8 eForth, words don't test the stack balance during evaluation (but Forth can be extended to do that).
 
-## STM8 eForth Properties and Core Words
-
-STM8 eForth is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
-
-Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. using `words` or `WORDS` does the same).
-
-The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
-
-```
-;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
-;       Push memory location to stack
-```
-
-`@` (read) gets address `a` from the stack, reads the 16bit cell at the 16bit address `a` and puts the value `n` on the stack (the Forth stack comment conventions are described [here](http://www.forth.org/forth_style.html)). The second part can be safely ignored (for core programming in assembly this can be read as: "*After execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `n`*").
-
-Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
-
 ## Defining Words
 
 The Forth console can be used for defining new words. Usually, a Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.
@@ -137,6 +120,23 @@ param . 230 ok
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
 STM8 eForth can compile code to RAM, or to non volatile memory (NVM). When the system is in mode `RAM`, new words are compiled to volatile memory. After switching to `NVM` mode, words are compiled to Flash memory. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+
+## STM8 eForth Properties and Core Words
+
+STM8 eForth is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
+
+Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. using `words` or `WORDS` does the same).
+
+The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
+
+```
+;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
+;       Push memory location to stack
+```
+
+`@` (read) gets address `a` from the stack, reads the 16bit cell at the 16bit address `a` and puts the value `n` on the stack (the Forth stack comment conventions are described [here](http://www.forth.org/forth_style.html)). The second part can be safely ignored (for core programming in assembly this can be read as: "*After execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `n`*").
+
+Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
 
 ## Example STM8 Forth Code
 
