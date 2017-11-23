@@ -10,7 +10,7 @@ A program can be as simple as this:
 
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): it's possible to define what a Forth implementation can do "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
 
-STM8 eForth runs on the target µC, and turns it into an integrated interactive development and debugging tool for embedded control. It provides operating system features like multitasking, interrupt handlers, character I/O redirection. Even on an STM8S003F3 with 8K Flash and 1K RAM little more than half of the memory resources are available for the application.
+STM8 eForth runs on the target µC, and turns it into an integrated interactive development and debugging tool for embedded control. It provides operating system features like multitasking, interrupt handlers, character I/O redirection. Even on an STM8S003F3 with 8K Flash and 1K RAM about half of the memory resources are available for the application!
 
 This page provides a Forth walk-through. Recommendations for further reading are:
 
@@ -29,7 +29,15 @@ The following pages provide in-depth and technical information on specific topic
 * [[STM8 eForth Programming Tools]]: methods and tools for programming
 * [[STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
-TG9541/STM8EF board support packages focus on ease of use. For getting started, a supported board (or just a bare µC), an inexpensive ST-LINK adapter, and a serial interface adapter are needed. For flashing the Forth binary on your board  refer to [[STM8S Programming]], and for connecting the board to your PC refer to [[STM8 eForth Programming Tools]].
+TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use.
+
+For getting started,
+
+* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC), 
+* an inexpensive ST-LINK adapter, and 
+* a serial interface adapter are needed. 
+
+For flashing the Forth binary to a board, please refer to [[STM8S Programming]], and for connecting the board to your PC, please refer to [[STM8 eForth Programming Tools]].
 
 ## Using the Forth Console
 
