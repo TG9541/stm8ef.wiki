@@ -8,9 +8,9 @@ This Wiki provides information on the following topics:
 
 The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where progress and use cases can be discussed with the maker community.
 
-## About STM8EF
+## About STM8 eForth
 
-TG9541/STM8EF is a highly optimized, and extended, version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
+TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
 Other open-source µC Forth implementations have a richer feature set, and a bigger community, than STM8EF (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M) but STM8 eForth is catching up. 
 
@@ -19,7 +19,8 @@ Carefully designed embedded control features (e.g. background task, RAM and Flas
 [![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
 
 ## About eForth
-eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting. eForth is based on a set of about 30 core words written in assembly or in C. Higher level words, e.g. for interpreter and compiler, are implemented with the core words (Forth written in Forth). As eForth was designed with portability in mind it has been ported to many µCs and µPs.
+
+eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of a basic Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting. eForth is based on a set of about 30 Forth core words written in assembly or in C. Higher level words, e.g. for interpreter and compiler, are coded in Forth. eForth was designed with portability in mind it has been ported to many µCs and µPs.
 
 ## About Forth
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others. 
