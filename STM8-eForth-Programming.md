@@ -8,11 +8,11 @@ A program can be as simple as this:
 : hello ." Hello World!" ;
 ```
 
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): one can define what a Forth implementation can do "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): what a Forth implementation can do can be defined "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
 
-STM8 eForth runs on the target µC, and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, or character I/O redirection. 
+STM8 eForth runs on the target µC and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, or character I/O redirection. 
 
-STM8 eForth is very compact: on an STM8S003F3, with 8K Flash and 1K RAM, it leaves about half of the memory resources for the application. Since the application uses the Forth environment as a library, it's very dense, too!
+STM8 eForth is compact: on an STM8S003F3, with 8K Flash and 1K RAM, it consumes about half of the memory resources. Applications use the Forth environment like a library, which makes them very code efficient!
 
 This page provides an STM8 eForth walk-through. Please refer to the following pages for specific topics:
 
@@ -23,7 +23,7 @@ This page provides an STM8 eForth walk-through. Please refer to the following pa
 * [[Programming Tools|STM8 eForth Programming Tools]]: methods and tools for programming
 * [[Build and Test Automation|STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
-Skilled programmers have worked with Forth for decades, and it has a rich tradition. The following free books are highly recommended:
+Skilled programmers have worked with Forth for decades, it has a rich tradition, and there are many resources on-line. The following free books are highly recommended:
 
 * [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
 * [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
