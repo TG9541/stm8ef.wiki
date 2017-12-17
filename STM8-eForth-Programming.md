@@ -23,6 +23,8 @@ This page provides an STM8 eForth walk-through. Please refer to the following pa
 * [[Programming Tools|STM8 eForth Programming Tools]]: methods and tools for programming
 * [[Build and Test Automation|STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
+The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) can serve as an example for STM8 eForth application.
+
 Skilled programmers have worked with Forth for decades, it has a rich tradition, and there are many resources on-line. The following free books are highly recommended:
 
 * [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
