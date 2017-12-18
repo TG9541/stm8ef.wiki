@@ -51,13 +51,13 @@ Pin STM	Connected to
 12  VDDA       analog power supply
 13  VSSA       analog ground
 14  PB7/AIN7   DS1302 pin 6 I/O
-15  PB6/AIN6
-16  PB5/AIN5   [I2C_SDA]
-17  PB4/AIN4   [I2C_SCL]
-18  PB3/AIN3
-19  PB2/AIN2
-20  PB1/AIN1
-21  PB0/AIN0
+15  PB6/AIN6   DS1302 pin 5 CE
+16  PB5/AIN5   key < [I2C_SDA]
+17  PB4/AIN4   key ^ [I2C_SCL]
+18  PB3/AIN3   key v
+19  PB2/AIN2   key >
+20  PB1/AIN1   <<
+21  PB0/AIN0   >>
 22  PE6/AIN9
 23  PE5
 24  PC1
@@ -72,12 +72,12 @@ Pin STM	Connected to
 33  PG1
 34  PE2        I2C_SDA
 35  PE1        I2C_SCL
-36  PE0
-37  PD0
+36  PE0  
+37  PD0 *      7S-E
 38  PD1        SWIM
-39  PD2
-40  PD3
-41  PD4
+39  PD2 *      7S-Z
+40  PD3 *      7S-H
+41  PD4 *      7S-T
 42  PD5        74HC595-14-DS   s-in UART2_RX
 43  PD6        74HC595-11-SHCP sclk UART2_TX
 44  PD7        74HC595-12-STCP pclk TLI
@@ -113,9 +113,9 @@ VCC2     1
 X1       2   xtal out
 X2       3   xtal in
 GND      4
-CE       5   chip enable
-I/O      6   serial in/out
-SCLK     7   clock in
+CE       5 * 15 PB6 / chip enable
+I/O      6 * 14 PB7 / serial in/out
+SCLK     7 * 11 PA6 / clock in
 VCC1     8   (rechargeable) battery 
 ```
 
