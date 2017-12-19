@@ -44,7 +44,7 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 * connect the RxD line of a serial-TTL converter to the "anode pin" of the serial connector, and TxD to the "cathode pin"
 * start a terminal program at 9600 baud, and test the connection by pressing ENTER
 
-Note: the serial interface works in "half-duplex" mode without collision detection, which is sufficient for interactive use, and for command-response automation. Details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
+Note: the serial interface works in "half-duplex" mode without collision detection. This works transparently, as long a command-response handshake is applied (e4thcom does that by using a local command buffer, non-interactive applications should send a `CR`, and wait for the `LF` character). Details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
 
 ## Code for power supply control
 
