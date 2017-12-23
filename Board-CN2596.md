@@ -6,6 +6,8 @@ Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based v
 
 ## PCB modification for LM2596 control
 
+The following instructions assume the module type in the picture below. When purchasing modules, search for "LM2596 1.3-37V Step-Down", and look for green (rarely blue) PCBs, with a LM317 in a TO92 package.
+
 In order to control the LM2596 with the voltmeter µC some simple modifications of the board are required. The picture below shows a fully modified board.
 
 ![CN2596-2 mod](https://cdn.hackaday.io/images/3620551490635873648.jpg)
