@@ -243,11 +243,26 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
+## Code Execution from Different Memory Areas
+
+The STM8 uses Harvard architecture (separate instruction and data buses) but the core's bus interface hides that: a bus bridge maps all memory classes into a linear memory layout. However, access to RAM doesn't have the advantage of a 32 bit fetch, and the performance of code run in RAM is inferior to Flash memory.
+
+The bus bridge doesn't allow for code execution from the EEPROM memory either:
+
+```
+\ Write RET to the first byte in RAM
+$81 0 C! 0 EXECUTE ok
+\ Unlock the EEPROM and write RET to the first byte
+ULOCK $81 $4000 C! LOCK ok
+\ try to execute from EEPROM
+$4000 EXECUTE
+STM8eForth 2.2.20 ok
+\ execution from the EEPROM caused a reset
+```
+
 ## Time Critical Code
 
 The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 4 bytes (aligned at 32bit boundaries) in one clock cycle filling a pre-fetch buffer. In linear code, this makes the execution time less dependent on the instruction length. However, after a branch, the pipeline is flushed, and code execution time then depends heavily on the location of instructions relative to a 32bit boundary. When moving a group of "spin loop" instructions by just one byte large execution time changes can be observed!
-
-The STM8 uses Harvard architecture (separate instruction and data buses) bit the core bus interface hides that and provides a linear memory layout to the program. However, access to RAM doesn't have the advantage of a 32 bit fetch, and the performance of code run in RAM (or in the EEPROM) is inferior to Flash memory. 
 
 For writing code where the exact execution time is crucial the following approaches can be taken:
 
