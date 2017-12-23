@@ -167,9 +167,9 @@ In order to protect the chip from short circuit, pin3 was removed from the heade
 
 ### Serial Interface
 
-It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, bit that's not recommended: as soon as pin8 operates as `UART1_TX` it's no longer possible to access `PD1/SWIM` for programming the chip (using the Forth console it's possible to disable the UART, though). Using the `SWIMCOM` binary it's possible to use `PD1/SWIM` for serial communication, which is much safer.
+It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, but that's not recommended: as soon as pin8 operates as `UART1_TX` it's no longer possible to access `PD1/SWIM` for programming the chip. Although it's possible to disable the UART, and thus regain access to `PD1/SWIM`, it's much safer to use the `SWIMCOM` binary.
 
-A better option is the `STM8S001J3.ihx` binary which uses UART1_TX in bi-directional half-duplex mode (2-wire mode). Using the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef#2-wire-communication), and a good serial interface adapter (e.g. PL2303, not CH340/CH341) this works fully transparent with e4thcom.
+An even better option is the `STM8S001J3.ihx` binary which uses UART1_TX in bi-directional half-duplex mode (2-wire mode). With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef#2-wire-communication), and a good serial interface adapter (e.g. PL2303, not CH340/CH341), this provides full console operation, e.g. with picocom, or e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
