@@ -34,7 +34,7 @@ As an example, the core word `SWAP` can be tested with the following code:
 T{ 511 1 SWAP -> 1 511 }T
 ```
 
-`T{` is just `syntactic sugar`, `511 1 SWAP` is what we want to test, `->` saves stack depth and result values, and `}T` compares the saved results with the expected values on the stack.
+`T{` is just "syntactic sugar", `511 1 SWAP` is what we want to test, `->` saves stack depth and result values, and `}T` compares the saved results with the expected values on the stack.
 
 It's also possible to run regression tests on words that output text to the console. The following example tests `.( ..)` (comment-print):
 
@@ -46,8 +46,8 @@ T{e .( abc123) e-> 6 444 }T
 
 `T{e` redirects the console output to a test output word that counts characters, and sums up their ordinal value, `.( abc123)` is the phrase under test, `e->` restores the console output vector, and puts the result of the test output word to the stack. `}T` compares the results with the expected values.
 
-A practical way for getting the compare values is to first run the test with dummy values, and then copy the expected result to the test code. For automated regression tests that's sufficient. 
+A practical way for getting the compare values is to first run the test with dummy values, and then copy the expected result to the test code.
 
-Please note that effectiveness of the test is limited by the fact that swapped characters can't be detected. Calculating a CRC instead of a sum would fix that.
+The effectiveness of the comparison is limited: swapped characters can't be detected. Applying a CRC instead of a sum would improve detection but for automated regression tests the presented approach is sufficient.
 
 Please refer to [test/board.fs](https://github.com/TG9541/stm8ef/blob/master/test/board.fs) for the collection of tests currently run against the STM8 eForth core.
