@@ -247,7 +247,7 @@ stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx
 
 The STM8 uses Harvard architecture (separate instruction and data buses) but the core's bus interface hides that: a bus bridge maps all memory classes into a linear memory layout. However, access to RAM doesn't have the advantage of a 32 bit fetch, and the performance of code run in RAM is inferior to Flash memory.
 
-The bus bridge doesn't allow for code execution from the EEPROM memory either:
+Contrary to RAM, the bus bridge doesn't allow for code execution from the EEPROM memory:
 
 ```
 \ Write RET to the first byte in RAM
@@ -267,7 +267,7 @@ The STM8S architecture has a 3-stage pipeline, and the length of instructions va
 For writing code where the exact execution time is crucial the following approaches can be taken:
 
 * for coarse granularity (e.g. 100µs) use a timer 
-* copy (small) routines to RAM or EEPROM for execution
+* copy (small) routines to RAM for execution
 * in Flash, unroll loops, or align code carefully on 32bit boundaries
 
 STM8EF uses a timer for optional UART simulation code. There are several examples for [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that bit-banging on the STM8S is feasible, but so far non is known to be usable. Examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o) are rare.
