@@ -77,7 +77,7 @@ GND-----------<4>----------o serial GND
 
 ```
 Pin	STM	Connected to
-1	PD4	blue LED (anode)	
+1	PD4	blue LED cathode (PD4-LED-10k-5V)
 2	PD5	AIN5 with pull-up (20k, 5.0V), sensor header pin 2
 3	PD6	key "-"
 4	NRST	(ICP header pin 3)
