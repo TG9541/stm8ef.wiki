@@ -2,9 +2,11 @@
 
 The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price below $1.50 it can be used for "set and forget" applications.
 
-There is a downstream **[GitHub project for a W1209 Data-Logging Thermostat](https://github.com/TG9541/W1209#w1209-data-logging-thermostat)** that uses STM8 eForth as an interactive programming environment!
+There is a downstream **[GitHub project for a W1209 Data-Logging Thermostat][W1209log]** that uses STM8 eForth as an interactive programming environment!
 
-![XH-W1209](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1209-COMPONENTS.jpg) 
+[![XH-W1209](https://user-images.githubusercontent.com/5466977/34077952-4023969c-e310-11e7-8313-49407c417ac9.png)][W1209log]
+
+[W1209log]: https://github.com/TG9541/W1209#w1209-data-logging-thermostat
 
 The W1209 module (also XH-W1209) from [SmartClima](http://www.smartclima.com/thermostat-mainboard.htm) or [XINHE/SINHE](https://xhdzc.world.taobao.com/)) has the following features:
 
