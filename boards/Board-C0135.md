@@ -168,6 +168,8 @@ Doing a design review with the engineer who made this board would be fun:
 
 * The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with any risk of damaging the µC.
 
+* The 8MHz looks crystal is nice, but for all practical tasks the accuracy of the 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of UARTS). If required, the crystal can be replaced by a pin header to expose PA1 and PA2.
+ 
 Even a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for the advertised application. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
 
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
