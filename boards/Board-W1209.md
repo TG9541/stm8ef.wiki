@@ -289,7 +289,9 @@ Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the sa
 
 ## Technical description
 
-The STM8S003F3 pins are connected as follows: 
+### STM8S003F3
+
+The STM8S003F3P6 pins are connected as follows: 
 
 ```
 Pin	STM	Connected to
@@ -314,7 +316,30 @@ Pin	STM	Connected to
 19	PD2	7S-DP
 20	PD3	7S-D
 ```
+
 ![STM8S003F3P6](https://user-images.githubusercontent.com/5466977/28499339-9d925c12-6fb3-11e7-9eae-8b008cb069ee.png)
+
+### 2381AS
+
+The W1209 uses a [2381AS](http://www.es.co.th/schemetic/pdf/TOT-2381AS-B.pdf) 3-digit 7S-LED display with common cathode.
+
+```
+Pin LED   Connected to STM
+ 1  Seg-E   PD1/SWIM
+ 2  Seg-D   PD3
+ 3  Seg-DP  PD2
+ 4  Seg-C   PC7	
+ 5  Seg-G   PC6	
+ 6          (no pin)
+ 7  Seg-B   PA1
+ 8  Dig3    PB4 (200R) rightmost 
+ 9  Dig2    PB5 (200R) middle
+10  Seg-F   PA2
+11  Seg-A   PD5
+12  Dig-1   PD4 (200R) leftmost
+```
+
+### W1209 Schematics 
 
 Someone has [published](http://mgslab.com/?p=337) the schematics:
 
@@ -322,6 +347,6 @@ Someone has [published](http://mgslab.com/?p=337) the schematics:
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
 
-It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available that work around this oddity.  
+It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available to work around this oddity.
 
 [SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
