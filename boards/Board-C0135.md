@@ -148,7 +148,7 @@ Pin STM	Connected to
 8   Vcap C
 9   VDD	+3.3V  
 10  PA3	Key "S2" (0:pressed) 
-11  PB5	RS485 driver (DE-/RE)
+11  PB5	RS485 driver enable (DE-/RE, R21 10k pull-up)
 12  PB4	Relay1 (0:on)
 13  PC3	Relay2 (0:on)
 14  PC4	Relay3 (0:on)
@@ -159,6 +159,13 @@ Pin STM	Connected to
 19  PD2	IN2 (AIN3, TIM2_CH3)
 20  PD3	IN1 (AIN4, TIM2_CH2)
 ```
+## RS485 Interface
+
+According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_061912.pdf) transceiver IC has standard [SN75176B](http://www.ti.com/lit/ds/symlink/sn75176a.pdf) features. It's specified for 3.3V supply but it's 5V tolerant, and the "absolute maximum rating" of 6V indicates that it can be operated with 5V as well (in case someone wants to modify the C0135 board to 5V operation by simply replacing the linear regulator).
+
+![SP3485](https://user-images.githubusercontent.com/5466977/34650026-2ac4e962-f3ba-11e7-8fe9-5bbcc7faa701.png)
+
+`/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the RS485 bus is blocked in the  case of (most) µC failures.
 
 ## C0135 design review
 
