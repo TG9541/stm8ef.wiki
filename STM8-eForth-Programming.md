@@ -10,11 +10,13 @@ A program can be as simple as this:
 
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): what a Forth implementation can do can be defined "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
 
-STM8 eForth runs on the target µC and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, or character I/O redirection. 
+STM8 eForth runs on the target µC and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, and character I/O redirection. 
 
-STM8 eForth is compact: on an STM8S003F3, with 8K Flash and 1K RAM, it consumes about half of the memory resources. Applications use the Forth environment like a library, which makes them very code efficient!
+STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes no more than half of the memory resources, all while serving as a library. The Forth environment makes applications very memory efficient!
 
-This page provides an STM8 eForth walk-through. Please refer to the following pages for specific topics:
+This page provides an STM8 eForth walk-through, however, the [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on a the W1209 low-cost thermostat hardware.
+
+Please refer to the following pages for specific topics:
 
 * [[STM8 eForth Interrupts]]: interrupt handlers in Forth
 * [[Background Task|STM8 eForth Background Task]]: Forth tasks that run in the background
@@ -22,8 +24,6 @@ This page provides an STM8 eForth walk-through. Please refer to the following pa
 * [[Alias Words|STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
 * [[Programming Tools|STM8 eForth Programming Tools]]: methods and tools for programming
 * [[Build and Test Automation|STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
-
-The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) can serve as an example for STM8 eForth application.
 
 Skilled programmers have worked with Forth for decades, it has a rich tradition, and there are many resources on-line. The following free books are highly recommended:
 
