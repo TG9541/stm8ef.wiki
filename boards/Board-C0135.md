@@ -2,7 +2,9 @@
 
 The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of about $8.00 it's an interesting board for small control applications. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
 
-Note that the board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135" now, you'll still find the board - maybe because of this page.
+**Important note**: there AliExpress you'll find two variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
+
+The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page.
 
 The C0135 relay board has the following characteristics:
 
@@ -10,12 +12,14 @@ The C0135 relay board has the following characteristics:
 * 3.3V internal supply voltage (not "5V" as often advertised!)
 * 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
 * Unprotected input, two of them with analog input option
-* RS485 interface (e.g. MODBUS)
-* RX/TX with 3.3V level on 4 pin header (pins unpopulated)
+* RS485 interface (e.g. for Modbus)
+* RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
 
-On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135]. 
+On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135].
+
+[C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
 
 ## C0135 Forth Support
 
@@ -171,5 +175,3 @@ Doing a design review with the engineer who made this board would be fun:
 * The 8MHz looks crystal is nice, but for all practical tasks the accuracy of the 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of UARTS). If required, the crystal can be replaced by a pin header to expose PA1 and PA2.
  
 Even a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for the advertised application. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
-
-[C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
