@@ -1,20 +1,20 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-For less than $0.20 STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
+STM8S Value Line [STM8S003F3P6][S003] controllers for less than $0.20 provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-Many cheap Chinese control boards are based on low-cost STM8S µCs:
+This is why many cheap Chinese control boards are based on low-cost STM8S µCs:
 
-* [[W1209|Board W1209]] thermostat modules with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
-* [STM8S103F3 breakot boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
-* [[CN2596|Board CN2596]] DC/DC modules for about $1.60 use the STM8S003F3 in a 7S-LED voltmeter driver
-* [[XH-M188|Board XH-M188]] linear power supply with STM8S003F3 as a set-point UI
-* ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI modules with [STM8S003F3U6][S003] "I/O extender" for about $2.10
+* [[W1209|Board W1209]] thermostat module with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
+* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
+* [[CN2596|Board CN2596]] DC/DC module for $1.60 use the STM8S003F3 as a voltmeter driver
+* [[XH-M188|Board XH-M188]] linear power supply with a STM8S003F3 for setting the output voltage
+* ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI module with [STM8S003F3U6][S003] "I/O extender" for about $2.30
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Most "cheap gadgets" are the result of "not so great" engineering. However, many boards are a "commodity", and you can't beat the price. No matter how cheap, they are till more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
+Most "cheap gadgets" are the result of "not so great" engineering. However, many boards widely available, and you can't beat the price. No matter how cheap, these boards are more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
 [TG9541/STM8EF](https://github.com/TG9541/stm8ef) is akin to an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Like in an 80s BASIC computer all that runs on the µC, and it can be used as building blocks for your application! A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth). Even interrupt handlers can be programmed interactively!
 
