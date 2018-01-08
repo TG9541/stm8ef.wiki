@@ -28,9 +28,9 @@ Many boards are easy to reverse-engineer, and this Wiki presents the result. In 
 
 ## Breakout Boards
 
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of EEPROM is guaranteed.
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip - [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of EEPROM is guaranteed.
 
-Other than the boards described below, many other STM8S breakout boards are available. The code in this repository contains configurations that work with most (if not all) STM8S003, STM8S103, and STM8S105 breakout boards.
+Besides the boards described below, many other STM8S breakout boards are available. The STM8 eForth repository provides configurations that work with most (if not all) STM8S003, STM8S103, and STM8S105 breakout boards.
 
 ### STM8S103F3P6 Breakout Board
 
