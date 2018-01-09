@@ -1,12 +1,12 @@
 # CN2596-2 "DCDC converter with Voltmeter"
 
-Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based voltmeter can be modified into a programmable power supply with little effort. There is an ongoing project "[Low-Cost Programmable Power Supply](https://hackaday.io/project/19647-low-cost-programmable-power-supply)" on Hackaday.io, which also demonstrates use cases like [automotive power-supply robustness test](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) ("cold-cranking").
+Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based voltmeter can be modified into a programmable power supply with little effort. There is an ongoing project [Low-Cost Programmable Power Supply on Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply), which demonstrates use cases like [automotive power-supply robustness test](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) ("cold-cranking").
 
 [Release v2.2.8](https://github.com/TG9541/stm8ef/releases/tag/v2.2.8) introduces support for modified CN2596-2 boards.
 
 ## PCB modification for LM2596 control
 
-The following instructions assume the module type in the picture below. When purchasing modules, search for "LM2596 1.3-37V Step-Down", and look for green (rarely blue) PCBs, with a LM317 in a TO92 package.
+The following instructions assume the module type in the picture below. When purchasing modules, search for "LM2596 1.3-37V Step-Down", and look for green (rarely blue) PCBs, with a LM317 in a TO92 package (avoid the slightly larger blue ones with the LM317 in a SOT223 SMD package).
 
 In order to control the LM2596 with the voltmeter µC some simple modifications of the board are required. The picture below shows a fully modified board.
 
