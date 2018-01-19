@@ -77,7 +77,7 @@ You'll find that the beeper is quite effective (enter `silence` to stop it).
 
 The board support provides half-duplex console access through PD1/SWIM on the ICP header. Please note that PD1 also is the clock pulse for the 7S-LED column shift register, and that up to 2 seconds after a serial transmissions the LED display is blanked to improve robustness of the communication. 
 
-An example picocom configuration for half-duplex communication is described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#transferring-forth-code).
+The half-duplex interface is designed to work with e4thcom, or with the example Picocom configuration for half-duplex communication described [here](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#transferring-forth-code).
 
 The following sketch shows how to connect a serial interface adapter using the [SWIMCOM method](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards):
 
@@ -89,13 +89,13 @@ XH-W1401       .
                .      |      
 ICP header     .     ---
                .     / \  1N4148 
-VCC ----------[1]    ---  
+VCC ----------<4>    ---  
                .      |
-PD1/SWIM------<2>-----*----o serial RxD "TTL"
+PD1/SWIM------<3>-----*----o serial RxD "TTL"
                .
-NRST----------<3>
+NRST----------<2>
                .
-GND-----------<4>----------o serial GND
+GND-----------[1]----------o serial GND
                .     
 ................   
 ```
