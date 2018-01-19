@@ -83,21 +83,21 @@ The following sketch shows how to connect a serial interface adapter using the [
 
 
 ```
-XH-W1401       .      
-               .      e.g. "CH340 USB serial converter"
+................  
+  XH-W1401     .                   .      e.g. "CH340 USB serial converter"
                .      .----o serial TxD "TTL"
-               .      |      
-ICP header     .     ---
+       ( )     .      |      
+               .     ---
                .     / \  1N4148 
-VCC ----------<4>    ---  
+VCC ------<4>  .     ---  
                .      |
-PD1/SWIM------<3>-----*----o serial RxD "TTL"
+PD1/SWIM--<3>--.------*----o serial RxD "TTL"
                .
-NRST----------<2>
+NRST------<2>  .
                .
-GND-----------[1]----------o serial GND
+GND-------[1]--.-----------o serial GND
                .     
-................   
+ICP header     . 
 ```
 
 ## W1401 Hardware Description
