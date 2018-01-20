@@ -1,8 +1,8 @@
 # W1401 Thermostat module
 
-The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer). It can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's widely available at a price as low as $2.30, about a dollar more than the W1209. The relay is rated 250VAC, and, unlike other thermostats, the PCB design looks good enough to actually consider using it for switching mains voltage.
+The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer) which can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's not much more expensive than a W1209, at a retail price starting from about $2.30. The relay is rated 250VAC, and, unlike other thermostats, the PCB design looks good enough to actually consider using it for switching mains voltage.
 
-The board has 3 2-digit 7S-LED displays without decimal point (retrofitting is possible).
+The board has 3 2-digit 7S-LED displays without decimal point, however, retrofitting the DP is possible.
 
 The board has the following features:
 
@@ -18,22 +18,20 @@ The board has the following features:
 
 ## W1401 Board Support
 
-Starting from release STM8EF v2.2.7 the source code in the `master` branch is ready for applications, and there is a W1401 HEX binary in the [releases section](https://github.com/TG9541/stm8ef/releases). 
+Starting from release STM8 eForth v2.2.7 the source code in the `master` branch is ready for applications, and there is a W1401 HEX binary in the [releases section](https://github.com/TG9541/stm8ef/releases). 
 
-The following board features are currently supported:
-
+STM8 eForth currently supports the following board features:
+ 
 * 2-wire serial interface through PD1/SWIM
 * 7S-LED through vectored I/O (auto-off with time delay while the serial interface active)
 * board keys through vectored I/O
 * relay/red LED, and green LED through `OUT!`
 * buzzer with programmable pitch (`BEEP_CSR` HW-register)
-* read sensor input with `5 ADC! ADC@`
+* read sensor input (e.g. `5 ADC! ADC@`)
 
-Some more information is available on the [STM8EF Hackaday.io log](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
+Some more information is available on the [STM8 eForth log on Hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/53523-w1401-board-support-complete-update).
 
-### Board UI Character IO
-
-The W1401 board provides 4 keys and 3 two digit 7S-LED displays. The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section.
+### Board UI Character Input
 
 The 4 keys are mapped as follows:
 
@@ -47,6 +45,24 @@ Key|?KEYB|BKEY
 Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
 
 The [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+
+### Board UI Character Output
+
+The W1401 board provides 4 keys and 3 two digit 7S-LED displays. The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section.
+
+For ease of use the LED display is organized in 2-digit groups: 
+
+* emitting a `CR` moves the leftmost 2-digit group
+* emitting a blank character (`SPACE`) moves the character output to the next 2-digit group
+
+The following code demonstrates this behavior: 
+
+```
+: show 1 . 2 . 3 . CR ;
+' show BG !
+```
+
+Running `show` from the command line results in `1 2 3<new line>`. Running it in the background displays ` 1` in the leftmost 2-digit group, ` 2` in the middle, and ` 3` on the right group (all right aligned).
 
 ### Board Digital Outputs
 
@@ -84,9 +100,9 @@ The following sketch shows how to connect a serial interface adapter using the [
 
 ```
 ................  
-  XH-W1401     .                   .      e.g. "CH340 USB serial converter"
+  XH-W1401     .
                .      .----o serial TxD "TTL"
-       ( )     .      |      
+       ( )     .      |      e.g. "PL2302 USB serial converter"
                .     ---
                .     / \  1N4148 
 VCC ------<4>  .     ---  
@@ -100,11 +116,13 @@ GND-------[1]--.-----------o serial GND
 ICP header     . 
 ```
 
+Note: the W1401 assigns GND to pin 1, which is an unusual feature.
+
 ## W1401 Hardware Description
 
-The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and using the GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) is a bit complicated. The solution is to make the LED shift register clock pulses very short compared to the serial interface bit time. The code implements a 64ns clock pulse, which a CH340 serial interface chip filters out, and it's also possible to use a simple RC filter (e.g. 47R/10nF) to hide it from UARTs with different noise filter characteristics (e.g. the interrupt driven implementation in this project).
+The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and using GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) is a bit complicated. To make the serial interface work together with the LED display the shift register clock pulses are very short compared to the serial interface bit time. The board support code implements a 64ns clock pulse, which most serial interface devices filter out. It's also possible to use a simple RC filter (e.g. 47R/10nF) to hide the pulses from UARTs with different noise filter characteristics (e.g. the interrupt driven implementation in this project).
 
-The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) may fail. However, programming through SWIM is possible if NRST isn't connected (SWIM only). I recommend either removal, or replacement with 100nF max. 
+The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) may fail. However, programming through SWIM is possible if NRST isn't connected (SWIM only).
 
 ![XH-W1209-back](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1401-2.jpg)
 
@@ -166,7 +184,8 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 10 Q4 R10 L3621.7, L5621.3 segment E
 11 Q5 R11 L3621.4, L5621.6 segment F
 12 Q6 R12 L3621.1, L5621.5 segment G
-13 Q7 NC
+13 Q7 (can be wired to DP)
 14 VCC
 ```
-The DP segment isn't connected, but it's possible to hand-wire 74HC164 pin 13 to L5621 pin 2 and to both L3621 pin2.
+
+The DP segment isn't connected, but it's possible to hand-wire 74HC164 pin 13 to pin2 of the L5621 and L3621 7S-LED displays.
