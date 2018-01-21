@@ -45,16 +45,9 @@ The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `
 
 The W1219 board provides 3 keys and two 3-digit 7S-LED displays (red and green). The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section. STM8 eForth code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays).
 
-For ease of use the LED display is organized in 3-digit groups:
+The LED display is organized in right-aligned 3-digit groups that each work similar to the display of a pocket calculator. `SPACE` switching between the groups works, and `CR` moves to the upper group.
 
-* character output is right-aligned inside a group
-* emitting a single blank (`SPACE`) moves the cursor to the next digit group, and blanks it 
-* emitting `CR` moves the upper 3-digit group without blanking it
-* emitting `,` is rendered as a blank
-* emitting `.` is rendered as DP at the last latest emitted character
-* emitting more than 3 characters won't result in spilling into the next group (`23.,5` displays `3. 5`)
-
-The following code demonstrates the group output feature: 
+The following code demonstrates the [group output feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming#7s-led-display-character-output):
 
 ```
 : show 11 . 22 . CR ;
