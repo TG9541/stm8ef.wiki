@@ -50,12 +50,9 @@ The [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Pr
 
 The W1401 board provides 4 keys and 3 two digit 7S-LED displays. The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section.
 
-For ease of use the LED display is organized in 2-digit groups: 
+The LED display is organized in right-aligned 2-digit groups that each work similar to the display of a pocket calculator. `SPACE` switching between the groups works, and `CR` moves to the leftmost group.
 
-* emitting a `CR` moves the leftmost 2-digit group
-* emitting a blank character (`SPACE`) moves the character output to the next 2-digit group
-
-The following code demonstrates this behavior: 
+The following code demonstrates the [group output feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming#7s-led-display-character-output): 
 
 ```
 : show 1 . 2 . 3 . CR ;
@@ -63,6 +60,7 @@ The following code demonstrates this behavior:
 ```
 
 Running `show` from the command line results in `1 2 3<new line>`. Running it in the background displays ` 1` in the leftmost 2-digit group, ` 2` in the middle, and ` 3` on the right group (all right aligned).
+
 
 ### Board Digital Outputs
 
