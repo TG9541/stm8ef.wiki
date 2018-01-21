@@ -196,7 +196,7 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 
 ### 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)).
+Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple.
 
 The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, or W1401 3x 2-digits) that each work similar to the display of a pocket calculator:
 
@@ -206,6 +206,8 @@ The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x
 * `,` is rendered as a blank
  
 Emitting more than the characters of a group won't spill into the next group (`23..,5` is rendered as `3. 5`).
+
+Please refer to [[STM8 eForth Board Character IO]] for a detailed discussion, and example code.
 
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
