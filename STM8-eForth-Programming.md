@@ -198,10 +198,14 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 
 Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple (see [example code on the W1209 page](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io)).
 
-Numeric output to multiple groups of 7S-LED displays (e.g. boards W1219 2 x 3 digits, or W1401 3 x 2 digits) is also simple:
+The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, or W1401 3x 2-digits) that each work similar to the display of a pocket calculator:
 
-* `CR` moves the output to the first "tab" group without changing the display contents
-* a `space` character moves the output to the next 7S-LED group if it was not preceded by a move, and clears the current 7S-LED group digits
+* `CR` moves the cursor to the first (leftmost, upper) 3-digit group without blanking it
+* `SPACE` after another printable character moves the cursor to the next group, and blanks it 
+* `.` is rendered as DP without shifting characters to the left
+* `,` is rendered as a blank
+ 
+Emitting more than the characters of a group won't spill into the next group (`23..,5` is rendered as `3. 5`).
 
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
