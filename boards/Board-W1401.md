@@ -52,15 +52,16 @@ The W1401 board provides 4 keys and 3 two digit 7S-LED displays. The usage of ke
 
 The LED display is organized in right-aligned 2-digit groups that each work similar to the display of a pocket calculator. `SPACE` switching between the groups works, and `CR` moves to the leftmost group.
 
-The following code demonstrates the [group output feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming#7s-led-display-character-output): 
+The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
 ```
-: show 1 . 2 . 3 . CR ;
-' show BG !
+: timer TIM 655 / ;
+: ain 5 ADC! ADC@ 100 1023 */ ;
+: show timer . ain . BKEY . CR ;
+' show bg !
 ```
 
-Running `show` from the command line results in `1 2 3<new line>`. Running it in the background displays ` 1` in the leftmost 2-digit group, ` 2` in the middle, and ` 3` on the right group (all right aligned).
-
+The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
 
 ### Board Digital Outputs
 
