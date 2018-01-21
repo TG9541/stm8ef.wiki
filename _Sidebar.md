@@ -3,6 +3,7 @@
    * [[Compile Forth to Flash|STM8 eForth Compile to Flash]]
    * [[Forth Background Task|STM8 eForth Background Task]]
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
+   * [[Board Character IO|STM8 eForth Board Character IO]]
    * [[Using Alias Words|STM8 eForth Alias Words]]
    * [[Programming Tools|STM8 eForth Programming Tools]]
    * [[Build and Test Automation|STM8 eForth Build and Test Automation]]
