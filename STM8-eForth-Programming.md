@@ -341,7 +341,7 @@ cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code above compile to 385 bytes, that's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code contain a tree definition, and 4 traversal routines that compile to 385 bytes of code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
 
 ### Defining *Defining Words* with `CREATE .. DOES>`
 
