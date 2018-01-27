@@ -1,4 +1,5 @@
 * [[Home]]
+   * [[FAQ|STM8 eForth FAQ]]
 * [[STM8 eForth Programming]]
    * [[Compile Forth to Flash|STM8 eForth Compile to Flash]]
    * [[Forth Background Task|STM8 eForth Background Task]]
