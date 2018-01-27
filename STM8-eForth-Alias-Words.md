@@ -1,11 +1,33 @@
 # Alias Words
 
-Alias Words is a unique feature of TG95451/STM8EF that allows "retrofitting" dictionary entries for previously unlinked Forth code in the Flash ROM. The feature was proposed by @RigTig in issue #26 and #27:
+Alias Words is a unique feature of TG95451/STM8EF for creating dictionary entries for existing machine code it covers use cases for dictionary entries like the following:
+
+* linked previously unlinked Forth words in Flash into the dictionary
+* provide words for code positions halfway into a colon definition (instead of factoring)
+* keep words accessible after redefinition
+
+Due to a core feature, Alias Words directly return the aliased code addresses. Therefore removing Alias definitions won't break the code using them.
+
+The feature was proposed by @RigTig in issue #26 and #27:
 
 * create minimal Forth core binaries by leaving out all non-essential parts of the dictionary
 * extract addresses from a the `forth.rst` list file in the out folder
 * [create alias words](https://github.com/TG9541/stm8ef/issues/26#issuecomment-304434734) from extracted addresses when, and compile them into RAM as needed
 * compile new words [using an alias word](https://github.com/TG9541/stm8ef/issues/27#issuecomment-304463949)
+
+Alias Words for unlinked STM8 eForth words are now automatically generated in the board build process. In the binary release they are in the `out/<BOARD>/target`folder. After linking that folder to `./target` in the working directory, in e4thcom (and `codeload.py`) such Alias Words can be used easily, e.g.:
+
+```
+#require ULOCKF
+#require LOCKF
+
+: !F ( n a -- )
+  \ write n to a in Flash memory
+  ULOCKF ! LOCKF
+;
+```
+
+The words `ULOCKF` and `LOCKF` were removed from the standard dictionary to safe memory space (in many cases `NVM` and `RAM` can be used instead). The example creates aliases to make a simple Flash store word.
 
 ## Defining Alias Words
 
@@ -20,8 +42,14 @@ A definer for Alias Words may look like this:
 Using `ALIAS` creating alias words is akin to defining a constant:
 
 ```
+\ create
 ' . ALIAS .. ok
 56 .. 56 ok
+
+: a 123 [ here ] . ; ok
+ALIAS b ok
+a 123 ok
+23 b 23 ok
 ```
 
 ## Alias Words Technical Background
