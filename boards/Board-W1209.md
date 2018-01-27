@@ -347,6 +347,8 @@ Someone has [published](http://mgslab.com/?p=337) the schematics:
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
 
+**Note**: there was a report about a hardware variant with a 5k reference sensor. Please refer to [W1209 data logging thermostat issue #17](https://github.com/TG9541/W1209/issues/17)!
+
 It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available to work around this oddity.
 
 [SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
