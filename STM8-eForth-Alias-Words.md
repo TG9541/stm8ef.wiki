@@ -1,6 +1,8 @@
 # Alias Words
 
-Alias Words is a unique feature of TG95451/STM8EF for creating dictionary entries for existing machine code it covers use cases for dictionary entries like the following:
+Alias Words is a unique feature of TG95451/STM8EF for creating dictionary entries for existing machine code in the binary which have no dictionary entry in the binary distribution. The end result is a smaller binary distribution which still contains the machine code of words defined in forth.asm, but the dictionary information for many words has been omitted. Alias Words are the mechanism by which dictionary entries for these machine code words are added at a later date as needed.
+
+Alias Words allow the programmer to create dictionary entries like the following:
 
 * linked previously unlinked Forth words in Flash into the dictionary
 * provide words for code positions halfway into a colon definition (instead of factoring)
@@ -28,6 +30,25 @@ Alias Words for unlinked STM8 eForth words are now automatically generated in th
 ```
 
 The words `ULOCKF` and `LOCKF` were removed from the standard dictionary to safe memory space (in many cases `NVM` and `RAM` can be used instead). The example creates aliases to make a simple Flash store word.
+
+For programmers using a windows terminal the following procedure using the example DIGIT will allow dictionary entries to be added for any words which have been left out of the dictionary.
+````
+NVM \ if you want to create the dictionary entry in flash for use in a later session
+ : DIGIT [ $CC C, $88F1 , OVERT  
+\ this is the file DIGIT in the target sub-directory for the board you are using
+\ in forth.rst you see the $88F1 address where DIGIT is referenced when the binary using forth.asm was assembled 
+
+words \ we now see Digit in the dictionary
+ DIGIT IRET SAVEC RESET RAM <snip>
+
+RAM \ since the dictionary entry for DIGIT was added to NVM, we must switch to RAM to make the dictionary entry permanent
+
+cold \ do a cold restart or power cycle
+STM8eForth 2N2.21 ok
+ words
+ DIGIT IRET SAVEC RESET RAM <snip> \ we see DIGIT is still there
+ 9 digit . 57 ok  \ and it works as expected
+````
 
 ## Defining Alias Words
 
