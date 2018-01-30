@@ -1,6 +1,8 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-STM8S Value Line [STM8S003F3P6][S003] controllers for less than $0.20 provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent!
+STM8S Value Line [STM8S003F3P6][S003] controllers for less than $0.20 provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent! 
+
+Warning: a substitute chip made by Novoton has now started appearing on the W1209 boards and may well appear on other boards soon. It appears there is no way of connecting via the SWIM connector to these Novoton chips. Check with your vendor first before purchase. 
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
