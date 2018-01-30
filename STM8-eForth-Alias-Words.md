@@ -122,3 +122,6 @@ ram cold
 stm8eForth v2.2
 hex ' old-a . 9336 ok
 ```
+
+##  Which words are missing?
+Look in the target folder for the binary you are using e.g. \out\W1209-FD\target for the W1209 board with full duplex. The words with no dictionary entry, but included in the binary as code, are listed here. Use the alias functionality to create dictionary entries as needed.
