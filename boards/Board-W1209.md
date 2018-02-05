@@ -2,6 +2,8 @@
 
 The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price below $1.50 it can be used for "set and forget" applications.
 
+**Note: lately, there have been reports of more or less compatible W1209 clones. Please refer to [Issue #153](https://github.com/TG9541/stm8ef/issues/153) for more info!**
+
 A **[GitHub project for a W1209 Data-Logging Thermostat][W1209log]** provides an alternative firmware: it's based on STM8 eForth, and interactively programming other control applications, e.g. using level, pressure, or light sensors, is easy!
 
 [![XH-W1209](https://user-images.githubusercontent.com/5466977/34077952-4023969c-e310-11e7-8313-49407c417ac9.png)][W1209log]
