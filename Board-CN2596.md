@@ -44,7 +44,7 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 * solder the anode of a 1N4148 diode to pin 3 of the 7S-LED display (segment DP, PC7). 
 * wire a 3 pin connector to pin 3 of the display, the cathode of the 1N4148, and to GND.
 * connect the RxD line of a serial-TTL converter to the "anode pin" of the serial connector, and TxD to the "cathode pin"
-* start a terminal program at 9600 baud, and test the connection by pressing ENTER
+* start a terminal program (preferably e4thcom) at 9600 baud, and test the connection by pressing ENTER
 
 Note: the serial interface works in "half-duplex" mode without collision detection. This works transparently, as long a command-response handshake is applied (e4thcom does that by using a local command buffer, non-interactive applications should send a `CR`, and wait for the `LF` character). Details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
 
@@ -61,7 +61,7 @@ Also, it wasn't possible to get below 20mV output voltage (after all, a bias to 
   DUP 2+ 2+ @ SWAP @ - ;
 : @inter ( x a -- y ) \ find value pairs, interpolate
   DUP @ 1- >R 2+ DUP BEGIN 
-    3 PICK OVER @ < NOT WHILE 
+    2 PICK OVER @ < NOT WHILE 
     NIP DUP 2+ 2+ NEXT 
       DROP DUP
     ELSE R> DROP THEN \ eForth LEAVE idiom
@@ -73,6 +73,8 @@ Also, it wasn't possible to get below 20mV output voltage (after all, a bias to 
 ``` 
 
 `@dif` looks up two values returns the difference (X1-X0 or Y1-Y0 depending on the offset). `@inter` does a table lookup with interpolation. The input is the value and the address of a table with n value pairs (Xn, Yn) ordered by ascending values of X, and preceded by the number of n (the sequence `R> ... BEGIN` is equivalent to `FOR`, and the `FOR .. WHILE .. NEXT .. ELSE .. THEN` is an eForth idiom for an extended `DO .. LEAVE .. LOOP` structure). Compiled, this code needs just 177 bytes, and since it doesn't use global variables it's 'thread safe'.
+
+Note: e4thcom users can just run `#require @inter` to load the interpolation word from the STM8 eForth library
 
 When representing the voltage in units of mV, and the following table with 14 grid points does the linearization:
 
