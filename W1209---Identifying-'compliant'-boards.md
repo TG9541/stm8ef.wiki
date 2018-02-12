@@ -3,9 +3,11 @@ Since the original forth implementation the W1209 boards have begun to morph int
 
 ## 1. Micro
 
-This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8ef. Swapping the micro has proved one way to get them going.
+This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8ef. 
 
-![](https://user-images.githubusercontent.com/20902507/36072393-098ebdb6-0f5a-11e8-947c-2984f65668dd.png)
+If you can't read the lettering on the micro check for the presence of the indicated capacitor. This capacitor must be present for the STM8 chip to work, so if it is missing then avoid this board. Swapping the micro and adding the capacitor has proved one way to get them going.
+
+![](https://user-images.githubusercontent.com/20902507/36082169-c83ffe14-0fe1-11e8-85e5-d7f32f0b44e0.jpg)
 
 ## 2. Original Board - Common Cathode Display
 
