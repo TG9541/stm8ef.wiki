@@ -1,18 +1,26 @@
-Background
+## Background
 Since the original forth implementation the W1209 boards have begun to morph into functionally similar but electrically different boards. Here then is a check list of what to look for when buying one of these boards.
 
 ## 1. Micro
 
-Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8ef. Swapping the micro has proved one way to get them going.
+This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8ef. Swapping the micro has proved one way to get them going.
 
 ![](https://user-images.githubusercontent.com/20902507/36072393-098ebdb6-0f5a-11e8-947c-2984f65668dd.png)
 
-## 2. Original Board
+## 2. Original Board - Common Cathode Display
 
 Still available. Here is a pic of the two sides. Differences are marked on variations below.
 ![](https://user-images.githubusercontent.com/20902507/36072540-1d64b618-0f5c-11e8-9e76-0c0343b171f2.jpg)
 
-## 3. One of the working variations.
-Take note of the highlighted parts on the pictures which show the differences. Appears to have been re-routed and a slightly different relay used. Functionally identical to the original board apart from the resistor supplying the NTC resistor which is now 10k.
+## 3. One of the working variations - Common Cathode Display
+Take note of the highlighted parts on the pictures which show the differences. Appears to have been re-routed and a slightly different relay used. Functionally identical to the original board apart from the resistor supplying the NTC resistor which is now 10k. On some variants a 5k resistor is found here too.
+The presence of the isolation cut-outs around the relay, or differences in the silkscreen font and weight, simply point to a different manufacturer or production run. In themselves they do not discriminate between good or bad boards.
 ![](https://user-images.githubusercontent.com/20902507/36072541-1dab4efc-0f5c-11e8-99bb-8f5cca734a5d.jpg)
 ![](https://user-images.githubusercontent.com/20902507/36072538-1cd07d7c-0f5c-11e8-9d43-aeacad1edbab.jpg)
+
+## 4. Common Anode variation
+In early 2018 a common anode display was found on a board marked XH-W1209. A common anode binary was prepared and confirmed the board can be made to work. The difference between this variation and the common cathode varieties is very hard to spot and can only be seen on the rear of the board in the via's under the micro. Unless the vendor pics show the part number of the display (TUSO-02803-U is a common anode display) it is hard to tell!
+![](https://user-images.githubusercontent.com/20902507/36081567-7cebaffe-0fdb-11e8-90b1-90019bb124ee.jpg)
+
+## Conclusion
+At present as long as you get a board with an ST micro there is a binary version of STM8ef available to support it. The majority of boards are common cathode. Unless you knew you had a common anode board, first try the regular W1209-FD hex image when flashing.
