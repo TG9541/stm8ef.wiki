@@ -1,6 +1,6 @@
 # W1219 Thermostat module
 
-The XH-W1219 thermostat module with its STM8S µC and I/O (sensor input, keys, double display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At about $3.30 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
+The XH-W1219 thermostat module with its STM8S µC and I/O (sensor input, keys, double display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At about $2.60 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
 
 The board has the following features:
 
@@ -17,7 +17,7 @@ The board has the following features:
 
 A HEX file for the XH-W1219, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with ample free Flash memory for typical control applications.
 
-Most Forth programs written for the W1209 should work on the XH-W1219 with only minor modifications (e.g. `6 ADC!` instead of `6 ADC!`).
+Most Forth programs written for the W1209 should work on the XH-W1219 with only minor modifications (e.g. `5 ADC!` instead of `6 ADC!`).
 
 ### Analog Header
 
