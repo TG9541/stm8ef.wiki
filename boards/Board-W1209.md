@@ -2,7 +2,7 @@
 
 The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price below $1.50 it can be used for "set and forget" applications.
 
-**Note: there have been reports of more or less compatible W1209 clones. Please refer to the page ['compliant'-boards](https://github.com/TG9541/stm8ef/wiki/W1209---Identifying-'compliant'-boards) for more information!**
+**Note: there have been reports of more or less compatible W1209 clones. Please refer to the [identifying W1209 boards](https://github.com/TG9541/stm8ef/wiki/W1209-Identifying-'compliant'-boards) page for more information!**
 
 A **[GitHub project for a W1209 Data-Logging Thermostat][W1209log]** provides an alternative firmware: it's based on STM8 eForth, and interactively programming other control applications, e.g. using level, pressure, or light sensors, is easy!
 
@@ -349,7 +349,7 @@ Someone has [published](http://mgslab.com/?p=337) the schematics:
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
 
-**Note**: there was a report about a hardware variant with a 5k reference sensor. Please refer to [W1209 data logging thermostat issue #17](https://github.com/TG9541/W1209/issues/17)!
+**Note**: hardware variants with 5k or 10k pull-up (reference) resistors have been documented. Please refer to [W1209 data logging thermostat issue #17](https://github.com/TG9541/W1209/issues/17)!
 
 It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available to work around this oddity.
 
