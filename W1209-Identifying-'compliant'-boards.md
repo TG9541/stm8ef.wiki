@@ -1,9 +1,11 @@
 ## Background
-Since the original forth implementation the W1209 boards have begun to morph into functionally similar but electrically different boards. Here then is a check list of what to look for when buying one of these boards.
+Since the original forth implementation the W1209 boards have begun to morph into functionally similar but electrically different boards.
+
+Here then is a check list of what to look for when buying one of these boards.
 
 ## 1. Micro
 
-This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8ef. 
+This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8 eForth. 
 
 If you can't read the lettering on the micro check for the presence of the indicated capacitor. This capacitor must be present for the STM8 chip to work, so if it is missing then avoid this board. Swapping the micro and adding the capacitor has proved one way to get them going.
 
@@ -21,7 +23,10 @@ The presence of the isolation cut-outs around the relay, or differences in the s
 ![](https://user-images.githubusercontent.com/20902507/36072538-1cd07d7c-0f5c-11e8-9d43-aeacad1edbab.jpg)
 
 ## 4. Common Anode variation
-In early 2018 a common anode display was found on a board marked XH-W1209. A common anode binary was prepared and confirmed the board can be made to work. The difference between this variation and the common cathode varieties is very hard to spot and can only be seen on the rear of the board in the via's under the micro. Unless the vendor pics show the part number of the display (TUSO-02803-U is a common anode display) it is hard to tell!
+In early 2018 a common anode display was found on a board marked XH-W1209. A common anode binary was prepared and confirmed the board can be made to work, and the W1209-CA ("common anode") binary is now part of the GitHub Releases.
+
+The difference between this variation and the common cathode varieties is very hard to spot and can only be seen on the rear of the board in the via's under the micro. Unless the vendor pics show the part number of the display (TUSO-02803-U is a common anode display) it is hard to tell!
+
 ![](https://user-images.githubusercontent.com/20902507/36081567-7cebaffe-0fdb-11e8-90b1-90019bb124ee.jpg)
 
 ## Conclusion
