@@ -2,7 +2,7 @@
 
 The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of about $8.00 it's an interesting board for small control applications. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
 
-**Important note**: there AliExpress you'll find two variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
+**Important note**: there are two known variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
 
 The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page.
 
