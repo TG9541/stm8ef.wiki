@@ -349,7 +349,7 @@ Someone has [published](http://mgslab.com/?p=337) the schematics:
 
 Please note that `RT 10k` is the NTC, and hopefully the value for `C5` in the schematics is wrong (according to the specs C5 should be between 470nF and 3.3µF).
 
-**Note**: hardware variants with 5k or 10k pull-up (reference) resistors have been documented. Please refer to [W1209 data logging thermostat issue #17](https://github.com/TG9541/W1209/issues/17)!
+**Note**: the sensor reference resistor R2 normally is 20k. Hardware variants with 5k or 10k reference resistors have been documented, and these boards require different sensor data processing when used with a standard 10k@25°C NTC. Please refer to [W1209 data logging thermostat issue #17](https://github.com/TG9541/W1209/issues/17)!
 
 It's anybody's guess why the relay and the terminals are on the same side of the PCB as the display and the keys (the "set" key is almost hidden between 7S-LED and relay!). Mounting the module behind a front panel requires some tinkering (someone suggested moving the relay to the back of the PCB by drilling an extra hole). However, the W1209 board is so common that $1 laser-cut acrylic boxes are available to work around this oddity.
 
