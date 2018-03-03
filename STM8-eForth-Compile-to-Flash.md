@@ -35,7 +35,7 @@ Words in `RAM` mode are very useful as a temporary dictionary, e.g. for defining
 
 In eForth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
-From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned in `COLD`) makes the feature transparent to the user (it "just works"). 
+From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
 
 Arrays in RAM are also supported, e.g.:
 
@@ -153,31 +153,4 @@ The word `RAM` stores the pointers to the last word (LAST), and to the *head of 
 
 One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing 1000 or 10000 times is likely to work for a development device (which can be replaced if it fails). In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
 
-However, the main "stress factor" has been mitigated: temporary storage for the interpreter is always in RAM, even in `NVM` mode. Please note that there are some edge cases where this trade-off may cause problems (e.g. when using `,` in a colon definition). It's recommended to file an issue to discuss workarounds or improvements.  
-
-## Example Session with NVM
-
-The following session demonstrates the behavior of the modes RAM and NVM:
-
-```
-stm8eForth v2.1
-: wram ; ( compile a dummy word to RAM ) ok
-WORDS
- wram RAM NVM NVM? ADC@ ADC! OUT! LOCKF ULOCKF LOCK ULOCK 2C@ 2C! BSR 0= WORDS .S DUMP VARIABLE CREATE IMMEDIATE : CALL, ] ; ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF AGAIN UNTIL BEGIN I NEXT FOR $," LITERAL COMPILE [COMPILE] C, , ALLOT ' [ \ ( .( ? . U. U.R .R ."| $"| do$ CR TYPE SPACES SPACE NUF? KEY DECIMAL HEX ERASE FILL CMOVE @EXECUTE HERE 2@ 2! +! PICK 2/ 1- 1+ 2* 2- 2+ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = ABS - DNEGATE NEGATE NOT + 2DUP 2DROP ROT ?DUP BG TIM -1 1 0 BL OUT BASE UM+ XOR OR AND 0< OVER SWAP DUP DROP >R R> C@ C! @ ! doVar EXIT EXECUTE branch ?branch next doLit EMIT ?KEY hi 'BOOT COLD ok
-NVM ok
-42 CREATE AttUQ , ( create constant ) ok
-: tell AttUQ ? CR ; ok
-: test wram ; wram?
-( this definition failed because the vocabulary in RAM can't be used in mode compile! ) ok
-WORDS
- wram tell AttUQ RAM NVM NVM? ADC@ ADC! OUT! LOCKF ULOCKF LOCK ULOCK 2C@ 2C! BSR 0= WORDS .S DUMP VARIABLE CREATE IMMEDIATE : CALL, ] ; ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF AGAIN UNTIL BEGIN I NEXT FOR $," LITERAL COMPILE [COMPILE] C, , ALLOT ' [ \ ( .( ? . U. U.R .R ."| $"| do$ CR TYPE SPACES SPACE NUF? KEY DECIMAL HEX ERASE FILL CMOVE @EXECUTE HERE 2@ 2! +! PICK 2/ 1- 1+ 2* 2- 2+ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = ABS - DNEGATE NEGATE NOT + 2DUP 2DROP ROT ?DUP BG TIM -1 1 0 BL OUT BASE UM+ XOR OR AND 0< OVER SWAP DUP DROP >R R> C@ C! @ ! doVar EXIT EXECUTE branch ?branch next doLit EMIT ?KEY hi 'BOOT COLD ok
-( note that wram is listed before tell and AttUQ! ) ok
-RAM ok
-COLD
-stm8eForth v2.1
-WORDS ok
- tell AttUQ RAM NVM NVM? ADC@ ADC! OUT! LOCKF ULOCKF LOCK ULOCK 2C@ 2C! BSR 0= WORDS .S DUMP VARIABLE CREATE IMMEDIATE : CALL, ] ; ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF AGAIN UNTIL BEGIN I NEXT FOR $," LITERAL COMPILE [COMPILE] C, , ALLOT ' [ \ ( .( ? . U. U.R .R ."| $"| do$ CR TYPE SPACES SPACE NUF? KEY DECIMAL HEX ERASE FILL CMOVE @EXECUTE HERE 2@ 2! +! PICK 2/ 1- 1+ 2* 2- 2+ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = ABS - DNEGATE NEGATE NOT + 2DUP 2DROP ROT ?DUP BG TIM -1 1 0 BL OUT BASE UM+ XOR OR AND 0< OVER SWAP DUP DROP >R R> C@ C! @ ! doVar EXIT EXECUTE branch ?branch next doLit EMIT ?KEY hi 'BOOT COLD ok
-( note that wram is gone )
-tell
-42 ok
-```
+However, the main "stress factor" has been mitigated: temporary storage for the interpreter is always in RAM, even in `NVM` mode. Please note that there are some edge cases where this trade-off may cause problems (e.g. when using `,` in a colon definition). It's recommended to file an issue to discuss workarounds or improvements.
