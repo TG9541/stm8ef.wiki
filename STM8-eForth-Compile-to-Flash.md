@@ -1,16 +1,15 @@
 # Compile to Flash Memory
 
-STM8 eForth allows writing applications to Flash memory in a convenient way. This page provides an introduction to the problem, and explains the solution approach.
+Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing. STM8 eForth allows writing applications to Flash memory in a convenient way. 
 
-The following words control memory mode aspects:
+The following core words control the STM8 eForth memory mode:
 
 Word|Description|Availability
 -|-|-
 `NVM`|Switch to *Non Volatile Memory* mode|Core dictionary
 `RAM`|Switch to `RAM` mode, make the dictionary in Flash permanent|Core dictionary
 `RESET`|Restore original dictionary initialization pointers from shadow pointers(i.e. remove dictionary entries added in `NVM` mode)|Core dictionary
-`PERSIST`|Copy current dictionary initialization pointers to shadow pointers, including the `'BOOT` pointer|Library (`lib/`)
-`WIPE`|Remove temporary dictionary in RAM, switch to mode `RAM`, claim RAM pool for `VARIABLE` and `ALLOT`|Alias (`target/`)
+`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Alias (`target/`)
 
 The following listing shows an example session:
  
@@ -24,7 +23,14 @@ WORDS
  a  b IRET SAVEC RESET RAM NVM WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CONSTANT CREATE ] : ; OVERT ." AFT REPEAT WHILE ELSE THEN IF AGAIN UNTIL BEGIN NEXT FOR LITERAL C, , ' CR [ \ ( .( ? . U. TYPE SPACE KEY DECIMAL HEX FILL CMOVE HERE +! PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = DNEGATE 2DUP ROT ?DUP BL BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R R@ R> C! C@ ! @ 2@ 2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
 ```
 
-Words in `RAM` mode are very useful as a temporary dictionary, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing.
+There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
+  
+Word|Description|Availability
+-|-|-
+`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer)|Library (`lib/`)
+`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `RAM;`|Library (`lib/`)
+
+The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `RAM;`.
 
 **Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
 
@@ -33,7 +39,7 @@ Words in `RAM` mode are very useful as a temporary dictionary, e.g. for defining
 
 ## Forth VARIABLE in NVM mode
 
-In eForth, variables consist of a word in the dictionary, which use the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of DOVAR is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
+In eForth, a VARIABLE creates a words in the dictionary, which contain the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of `DOVAR` is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
 From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
 
