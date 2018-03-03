@@ -15,22 +15,25 @@ As an example, the following code implements an AWU (Auto Wake Up) handler:
 
 ```
 RAM
+#require :NVM
+
 \res MCU: STM8S103
 \res export AWU_APR
 \res export AWU_TBR
 \res export AWU_CSR1
 \res export INT_AWU
-DECIMAL 
-NVM
+DECIMAL
 
-HERE ] ( -- )  \ interrupt handler
+:NVM              \ interrupt handler
   SAVEC AWU_CSR1 C@ IRET
-[  INT_AWU !
+RAM; INT_AWU !
 
+NVM
 : initawu  ( -- ) \ AWU period about 1s
   31 AWU_APR C!   12 AWU_TBR C!   16 AWU_CSR1 C!
 ;
-: HALT ( -- )  \ encodes the STM8 `HALT` instruction
+
+: HALT ( -- )    \ encodes the STM8 `HALT` instruction
   [ $8E C, ]
 ;
 RAM
@@ -39,7 +42,7 @@ RAM
 initawu HALT \ test - will return after the AWU period
 ```
 
-The "nameless" interrupt handler is initiated with `HERE ]` (put start address on stack, switch to compiler mode). It first does a Forth VM context switch with `SAVEC`. Reading `AWU_CSR1` then clears the AWU interrupt flag, and `IRET` restores the Forth VM context, and returns to with the STM8 IRET instruction. The stack can be left unbalanced (`DROP` isn't required). `[` switches back to interpreter mode, and the start address of the handler (which is still on the stack) is then written to the AWU interrupt vector.
+The "nameless" interrupt handler is initiated with `:NVM` (put start address on stack, switch to `NVM` mode, start compiler mode). It first does a Forth VM context switch with `SAVEC`. Reading `AWU_CSR1` then clears the AWU interrupt flag, and `IRET` restores the Forth VM context, and returns to with the STM8 IRET instruction. The stack can be left unbalanced (`DROP` isn't required). `RAM;` switches back to interpreter mode, and the start address of the handler (which is still on the stack) is then written to the AWU interrupt vector.
 
 `initawu` initializes the Auto Wakeup Timer to about 1s delay, and the word `HALT` encodes the STM8 HALT instruction that shuts down the CPU clock until an interrupt occurs. 
 
