@@ -10,7 +10,7 @@ Word|Description|Availability
 `RAM`|Switch to `RAM` mode, make the dictionary in Flash permanent|Core dictionary
 `RESET`|Restore original dictionary initialization pointers from shadow pointers(i.e. remove dictionary entries added in `NVM` mode)|Core dictionary
 `PERSIST`|Copy current dictionary initialization pointers to shadow pointers, including the `'BOOT` pointer|Library (`lib/`)
-`WIPE`|Remove temporary dictionary in RAM, switch to mode `RAM`|Alias (`target/`)
+`WIPE`|Remove temporary dictionary in RAM, switch to mode `RAM`, claim RAM pool for `VARIABLE` and `ALLOT`|Alias (`target/`)
 
 The following listing shows an example session:
  
