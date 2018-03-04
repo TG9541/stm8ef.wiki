@@ -12,7 +12,7 @@ The repository is accompanied by a [project on hackaday.io](https://hackaday.io/
 
 TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
-Carefully designed embedded control features (e.g. background task, RAM and Flash management), and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8 Value Line devices (for example, see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). 
+Carefully designed embedded control features (e.g. background task, RAM and Flash management), and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for example, see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). STM8S Medium and High Density devices, and STM8L Low Density devices are also supported.
 
 Some other open-source µC Forth implementations have a richer feature set, or a bigger community (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M) but STM8 eForth has found its place.  It has received valuable contributions from the Forth community (not all of which have been tracked by GitHub). Thanks a lot :-)
 
