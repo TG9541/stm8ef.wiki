@@ -28,9 +28,9 @@ There are several extension words in the STM8 eForth `lib/` folder. With e4thcom
 Word|Description|Availability
 -|-|-
 `PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer)|Library (`lib/`)
-`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `RAM;`|Library (`lib/`)
+`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM`|Library (`lib/`)
 
-The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `RAM;`.
+The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
 
 **Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
 
