@@ -39,9 +39,9 @@ TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases
 
 The following things are required:
 
-* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC)
-* an inexpensive ST-LINK adapter
-* a serial interface adapter
+* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC), and an ST-LINK adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases)
+* a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
+* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) is recommended, but for interactive use Picocom,or Hyperterm, will work)
 
 For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, please refer to [[STM8 eForth Programming Tools]].
 
