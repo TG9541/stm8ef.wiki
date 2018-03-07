@@ -275,11 +275,11 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 : fibnums FOR I fibonacci U. NEXT ;
 15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
 ```
-On a STM8S, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications.
+On a STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications (one would obviously use a table lookup).
 
 #### Tree Traversal
 
-On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth) recursion can be very useful:
+On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric, and building tree data structures:
 
 ```
 #require RECURSE
@@ -341,7 +341,7 @@ cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code contain a tree definition, and 4 traversal routines that compile to 385 bytes of code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html).
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code, including tree definition, and 4 traversal routines, compile to 385 bytes of binary code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html). In practical applications, often only one traversal routine is needed, and tree building words sometimes can be left out of the binary.
 
 ### Defining *Defining Words* with `CREATE .. DOES>`
 
@@ -403,3 +403,7 @@ F<enter>
     
  ok
 ```
+
+## Further Reading
+
+The introduction on this page didn't cover working with temporary words in RAM, using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, [[Forth Background Task|STM8 eForth Background Task]], or programming [[Interrupts in Forth|STM8 eForth Interrupts]], among other topics. Please refer to the links at the beginning of the page, and in the sidebar.
