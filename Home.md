@@ -1,4 +1,4 @@
-# STM8 eForth
+# STM8 eForth Wiki Home
 
 This Wiki provides information on the following topics:
  
@@ -13,6 +13,13 @@ The repository is accompanied by a [project on hackaday.io](https://hackaday.io/
 TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
 Carefully designed embedded control features (e.g. background task, RAM and Flash operation), and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for example, see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). Configurations for STM8S Medium Density, and High Density devices, as well as some STM8L Low Density devices, are also supported.
+
+This project has the following goals:
+
+* provide an easy to use [Forth kit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming) for STM8 µCs,
+* engage with the Forth community on core, development environment, libraries, and applications,
+* provide board support for [common low-cost Chinese control boards][WG1], and
+* maximize the product *features* * *free space* even for Low-End STM8 controllers (for fun and profit)
 
 Some other open-source µC Forth implementations have a richer feature set, a bigger community, or both (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M), but STM8 eForth has found its place. Experienced members of the Forth community made valuable contributions, not all of which have been tracked by GitHub. Thanks a lot :-)
 
