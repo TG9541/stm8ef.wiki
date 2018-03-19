@@ -84,3 +84,25 @@ exec picocom \
     "$@" --imap igncr,lfcrlf --omap delbs \
     /dev/ttyUSB0
 ```
+
+## Using a Serial Interface with 2-Wire Communication
+
+The Forth console can be configured to use 3-wire interfaces in full-duplex, or 2-wire interface in half-duplex mode. A 2-wire interface is supported natively by the STM8 UART. For STM8S based boards without access to UART pins the generic binary `SWIMCOM` is provided: it performs 2-wire communication through PD1 on the SWIM ICP header.
+
+The following simple wired-or interface can be used:
+
+```
+
+STM8 device    .      .----o serial TxD "TTL"
+               .      |      (e.g. "CH340 USB serial converter")
+               .     ---
+               .     / \  1N4148
+               .     ---
+               .      |
+STM8 PD1/SWIM-->>-----*----o serial RxD "TTL
+               .
+GND------------>>----------o serial GND
+               .
+................
+```
+Please note that some PC serial interfaces require some efforts to matching logic levels (e.g. a low drop diode, a pull-up resistor, or buffers).
