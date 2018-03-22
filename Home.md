@@ -6,7 +6,7 @@ This Wiki provides information on the following topics:
 * [[STM8S Value Line Gadgets]] documents supported boards
 * general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C, the assembler, and the simulator uCsim)
 
-The repository is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where progress and use cases can be discussed with the maker community.
+The GitHub project is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where the project, and use cases, can be discussed with the maker community.
 
 ## About STM8 eForth
 
@@ -21,7 +21,7 @@ This project has the following goals:
 * provide board support for [common low-cost Chinese control boards][WG1], and
 * maximize the product *features* * *free space* even for Low-End STM8 controllers (for fun and profit)
 
-Some other open-source µC Forth implementations have a richer feature set, a bigger community, or both (e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M), but STM8 eForth has found its place. Experienced members of the Forth community made valuable contributions, not all of which have been tracked by GitHub. Thanks a lot :-)
+Some open-source µC Forth implementations have a richer feature set, or a bigger community (good examples are e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). STM8 eForth, however, has found its place thanks to valuable contributions by experienced members of the Forth community. Thanks a lot :-)
 
 [![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
 
@@ -37,4 +37,4 @@ There are many on-line Forth resources. Some of the most notable are:
 * Leo Brodie's books [Starting Forth](https://www.forth.com/starting-forth/), and [[Thinking Forth|http://thinking-forth.sourceforge.net/]]
 * scans of the magazine [[Forth Dimensions|http://www.forth.org/fd/contents.html]] ([[indexed|https://www.complang.tuwien.ac.at/forth/forth-dimensions/]])
 * some issues of [[Forthwrite, the FIG UK Magazine|http://www.figuk.plus.com/articles/]]
-* publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (many German, some in English).
+* publications by the German [[Forth-Gesellschaft e.V.|https://www.forth-ev.de/]] (mostly German, some in English).
