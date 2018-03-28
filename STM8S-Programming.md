@@ -121,7 +121,7 @@ For selecting a configuration it's not possible to define symbols on the command
 
 The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
 
-Thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on basic Flash control is provided, and programming Forth code to simulated Flash memory works.
+Thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on, basic Flash control is provided. Running Forth, and compiling Forth code into simulated Flash memory just works.
 
 Run `sstm8` in a first terminal window:
 ```
@@ -133,13 +133,13 @@ For interacting with the Forth console in the simulated µC use telnet in a seco
 telnet localhost 10000
 ```
 
-The from [`STM8EF v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on a tool is provided to compile Forth code (with `#include` from library code) in a STM8S binary in uCsim (see `forth` target in the `Makefile`).
-
 Note that `CTRL-h` works as `backspace`.
+
+From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on, a tool is provided to compile Forth code (with `#include` from library code) into a STM8S binary with the help of uCsim (refer to [[Build and Test Automation|STM8 eForth Build and Test Automation]]). 
 
 ## The SDCC Tool Chain by Example
 
-This chapter contains some results from learning to use SDCC with the STM8S target. 
+This chapter contains some results from my first steps with SDCC and the STM8S target. 
 
 ### The SDCC Assembler and Linker
 
