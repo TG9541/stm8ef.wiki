@@ -1,14 +1,14 @@
-Breakout boards, demo boards, and prototyping oriented products like Arduino, are the primary way for learning to know a µC architecture, for testing new design ideas, and for first stages of software-hardware integration in so called [PiL test](http://ieeexplore.ieee.org/document/7530751/?reload=true) (an alternative using "virtual hardware", e.g. as implemented in [[Build and Test Automation|STM8 eForth Build and Test Automation]]).
+Breakout boards, demo boards, and prototyping oriented products like Arduino, are a good way for exploring a µC architecture, for testing new design ideas, and for software-hardware integration test in a so called [PiL test](http://ieeexplore.ieee.org/document/7530751/?reload=true) (an alternative is using "virtual hardware", e.g. the one used in [[Build and Test Automation|STM8 eForth Build and Test Automation]]).
  
-The configurations `MINDEV` ("STM8S Low Density" devices STM8Sx03F3, STM8Sx03K3) or `STM8S105K4` ("STM8S Medium, Density" devices, e.g. STM8S105K4) in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most, if not all, STM8S breakout boards (support for "STM8S High Density" and STM8L is in preparation). The binary releases also contain configurations with a 2-wire serial interface: `STM8S001J3`, and `SWIMCOM` (for "STM8S Low Density" STM8Sx03F3, or STM8Sx03K3).
+The configurations `MINDEV` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), or "STM8S Medium, Density" devices (e.g. STM8S005K6, STM8S105K4) in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most, if not all, STM8S breakout boards. There is initial support for "STM8S High Density" (e.g. STM8S207RB) and "STM8L Medium Density" (STM8L051F3). The binary releases also contain configurations with a 2-wire serial interface: `STM8S001J3`, and `SWIMCOM` for "STM8S Low Density" (e.g. STM8Sx03F3, or STM8Sx03K3).
 
 However, it's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features).
 
 ## Getting Started
 
-For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL" serial interface, a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on how patient you are, ordering from local suppliers may be worth the premium.
+For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on how patient you are, ordering from local suppliers may be worth the premium.
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). Many Arduino boards, and USB interfaces for certain "historic" mobile phones, can be used as serial interface adapters.
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain historic mobile phones will also work (e.g. Siemens S35).
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
@@ -59,24 +59,26 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 
 ```
 \ Blinky using the background task
-\ To stop it type 0 BG !
+\ type "0 BG !" to stop the task
 : blinky TIM $40 AND 0= OUT! ;
 ' blinky BG !
 ```
 
+Please refer to [[STM8 eForth Programming]] and to [[STM8 eForth Background Task]] for your next steps. For interactive programming [e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-e4thcom) is recommended. 
+
 ### Building MINDEV
 
-For building STM8 eForth for this target run `make BOARD=MINDEV`. Optionally, you can add FORTH words for GPIO addresses by setting `WORDS_HWREG = 1` in `MINDEV/globalconfig.h`.
+To build STM8 eForth for this target run `make BOARD=MINDEV flash`. 
 
 ## STM8S105K4T6 Breakout Board
 
-STM8S Access Line breakout boards are available from about $1.60. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html), or when more memory or more I/O pins are needed than the STM8S103 provides.
+Breakout boards with STM8S Medium Density devices, e.g. STM8S105K4T6, are available from about $1.60. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html). Medium Density devices provide substantially more memory (and, depending on the package more GPIOs) than the Low Density STM8Sx03.
 
 The board shown below has the following features:
 
 * [STM8S105K4T6][S105] (16K Flash, 2K RAM, 1K EEPROM)
 * 8MHz crystal (or 16MHz HSI)
-* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector)
+* 4 Pin SWIM target interface (same pin-out as the ST-LINK SWIM connector)
 * serial interface via `PD5` and `PD6`  
 * blue LED on `PE5` (low active, mapped to bit0 of `OUT!`) 
 * reset switch
@@ -98,11 +100,11 @@ Pin STM8S105K4|Port|Connect to
 
 ### Building STM8S105K4
 
-For building STM8 eForth for this target run `make BOARD=STM8S105K4`. Please note that as of release v2.2.10 the "FORTH words for GPIO addresses" feature (`WORDS_HWREG = 1`) isn't supported (if you need this please issue a feature request).
+For building STM8 eForth for this target run `make BOARD=STM8S105K4`.
 
 ## Homemade STM8S003F3P6 Breakout Board
 
-Even with modest SMT soldering skills it's easy to make plain STM8S003F3 boards using standard TSSOP breakout PCBs (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts for $0.35.
+Using standard TSSOP breakout PCBs it's fairly simple to make plain STM8S003F3 boards  (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts for $0.35.
 
 ![Homemade STM8S003F3 Breakout](https://user-images.githubusercontent.com/5466977/28246358-8b02e86e-6a18-11e7-9375-c586723007c0.jpg)
 
@@ -146,7 +148,7 @@ Pin STM8S003F3P6|Port|Connect to
 3|PD6|serial interface "TTL" TxD 
 7|GND|serial interface "GND"
 
-Special STM8 eForth board configurations can use any GPIO (or two GPIOs on the same port) as a serial interface.
+Custom STM8 eForth board configurations can use any GPIO (or any two GPIOs on the same GPIO group) as a serial interface.
 
 ## Homemade STM8S001J3M3 Breakout Board
 
@@ -163,7 +165,6 @@ However, it's also possible to use a standard SO8N to 8pin DIP converter PCB for
 ![stm8s001j3m3-breakout-dip8](https://user-images.githubusercontent.com/5466977/31315372-d47069ae-ac17-11e7-815c-0fe855c34c20.jpg)
 
 In order to protect the chip from short circuit, pin3 was removed from the header, and a 1µF capacacitor was soldered beween the free pad of pin3 (Vcap) and pin2 (Vss). A 100nF 0603 capacitor was soldered between a coper trace to Vdd (pin4) and the SO8N pad of pin2 (Vss).
-
 
 ### Serial Interface
 
