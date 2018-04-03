@@ -12,20 +12,20 @@ Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-ref
 
 STM8 eForth runs on the target µC and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, and character I/O redirection. 
 
-STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes no more than half of the memory resources, all while serving as a library. The Forth environment makes applications very memory efficient!
+STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes no more than half of the memory resources, all while serving as a library. The Forth environment makes applications very memory efficient.
 
-This page provides an STM8 eForth walk-through, however, the [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on a the W1209 low-cost thermostat hardware.
+This page provides an STM8 eForth walk-through. The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on the W1209 low-cost thermostat hardware.
 
 Please refer to the following pages for specific topics:
 
-* [[STM8 eForth Interrupts]]: interrupt handlers in Forth
-* [[Background Task|STM8 eForth Background Task]]: Forth tasks that run in the background
-* [[Compile to Flash|STM8 eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
-* [[Alias Words|STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
 * [[Programming Tools|STM8 eForth Programming Tools]]: methods and tools for programming
+* [[Compile to Flash|STM8 eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
+* [[Background Task|STM8 eForth Background Task]]: Forth tasks that run in the background
+* [[Alias Words|STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
+* [[STM8 eForth Interrupts]]: interrupt handlers in Forth
 * [[Build and Test Automation|STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
-Skilled programmers have worked with Forth for decades, it has a rich tradition, and there are many resources on-line. The following free books are highly recommended:
+Many skilled programmers have worked with Forth for decades, and it has a rich tradition. While there are many useful resources on-line, the following free books are highly recommended:
 
 * [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
 * [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
@@ -35,23 +35,26 @@ Skilled programmers have worked with Forth for decades, it has a rich tradition,
 
 ## Using the Forth Console
 
-TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use (if you face problems, please open a support ticket).
+TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use. However, there is always room for improvent, and if you face problems, please open a support ticket. .
 
-The following things are required:
+For getting started, the following items are recommended:
 
-* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC), and an ST-LINK adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases)
+* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC and a breakout board)
+* an ST-LINK V2 adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases)
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) is recommended, but for interactive use Picocom,or Hyperterm, will work)
 
 For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, please refer to [[STM8 eForth Programming Tools]].
 
+Instead of using hardware, you can also run first tests with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim).
+
 STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
 
-The console can be used for interpreting and compiling code interactively. If you've familiar with using a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions:
+The console can be used for interpreting and compiling code interactively. If you've familiar with a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions:
 
-`12 7 + 5 *` is equivalent to `12 + 7 = * 5 =` on a conventional calculator ([no equals](https://commons.wikimedia.org/wiki/File:Hewlett-Packard_No_Equals_hat.jpg)), or to `return (12 + 7) * 5;` in C.
+The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `return (12 + 7) * 5;` in C, is equivalent to `12 7 + 5 *` in Forth. Postfix notation doesn't require brackets.
 
-Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. This has the advantage that words can be chained to form a phrase, and phrases can be compiled to new words.
+Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. This has the advantage that words can be chained to form a phrase, and phrases can be compiled to form a new word. 
 
 Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
 
@@ -59,11 +62,13 @@ Interactive code execution in Forth follows a simple pattern: put data on the st
 10 -2 * .<enter> -20 ok
 ```
 
-After typing `10 -2 * .`, pressing `<enter>` starts the evaluation. `10` and `-2` are pushed to the stack, `+` pops both numbers, adds them and pushes the result, and `.` pops the result and prints it. The stack is now in the same state as before this operation. The interpreter now  prints ` ok`, and waits for new input (Read Evaluate Print Loop).
+After typing `10 -2 * .`, pressing `<enter>` starts the evaluation. `10` and `-2` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result. `.` pops the result and prints it. The stack is now in the same state as before this operation. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
 
 A simple Forth like STM8EF is typeless, and all information on the stack is represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
-On the lowest level of Forth there are words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements). On a higher level there are words that manipulate data, text, or code. Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for further reading.
+On the lowest level of Forth there are words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements). 
+
+The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S"):
 
 ```
 6 7 -1 2 ok
@@ -74,18 +79,22 @@ SWAP
 .S
 6 -2 7 <sp  ok
 ```
-The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S"). 
 
-A Forth interpreter loop run takes a number (0 .. n) of items from from the stack, and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack. Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error.
-For performance reasons a simple Forth, like STM8 eForth, words don't test the stack balance during evaluation (but Forth can be extended to do that).
+On a higher level there are words that manipulate data, text, or code. Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for further reading.
+
+A Forth interpreter cycle takes a number (0 .. n) of items from from the stack, and pushes (0 .. m) items back. 
+
+When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
+
+Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error. For performance reasons a simple Forth, like STM8 eForth, words don't test the stack balance during evaluation (but Forth can be extended to do that).
 
 ## Defining Words
 
 The Forth console can be used for defining new words. Usually, a Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.
 
-This enables a bottom-up approach to programming where iterations of refactoring leads to building a hierarchy of domain specific vocabularies that finally create a "domain specific language" (note that for most programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
+This enables a bottom-up approach to programming: through program-test iterations, and refactoring, a "domain specific language" emerges (note that for most conventional programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
 
-Defining new words is simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
+Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
 ```
 : by-2   ( w -- w )  \ multiply w by -2
@@ -95,7 +104,9 @@ Defining new words is simple: write `:` followed by the name of the new word, a 
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-In a simple Forth, there is next to no syntax checking (in Forth, syntax is a convention). The there are few requirements for an identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc. Words can be redefined, but definitions based using the old word will continue to do so. There are words that can only be used during compilation (e.g. `;` which ends a colon definition).
+In a simple Forth, there is next to no syntax checking (in Forth syntax is a convention). There are very few requirements for the choice of the word identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc). Forth words can be redefined, although definitions based using the old word won't be be changed. 
+
+There are words that can only be used during compilation (e.g. `;` which ends a colon definition), and other words will be executed immediately in compilation mode. It's also possible to write words that do one thing in interpreter mode, and anther during compilation.
 
 Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
@@ -111,9 +122,9 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 5 test true ok
 ```
 
-In Forth, code is data, too. The compiler simply transforms one stream of data (text) into another stream of data (code). Compiling "structure words" (`IF`, `ELSE`, `THEN`) relies on storing addresses for unresolved branch targets on the data stack, much like the data in-between arithmetics words in `2 3 4 + *`.
+In Forth, code is data, too. The compiler simply transforms one stream of data (text) into another stream of data (code). Structure words, like `IF`, `ELSE`, `THEN`, rely on storing addresses for unresolved branch targets on the data stack, much like the data in-between arithmetics words in `2 3 4 + *`.
 
-In Forth there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
+In Forth, there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
 ```
 : param ( -- n )   \ use the interpreter for calculating a parameter
@@ -121,9 +132,9 @@ In Forth there is no fundamental difference between compiler and interpreter. In
 param . 230 ok
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` puts the result into the word `param` as a constant. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
-STM8 eForth can compile code to RAM, or to non volatile memory (NVM). When the system is in mode `RAM`, new words are compiled to volatile memory. After switching to `NVM` mode, words are compiled to Flash memory. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode has to be terminated by must be terminated by typing `RAM` in order to retain newly defined words. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## STM8 eForth Properties and Core Words
 
