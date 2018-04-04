@@ -21,3 +21,4 @@
    * [[Board XH M194]]
 * [[STM8S Programming]]
    * [[STM8 Low Density Devices]]
+   * [[Releases]]
