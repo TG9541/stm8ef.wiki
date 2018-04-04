@@ -21,4 +21,4 @@
    * [[Board XH M194]]
 * [[STM8S Programming]]
    * [[STM8 Low Density Devices]]
-   * [[Releases]]
+   * [Releases](https://github.com/TG9541/stm8ef/releases)
