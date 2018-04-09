@@ -1,6 +1,3 @@
-# Grüße an die ![Forth Gesellschaft](https://tagung.forth-ev.de/images/logo.png) - viel Freude bei der [Forth-Tagung 2018](https://tagung.forth-ev.de/)!
-
-
 # STM8 eForth Wiki Home
 
 This Wiki provides information on the following topics:
