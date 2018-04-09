@@ -1,4 +1,4 @@
-# STM8 eForth Example Code
+# Example Code and Projects
 
 The following list is incomplete. Please make it grow by adding your code!
 
