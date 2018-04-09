@@ -1,7 +1,7 @@
 * [[Home]]
    * [[FAQ|STM8 eForth FAQ]]
 * [[STM8 eForth Programming]]
-   * [[Applied STM8 eForth]]
+   * [[Example Code|STM8 eForth Example Code]]
    * [[Compile Forth to Flash|STM8 eForth Compile to Flash]]
    * [[Forth Background Task|STM8 eForth Background Task]]
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
