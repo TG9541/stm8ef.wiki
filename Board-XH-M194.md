@@ -76,7 +76,7 @@ Pin STM	Connected to
 35  PE1        I2C_SCL
 36  PE0  
 37  PD0 *      7S-E
-38  PD1        SWIM
+38  PD1        SWIM 7S-COLON
 39  PD2 *      7S-Z
 40  PD3 *      7S-H
 41  PD4 *      7S-T
