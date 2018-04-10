@@ -1,5 +1,7 @@
 # "XH-M194 5-way Timer Relay Control Module"
 
+**Warning: so far there is no STM8 eForth support for this board:** it's work is in progress, but less-than-ideal hardware design reduced enthusiasm quite a bit. 
+
 The board is advertised as "5-way" although it has 6 relay channels.
 
 The XH-M194 board has the following characteristics:
