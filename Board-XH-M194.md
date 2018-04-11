@@ -40,18 +40,18 @@ The STM8S105S4 pins are connected as follows:
 Pin STM	Connected to
 -------------------------------------
  1  NRST
- 2  PA1
- 3  PA2
- 4  VSSIO_1    I/O ground
- 5  VSS        digital ground
+ 2  PA1        LED green R3 
+ 3  PA2        LED green R4
+ 4  VSSIO_1  I/O ground
+ 5  VSS      digital ground
  6  VCAP
- 7  VDD        digital power supply
- 8  VDDIO_1    I/O power supply
- 9  PA4
-10  PA5
+ 7  VDD      digital power supply
+ 8  VDDIO_1  I/O power supply
+ 9  PA4        LED green R5
+10  PA5        LED green R6
 11  PA6        DS1302 pin 7 SCLK
-12  VDDA       analog power supply
-13  VSSA       analog ground
+12  VDDA     analog power supply
+13  VSSA     analog ground
 14  PB7/AIN7   DS1302 pin 6 I/O
 15  PB6/AIN6   DS1302 pin 5 CE
 16  PB5/AIN5   key < [I2C_SDA]
@@ -61,19 +61,19 @@ Pin STM	Connected to
 20  PB1/AIN1   <<
 21  PB0/AIN0   >>
 22  PE6/AIN9
-23  PE5
-24  PC1
-25  PC2
-26  PC3
-27  PC5
-28  VSSIO_2    I/O ground
-29  VDDIO_2    I/O power supply
-30  PC6
-31  PC7
-32  PG0
+23  PE5        LED green R2
+24  PC1        LED green R1
+25  PC2        LED red R6
+26  PC3        LED red R5 
+27  PC5        LED red R3
+28  VSSIO_2  I/O ground
+29  VDDIO_2  I/O power supply
+30  PC6        LED red R2
+31  PC7        LED red R1
+32  PG0        LED red R4
 33  PG1
-34  PE2        I2C_SDA
-35  PE1        I2C_SCL
+34  PE2      I2C_SDA
+35  PE1      I2C_SCL
 36  PE0  
 37  PD0 *      7S-E
 38  PD1        SWIM 7S-COLON
