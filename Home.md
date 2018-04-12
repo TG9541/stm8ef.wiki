@@ -21,6 +21,8 @@ This project has the following goals:
 * provide board support for [common low-cost Chinese control boards][WG1], and
 * maximize the product *features* * *free space* even for Low-End STM8 controllers (for fun and profit)
 
+[WG1]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets
+
 Some open-source µC Forth implementations have a richer feature set, or a bigger community (good examples are e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). STM8 eForth, however, has found its place thanks to valuable contributions by experienced members of the Forth community. Thanks a lot :-)
 
 [![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
