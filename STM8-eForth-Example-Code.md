@@ -11,3 +11,4 @@ Title|Type|Hardware
 [GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|library|generic
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|project|ESP-14
 [STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|library|generic
+[STM8ef Beacon with Morse](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|project|generic
