@@ -10,11 +10,19 @@ The XH-M194 board has the following characteristics:
 
 ## XH-M194 Forth Support
 
-**Warning: so far there is just initial STM8 eForth support for this board:** it's work is in progress, but less-than-ideal hardware design reduced enthusiasm quite a bit.
-  
-### Analog Inputs
+The following features are supported:
 
-There are no inputs - the hardware would have to be modified to provide any.
+* Serial console through PD1/SWIM
+* LED display (serial console has priority over colon dots)
+* DS1302 clock register and RAM access
+* 6 relays and 6 green LEDs controlled by `OUT!`
+* 6 keys mapped through `BKEY` and `?KEYB`
+
+There are no analog or digital inputs - the hardware would have to be modified to provide any.
+
+### DS1302 RTC
+
+The board support code provides basic register access. Please refer to [XH-M192/board.fs](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs).
 
 ### Digital Outputs
 
@@ -31,6 +39,51 @@ OUT bit value|Relay|OUT bit value|Green LED
 
 ### Character I/O
 
+The 6 keys are mapped as follows:
+
+Key|?KEYB|BKEY
+-|-|-
+"R"|"A" (0x41)|0x01
+"L"|"B" (0x42)|0x02
+">"|"D" (0x44)|0x04
+"v"|"H" (0x48)|0x08
+"^"|"P" (0x56)|0x10
+"<"|"`" (0x96)|0x20
+
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "R" and ">" result in the code 0x45 (ASCII "E").
+
+A decimal point after the 2nd digit controls the colon dots:
+```
+: test ." AB.CD" ;
+' test BG !
+```
+After a 30s "blackout period" this will be rendered on the LED display as `Ab:Cd`.
+
+### Serial Console
+
+The board support provides half-duplex console access through PD1/SWIM on the ICP header. Please note that PD1 also controls the 7S-LED colon segment. Up to 30 seconds after a serial transmissions, the LED display is blanked to improve robustness of the communication.
+
+The half-duplex interface is designed to work with e4thcom, or with the example Picocom configuration for half-duplex communication described [here](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#transferring-forth-code).
+
+The following sketch shows how to connect a serial interface adapter using the [SWIMCOM method](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards):
+
+```
+................  
+   XH-M194     .
+               .      .----o serial TxD "TTL"
+       ( )     .      |      e.g. "PL2302 USB serial converter"
+               .     ---
+               .     / \  1N4148 
+VCC ------<1>  .     ---  
+               .      |
+PD1/SWIM--<2>--.------*----o serial RxD "TTL"
+               .
+NRST------<3>  .
+               .
+GND-------[4]--.-----------o serial GND
+               .     
+ICP header     . 
+```
 
 ## Hardware Description
 
@@ -54,12 +107,12 @@ Pin STM	Connected to
 13  VSSA       analog ground
 14  PB7/AIN7   DS1302 pin 6 I/O
 15  PB6/AIN6   DS1302 pin 5 CE
-16  PB5/AIN5   key < [I2C_SDA]
-17  PB4/AIN4   key ^ [I2C_SCL]
+16  PB5/AIN5   key <
+17  PB4/AIN4   key ^
 18  PB3/AIN3   key v
 19  PB2/AIN2   key >
-20  PB1/AIN1   <<
-21  PB0/AIN0   >>
+20  PB1/AIN1   key L (leftmost)
+21  PB0/AIN0   key R (rightmost)
 22  PE6/AIN9   n/c
 23  PE5        LED green R2
 24  PC1        LED green R1
@@ -122,3 +175,5 @@ VCC1     8   (rechargeable) battery
 ```
 
 ### XH-194 design review
+
+Refer to [issue #128](https://github.com/TG9541/stm8ef/issues/128).
