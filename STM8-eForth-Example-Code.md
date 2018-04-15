@@ -10,3 +10,4 @@ Title|Type|Hardware
 [W1209 HC-SR04 ultrasonic sensor display](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)|demo|W1209, HC-SR04
 [GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|library|generic
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|project|ESP-14
+[STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|library|generic
