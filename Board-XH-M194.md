@@ -174,6 +174,15 @@ SCLK     7 * 11 PA6 / clock in
 VCC1     8   (rechargeable) battery 
 ```
 
+7S-LED Clock Display
+
+The display on the board examined resembles closely the one in the following picture:
+![](https://camo.githubusercontent.com/9e6bce3261eaadf618fe9cbc055d54c0a4f7c7aa/687474703a2f2f656e2e61726b63682e636f6d2f696d6167655265706f7369746f72792f31343962656333332d313163352d343733652d383837352d3662666537373530393165342e6a7067)
+
+However, there doesn't appear to be a real standard for 12pin clock display: there are variants with colon dots multiplexed with digit1, digit2, and digit3+digit4, and only rarely some DP segments are provided (14pin clock displays provide DP segments and non-multiplexed colon dots).
+
+The board support code exports `CFGDOTS` as a configuration point for the multiplex type.
+
 ### XH-194 design review
 
 Refer to [issue #128](https://github.com/TG9541/stm8ef/issues/128).
