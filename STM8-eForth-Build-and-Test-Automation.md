@@ -51,3 +51,37 @@ A practical way for getting the compare values is to first run the test with dum
 The effectiveness of the comparison is limited: swapped characters can't be detected. Applying a CRC instead of a sum would improve detection but for automated regression tests the presented approach is sufficient.
 
 Please refer to [test/board.fs](https://github.com/TG9541/stm8ef/blob/master/test/board.fs) for the collection of tests currently run against the STM8 eForth core.
+
+## Travis-CI Configuration
+
+This project uses the free Travis-CI services for FOSS projects for quality assurance (commits and pull requests), and releases (triggered by tagging in the `master` branch). Downstream projects use a similar method for Forth code test and release automation based on STM8 eForth binary releases. 
+
+This section describes how forks and downstream projects can easily replicate the setup.
+
+### Travis-CI in Forks
+
+Steps for automation:
+* create a free [Travis-CI](https://travis-ci.org) account
+* link your GitHub account to Travis-CI
+* on GitHub, fork TG9541/stm8ef
+* on Travis-CI, sync your repositories, and activate Travis-CI for your STM8 eForth fork
+* modify `.travis.yml` in your fork to point to your repository
+* test your set-up by triggering a build manually
+
+Protect your `master` branch in settings by checking the following in GitHub Settings (in "Branch protection for **master**"):
+
+* "Protect this branch"
+* "Dismiss stale pull request approvals when new commits are pushed"
+* Optionally: "Require review from Code Owners"
+* "Require status checks to pass before merging"
+* "Require branches to be up to date before merging"
+* "continuous-integration/travis-ci"
+* Optionally: Include administrators Enforce all configured restrictions for administrators.
+
+Release automation:
+
+* install the Travis CLI tool
+* run `travis setup releases --force` for creating a secure token
+  * enter your credentials (will be encrypted and only usable between your Travis-CI and GitHub accounts)
+  * compare your new `.travis.yml` with the one in this repository, add missing lines
+* tag your master branch to check if release works
