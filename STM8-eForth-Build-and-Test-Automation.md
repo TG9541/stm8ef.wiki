@@ -58,17 +58,19 @@ This project uses the free Travis-CI services for FOSS projects for quality assu
 
 This section describes how forks and downstream projects can easily replicate the setup.
 
-### Travis-CI in Forks
+### Steps on Tracis-CI:
+Create and configure a Travis-CI account
 
-Steps for automation:
 * create a free [Travis-CI](https://travis-ci.org) account
 * link your GitHub account to Travis-CI
 * on GitHub, fork TG9541/stm8ef
-* on Travis-CI, sync your repositories, and activate Travis-CI for your STM8 eForth fork
-* modify `.travis.yml` in your fork to point to your repository
+* on Travis-CI, sync your repositories, find your fork in the repository list and activate it
+* edit `.travis.yml` in your fork to point to your repository
 * test your set-up by triggering a build manually
 
-Protect your `master` branch in settings by checking the following in GitHub Settings (in "Branch protection for **master**"):
+### Steps on GitHub
+
+Protect your `master` branch in settings by checking the following in GitHub "Stettings/Branches/Branch Protection"
 
 * "Protect this branch"
 * "Dismiss stale pull request approvals when new commits are pushed"
@@ -76,10 +78,12 @@ Protect your `master` branch in settings by checking the following in GitHub Set
 * "Require status checks to pass before merging"
 * "Require branches to be up to date before merging"
 * "continuous-integration/travis-ci"
-* Optionally: Include administrators Enforce all configured restrictions for administrators.
+* Optionally: Include "Enforce all configured restrictions for administrators".
 
-Release automation:
+### Configure Release Automation
 
+An automated release to GitHub Releases works by giving Travis-CI a GitHub "access token":
+ 
 * install the Travis CLI tool
 * run `travis setup releases --force` for creating a secure token
   * enter your credentials (will be encrypted and only usable between your Travis-CI and GitHub accounts)
