@@ -29,12 +29,20 @@ In transfer mode, e4thcom looks in the source code for the following pseudo-word
 ```
 #include <filename> \ unconditional uploading
 #require <filename> \ conditional uploading if there is no word like <filename> in the dictionary
-\res MCU: STM8S103  \ load the STM8S103.efr symbol/address file
-\res export PA_ODR  \ get address for symbol PA_ODR, create `hex 5000 CONSTANT PA_ODR`
+
+\res MCU: STM8S103  \ use the STM8S103.efr symbol/address file
+
+\ get GPIO registers addresses, insert definitions like `hex 5000 CONSTANT PA_ODR`
+\res export PA_ODR PA_IDR PA_DDR PA_CR1 PA_CR2
+
 \\ ignore the rest of the file
 ```
 
-Conditional uploading checks for a marker word equal to `<filename>` (e.g. `math/double.fs`), and uploads the file if the marker is not there. After successful upload it creates the marker as a dummy word. Source files can include other source files.
+The e4thcom **conditional upload** feature in `#require` and `\res export` checks for the presents of a word equal to `<filename>` (e.g. `]C!`), and uploads the file only if it's not already in the dictionary. After successful it tests again, and creates a dummy word corresponding to the filename, if no such word is in the dictionary.
+
+Filenames must not contain whitespace characters, and under Linux the character `/` (forward slash) is forbidden. Under Windows, [a long list of reserved characters and filenames](https://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=vs.85).aspx) applies.
+
+Source files can, of course, include other source files.
 
 `e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` is the directory from which e4thcom was started).
 
