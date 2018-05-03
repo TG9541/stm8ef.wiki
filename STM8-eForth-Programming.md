@@ -178,7 +178,7 @@ COLD
 Hi!
 ```
 
-The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
+The original start-up behaviour can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
 
 ### Reading an Analog Port
 
@@ -255,6 +255,54 @@ However, in eForth, a loop structure similar to `DO .. LEAVE .. LOOP` can be imp
 In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
 
 `WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). During compilation, `ELSE` then uses this address to make `WHILE` exit to the code block delimited by `THEN`. Note that the `ELSE` clause is responsible of removing the loop counter from the return stack.
+
+### Copying characters into a buffer
+
+Loops are also powerful ways of copying data one character at a time into or out of a buffer. The following example demonstrates one way of doing this. It was taken from the nRF24 library under development and has been heavily commented with stack notations to help showcase Forth.
+ 
+```
+: nRF>b ( a c r -- s )  
+\ copy count c bytes from reg. r to buffer at address a  
+\ reg. r is on the nRF24 device and can be up to 32 bytes long.  
+\ It holds the message the nRF24 received from another nRF24 transmitter  
+\ return nRF24 STATUS s  
+   _CSN.LOW ( a n r -- ) \ this definition pulls a pin low as a precursor to SPI communication  
+   SPI ( a n s -- )      \ we have send the register r to the nRF24 and the status bytes was returned  
+   >R ( a n -- )         \ put the status byte onto the return stack for now  
+   0 DO (  a -- )        \ start a DO...LOOP   
+      -1 SPI ( a c -- )  \ here we transmit a dummy byte, -1 could be anything,  
+                         \ and the SPI command returns the next character in the nRF24 message buffer  
+      OVER ( a c a -- )  \ bring a copy of a to the top of the stack   
+      C! ( a -- )        \ c was stored to address a as 8 bit character ( C!)   
+      1+ ( a -- a+1 )    \ now add 1 to the address ready to store the next character  
+   LOOP                  \ go do it all again until this has been done n times  
+   _CSN.HIGH ( a+n --- ) \ pull this pin high again, the address pointer is still on the data stack  
+   DROP                  \ drop the address pointer from the data stack  
+   R> ( -- s)            \ move the status register from the return stack back to the data stack 
+                         \ Caution: the return stack must be identical to what it was when this definition was called  
+                         \ since the top of the return stack is the address telling Forth where to jump to next  
+;  
+```
+  
+Of course, one of the features of Forth loops is they don't have to start at 0. The do loop could have been written as follows (with less comments this time) :
+
+```
+: nRF>b ( a c r -- s )  
+   _CSN.LOW ( a n r -- ) 
+   SPI ( a n s -- ) 
+   >R ( a n -- ) 
+   over + swap ( a n --- a+n a  )
+   DO ( a+n a -- ) \ our do loop index will start at a, and end at a+n-1
+      -1 SPI ( -1 -- c )
+      I ( c -- c a ) \ I is now the address pointer
+      C! ( c a -- ) \ c was stored to address a as 8 bit character ( C!) 
+   LOOP 
+   _CSN.HIGH 
+   R> ( s ) 
+; 
+```
+
+One of the great things about Forth is that it "extends" to suit the way you, the programmer, might think about coding. 
 
 ### Recursion in STM8 eForth
 
