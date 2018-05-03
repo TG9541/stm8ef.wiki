@@ -8,22 +8,13 @@ A program can be as simple as this:
 : hello ." Hello World!" ;
 ```
 
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): what a Forth implementation can do can be defined "in Forth". The Forth console (the interpreter) is written in Forth, the compiler is embedded in the interpreter, and both can be extended interactively.
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): what a Forth system can be extended "in Forth". The Forth console (the interpreter) is written in Forth, the compiler extends the interpreter, and both can be extended interactively (which is, in fact, the Forth way of programming).
 
-STM8 eForth runs on the target µC and turns it into an embedded development tool. It provides OS features like multitasking, interrupt handlers, and character I/O redirection. 
+STM8 eForth runs on the target µC and turns it into an embedded development tool with OS-like features, e.g. scripting, multitasking, interrupt handlers, and character I/O redirection. 
 
-STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes no more than half of the memory resources, all while serving as a library. The Forth environment makes applications very memory efficient.
+STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes about half of the memory resources, all while serving as a library for applications. Forth makes environment makes applications very memory efficient.
 
 This page provides an STM8 eForth walk-through. The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on the W1209 low-cost thermostat hardware.
-
-Please refer to the following pages for specific topics:
-
-* [[Programming Tools|STM8 eForth Programming Tools]]: methods and tools for programming
-* [[Compile to Flash|STM8 eForth Compile to Flash]]: non-volatile Forth programs, and auto-start
-* [[Background Task|STM8 eForth Background Task]]: Forth tasks that run in the background
-* [[Alias Words|STM8 eForth Alias Words]]: temporary dictionary entries for headerless words
-* [[STM8 eForth Interrupts]]: interrupt handlers in Forth
-* [[Build and Test Automation|STM8 eForth Build and Test Automation]]: continuous integration framework, and test features
 
 Many skilled programmers have worked with Forth for decades, and it has a rich tradition. While there are many useful resources on-line, the following free books are highly recommended:
 
@@ -35,26 +26,26 @@ Many skilled programmers have worked with Forth for decades, and it has a rich t
 
 ## Using the Forth Console
 
-TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use. However, there is always room for improvent, and if you face problems, please open a support ticket. .
+TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use but there is always room for improvement. You're invited to open a support ticket if you face a problem!
 
 For getting started, the following items are recommended:
 
 * a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC and a breakout board)
-* an ST-LINK V2 adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases)
+* a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. ST-LINK V2 compatible
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
-* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) is recommended, but for interactive use Picocom,or Hyperterm, will work)
+* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but for interactive use Picocom,or Hyperterm, will also work)
 
-For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, please refer to [[STM8 eForth Programming Tools]].
+You can also run first tests with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware.
 
-Instead of using hardware, you can also run first tests with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim).
+For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
 
 STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
 
 The console can be used for interpreting and compiling code interactively. If you've familiar with a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions:
 
-The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `return (12 + 7) * 5;` in C, is equivalent to `12 7 + 5 *` in Forth. Postfix notation doesn't require brackets.
+The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `return (12 + 7) * 5;` in C, is equivalent to `12 7 + 5 *` in Forth. Postfix notation doesn't need brackets.
 
-Forth is a stack based language: most of the data flow between sub-routines ("words") doesn't require variables or registers. This has the advantage that words can be chained to form a phrase, and phrases can be compiled to form a new word. 
+Forth is a stack based language: most of the data-flow between subroutines ("words") won't require variables or registers. This has the advantage that words can be chained to form a phrase, and phrases can be compiled to form a new word. 
 
 Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
 
@@ -229,7 +220,7 @@ The following code displays different data (all scaled to a range of 0..99) on t
 ' show bg !
 ```
 
-The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
+The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` [[runs in the background|STM8 eForth Background Task]], it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
 
 ### eForth Counted Loop with `FOR .. NEXT`
 
@@ -465,4 +456,4 @@ F<enter>
 
 ## Further Reading
 
-The introduction on this page didn't cover working with temporary words in RAM, using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, [[Forth Background Task|STM8 eForth Background Task]], or programming [[Interrupts in Forth|STM8 eForth Interrupts]], among other topics. Please refer to the links at the beginning of the page, and in the sidebar.
+The introduction on this page, among other topics, doesn't cover working with temporary words in RAM and using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, or programming [[Interrupts in Forth|STM8 eForth Interrupts]]. Please refer to the links at the beginning of the page, and in the sidebar!
