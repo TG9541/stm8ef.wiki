@@ -11,6 +11,10 @@ Low level interrupt code depends on the following words:
 
 ## Wake-Up Timer Interrupt Example
 
+The AWU is used to provide an internal wakeup time base that is used when the MCU goes
+into Active-halt power saving mode. This time base is clocked by the low speed internal
+(LSI) RC oscillator clock or the HSE crystal oscillator clock divided by a prescaler. Usage of the register names commencing with "AWU_" below are explained in the Reference Manual, Chapter 12.
+
 As an example, the following code implements an AWU (Auto Wake Up) handler:
 
 ```
