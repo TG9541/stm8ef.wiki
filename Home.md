@@ -3,16 +3,16 @@
 This Wiki provides information on the following topics:
  
 * [[STM8 eForth Programming]] with how-tos and documentation (e.g. interrupts, start-up code)
-* [[STM8S Value Line Gadgets]] documents supported boards
-* general [[STM8 Programming|STM8S Programming]] with infos about using SDCC (e.g. C, the assembler, and the simulator uCsim)
+* [[STM8S Value Line Gadgets]] documents supported boards (e.g. thermostats, breakout boards)
+* [[STM8 Programming|STM8S Programming]] general information, e.g. on using SDCC (assembler, C-compiler and simulator)
 
-The GitHub project is accompanied by a [project on hackaday.io](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets) where the project, and use cases, can be discussed with the maker community.
+The GitHub repository is associated with the hackaday.io project [eForth for cheap STM8S gadgets](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets). There are several projects, and GitHub repositories that apply STM8 eForth code.
 
 ## About STM8 eForth
 
-TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a very lightweight "untethered" Forth for low-end STM8 µCs with a maximum "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
+TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a lightweight "untethered" Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
-Carefully designed embedded control features (e.g. background task, RAM and Flash operation), and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for example, see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). Configurations for STM8S Medium Density, and High Density devices, as well as some STM8L Low Density devices, are also supported.
+Carefully designed embedded control features (e.g. background task, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). Configurations for STM8S Medium Density, and High Density devices, as well as some STM8L Low Density devices, are also supported.
 
 This project has the following goals:
 
@@ -23,13 +23,13 @@ This project has the following goals:
 
 [WG1]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets
 
-Some open-source µC Forth implementations have a richer feature set, or a bigger community (good examples are e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). STM8 eForth, however, has found its place thanks to valuable contributions by experienced members of the Forth community. Thanks a lot :-)
+Some open-source µC Forth implementations have a richer feature set, or a bigger community (good examples are e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). STM8 eForth, however, has found its place thanks to innovations and valuable contributions by experienced Forth community members - Thanks a lot :-)
 
 [![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
 
 ## About eForth
 
-eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of a basic Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting. eForth is based on a set of about 30 Forth core words written in assembly or in C. Higher level words, e.g. for interpreter and compiler, are coded in Forth. eForth was designed with portability in mind and [implementations](http://www.forth.org/eforth.html) for many µCs and µPs exist.
+eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of a basic Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting. eForth is based on a set of about 30 Forth core words written in assembly or in C. Higher level words, e.g. for interpreter and compiler, are written in Forth. eForth was designed with portability in mind there are [implementations](http://www.forth.org/eforth.html) for many µCs and µPs.
 
 ## About Forth
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others. 
