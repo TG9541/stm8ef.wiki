@@ -1,8 +1,16 @@
 # STM8 Low Density Devices
 
-In the STM8 family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are part of the product lines "Value Line", "Access Line", and "Performance Line". 
+In the STM8 family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented in product lines: 
+
+* x=2: "Value Line"
+* x=1: "Access Line"
+* x=2: "Performance Line"
+
+The datasheets of the "Value Line" and "Access line" devices sometimes lists different features for the same "low density" or "medium density" chip.  This page tries to list some findings about differences. 
 
 ## Common Features of Low Density Devices
+
+### STM8S003F3 and STM8S103F3
 
 A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's basically the same silicon with a different spec (e.g. number of Flash write cycles), and with a specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to 640 bytes may be available).
 
@@ -13,10 +21,9 @@ In the STM8S001J3 datasheet there is a bit of information that didn't appear in 
 
 Only 32 pin devices provide the GPIOs mentioned in the note (e.g. LQFP32 STM8S003K3). The advice is thus also applicable to STM8S003F3 (i.e. PB1, PB2, PB3, PB6, PB7, PC1, PC2, PD0, PD7, PE5 and PF4).
 
-## STM8S001J3
+### STM8S001J3
 
 The latest member of the STM8S00x "Value Line" is the [STM8S001J3](http://www.st.com/content/ccc/resource/technical/document/datasheet/group3/18/df/6e/12/9c/ca/41/75/DM00390996/files/DM00390996.pdf/jcr:content/translations/en.DM00390996.pdf) in a SO8N package, which has about the same dimensions as the TSSOP20 but, due to the reduced pin count, is very easy to solder.
-
 
 A note in the STM8S001J3 datasheet suggests that the STM8S001 is a member of the "low density family" and doesn't rely on a special silicon with more alternative pin functions:
 
@@ -42,5 +49,3 @@ Pin|GPIO|Features
 8|PD5 | UART1_TX, AIN5
 
 The Alternate Function options if the STM8S001J3 are identical with STM8S003F3 and STM8S103F3 with the notable exception of PA3: mapping `UART1_TX` to this GPIO wasn't possible with the TSSOP20 samples tested so far. The OPT settings used for activating this PA3 mapping is "forbidden" in the STM8Sx03 datasheet but it wouldn't be surprising if it worked in a future revision.
-
-
