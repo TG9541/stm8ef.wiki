@@ -1,6 +1,6 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-STM8S Value Line [STM8S003F3P6][S003] controllers for less than $0.20 provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent! 
+STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent. 
 
 **Warning:** a substitute chip for the STM8S003F3P6 made by Novoton, not compatible with STM8 code, has now started appearing on the W1209 boards and it [has been reported](https://jaycarlson.net/microcontrollers/#comment-227) to be used on other boards too. Check with your vendor first before purchase. 
 
@@ -18,7 +18,7 @@ This is why many cheap Chinese control boards are based on low-cost STM8S µCs:
 
 Most "cheap gadgets" are the result of "not so great" engineering. However, many boards widely available, and you can't beat the price. No matter how cheap, these boards are more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
-[TG9541/STM8EF](https://github.com/TG9541/stm8ef) is akin to an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Like in an 80s BASIC computer all that runs on the µC, and it can be used as building blocks for your application! A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth). Even interrupt handlers can be programmed interactively!
+[TG9541/STM8EF](https://github.com/TG9541/stm8ef) is akin to an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Like in an 80s BASIC computer all that runs on the µC, and it can be used as building blocks for your application. A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth). Even interactive programming of interrupt handlers is possible!
 
 Many boards are easy to reverse-engineer, and this Wiki presents the result. In the [releases section](https://github.com/TG9541/stm8ef/releases), for some popular boards binaries are provided. The section [recommended rools](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) contains a "shopping list" to get you started.
 
@@ -114,7 +114,7 @@ There are several relay I/O or just relay boards. Most of them are easy to use, 
 
 ### C0135 "STM8S103 Relay Control Board"
 
-A "Nano PLC" marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of less than $8.99 it's an interesting product. Of course, it also has shortcomings, e.g. the input terminals are connected to unprotected 3.3V port pins! 
+A "Nano PLC" marketed "Relay Board-4", or "C0135", but otherwise unbranded. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of less than $8.99 it's an interesting product. Of course, it also has shortcomings, e.g. the input terminals are connected to unprotected 3.3V port pins.
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/5V-4-Channel-Relay-Module-STM8S103-relay-control-board-mini-system-board-free-shipping.jpg_220x220.jpg)
 
@@ -217,13 +217,13 @@ There are many other more or less cheap devices available that *might be* based 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
 
-If you apply the code to any STM8 based target, the author would be happy to hear from you! 
+If you apply the code to any STM8 based target, the STM8 eForth community would be happy to hear from you! 
 
 ### Steps for creating a board variant
 
 For creating a variant, copy and rename a base variant folder (e.g. CORE). Running `make BOARD=<folderName> flash` builds the code, and transfers it to the target.
 
-When working on 3rd party boards, it's recommended to have at least two boards for reverse engineering: one in original state, and one for testing new code. If you've identified a target board of general interest, please [open a ticket here](https://github.com/TG9541/stm8ef/issues), or contact the STM8EF [Hackaday.io project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets)!
+When working on 3rd party boards, it's recommended to have at least two boards for reverse engineering: one in original state, and one for testing new code. If you've identified a target board of general interest, please [open a ticket here](https://github.com/TG9541/stm8ef/issues), or contact the STM8 eForth [Hackaday.io project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets).
 
 Please keep the following in mind:
 
@@ -231,7 +231,7 @@ Please keep the following in mind:
 * the original ROM contents of most boards is read-protected and can't be read. Once erased the original function can't be restored (your board will be useless unless you write your own code)!
 * if your target board is designed to supply or control connected devices (e.g. a power supply unit) it's recommended not to assume fail-safe properties of the board (e.g. the output voltage of a power supply board might rise to the maximum without the proper software). Disconnect any connected equipment, and if possible only supply the µC with a current limiting power supply!
 
-Other than that, have fun, and consider sharing your results!
+Other than that, please share your results, and fun!
 
 ## Recommended Tools
 
