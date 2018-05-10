@@ -8,11 +8,9 @@ A program can be as simple as this:
 : hello ." Hello World!" ;
 ```
 
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): what a Forth system can be extended "in Forth". The Forth console (the interpreter) is written in Forth, the compiler extends the interpreter, and both can be extended interactively (which is, in fact, the Forth way of programming).
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing new words into a dictionary.
 
-STM8 eForth runs on the target µC and turns it into an embedded development tool with OS-like features, e.g. scripting, multitasking, interrupt handlers, and character I/O redirection. 
-
-STM8 eForth is compact: on the STM8S003F3, with 8K Flash and 1K RAM, it consumes about half of the memory resources, all while serving as a library for applications. Forth makes environment makes applications very memory efficient.
+STM8 eForth is very compact: on an STM8S003F3, a µC with 8K Flash and 1K RAM, it leaves about half of the memory resources for application code, all while serving as a library. STM8 eForth runs on the target µC and turns it into an embedded development tool with OS-like features, e.g. scripting, multitasking, interrupt handlers, and even I/O redirection!
 
 This page provides an STM8 eForth walk-through. The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on the W1209 low-cost thermostat hardware.
 
