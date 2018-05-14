@@ -26,6 +26,8 @@ Many skilled programmers have worked with Forth for decades, and it has a rich t
 
 TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use but there is always room for improvement. You're invited to open a support ticket if you face a problem!
 
+### Connecting the Console 
+
 For getting started, the following items are recommended:
 
 * a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC and a breakout board)
@@ -36,6 +38,8 @@ For getting started, the following items are recommended:
 You can also run first tests with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware.
 
 For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
+
+### Interacting with the µC 
 
 STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
 
