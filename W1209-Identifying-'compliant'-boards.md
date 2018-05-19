@@ -25,7 +25,7 @@ The presence of the isolation cut-outs around the relay, or differences in the s
 ## 4. Common Anode variation
 In early 2018 a common anode display was found on a board marked XH-W1209. A common anode binary was prepared and confirmed the board can be made to work, and the W1209-CA ("common anode") binary is now part of the GitHub Releases.
 
-The difference between this variation and the common cathode varieties is very hard to spot and can only be seen on the rear of the board in the via's under the micro. Unless the vendor pics show the part number of the display (TUSO-02803-U is a common anode display) it is hard to tell! Those two via's are displaced vertically ~3mm (in the pic's orientation) by a far greater amount than the ~0.5mm common anode board.
+The difference between this variation and the common cathode varieties is very hard to spot and can only be seen on the rear of the board in the via's under the micro. Unless the vendor pics show the part number of the display (TUSO-02803-U is a common anode display) it is hard to tell! Those two via's on the common anode are displaced vertically ~3mm (in the pic's orientation), which is far greater amount than the ~0.5mm on the common cathode board.
 
 ![](https://user-images.githubusercontent.com/20902507/36081567-7cebaffe-0fdb-11e8-90b1-90019bb124ee.jpg)
 
