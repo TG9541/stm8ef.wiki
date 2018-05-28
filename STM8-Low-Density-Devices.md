@@ -52,7 +52,8 @@ Pin|GPIO|Features
 The Alternate Function options if the STM8S001J3 are identical with the STM8S903. Compared to the STM8S003 low density devices there are the following additional features:
 
 * UART1_TX can be mapped to GPIO PA3
+* Timer synchronization/chaining features (TIM5 and TIM6 instead of TIM2 and TIM4)
 * AIN6 at GPIO PD6 (the STM8S903 has 6 analog inputs)
 * AIN7 is connected to an internal bandgap reference
 
-The last feature is undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
+The timer and the bandgap reference features are undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
