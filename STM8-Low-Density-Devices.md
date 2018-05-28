@@ -2,9 +2,10 @@
 
 In the STM8 family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented in product lines: 
 
-* x=2: "Value Line"
+* x=0: "Value Line"
 * x=1: "Access Line"
 * x=2: "Performance Line"
+* x=9: "Application Specific Line"
 
 The datasheets of the "Value Line" and "Access line" devices sometimes lists different features for the same "low density" or "medium density" chip.  This page tries to list some findings about differences. 
 
@@ -25,18 +26,18 @@ Only 32 pin devices provide the GPIOs mentioned in the note (e.g. LQFP32 STM8S00
 
 The latest member of the STM8S00x "Value Line" is the [STM8S001J3](http://www.st.com/content/ccc/resource/technical/document/datasheet/group3/18/df/6e/12/9c/ca/41/75/DM00390996/files/DM00390996.pdf/jcr:content/translations/en.DM00390996.pdf) in a SO8N package, which has about the same dimensions as the TSSOP20 but, due to the reduced pin count, is very easy to solder.
 
-A note in the STM8S001J3 datasheet suggests that the STM8S001 is a member of the "low density family" and doesn't rely on a special silicon with more alternative pin functions:
+A note in the STM8S001J3 datasheet states that the STM8S001 is a member of the "low density family" and doesn't rely on a special silicon with more alternative pin functions:
 
 > Note: As several pins provide a connection to multiple GPIOs, the mode selection for any of those GPIOs impacts all the other GPIOs connected to the same pin. The user is responsible for the proper setting of the GPIO modes in order to avoid conflicts between GPIOs bonded to the same pin (including their alternate functions). For example, pull-up enabled on PD1 is also seen on PC6, PD3 and PD5. Push-pull configuration of PC3 is also seen on PC4 and PC5, etc.
 
-This means that the SO8N package contains the same chip as a device with more pins (e.g an STM8S003F3P6 in a TSSOP20 package). It should be possible to combine up to 4 GPIOs (pin 8) for push-pull of up to 80mA load within the specification (pin 8).
+This means that the SO8N package contains the same chip as a device with more pins (i.e. the STM8S903F3 in a TSSOP20 package). It should be possible to combine up to 4 GPIOs (pin 8) for push-pull of up to 80mA load within the specification (pin 8).
 
 The following GPIOs/features are available:
 
 Pin|GPIO|Features
 -|-|-
 **1**|PA1 | OSC_IN
-1|PD6 | UART1_RX, AIN6
+1|PD6 | UART1_RX, *AIN6*
 **5**|PA3 | TIM2_CH3, [SPI_NSS], **[UART1_TX]**
 5|PB5 | I2C_SDA
 **6**|PB4 | I2C_SCL, [ADC_ETR]
@@ -48,4 +49,10 @@ Pin|GPIO|Features
 8|PD3 | TIM2_CH2, TIM2_CH2, ADC_ETR
 8|PD5 | UART1_TX, AIN5
 
-The Alternate Function options if the STM8S001J3 are identical with STM8S003F3 and STM8S103F3 with the notable exception of PA3: mapping `UART1_TX` to this GPIO wasn't possible with the TSSOP20 samples tested so far. The OPT settings used for activating this PA3 mapping is "forbidden" in the STM8Sx03 datasheet but it wouldn't be surprising if it worked in a future revision.
+The Alternate Function options if the STM8S001J3 are identical with the STM8S903. Compared to the STM8S003 low density devices there are the following additional features:
+
+* UART1_TX can be mapped to GPIO PA3
+* AIN6 at GPIO PD6 (the STM8S903 has 6 analog inputs)
+* AIN7 is connected to an internal bandgap reference
+
+The last feature is undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
