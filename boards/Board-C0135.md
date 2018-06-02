@@ -1,23 +1,21 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103" is a MODBUS RS485 I/O module, and the PCB is labeled "Relay-Board 4". It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. At a price of about $8.00 it's an interesting board for small control applications. Its weak points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
+The "Relay Module STM8S103", often sold as "Relay-Board 4", is a MODBUS RS485 I/O module with a STM8S103F3P6 controller. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. Its price is sometimes as low as $8.00, which males it an interesting board for small control applications. Some of its weaker points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). 
 
-**Important note**: there are two known variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
+**Note**: there are two known variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
 
-The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page.
+The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page. On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135].
 
-The C0135 relay board has the following characteristics:
+The relay board has the following characteristics:
 
 * STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
 * 3.3V internal supply voltage (not "5V" as often advertised!)
 * 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
-* Unprotected input, two of them with analog input option
+* Unprotected inputs, two of them with analog input option
 * RS485 interface (e.g. for Modbus)
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
-
-On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135].
 
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
 
@@ -29,28 +27,29 @@ If you're new to STM8S programming, please refer to the [getting started](https:
   
 ### Analog Inputs
 
-The words `ADC!` and `ADC@` control the analog inputs: using `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted, and read. 
+The STM8 eForth words `ADC!` and `ADC@` control the analog inputs: with `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted and read. 
 
 Input #|Terminal
 -|-
-4|IN1
-3|IN2
+AIN4|IN1
+AIN3|IN2
 
 The following code shows how to use analog inputs:   
 
 ```
-\ define word to read from Ain6, the sensor header
-: ain ADC! ADC@ ;
-: ain1 4 ain ;
-: ain2 3 ain ;
+\ read the input terminal voltage
+: ain  ( c -- n )  ADC! ADC@ ;
+: ain1 ( -- IN1 )  4 ain ;
+: ain2 ( -- IN2 )  3 ain ;
 
 \ measure the open IN1, and print the result
 ain1 . 646 ok
 ```
+The reference voltage is the 3.3V regulated power supply. Unless a reference voltage is available (e.g. by replacing the µC with an STM8S903F3P6, or by using one of the inputs to read a reference source), only ratiometric measurement is possible (e.g. connect a sensor element to the board's regulated 3.3V supply).
 
 ### Digital Outputs
 
-The word `OUT!` puts a binary pattern to the outputs. The outputs are assigned as follows: 
+The word `OUT!` puts a binary pattern to the relay outputs. Each relay has a status LED which is controlled by the same GPIO as the relay. The outputs are assigned as follows: 
 
 OUT bit value|assigned to output
 -|-
@@ -60,7 +59,7 @@ OUT bit value|assigned to output
 0x08|relay 4
 0x10|right LED 
 
-Setting an output works by setting one or several bits, e.g.:
+Setting an output works by setting one or more bits, e.g.:
 
 ```
 \ activate relay 1
@@ -68,9 +67,10 @@ $1 OUT!<enter> ok
 \ activate relay 2 and the right LED 
 $10 $2 OR OUT!<enter> ok
 ```
+
 # Character I/O
 
-The C0135 board doesn't have a 7S-LED display, but there is some support for character I/O nevertheless: the left key `S2` can be read through `BKEY` and `?KEYB` [like on other supported boards](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io).
+The C0135 board doesn't have a 7S-LED display, but there is some support for character I/O nevertheless: the left key `S2` can be read through `BKEY` and `?KEYB` [like on other supported boards](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io). Character I/O can be very handy for [[background tasks|STM8 eForth Background Task]]. 
 
 The following code rotates a bit pattern through the relays and the LED while the key `S2` is pressed using the key repetition feature:
 
@@ -93,7 +93,7 @@ VARIABLE bitval
 
 `5BitRol` rotates the lower 5 bits of the bit pattern in the cell (variable) represented by address `a`. `task` is designed as a background task that reads the board keys and executes code if key `S2` is pressed. The conditional code rotates the bit pattern in `VARIABLE` bitval and stores the result to the output register with `OUT!`. `' task BG !` activates the background task by storing the address of `task` to the background task variable `BG`. `5 bitval !` stores a pattern with 2 active bits. Press `S2` to make some noise.
 
-The example above uses just 98 bytes. 
+The example above uses just 98 bytes, which nicely demonstrates the code density of STM8 eForth code. 
 
 ## C0135 Example Code: Simple Zone Control
 
@@ -131,7 +131,7 @@ The compiled code in the example requires just 103 byte out of more than 3 KiB a
 
 ## Hardware Description
 
-The device came with an unprotected ROM, which is quite unusual. Using the generic `CORE` image, exploring the circuits connected to GPIO ports with the Forth console was easy.
+The first device came with an unprotected ROM, which is quite unusual. Using the generic `CORE` image, exploring the circuits connected to GPIO ports with the Forth console was easy.
 
 The STM8S103F3 pins are connected as follows:
 
@@ -161,7 +161,7 @@ Pin STM	Connected to
 ```
 ## RS485 Interface
 
-According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_061912.pdf) transceiver IC has standard [SN75176B](http://www.ti.com/lit/ds/symlink/sn75176a.pdf) features. It's specified for 3.3V supply but it's 5V tolerant, and the "absolute maximum rating" of 6V indicates that it can be operated with 5V as well (in case someone wants to modify the C0135 board to 5V operation by simply replacing the linear regulator).
+According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_061912.pdf) transceiver IC has standard [SN75176B](http://www.ti.com/lit/ds/symlink/sn75176a.pdf) features. It's specified for 3.3V supply but it's 5V tolerant, and the "absolute maximum rating" of 6V indicates that it can be operated at 5V as well (in case someone wants to modify the C0135 board to 5V operation by simply replacing the linear regulator).
 
 ![SP3485](https://user-images.githubusercontent.com/5466977/34650026-2ac4e962-f3ba-11e7-8fe9-5bbcc7faa701.png)
 
@@ -172,12 +172,12 @@ According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_06191
 Doing a design review with the engineer who made this board would be fun:
 
 * The inputs are "Arduino grade", and it's not advisable to use them for applications where robustness is required. Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for very careful use:
-  * design your own protection circuit
+  * consider an external protection circuit
   * keep wires as short as possible
-  * use 3.3V supply from header J13
-* The PCB space for opto-coupled relay drivers is "waste": the transistor alone would have been sufficient, and the board space could have been used for basic input protection, or at least for a better placement µC power supply capacitors (the purpose of the 220 µF electrolytic capacitor in the µC supply is also unclear).
+  * use the 3.3V supply from header J13 to feed your external circuit
+* The PCB space for opto-coupled relay drivers is "waste": the transistor alone would have been sufficient, and the board space could have been used for basic input protection, or at least for a better placement of µC power supply capacitors (the purpose of the 220 µF electrolytic capacitor in the µC supply is also unclear).
 
-* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with any risk of damaging the µC.
+* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC.
 
 * The 8MHz looks crystal is nice, but for all practical tasks the accuracy of the 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of UARTS). If required, the crystal can be replaced by a pin header to expose PA1 and PA2.
  
