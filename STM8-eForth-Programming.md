@@ -189,7 +189,7 @@ Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD
 
 ### Setting Board Outputs
 
-The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 16 relays, LEDs or other digital output devices (new board support packages should the mapping in `board.fs` or in `boardcore.inc`).
+The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 16 relays, LEDs or other digital output devices specific to that board (new board support packages should the mapping in `board.fs` or in `boardcore.inc`).
 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
@@ -197,6 +197,18 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 : task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
 ' task BG !
 ```
+You can set individual port bits with the `B!` command `BitState Address Bit# B!`.
+
+    1 $5011 0 B!   \  PD0 is output in PD_DDR
+    0 $500F 0 B!   \ led ON (low) in PD_ODR
+    1 $500F 0 B!   \ led off
+
+Redefining OUT! to use PD0 ...
+
+    : OUT! 1 $5011 0 B! 0= NEGATE $500F 0 B! ; \redefine OUT!
+
+You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr)
+
 
 ### 7S-LED Display Character Output
 
