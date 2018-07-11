@@ -61,7 +61,7 @@ A simple Forth like STM8EF is typeless, and all information on the stack is repr
 
 On the lowest level of Forth there are words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements). 
 
-The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") witn:
+The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing them:
 
 ```
 6 7 -1 2 ok
