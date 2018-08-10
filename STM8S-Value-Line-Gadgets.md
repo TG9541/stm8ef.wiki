@@ -83,6 +83,12 @@ The W1219 (XH-W1219 from [SmartClima][]) is a low cost thermostat unit similar t
 ![W1219](https://ae01.alicdn.com/kf/HTB13vkTNVXXXXXkaFXXq6xXFXXXy/Galaxy-XH-W1219-dual-display-digital-temperature-controller-with-high-precision-temperature-control-switch-control-accuracy.jpg_220x220.jpg)
 
 The page ["Board W1219"](Board-W1219) contains more information.
+## W3230 Thermostat Module
+
+This module looks quite similar to W1219 in a nice bezel. Unfortunately mine has the nameless CPU.
+
+![](https://goo.gl/images/PgpV7m)
+
 
 ### W1401 thermostat board
 
