@@ -1,4 +1,4 @@
-#W3230 Thermostat
+# W3230 Thermostat
 
 This looks quite like W1219 in a nice bezel. Unfortunately mine has the unmarked cpu.
 
