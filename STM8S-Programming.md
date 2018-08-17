@@ -259,7 +259,7 @@ $4000 EXECUTE
 STM8eForth 2.2.20 ok
 \ execution from the EEPROM caused a reset
 ```
-As of v2.2.21, a part of the STM8 eForth dictionary can be moved to the EEPROM. Please refer to #178 for more details
+As of STM8 eForth v2.2.21 certain Forth dictionary entries can be created in the EEPROM so that some space in the Flash memory can be conserved. Please refer to [issue #178](https://github.com/TG9541/stm8ef/issues/178).
 
 # Time Critical Code
 
