@@ -4,9 +4,9 @@
 
 Thanks for asking :-) The answer is [here](https://github.com/TG9541/stm8ef/issues/48).
 
-## Isn't an STM8S with 1K RAM and 8K Flash much too small building interactive development systems?
+## Isn't a µC with 1K RAM and 8K Flash too small for interactive development?
 
-It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised how much comes "for free".  
+It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised.
 
 ## Why do my NVM definitions disappear after a reset?
 
@@ -23,7 +23,6 @@ It's also possible to build targets with a different selection of words linked t
 No, that's not possible, and attempting to do that will cause a reset (unless you copy it to the Flash or RAM).
 
 However, the STM8 eForth ALIAS feature allows storing dictionary entries in the EEPROM, which will free up Flash memory for storing code. Please refer to [lib/EEALIAS](https://github.com/TG9541/stm8ef/blob/master/lib/EEALIAS), example STM8 eForth [EECORE configuration](https://gist.github.com/TG9541/25e11f708da5fbe877a0c00dafdf8509), and [explanation on HaD](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/129861-forth-dictionary-entries-in-the-eeprom).
-
  
 ## How do I Propose a New Entry for the FAQ?
 
