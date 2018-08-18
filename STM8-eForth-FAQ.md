@@ -1,12 +1,20 @@
 # Frequently Asked Questions
 
+## Why a Forth for the STM8?
+
+Thanks for asking :-) The answer is [here](https://github.com/TG9541/stm8ef/issues/48).
+
+## Isn't an STM8S with 1K RAM and 8K Flash much too small building interactive development systems?
+
+It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised how much comes "for free".  
+
 ## Why do my NVM definitions disappear after a reset?
 
-After defining words in `NVM` mode you need to conclude with `RAM`. Otherwise the values of the core variables `CONTEXT` and `LAST` won't be saved to Flash memory (see [issue #153](https://github.com/TG9541/stm8ef/issues/153) for detail).
+After defining words in `NVM` mode you need to conclude with `RAM`. Otherwise the core variables `CONTEXT` and `LAST` won't be saved to Flash memory, and after the next reset the new dictionary entries will be lost (see [issue #153](https://github.com/TG9541/stm8ef/issues/153) for detail). 
 
-## Why doesn't my STM8 eForth binary contain the eForth words I expect?
+## Why doesn't my STM8 eForth binary contain some of the eForth words I expect?
 
-In order to save memory space only a subset of the original STM8EF words linked. The unlinked words can be accessed with the definitions in `out/<BOARD>/target`, which is very easy to do when you use e4thcom or codeload.py (just type `#require myword`). Please refer to the details in [[Using Alias Words|STM8 eForth Alias Words]].
+In order to save memory space only a subset of the original STM8EF words is linked. The unlinked words can be accessed with the definitions in `out/<BOARD>/target`, which is very easy to do when you use e4thcom or codeload.py (just type `#require myword`). Please refer to the details in [[Using Alias Words|STM8 eForth Alias Words]].
 
 It's also possible to build targets with a different selection of words linked to the dictionary (see [here](https://github.com/TG9541/stm8ef/blob/master/inc/defconf.inc) for a complete list of words, and [here](https://github.com/TG9541/stm8ef/blob/master/inc/linkopts.inc) for an example configuration). Please refer to [issue #152](https://github.com/TG9541/stm8ef/issues/152) for a detailed discussion.
 
@@ -15,10 +23,6 @@ It's also possible to build targets with a different selection of words linked t
 No, that's not possible, and attempting to do that will cause a reset (unless you copy it to the Flash or RAM).
 
 However, the STM8 eForth ALIAS feature allows storing dictionary entries in the EEPROM, which will free up Flash memory for storing code. Please refer to [lib/EEALIAS](https://github.com/TG9541/stm8ef/blob/master/lib/EEALIAS), example STM8 eForth [EECORE configuration](https://gist.github.com/TG9541/25e11f708da5fbe877a0c00dafdf8509), and [explanation on HaD](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/129861-forth-dictionary-entries-in-the-eeprom).
-
-## Why a Forth for the STM8?
-
-Please refer to the answer [here](https://github.com/TG9541/stm8ef/issues/48).
 
  
 ## How do I Propose a New Entry for the FAQ?
