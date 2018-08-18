@@ -8,6 +8,10 @@ Thanks for asking :-) The answer is [here](https://github.com/TG9541/stm8ef/issu
 
 It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised.
 
+## What do I need to get started?
+
+An STM8 board, an inexpensive programmer, and a serial terminal program. Refer to the [[Breakout Boards]] page for details. 
+
 ## Why do my NVM definitions disappear after a reset?
 
 After defining words in `NVM` mode you need to conclude with `RAM`. Otherwise the core variables `CONTEXT` and `LAST` won't be saved to Flash memory, and after the next reset the new dictionary entries will be lost (see [issue #153](https://github.com/TG9541/stm8ef/issues/153) for detail). 
