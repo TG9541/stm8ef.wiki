@@ -1,20 +1,20 @@
 # Practical STM8 eForth Programming
 
-Forth is a very simple but highly extensible programming language.
+Imagine an interactive programming environment that's embedded in your device... that's certainly nice to have for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system)! An early example is e.g. [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560), and recent examples are e.g. [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+ 
+Forth is a very simple but highly extensible programming language. A program can be as simple as this:
 
-A program can be as simple as this:
-
-```
+```Forth
 : hello ." Hello World!" ;
 ```
 
+STM8 eForth is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it leaves about half of the memory resources for application code while serving both as programming environment and as a library. It provides operating system features like a shell, scripting, multitasking, interrupt handlers, and even character I/O redirection!
+
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing new words into a dictionary.
 
-STM8 eForth is very compact: on an STM8S003F3, a µC with 8K Flash and 1K RAM, it leaves about half of the memory resources for application code, all while serving as a library. STM8 eForth runs on the target µC and turns it into an embedded development tool with OS-like features, e.g. scripting, multitasking, interrupt handlers, and even I/O redirection!
+This page provides an STM8 eForth walk-through. There is also an [[example code page|STM8 eForth Example Code]] and the [W1209 data logging thermostat project](https://github.com/TG9541/W1209), a showcase application that implements thermostat and data logging features on the W1209 low-cost thermostat hardware. 
 
-This page provides an STM8 eForth walk-through. The [GitHub W1209 data logging thermostat project](https://github.com/TG9541/W1209) was designed as a showcase STM8 eForth application: it implements thermostat and data logging features on the W1209 low-cost thermostat hardware.
-
-Many skilled programmers have worked with Forth for decades, and it has a rich tradition. While there are many useful resources on-line, the following free books are highly recommended:
+Many skilled programmers have worked with Forth for decades, and it has a rich tradition. While there are many useful resources on-line, the following free books are recommended:
 
 * [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
 * [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
@@ -28,16 +28,16 @@ TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases
 
 ### Connecting the Console 
 
-For getting started, the following items are recommended:
+For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
 
-* a [[supported board|STM8S Value Line Gadgets]] (or just a bare µC and a breakout board)
+The following items are recommended:
+
+* a [[supported board|STM8S Value Line Gadgets]] or a bare µC and on a [[breakout board|Breakout Boards]])
 * a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. ST-LINK V2 compatible
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
-* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but for interactive use Picocom,or Hyperterm, will also work)
+* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
 
-You can also run first tests with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware.
-
-For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
+You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware (it's used in the [Continuous Integration chain](https://travis-ci.org/TG9541/stm8ef)).
 
 ### Interacting with the µC 
 
@@ -51,7 +51,7 @@ Forth is a stack based language: most of the data-flow between subroutines ("wor
 
 Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
 
-```
+```Forth
 10 -2 * .<enter> -20 ok
 ```
 
@@ -63,7 +63,7 @@ On the lowest level of Forth there are words for manipulating the data stack, e.
 
 The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing them:
 
-```
+```Forth
 6 7 -1 2 ok
 * DUP . -2 ok
 .S
@@ -89,7 +89,7 @@ This enables a bottom-up approach to programming: through program-test iteration
 
 Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
-```
+```Forth
 : by-2   ( w -- w )  \ multiply w by -2
   -2 * ; ok
 10 by-2 . -20 ok
@@ -103,7 +103,7 @@ There are words that can only be used during compilation (e.g. `;` which ends a 
 
 Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
-```
+```Forth
 : test  ( n -- )   \ demonstrate if else then
   IF
     ."  true"
@@ -119,7 +119,7 @@ In Forth, code is data, too. The compiler simply transforms one stream of data (
 
 In Forth, there is no fundamental difference between compiler and interpreter. In fact, the role of the interpreter is similar to a C preprocessor:
 
-```
+```Forth
 : param ( -- n )   \ use the interpreter for calculating a parameter
   [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
 param . 230 ok
@@ -154,7 +154,7 @@ The following section contains some simple idioms, patterns, and example program
 
 The following example defines a simple greeting word. It's also possible to initialize background tasks, or to run complex embedded control applications.
 
-```
+```Forth
 NVM
 : mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
 ' mystart 'BOOT !
@@ -165,7 +165,7 @@ RAM
 
 On reset or through cold start STM8EF now shows the following behavior:
 
-```
+```Forth
 COLD
  3 2 1 0
 Hi!
@@ -179,7 +179,7 @@ The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 
 
 The following example shows how to read AIN3, which is an alternative function of PD2:
 
-```
+```Forth
 : conv ADC! ADC@ ;
 3 conv . 771 ok
 ```
@@ -193,19 +193,24 @@ The STM8SEF board support provides the word `OUT!` for setting the binary state 
 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
-```
+```Forth
 : task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
 ' task BG !
 ```
+
 You can set individual port bits with the `B!` command `BitState Address Bit# B!`.
 
+```Forth
     1 $5011 0 B!   \  PD0 is output in PD_DDR
     0 $500F 0 B!   \ led ON (low) in PD_ODR
     1 $500F 0 B!   \ led off
+```
 
 Redefining OUT! to use PD0 ...
 
+```Forth
     : OUT! 1 $5011 0 B! 0= NEGATE $500F 0 B! ; \redefine OUT!
+```
 
 You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr)
 
@@ -227,7 +232,7 @@ Please refer to [[STM8 eForth Board Character IO]] for a detailed discussion, an
 
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
-```
+```Forth
 : timer TIM 655 / ;
 : ain 5 ADC! ADC@ 100 1023 */ ;
 : show timer . ain . BKEY . CR ;
@@ -242,7 +247,7 @@ STM8EF is based on eForth, a Forth dialect that [builds all higher level words o
 
 However, in eForth, a loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
-```
+```Forth
 : myLoop
    FOR
       DUP I = NOT WHILE
@@ -265,7 +270,7 @@ In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` print
 
 Loops are also powerful ways of copying data one character at a time into or out of a buffer. The following example demonstrates one way of doing this. It was taken from the nRF24 library under development and has been heavily commented with stack notations to help showcase Forth.
  
-```
+```Forth
 : nRF>b ( a c r -- s )  
 \ copy count c bytes from reg. r to buffer at address a  
 \ reg. r is on the nRF24 device and can be up to 32 bytes long.  
@@ -291,7 +296,7 @@ Loops are also powerful ways of copying data one character at a time into or out
   
 Of course, one of the features of Forth loops is they don't have to start at 0. The do loop could have been written as follows (with less comments this time) :
 
-```
+```Forth
 : nRF>b ( a c r -- s )  
    _CSN.LOW ( a n r -- ) 
    SPI ( a n s -- ) 
@@ -313,7 +318,7 @@ One of the great things about Forth is that it "extends" to suit the way you, th
 
 If an existing word in is re-defined in eForth the old definition can be used in the new definition, e.g.:
 
-```
+```Forth
 16 32 64 .S
  16 32 64 <sp  ok
 : .S BASE @ >R HEX .S R> BASE ! ; reDef .S ok
@@ -324,7 +329,7 @@ The downside is that it's difficult to define recursive functions: in eForth, li
 
 The following example shows how to do recursion in eForth:
 
-```
+```Forth
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 ```
 
@@ -332,7 +337,7 @@ From the execution of `:` on, the word `last` provides the address of the code f
 
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
-```
+```Forth
 #require RECURSE
 
 : fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
@@ -345,7 +350,7 @@ On a STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum fo
 
 On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric, and building tree data structures:
 
-```
+```Forth
 #require RECURSE
 
 \ binary tree (dictionary)
@@ -412,13 +417,14 @@ Note that the example traversal code (e.g. `preorder`) accepts the address of an
 As an extension of eForth TG9541/STM8EF supports defining *defining words* with `CREATE..DOES>`.  *Defining words*, like `CREATE`, `VARIABLE`, or `:`, can be compared to classes in an OOP language, like Java, with a single method besides the constructor.
 
 As an example, the definition of the *defining word* `VALUE`:
-```
+
+```Forth
 : VALUE CREATE , DOES> @ ;
 ```
 
 New VALUE instances can now be defined with in the following way:
 
-```
+```Forth
 10000 VALUE ONE
 31415 VALUE PI
 : circumference ( n -- C )
@@ -432,7 +438,7 @@ For prototyping and for high-level code, `CREATE .. DOES>` is useful, and the ov
 
 Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
 
-```
+```Forth
 DECIMAL
 : HASH ( -- )
   42 EMIT
@@ -455,7 +461,7 @@ HEX AA AA FE FE 38 38 38 FE SHAPE castle
 
 The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The runtime part prints the each of these bytes as a bit pattern:
 
-```
+```Forth
 F<enter>
 #######
  ##   #
