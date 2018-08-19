@@ -245,10 +245,16 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf). Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`. Although STM8 eForth optionally provides this structure the eForth core implements a `FOR .. NEXT` loop which runs "from start down-to 0". 
 
+```Forth
+: countdown ( n -- ) 
+   FOR I . NEXT
+;
+9 countdown 9 8 7 6 5 4 3 2 1 0 ok
+```
 However, in eForth, a loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
 ```Forth
-: myLoop
+: myLoop ( n1 n2 -- )
    FOR
       DUP I = NOT WHILE
       I . \ limit not reached
