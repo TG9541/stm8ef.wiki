@@ -1,14 +1,14 @@
 # Practical STM8 eForth Programming
 
-Imagine an interactive programming environment that's embedded in your device... that's certainly nice to have for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system)! An early example is e.g. [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560), and recent examples are e.g. [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+An interactive programming environment embedded in a device certainly is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system)! The idea isn't new: an early example is [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560), and recent examples are e.g. [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+
+STM8 eForth is such a system. It's very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM it uses less than half of the memory resources while serving both as programming environment and as a library for application code. It even provides operating system features like a shell, scripting, multitasking, interrupt handlers, and even character I/O redirection!
  
 Forth is a very simple but highly extensible programming language. A program can be as simple as this:
 
 ```Forth
 : hello ." Hello World!" ;
 ```
-
-STM8 eForth is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it leaves about half of the memory resources for application code while serving both as programming environment and as a library. It provides operating system features like a shell, scripting, multitasking, interrupt handlers, and even character I/O redirection!
 
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing new words into a dictionary.
 
