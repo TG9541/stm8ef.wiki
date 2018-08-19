@@ -243,7 +243,17 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 ### eForth Counted Loop with `FOR .. NEXT`
 
-STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf). Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`. Although STM8 eForth optionally provides this structure the eForth core implements a `FOR .. NEXT` loop which runs "from start down-to 0". 
+STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf). Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
+
+```Forth
+: count DO I . LOOP ;
+20 10 count 10 11 12 13 14 15 16 17 18 19 ok
+
+: countdown DO I . -1 +LOOP ;
+10 20 countdown 20 19 18 17 16 15 14 13 12 11 10 ok
+```
+
+However, the `DO..LOOP` structure is optional: "pure eForth" implements a `FOR .. NEXT` loop which runs "from start down-to 0".
 
 ```Forth
 : countdown ( n -- ) 
@@ -251,7 +261,8 @@ STM8EF is based on eForth, a Forth dialect that [builds all higher level words o
 ;
 9 countdown 9 8 7 6 5 4 3 2 1 0 ok
 ```
-However, in eForth, a loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+
+A loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
 ```Forth
 : myLoop ( n1 n2 -- )
