@@ -2,11 +2,11 @@
 
 STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent. 
 
-**Warning:** a substitute chip for the STM8S003F3P6 made by Novoton, not compatible with STM8 code, has now started appearing on the W1209 boards and it [has been reported](https://jaycarlson.net/microcontrollers/#comment-227) to be used on other boards too. Check with your vendor first before purchase. 
+**Warning:** a substitute chip for the STM8S003F3P6 made by Nuvoton, not compatible with STM8 code, has now started appearing on many boards, including the popular W1209 boards. The Nuvoton chip belongs to the MCS51 architecture family and is incompatible with STM8 eForth. Even of pictures of a board show an STM8S003F3P6 chip, always make sure that your vendor knows your requirements before the order!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
-This is why many cheap Chinese control boards are based on low-cost STM8S µCs:
+Many cheap Chinese control boards are based on low-cost STM8S µCs:
 
 * [[W1209|Board W1209]] thermostat module with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
 * [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
