@@ -2,7 +2,7 @@
 
 This Wiki provides information on the following topics:
  
-* Interactive [[STM8 eForth Programming]] with intro and how-tos (e.g. start-up code, embedded control)
+* Interactive [[STM8 eForth Programming]] with intro and how-tos, e.g. start-up code, embedded control
 * [[STM8S Value Line Gadgets]] documents supported boards (e.g. thermostats, breakout boards)
 * [[STM8 Programming|STM8S Programming]] general information, e.g. on using SDCC (assembler, C-compiler and simulator)
 
