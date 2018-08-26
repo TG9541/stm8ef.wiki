@@ -2,7 +2,7 @@
 
 This Wiki provides information on the following topics:
  
-* Interactive [[STM8 eForth Programming]] with how-tos and documentation (e.g. interrupts, start-up code)
+* Interactive [[STM8 eForth Programming]] with intro and how-tos (e.g. embedded control, start-up code)
 * [[STM8S Value Line Gadgets]] documents supported boards (e.g. thermostats, breakout boards)
 * [[STM8 Programming|STM8S Programming]] general information, e.g. on using SDCC (assembler, C-compiler and simulator)
 
@@ -12,7 +12,7 @@ The GitHub repository is associated with the hackaday.io project [eForth for che
 
 TG9541/STM8EF is an extended and highly optimized version of Dr. C.H.Ting's [[eForth for the STM8S Discovery|http://www.forth.org/svfig/kk/07-2010.html]]. It aims to be a lightweight "untethered" Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio. With the kind permission of the original author TG9541/STM8EF has a permissive Open Source [license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
-Carefully designed embedded control features (e.g. background task, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). Configurations for STM8S Medium Density, and High Density devices, as well as some STM8L Low Density devices, are also supported.
+Carefully designed embedded control features (e.g. background task, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach, turn STM8 eForth into a powerful tool for very low-cost STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). STM8S Medium and High Density devices, as well as some STM8L devices, are also supported.
 
 This project has the following goals:
 
