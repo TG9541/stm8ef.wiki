@@ -7,7 +7,7 @@ Here then is a check list of what to look for when buying one of these boards.
 
 This is a major show stopper. Only buy a board that has the STM8 micro on it. The Nuveton micro based board started appearing in late 2017 and while the pin out is identical this is not a ST clone but perhaps an 8051 derivative. It is not compatible with STM8 eForth. 
 
-If you can't read the lettering on the micro check for the presence of the indicated capacitor. This capacitor must be present for the STM8 chip to work, so if it is missing then avoid this board. Swapping the micro and adding the capacitor has proved one way to get them going.
+If you can't read the lettering on the micro check for the presence of the indicated capacitor. This capacitor must be present for the STM8 chip to work, so if it is missing then avoid this board. Swapping the micro and adding the capacitor has proved one way to get them going. [When the board has the capacitor, STM8 should have 1.8V across the cap, as it is the regulator bypass capacitor]
 
 ![](https://user-images.githubusercontent.com/20902507/36082169-c83ffe14-0fe1-11e8-85e5-d7f32f0b44e0.jpg)
 
