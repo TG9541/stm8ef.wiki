@@ -12,7 +12,7 @@ Note that STM8 Medium and High Density devices have enough RAM to store at least
 
 ### Using `e4thcom`
 
-`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided. The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases).
+`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided. ([Win10](Running-E4thCom-on-Windows-10)). The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases).
 
 ![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
 
