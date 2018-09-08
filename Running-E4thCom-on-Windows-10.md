@@ -1,6 +1,6 @@
 Win10-64bit has built-in Linux subsystem (WSL).
 
-Currently does not work as 64bit version of e4thcom is required. reports "cannot execute binary file: Exec format error". to see binary version `file e4thcom-0.6.3`
+Currently does not work as 64bit version of e4thcom is required. reports "cannot execute binary file: Exec format error". to see info about the binary: `file e4thcom-0.6.3`
 
 A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)). 
 
@@ -11,6 +11,8 @@ Oddly maybe it is running su:
 
       sudo ./e4thcom-0.6.3
       ./e4thcom-0.6.3: 1: ./e4thcom-0.6.3: Syntax error: word unexpected (expecting ")")
+
+---
 
 - [Install Windows System for Linux](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/) (WSL) from control panel->programs->features.
 - Install a linux distribution from the windows store. (WSL does not actually include linux)
