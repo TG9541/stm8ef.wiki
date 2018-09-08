@@ -2,7 +2,16 @@ Win10-64bit has built-in Linux subsystem (WSL).
 
 Currently does not work as 64bit version of e4thcom is required. reports "cannot execute binary file: Exec format error". to see info about the binary: `file e4thcom-0.6.3`
 
-A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)). 
+A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)).
+ 
+    sudo dpkg --add-architecture i386
+    sudo apt-get update
+    sudo apt-get dist-upgrade
+
+    sudo apt-get install g++-multilib
+    sudo apt-get install libncurses5:i386
+    sudo apt-get install libc6:i386 libgcc1:i386 gcc-4.8-base:i386 libstdc++5:i386 libstdc++6:i386
+    sudo apt-get install lib32z1 lib32ncurses5 lib32ncursesw5 lib32ncursesw5-dev 
 
 To use it I had to install Debian. Sadly didn't work - still reports "cannot execute binary file: Exec format error". 
 
