@@ -4,6 +4,32 @@ Currently does not work as 64bit version of e4thcom is required. reports "cannot
 
 [WSL Serial Ports](https://blogs.msdn.microsoft.com/wsl/2017/04/14/serial-support-on-the-windows-subsystem-for-linux/)
 
+
+```
+    1  sudo apt-get update
+    2  sudo apt-get upgrade
+    3  sudo apt-get install qemu-user-static
+  33  sudo update-binfmts --install i386 /usr/bin/qemu-i386-static --magic '\x7fELF\x01\x01\x01\x03\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x03\x00\x01\x00\x00\x00' --mask '\xff\xff\xff\xff\xff\xff\xff\xfc\xff\xff\xff\xff\xff\xff\xff\xff\xf8\xff\xff\xff\xff\xff\xff\xff'
+    4  sudo service binfmt-support start
+    5  sudo dpkg --add-architecture i386
+    6  sudo apt-get update
+ 
+  42  sudo apt-get install gcc:i386
+   26  sudo apt-get install file
+   16  wget --no-check-certificate https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.3.tar.gz
+   19  mv projects\:e4thcom\:e4thcom-0.6.3.tar.gz e4thcom-0.6.3.tgz
+   20  tar -xzf e4thcom-0.6.3.tgz
+   22  cd e4thcom-0.6.3
+   27  file e4thcom-0.6.3
+   48  sudo ./e4thcom-0.6.3 -t stm8ef -d ttyS5
+```
+So far so good - e4thcom works but the Serial interface (COM5 doesn't): 
+
+```
+   86  sudo apt-get install picocom
+   87  picocom
+   88  picocom /dev/ttyS5
+```
 A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)).
  
     sudo dpkg --add-architecture i386
