@@ -2,6 +2,8 @@ Win10-64bit has built-in Linux subsystem (WSL).
 
 Currently does not work as 64bit version of e4thcom is required. reports "cannot execute binary file: Exec format error". to see info about the binary: `file e4thcom-0.6.3`
 
+[WSL Serial Ports](https://blogs.msdn.microsoft.com/wsl/2017/04/14/serial-support-on-the-windows-subsystem-for-linux/)
+
 A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)).
  
     sudo dpkg --add-architecture i386
