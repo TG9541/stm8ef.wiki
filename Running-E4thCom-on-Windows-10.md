@@ -23,12 +23,14 @@ Currently does not work as 64bit version of e4thcom is required. reports "cannot
    27  file e4thcom-0.6.3
    48  sudo ./e4thcom-0.6.3 -t stm8ef -d ttyS5
 ```
+
 So far so good - e4thcom works but the Serial interface (COM5 doesn't): 
+To exit picocom `ctrl+a x`
 
 ```
-   86  sudo apt-get install picocom
-   87  picocom
-   88  picocom /dev/ttyS5
+   sudo apt-get install picocom
+   picocom
+   picocom /dev/ttyS5
 ```
 A suggested work around for running 32bit (i386) Linux binaries is described [here](https://github.com/Microsoft/WSL/issues/2468#issuecomment-374904520)).
  
