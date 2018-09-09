@@ -102,15 +102,15 @@ The following simple wired-or interface can be used:
 ```
 
 STM8 device    .      .----o serial TxD "TTL"
-               .      |      (e.g. "CH340 USB serial converter")
+               .      |      (e.g. "PL2303 USB serial converter")
                .     ---
                .     / \  1N4148
                .     ---
                .      |
-STM8 PD1/SWIM-->>-----*----o serial RxD "TTL
+STM8 PD1/SWIM-->>-----*----o serial RxD "TTL"
                .
 GND------------>>----------o serial GND
                .
 ................
 ```
-Please note that some PC serial interfaces require some efforts to matching logic levels (e.g. a low drop diode, a pull-up resistor, or buffers).
+Please note that some exemplars of the common CH340 USB serial converter IC won't work in this simple 2-wire configuration. Other interface chips, e.g. CP2102 or PL2303, are known to work well.
