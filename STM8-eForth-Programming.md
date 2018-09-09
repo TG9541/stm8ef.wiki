@@ -1,8 +1,8 @@
 # Practical STM8 eForth Programming
 
-An interactive programming environment embedded in a device certainly is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system)! The idea isn't new: an early example is [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560), and recent examples are e.g. [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+Interactive programming is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system). The idea isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
 
-STM8 eForth is such a system. It's very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM it uses less than half of the memory resources while serving both as programming environment and as a library for application code. It even provides operating system features like a shell, scripting, multitasking, interrupt handlers, and even character I/O redirection!
+STM8 eForth, like one of the earliest embedded interactive systems, is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it consumes less than half the memory resources while serving both as programming environment and as a library for application code. It even provides operating system features like a shell, scripting, multitasking, interrupt handlers, and character I/O redirection!
  
 Forth is a very simple but highly extensible programming language. A program can be as simple as this:
 
