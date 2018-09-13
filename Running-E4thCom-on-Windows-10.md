@@ -16,6 +16,10 @@ Currently does not work as 64bit version of e4thcom is required (not released ye
 start from windows with a shortcut "wsl ?????
 
 ```
+  #update Debian after first install from windows store
+    sudo apt-get update
+    #sudo apt-get dist-upgrade
+
   # Install directly from the internet 64 bit binary needed.
    wget --no-check-certificate https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.3.tar.gz
    mv projects\:e4thcom\:e4thcom-0.6.3.tar.gz e4thcom-0.6.3.tgz
