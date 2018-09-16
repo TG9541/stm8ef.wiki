@@ -4,7 +4,8 @@ The following list is incomplete. Please make it grow by adding your code!
 
 Title|Author|Type|Hardware
 -|-|-|-
-[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic I2C, SD-card, OLED display
+[Solar Water Heating](https://gist.github.com/TG9541/47ded721f209c48f3aee7562ee18b9db)|TG9541|hack|MINDEV board, KTY10, SSR
+[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic, I2C, SD-card, OLED display
 [W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project|W1209
 [STM8S103F3 RC servo control](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)|tg9541|demo|generic, RC-servo
 [W1209 ultrasonic sensor display](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)|tg9541|demo|W1209, HC-SR04
