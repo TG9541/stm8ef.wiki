@@ -220,7 +220,8 @@ It's best if the serial port pins are easily accessible on headers, but that onl
 
 There are many other more or less cheap devices available that *might be* based on STM8S µCs, here are a few: 
 
-* Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs
+* Brushless DC (BLDC) motor controllers for below $20.00 ([e.g. for e-bike motors](https://endless-sphere.com/forums/viewtopic.php?t=87870)) use STM8S103 or STM8S105 µCs. [Opensource firmware](https://github.com/OpenSource-EBike-firmware) exists. 
+* Ebike motors and displays [TSZD2 motor and KT-LCD3 display](https://github.com/OpenSource-EBike-firmware/TSDZ2_wiki/wiki) use STM8S105; The displays e.g. KT-LCD3 are a serial LCD display unit.
 * [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
