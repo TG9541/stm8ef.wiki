@@ -130,7 +130,7 @@ For building STM8 eForth for this target run `make BOARD=STM8S105K4`.
 
 ## STM8S207RBT6 Breakout Board
 
-On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Development Board" has appeared: up to 32K Flash can be used for Forth programs, and up to 96K Flash can be used for storing data. 6K RAM should be sufficient even for most applications. The STM8S207RB binary from the [Github Releases]() page should work without modification.
+On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Development Board" has appeared: up to 32K Flash can be used for Forth programs, and up to 96K Flash can be used for storing data. 6K RAM should be sufficient even for most applications. The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page should work without modification.
 ![STM8S207RBT6 Development Board](https://img.staticbg.com/thumb/view/oaupload/banggood/images/E0/19/ed1ff987-a842-4f48-84d6-6962405def33.jpeg)
 
 ## Homemade STM8S003F3P6 Breakout Board
