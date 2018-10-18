@@ -97,9 +97,9 @@ Defining new words is very simple: write `:` followed by the name of the new wor
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-In a simple Forth, there is next to no syntax checking (in Forth syntax is a convention). There are very few requirements for the choice of the word identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc). Forth words can be redefined, although definitions based using the old word won't be be changed. 
+In a simple Forth, there is next to no syntax checking (in Forth syntax is a convention). There are very few requirements for the choice of the word identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
 
-There are words that can only be used during compilation (e.g. `;` which ends a colon definition), and other words will be executed immediately in compilation mode. It's also possible to write words that do one thing in interpreter mode, and anther during compilation.
+There are words that can only be used during compilation (e.g. `;` which terminates a colon definition). Other words will be executed immediately in compilation mode (by using the `IMMEDIATE` modifier). It's also possible to write words that do one thing in interpreter mode, and anther during compilation (execution semantics sensitive words, e.g. `CONSTANT`). 
 
 Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
@@ -127,7 +127,7 @@ param . 230 ok
 
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`. Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode has to be terminated by must be terminated by typing `RAM` in order to retain newly defined words. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## STM8 eForth Properties and Core Words
 
@@ -171,7 +171,7 @@ COLD
 Hi!
 ```
 
-The original start-up behaviour can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
+The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
 
 ### Reading an Analog Port
 
@@ -185,7 +185,7 @@ The following example shows how to read AIN3, which is an alternative function o
 ```
 `ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
 
-Also note that AIN5 and AIN6 are an alternative function of the ports PD5 and PD6 which are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
+Please note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of the ports PD5 and PD6. These GPIO pins are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
 
 ### Setting Board Outputs
 
