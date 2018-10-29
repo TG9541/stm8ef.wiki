@@ -50,6 +50,8 @@ STM8eForth 2N2.21 ok
  9 digit . 57 ok  \ and it works as expected
 ````
 
+**Note:** please refer to the Makefile in showcase STM8 eForth application projects (e.g. [W1209 data logging thermostat](https://github.com/TG9541/W1209/blob/master/Makefile)) for how to manage linking to a build's `target` output directory!
+
 ## Defining Alias Words
 
 A definer for Alias Words may look like this:
@@ -71,6 +73,33 @@ Using `ALIAS` creating alias words is akin to defining a constant:
 ALIAS b ok
 a 123 ok
 23 b 23 ok
+```
+## Dictionary with Alias Words in the EEPROM
+
+Please be aware that the STM8 core will always go through a reset when executing binary code from EEPROM. Since it is still possible to have dictionary entries in the EEPROM the unique STM8 eForth `ALIAS` feature allows moving Forth headers from the core to the EEPROM!
+
+The library word `EEALIAS` does the following:
+* find the root of the dictionary in Flash memory
+* unlink an existing the EEPROM
+* create and link a dictionary in the EEPROM (i.e. *EEPROM MODE* )
+* abort if a normal compilation (non-ALIAS words) is attempted
+
+After defining `ALIAS` words, e.g. from a build's `target` directory, return to *RAM MODE* with `EECLOSE` when done.
+
+When the dictionary entries in the EEPROM are no longer needed, `EERESET` can be used to unlink the dictionary in the Flash ROM.
+
+Here is an example:
+
+```
+\ EEPROM MODE Example:
+\ define ALIAS words in the EEPROM, 
+#include EEALIAS
+\ load ALIAS words
+#require SPACES
+#require DIGIT
+#require DNEGATE
+\ done: return to normal, and WIPE RAM
+EECLOSE
 ```
 
 ## Alias Words Technical Background
