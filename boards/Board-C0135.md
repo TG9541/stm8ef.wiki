@@ -1,6 +1,6 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103", often sold as "Relay-Board 4", is a MODBUS RS485 I/O module with a STM8S103F3P6 controller. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. Its price is sometimes as low as $8.00, which males it an interesting board for small control applications. Some of its weaker points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). Next to STM8S103F3P6 breakout boards this relay board is maybe the best choice for getting started with STM8 eForth.
+The "Relay Module STM8S103", often sold as "Relay-Board 4", is a MODBUS RS485 I/O module with a STM8S103F3P6 controller. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. Its price is sometimes as low as $8.00, which makes it an interesting board for small control applications. Some of its weaker points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). Next to STM8S103F3P6 breakout boards, this relay board is maybe the best choice for getting started with STM8 eForth.
 
 **Note**: there are two known variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/High-quality-4-Channel-Relay-Module-STM8S103-relay-control-board-Relay-Output-4-way-relay-module/32351216724.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads, and it's unknown if other differences exist.
 
@@ -141,7 +141,7 @@ Pin STM	Connected to
 1   PD4	LED (1:on)
 2   PD5	Tx on header J5.2
 3   PD6	Rx on header J5.3, diode-OR with RS485
-4   NRST	NRST on header J13.2
+4   NRST Reset on header J13.2
 5   PA1	OSCIN crystal
 6   PA2	OSCOUT crystal
 7   VSS	GND
@@ -171,18 +171,19 @@ According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_06191
 
 Doing a design review with the engineer who made this board would be fun:
 
-* The inputs are "Arduino grade", and it's not advisable to use them for applications where robustness is required. Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for very careful use:
-  * consider an external protection circuit
-  * keep wires as short as possible
-  * use the 3.3V supply from header J13 to feed your external circuit
-* The PCB space for opto-coupled relay drivers is "waste": the transistor alone would have been sufficient, and the board space could have been used for basic input protection, or at least for a better placement of µC power supply capacitors (the purpose of the 220 µF electrolytic capacitor in the µC supply is also unclear).
+* The inputs are "Arduino grade". Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for careful use:
+  * apply an external protection circuit
+  * keep wires short
+  * consider using the 3.3V supply from header J13 to feed your external circuit
+* The PCB space for opto-isolated relay drivers is "waste": a transistor alone would have been sufficient, and the board space could have been better used for basic input protection
+* purpose of the 220 µF electrolytic capacitor in the µC supply is unclear
 
 * The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC.
 
-* The 8MHz looks crystal is nice, but for all practical tasks the accuracy of the 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of UARTS). If required, the crystal can be replaced by a pin header to expose PA1 and PA2.
+* The 8MHz crystal is nice, but 16MHz would have been better. Fortunately, for practical tasks the accuracy of the internal 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of typical UARTS). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
 
-* This author has extensive experience with high-quality plug-type screw terminals, a cheap knock-off of which was used for the relay outputs. Compared with automotive connectors, this type of connectors is very susceptible to [fretting corrosion](http://www.pvdijk.com/pdf/a_design_solution.pdf). If you plan to use this board unattended for an extended period of time, switch high currents, or inductive loads, make sure that the contacts are not exposed to any vibrations or strain through thermal expansion, or risk the **hazard of fire**. If in doubt, don't use the board!
+A simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for application of the board. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
 
-Even a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for the advertised application. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
+Note: this author has extensive experience with high-quality plug-type screw terminals, a cheap knock-off of which was used for the relay outputs. Compared with automotive connectors this type of connectors is very susceptible to [fretting corrosion](http://www.pvdijk.com/pdf/a_design_solution.pdf). Better make sure that the contacts are not exposed to micro-movements through vibrations, wire strain, or thermal expansion.
 
-Other than that, the board is a very good target for experiments, and fun to work with. It's highly recommended for learning, training, and hobby purposes. Just don't use it where life or property is at risk.
+If life or property is at risk, please use all necessary precautions that the state of the art requires. Other than that, the board is a very good target for experiments, and fun to work with. It's highly recommended for learning, training, and hobby purposes.
