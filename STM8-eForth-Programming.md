@@ -129,11 +129,11 @@ param . 230 ok
 
 STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
-## STM8 eForth Properties and Core Words
+## STM8 eForth Properties
 
-STM8 eForth is a 16bit STC Forth, which means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (some words use 8 or 32 bit data). In STC, compiled code is executable machine code.
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source gets compiled code to executable machine code, and 16 bit word width means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (words that deal with 8 memory cells or 32 bit data exist, too).
 
-Code units in Forth are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` on the Forth console. Also note that in the `globalconf.inc` of most boards the option `CASEINSENSITIVE` is set (i.e. using `words` or `WORDS` does the same).
+In Forth, code units (functions, subroutines) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
 The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
 
