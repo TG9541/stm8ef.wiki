@@ -2,7 +2,7 @@
 
 STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent. 
 
-**Warning:** a substitute chip for the STM8S003F3P6 made by Nuvoton, not compatible with STM8 code, has started to appear on many boards, especially on the popular W1209. The Nuvoton chip is based on MCS51 architecture, hence it's incompatible with STM8 eForth. It's advisable to specify your µC requirements prior to an order even though pictures of a board show an STM8S003F3P6 chip!
+**Warning:** a substitute chip for the STM8S003F3P6 made by Nuvoton, not compatible with STM8 code, now appears on many boards, e.g. on the popular W1209. The Nuvoton chip is based on MCS51 architecture, hence it's incompatible with STM8 eForth. It's advisable to specify your µC requirements prior to an order even though pictures of a board show an STM8S003F3P6 chip!
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
