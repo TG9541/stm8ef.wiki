@@ -136,9 +136,9 @@ On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Develop
 
 The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page should work without modification.
 
-## Homemade STM8S003F3P6 Breakout Board
+## A Homemade STM8S003F3P6 Breakout Board
 
-Using standard TSSOP breakout PCBs it's fairly simple to make plain STM8S003F3 boards  (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts for $0.35.
+Using standard TSSOP breakout PCBs it's fairly simple to make plain STM8S003F3 boards (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts less than $0.60 ($0.35 at the time of writing).
 
 ![Homemade STM8S003F3 Breakout](https://user-images.githubusercontent.com/5466977/28246358-8b02e86e-6a18-11e7-9375-c586723007c0.jpg)
 
