@@ -2,9 +2,9 @@
 
 Noye: this page contains some of my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others.
 
-Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Someone suggested using a [Raspberry Pi for STM8EF development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502) - for some Windows users this might be a good solution.
+Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Some use a [Raspberry Pi for STM8 eForth development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), and for some use cases the Win10 WSL might work. It's also possible to use [Travis-CI](https://travis-ci.org/TG9541/stm8ef) for building (and testing!) STM8 code without any local tool installation.
 
-If you're a C programmer the lightweight eForth system in this repository can help you explore STM8 features, or it can be used to do something new (e.g. use it as a scripting engine for your C application) - [getting started is easy](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
+If you're a C programmer, the lightweight eForth system in this repository can help you test STM8 features interactively, or it can be used to do something new (e.g. use it as a scripting engine for your C application) - [getting started is easy](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started). Sometimes Forth  is [the solution you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
 
 ## Flashing the STM8
 
@@ -28,11 +28,11 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to the different memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). With [commit 83040e2](https://github.com/vdudouyt/stm8flash/commit/83040e2e5b88fa036ee33bf0288f0de3b8ddd308) the Flash size limitation (only 32KiB devices) was removed. STM8FLASH has been reported to work on the Raspberry Pi, and on Mac-OS.
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS.
 
 #### STM8FLASH Installation
 
-The following steps for installing stm8flash should work:
+The following steps for installing stm8flash worked for me:
  
 * clone [stm8flash](https://github.com/vdudouyt/stm8flash)
 * provide `libusb-dev` (e.g. `sudo apt-get install libusb-1.0-0-dev`)
@@ -58,7 +58,7 @@ Running `stm8flash` without parameters will show the command line options.
 
 ### Resetting STM8S devices to factory defaults
 
-For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their "intellectual property" of "blinking LED" code by setting the Flash protection option bits. The result is the following error message when you try to do anything useful with your board:
+For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their Blinking LED "intellectual property" by setting the Flash protection option bits. The result is the following error message when you try to do anything useful with your board:
 
 ```
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
@@ -66,7 +66,7 @@ Determine FLASH area
 Writing Intel hex file 233 bytes at 0x8000... Tries exceeded
 ```
 
-The solution is a [reset to factory default](https://github.com/vdudouyt/stm8flash/issues/38) of the µC. The `stm8ef` makefile has a make target for this: 
+The solution is a [reset to factory defaults](https://github.com/vdudouyt/stm8flash/issues/38) of the µC. The `stm8ef` Makefile has a make target for this: 
 
 ```
 $ make defaults
@@ -85,9 +85,9 @@ stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 
 ## SDCC
 
-Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found in the source code.
+Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found by browsing the source code.
 
-Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that unlike other embedded compilers SDCC won't allocate RAM address 0x0000 (also the initialization of RAM starts at address 0x0001).
+Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that, unlike other embedded compilers, SDCC won't allocate RAM address 0x0000 (the initialization of RAM starts at address 0x0001, too).
 
 ## SDCC: using the Assembler
 
@@ -95,31 +95,31 @@ The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net
 
 There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
-Due to licensing concerns the ASXXXX fork was out of sync with the upstream development, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, there is no documentation which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. 
+Due to licensing concerns the ASXXXX fork used to be out of sync with the upstream development, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, there is no documentation which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. 
 
-Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation centers on the MCS51 architecture. It was necessary to analyze the SDCC sources, and to experiment with generated C code, to figure out how to code, and how to write a Makefile.   
+Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation centers on the MCS51 architecture. I actually had to read the SDCC sources, and to experiment with generated C code, to figure out how to work with STM8 assembly code, and what to put in the Makefile.   
 
-In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I made the following observations: 
+In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I observed the following: 
 
-* `SDASSTM8` doesn't pass all the tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X`, and the feature *Base STM8 Instructions with External symbols* is unsupported).
-* New directive `.optsdcc` to pass on the SDCC target parameter (e.g. `-mstm8`) to the linker
+* `SDASSTM8` doesn't pass all tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X` and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* the new directive `.optsdcc` passes the SDCC target parameter (e.g. `-mstm8`) to the linker
 * conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
-* at least the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in by comparing `stm8pst.c`:
+* comparing `stm8pst.c` shows that the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in SDCC:
   * `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
   * `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
   * `.define`, and `.undefine`
   * `.4byte`, `.quad`, `.blk4`, and `.bank`
   * `.msg`, `.assume`, and `.error` 
   * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
-* startup code, and linker features for STM8 are hard coded
-* in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Note that the STM8EF feature for [defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works anyway)
-* in recent SDCC development revisions (e.g. 9933) the start-up code uses unused interrupt vector memory 0x806C .. 0x807f
+* startup code, and linker features for STM8 are hard coded, and depend on `main.c`
+* in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). [Defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works in a different way.
+* in recent SDCC development revisions (e.g. 9933) start-up code may be placed in the unused interrupt vectors 0x806C .. 0x807f
 
-For selecting a configuration it's not possible to define symbols on the command line (at least up to `SDCC V3.6.6`). A work-around consists of having configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
+In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
 ## SDCC: the Simulator uCsim
 
-The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8EF](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
+The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
 
 Thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on, basic Flash control is provided. Running Forth, and compiling Forth code into simulated Flash memory just works.
 
@@ -128,14 +128,14 @@ Run `sstm8` in a first terminal window:
 ./sstm8 -g -w -tS103 -Suart=1,port=10000 out/MINDEV/MINDEV.ihx
 ```
 
-For interacting with the Forth console in the simulated µC use telnet in a second terminal:
+For interacting with the Forth console (or any other application that uses the UART for communication) in the simulated µC start telnet in a second terminal:
 ```
 telnet localhost 10000
 ```
 
 Note that `CTRL-h` works as `backspace`.
 
-From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on, a tool is provided to compile Forth code (with `#include` from library code) into a STM8S binary with the help of uCsim (refer to [[Build and Test Automation|STM8 eForth Build and Test Automation]]). 
+From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on, tools are provided to compile Forth code into a STM8S binary using uCsim using interactive execution (refer to [[Build and Test Automation|STM8 eForth Build and Test Automation]]). 
 
 ## The SDCC Tool Chain by Example
 
