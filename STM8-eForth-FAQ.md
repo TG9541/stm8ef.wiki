@@ -6,7 +6,7 @@ Thanks for asking :-) The answer is [here](https://github.com/TG9541/stm8ef/issu
 
 ## Isn't a µC with 1K RAM and 8K Flash too small for interactive development?
 
-It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised.
+It depends on your definition of "development system". You won't get an IDE but can certainly use it as an interactive system and get something done. If your embedded application needs some "interactive" properties (e.g. scripting, parameters, in-field adaptations) you'll be surprised how far you'll get by programming "the Forth way"!
 
 ## What do I need to get started?
 
@@ -27,7 +27,20 @@ It's also possible to build targets with a different selection of words linked t
 No, that's not possible, and attempting to do that will cause a reset (unless you copy it to the Flash or RAM).
 
 However, the STM8 eForth ALIAS feature allows storing dictionary entries in the EEPROM, which will free up Flash memory for storing code. Please refer to [lib/EEALIAS](https://github.com/TG9541/stm8ef/blob/master/lib/EEALIAS), example STM8 eForth [EECORE configuration](https://gist.github.com/TG9541/25e11f708da5fbe877a0c00dafdf8509), and [explanation on HaD](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/129861-forth-dictionary-entries-in-the-eeprom).
- 
+
+## Why can't I `ALLOT` more than 32 bytes for my `VARIABLE` in `NVM` mode?
+
+RAM is a scarce resource in a low-end STM8S device, and therefore a quota of just 32 bytes RAM is reserved for the `VARIABLE` definitions in a `COLD` or `WIPE` cycle. However, you can define as much as you like (within the limits of your device, of course) if you don't use the allotting RAM in after defining it, but start a new cycle instead, e.g.:
+
+```Forth
+NVM
+#require WIPE
+32 CONSTANT P0_WIDTH                 \ bytes in a payload. 1-32 bytes
+   VARIABLE MYBUFF P0_WIDTH 1- ALLOT
+   VARIABLE RXBUFF P0_WIDTH 1- ALLOT
+WIPE
+```  
+
 ## How do I Propose a New Entry for the FAQ?
 
 That's simple: just raise an [issue](https://github.com/TG9541/stm8ef/issues) and ask your question.
