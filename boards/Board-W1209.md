@@ -38,7 +38,7 @@ STM8EF v2.2.13 provides a [full-duplex interface](https://github.com/TG9541/stm8
 
 Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (read a selected channel): 
 
-```
+```Forth
 \ define word to read from Ain6, the sensor header
 : AIN 6 ADC! ADC@ ;
 
@@ -54,7 +54,7 @@ If more than one analog input must be read, it's also possible to use the GPIO `
 
 The word `OUT!` puts a binary pattern to the outputs. The W1209 has just one output, the relay (but the key pins can be turned into outputs, too).
 
-```
+```Forth
 \ activate the relay
 1 OUT!
 
@@ -68,19 +68,19 @@ The 3 digit 7S-LED display and the 3 keys of the W1209 are fully supported by ST
 
 * the I/O word `E7S` sends an ASCII char to the LED pattern buffer, and on the lower level the word `P7S` can be used to display an 8bit LED pattern:
   
-```
+```Forth
 \ display 0º on the 7S-LED display (48 is ASCII for "0")
 48 E7S $63 P7S
 ```
 * Using vectored I/O it's possible to redirect console I/O to the 7S-LED display:
-```
+```Forth
 ' E7S 'EMIT !
 ```
 However, the 3 digits are just enough for showing ` ok` (the `EMIT` vector can be restored with `' TX! 'EMIT !`). 
 
 * On the W1209, the [background task](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Background-Task) by default displays data on the 7S-LED display (`E7S` is used through vectored I/O). This makes displaying measured data very simple:
 
-```
+```Forth
 \ display the ticker value
 : showtimer ( -- ) 
   TIM U. 
@@ -112,7 +112,7 @@ This section contains simple Forth code examples for the W1209. More examples ca
 
 The following program `ledmon` for the W1209 board is a minimal RAM monitor that runs in the background:
 
-```
+```Forth
 NVM
 \ W1209 background memory monitor - keys: set:'A', +:'B', -:'D'
 VARIABLE addr
@@ -147,7 +147,7 @@ The (former default) W1209 binary implements a half-duplex serial interface thro
 
 The following small program demonstrates switching between analog input and communication interface:
 
-```
+```Forth
 \ W1209 measures U with Q12.4 LPF U = adc + U - U/16 
 NVM
 VARIABLE U
@@ -178,7 +178,7 @@ Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the i
 
 For transient response test of a DC/DC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
 
-```
+```Forth
 NVM
 \ W1209 pulse generator relay output 50% duty cycle
 \ keys "+", "-": variable frequency Tmin = 2*25ms
