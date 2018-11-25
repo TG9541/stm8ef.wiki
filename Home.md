@@ -21,6 +21,8 @@ This project has the following goals:
 
 [WG1]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets
 
+With respect to Forth standardization, STM8 eForth takes a practical approach. When gaps in the original code had to be filled, inspiration was taken from Forth-79, Forth-83, FIG-Forth, ANS-Forth, and later standardization attempts. For interactive embedded control on simple devices it's best to use what fits the budget.
+
 Some open-source µC Forth implementations have a richer feature set, or a bigger community (good examples are e.g. [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M). STM8 eForth, however, has found its place thanks to innovations and valuable contributions by experienced Forth community members - Thanks a lot :-)
 
 The GitHub repository has a sister project [eForth for Cheap STM8S Gadgets on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets). There are other projects HaD projects and GitHub repositories that use STM8 eForth code (some or listed in [[STM8 eForth Example Code]]).
