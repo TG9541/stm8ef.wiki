@@ -1,8 +1,8 @@
 # Practical STM8 eForth Programming
 
-Interactive programming is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system). The idea isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+Interactive programming is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system). The idea isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/). It's certainly right to call interactive programming [practical](https://www.merriam-webster.com/dictionary/practical), and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
 
-STM8 eForth, like one of the earliest embedded interactive systems, is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it consumes less than half the memory resources while serving both as programming environment and as a library for application code. It even provides operating system features like a shell, scripting, multitasking, interrupt handlers, and character I/O redirection!
+STM8 eForth, like early Forth systems, is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it consumes about half of the memory resources when serving both as programming environment and as a library for application code. It provides operating system features like a shell, scripting, multitasking, interrupt handlers, and character I/O redirection!
  
 Forth is a very simple but highly extensible programming language. A program can be as simple as this:
 
@@ -12,21 +12,9 @@ Forth is a very simple but highly extensible programming language. A program can
 
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing new words into a dictionary.
 
-This page provides an STM8 eForth walk-through. There is also an [[example code page|STM8 eForth Example Code]] and the [W1209 data logging thermostat project](https://github.com/TG9541/W1209), a showcase application that implements thermostat and data logging features on the W1209 low-cost thermostat hardware. 
+The development of STM8 eForth has a focus on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem!
 
-Many skilled programmers have worked with Forth for decades, and it has a rich tradition. While there are many useful resources on-line, the following free books are recommended:
-
-* [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
-* [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
- 
-[brodie1]: http://home.iae.nl/users/mhx/sf.html
-[brodie2]: http://thinking-forth.sourceforge.net/
-
-## Using the Forth Console
-
-TG9541/STM8EF [board support packages](https://github.com/TG9541/stm8ef/releases) focus on ease of use but there is always room for improvement. You're invited to open a support ticket if you face a problem!
-
-### Connecting the Console 
+## Getting Started and Interacting with a µC
 
 For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
 
@@ -37,9 +25,7 @@ The following items are recommended:
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
 
-You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware (it's used in the [Continuous Integration chain](https://travis-ci.org/TG9541/stm8ef)).
-
-### First steps: Interacting with the µC 
+You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware. 
 
 STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
 
@@ -532,7 +518,7 @@ HEX AA AA FE FE 38 38 38 FE SHAPE castle
 7F 46 16 1E 16 06 0F 00 SHAPE F
 ```
 
-The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The runtime part prints the each of these bytes as a bit pattern:
+The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The runtime part prints these bytes as bit patterns:
 
 ```Forth
 F<enter>
@@ -549,4 +535,12 @@ F<enter>
 
 ## Further Reading
 
-The introduction on this page, among other topics, doesn't cover working with temporary words in RAM and using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, or programming [[Interrupts in Forth|STM8 eForth Interrupts]]. Please refer to the links at the beginning of the page, and in the sidebar!
+The introduction on this page, among other topics, doesn't cover working with temporary words in RAM, using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, handling [[Interrupts in Forth|STM8 eForth Interrupts]] and other technicalities. Please refer to the links at the beginning of the page, and in the sidebar!
+
+Many skilled programmers have worked with Forth for decades, and it has a rich tradition. There are many useful resources on-line, and the following free books are recommended:
+
+* [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
+* [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
+ 
+[brodie1]: http://home.iae.nl/users/mhx/sf.html
+[brodie2]: http://thinking-forth.sourceforge.net/
