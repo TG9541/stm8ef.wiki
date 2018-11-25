@@ -1,10 +1,15 @@
 # STM8 eForth Wiki Home
 
-Welcome to the STM8 eForth Wiki where you'll find information on the following topics:
+Welcome to the STM8 eForth Wiki!
+
+Here you'll find information on the following topics:
  
-* [[Intro to using STM8 eForth|STM8 eForth Programming]], e.g. interactive programming, start-up code, or embedded control, [[Example Code|STM8 eForth Example Code]] and technical details (see sidebar)
+* Technical documentation, e.g. start-up code, interrupts or programming tools (refer to the sidebar)
+* [[Intro to using STM8 eForth|STM8 eForth Programming]] for interactive programming, and [[Example Code|STM8 eForth Example Code]]
 * [[STM8S Value Line Gadgets]] documents supported boards (e.g. thermostats, breakout boards)
 * [[STM8 Programming tips|STM8S Programming]] with the focus on SDCC (assembler, C-compiler and simulator)
+
+Some topics, mainly community discussions, are easiest to find by clicking on *Pages* in the sidebar. The [Issue tracker](https://github.com/TG9541/stm8ef/issues?q=is%3Aissue+is%3Aclosed) and the [Release notes](https://github.com/TG9541/stm8ef/releases) also contain a lot of additional information.
 
 ## About STM8 eForth
 
