@@ -2,7 +2,7 @@
 
 ## Why a Forth for the STM8?
 
-Thanks for asking :-) The answer is [here](https://github.com/TG9541/stm8ef/issues/48).
+Thanks for asking :-) One answer is [here](https://github.com/TG9541/stm8ef/issues/48). Other authors and contributors found the minimal system intriguing/useful/funny or otherwise interesting, and that's how this Forth system came to be.
 
 ## Isn't a µC with 1K RAM and 8K Flash too small for interactive development?
 
@@ -10,7 +10,7 @@ It depends on your definition of "development system". You won't get an IDE but 
 
 ## What do I need to get started?
 
-An STM8 board, an inexpensive programmer, and a serial terminal program. Refer to the [[Breakout Boards]] page for details. 
+A supported STM8 board, an inexpensive programmer, and a serial terminal program. Refer to the [[Breakout Boards]] page for details, or open an issue for support.
 
 ## Why do my NVM definitions disappear after a reset?
 
