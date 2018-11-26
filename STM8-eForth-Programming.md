@@ -171,16 +171,7 @@ Note that immediate words like `[` and `LITERAL` can be defined by labeling a ne
 
 Before we begin with code examples, some properties of STM8 eForth are worth mentioning. 
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source gets compiled code to executable machine code, and 16 bit word width means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (words that deal with 8 memory cells or 32 bit data exist, too).
-
-Forth code can be mixed with assembly code. The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
-
-```
-;       @       ( a -- n )      ( TOS STM8: -- Y,Z,N )
-;       Push memory location to stack
-```
-
-`@` (read) gets address `a` from the stack, reads the 16bit cell at the 16bit address `a` and puts the value `n` on the stack (the Forth stack comment conventions are described [here](http://www.forth.org/forth_style.html)). The second part can be safely ignored (for core programming in assembly this can be read as: "*After execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the `Z` (zero), and `N` (negative) flags correspond to `n`*").
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source gets compiled code to executable machine code (refer to [[Code Generation|STM8 eForth Code Generation]]), and 16 bit word width means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (words that deal with 8 memory cells or 32 bit data exist, too).
 
 Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
 
@@ -399,15 +390,20 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 ```Forth
 #require RECURSE
 
-: fibonacci DUP 2 < IF DROP 1 ELSE DUP 2 - RECURSE SWAP 1 - RECURSE + THEN ;
-: fibnums FOR I fibonacci U. NEXT ;
-15 fibnums 987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1 ok
+: fibonacci 
+   DUP 2 < IF 
+      DROP 1
+   ELSE 
+      DUP 2 - RECURSE SWAP 1 - RECURSE + 
+   THEN ;
+
+15 fibonacci 987 ok
 ```
 On a STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications (one would obviously use a table lookup).
 
 #### Tree Traversal
 
-On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric, and building tree data structures:
+On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric, and building tree data structures:
 
 ```Forth
 #require RECURSE
