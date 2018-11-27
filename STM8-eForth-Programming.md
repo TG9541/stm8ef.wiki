@@ -1,6 +1,8 @@
 # Practical STM8 eForth Programming
 
-Interactive programming is an asset for developing and tuning [cyber-physical systems](https://en.wikipedia.org/wiki/Cyber-physical_system). The idea isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/). It's certainly right to call interactive programming [practical](https://www.merriam-webster.com/dictionary/practical), and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
+It's certainly right to call interactive programming [practical](https://www.merriam-webster.com/dictionary/practical), and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
+
+The idea of using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
 
 STM8 eForth, like early Forth systems, is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it consumes about half of the memory resources when serving both as programming environment and as a library for application code. It provides operating system features like a shell, scripting, multitasking, interrupt handlers, and character I/O redirection!
  
@@ -29,21 +31,23 @@ You can run first experiments with the help of the [STM8 simulator uCsim](https:
 
 STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
 
-The console can be used for interpreting and compiling code interactively. If you've familiar with a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions:
+## RPN, or learning to work with the Stack
 
-The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `return (12 + 7) * 5;` in C, is equivalent to `12 7 + 5 *` in Forth. Postfix notation doesn't need brackets.
+If you've familiar with a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions in Forth.
 
-Forth is a stack based language: most of the data-flow between subroutines ("words") won't require variables or registers. This has the advantage that words can be chained to form a phrase, and phrases can be compiled to form a new word. 
+The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `(12 + 7) * 5 =` on a scientific calculator, is equivalent to `12 <enter> 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 <enter> 12 <enter> 7 + *` will also work - the factor `5` is stored on the stack. 
 
-Interactive code execution in Forth follows a simple pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
+Forth is a stack based language: the data-flow between subroutines ("words") happens through a stack, and variables or parameters are most often unnecessary.
+
+Interactive code execution in Forth follows the simple calculator pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
 
 ```Forth
-10 -2 * .<enter> -20 ok
+12 7 + 5 * .<enter> -20 ok
 ```
 
-After typing `10 -2 * .`, pressing `<enter>` starts the evaluation. `10` and `-2` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result. `.` pops the result and prints it. The stack is now in the same state as before this operation. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
+Pressing `<enter>` starts the evaluation. `12` and `7` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
 
-Numbers entered and printed in Forth depend on the active base (i.e. `HEX`, `DECIMAL` or the value of the variable `BASE`). It's possible to use a base modifier for entering numbers:
+Numbers entered and printed in Forth depend on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
 DECIMAL<enter> ok
@@ -53,7 +57,7 @@ HEX<enter> ok
 &16 .<enter> 10 ok
 ```
 
-A simple Forth like STM8EF is typeless, and all information on the stack is represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
+A simple Forth like STM8EF is untyped: and all information on the stack, including addresses, is represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
 Accessing memory is the most basic operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
@@ -85,6 +89,8 @@ A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from th
 
 Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error. For performance reasons, a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that).
 
+It's noteworthy that Forth doesn't just at least one *data stack*, Forth also provides access to the *return stack*. The words `>R`, `R>` and `R@` can be used to either store temporary values for more complicated data flows, or for manipulating the program flow. The return stack should be used with care.
+  
 ## Variables and Constants
 
 Forth variables provide a simple way to access memory locations. STM8 eForth uses a small number of variables to access memory cells that control it's behavior.
