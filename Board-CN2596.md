@@ -42,12 +42,12 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 
 * solder the anode of a 1N4148 diode to pin 3 of the 7S-LED display (segment DP, PC7). 
 * wire a 3 pin connector to pin 3 of the display, the cathode of the 1N4148, and to GND.
-* connect the RxD line of a serial-TTL converter to the "anode pin" of the serial connector, and TxD to the "cathode pin"
 * start a terminal program (preferably e4thcom) at 9600 baud, and test the connection by pressing ENTER
 
+The following sketch shows the improvised 2-wire communication interface: 
 ```
 CN2596         .      .----o serial TxD "TTL"
-               .      |      (e.g. "PL2303" USB serial converte")
+               .      |      (e.g. "PL2303" USB serial converter")
                .     ---
                .     / \  1N4148
                .     ---
@@ -58,8 +58,7 @@ STM8 PC7/DP  -->>-----*----o serial RxD "TTL
 GND------------>>---------o serial GND
                .
 ```
-
-Note: the serial interface works in "half-duplex" mode without collision detection. This works transparently, as long a command-response handshake is applied (e4thcom does that by using a local command buffer, non-interactive applications should send a `CR`, and wait for the `LF` character). Details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
+Note: the serial interface works in "half-duplex" mode without collision detection. This works well for normal normal console interaction (e.g. with e4thcom) during which the DP segment remains unused. Non-interactive applications should send a `CR` until a `LF` character is received. More details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
 
 ## Code for power supply control
 
