@@ -46,17 +46,16 @@ In order to control the LM2596 with the voltmeter µC some simple modifications 
 
 The following sketch shows the improvised 2-wire communication interface: 
 ```
-CN2596         .      .----o serial TxD "TTL"
-               .      |      (e.g. "PL2303" USB serial converter")
-               .     ---
-               .     / \  1N4148
-               .     ---
-7S-LED pin3    .      |
-               .      |
-STM8 PC7/DP  -->>-----*----o serial RxD "TTL
-               .
-GND------------>>---------o serial GND
-               .
+CN2596             .----o serial TxD "TTL"
+                   |      (e.g. "PL2303" USB serial converter")
+                  ---
+                  / \  1N4148
+                  ---
+7S-LED pin3        |
+                   |
+STM8 PC7/DP  ------*----o serial RxD "TTL
+               
+  GND ------------------o serial GND
 ```
 Note: the serial interface works in "half-duplex" mode without collision detection. This works well for normal normal console interaction (e.g. with e4thcom) during which the DP segment remains unused. Non-interactive applications should send a `CR` until a `LF` character is received. More details are described [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards).
 
