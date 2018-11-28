@@ -194,7 +194,7 @@ The recommended circuit for connection to a USB RS232 "TTL" adapter is this:
 
 ```
 STM8 device    .      .----o serial TxD "TTL"
-               .      |      (e.g. "CH340 USB serial converter")
+               .      |      (e.g. "PL2303" USB serial converter)
                .     ---
                .     / \  1N4148
                .     ---
