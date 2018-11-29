@@ -204,14 +204,43 @@ In order to protect the chip from short circuit, pin3 was removed from the heade
 
 It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, but that's not recommended: as soon as pin8 operates as `UART1_TX` it's no longer possible to access `PD1/SWIM` for programming the chip. 
 
-Although it's possible to disable the UART, and thus regain access to `PD1/SWIM`, it's a better option to use the `STM8S001J3.ihx` binary which uses UART1_TX in bi-directional half-duplex mode (2-wire mode). With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-with-2-wire-communication) and a good serial interface adapter (e.g. PL2303, not CH340/CH341), this provides full console operation, e.g. with picocom, or e4thcom.
+Although it's possible to disable the UART, and thus regain access to `PD1/SWIM`, the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases), which uses UART1_TX in bi-directional half-duplex mode (2-wire mode), is most likely a better option. With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-with-2-wire-communication) and a good serial interface adapter (e.g. PL2303, not CH340/CH341), this provides full console operation, e.g. with picocom, or e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
 2|GND|serial interface "GND"
 8|PD1,PD5|SWIM, serial interface "TTL" RxD/TxD
 
-It's also possible to remap `UART1_TX` to pad5 `PA3`, which can be done using the `OPT!` word in the library.
+It's also possible to remap `UART1_TX` to pad5 `PA3`, e.g. by using the `OPT!` word in the library:
+
+```Forth
+\ alternative function remapping STM8S001J3 "PA3 = UART_TX"
+
+\ e4thcom directives instead of manual look-up in mcu and lib folders
+
+\res MCU: STM8S103
+\res export OPT2
+#require OPT!
+
+: OptPA3TX ( -- )   \  alternative 
+   OPT2 C@ $03 OR OPT2 OPT!
+   ;
+```
+
+Alternative pin mapping with the `STM8S001J3`binary:
+
+Pin STM8S001J3M3|Port|Connect to
+-|-|-
+2|GND|serial interface "GND"
+5|PA3, PB5|[UART1_TX] serial interface RxD/TxD
+
+Alternative pin mapping with the `CORE` or `MINDEV` binary:
+
+Pin STM8S001J3M3|Port|Connect to
+-|-|-
+1|PA1, PD6| serial interface RxD
+2|GND|serial interface "GND"
+5|PA3, PB5|[UART1_TX] serial interface TxD
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
