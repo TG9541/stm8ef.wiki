@@ -2,7 +2,9 @@
 
 The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input, relay, display, keys, buzzer) which can be re-programmed for simple automation tasks, e.g. monitoring, timing, or control. It's not much more expensive than a W1209, at a retail price starting from about $2.30. The relay is rated 250VAC, and, unlike other thermostats, the PCB design looks good enough to actually consider using it for switching mains voltage.
 
-The board has 3 2-digit 7S-LED displays without decimal point, however, retrofitting the DP is possible.
+The board has three 2-digit 7S-LED displays without decimal point, however, retrofitting the DP is possible.
+
+**Note:** since the beginning of the year 2018, in many products STM8S003F3P6 controller chips were often replaced with Nuvoton MCS51 chips which is compatible at a pin function level but not on the software level. In that case retrofitting an STM8Sx03F3P6 chip is required for using STM8 eForth    
 
 The board has the following features:
 
