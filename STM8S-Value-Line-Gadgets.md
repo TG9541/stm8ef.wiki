@@ -9,7 +9,7 @@ STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip perip
 Many cheap Chinese control boards are based on low-cost STM8S µCs:
 
 * [[W1209|Board W1209]] thermostat module with relay, 3 digit 7S-LED, and 3 keys, for about $1.50 
-* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.65
+* [STM8S103F3 breakout boards](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) for about $0.75
 * [[CN2596|Board CN2596]] DC/DC module for $1.60 use the STM8S003F3 as a voltmeter driver
 * [[XH-M188|Board XH-M188]] linear power supply with a STM8S003F3 for setting the output voltage
 * ESP8266 based [ESP-14](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#esp-14) WIFI module with [STM8S003F3U6][S003] "I/O extender" for about $2.30
@@ -18,7 +18,7 @@ Many cheap Chinese control boards are based on low-cost STM8S µCs:
 
 Most "cheap gadgets" are the result of "not so great" engineering. However, many boards widely available, and you can't beat the price. No matter how cheap, these boards are more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
 
-[TG9541/STM8EF](https://github.com/TG9541/stm8ef) is akin to an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking, and an autostart feature. Like in an 80s BASIC computer all that runs on the µC, and it can be used as building blocks for your application. A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but all it takes for adding a keyboard and a display is writing a character I/O driver (e.g. in Forth). Even interactive programming of interrupt handlers is possible!
+[STM8 eForth](https://github.com/TG9541/stm8ef) is like an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking and an autostart feature. It's like an early 80s BASIC computer that runs on the µC, and it can be used as building blocks for your application. A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but it's also possible to connect a keyboard and a display with the help of character I/O drivers.
 
 Many boards are easy to reverse-engineer, and this Wiki presents the result. In the [releases section](https://github.com/TG9541/stm8ef/releases), for some popular boards binaries are provided. The section [recommended rools](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) contains a "shopping list" to get you started.
 
@@ -30,9 +30,9 @@ Many boards are easy to reverse-engineer, and this Wiki presents the result. In 
 
 ## Breakout Boards
 
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip - [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6), and a different amount of EEPROM is guaranteed.
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is the best point to start. [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip - [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6).
 
-Besides the boards described below, many other STM8S breakout boards are available. The STM8 eForth repository provides configurations that work with most (if not all) STM8S003, STM8S103, and STM8S105 breakout boards.
+Besides the boards described below, many other STM8S breakout boards are available. The STM8 eForth repository provides configurations that should work with most breakout boards (known exceptions are the STM8LOO1 STM8
 
 ### STM8S103F3P6 Breakout Board
 
