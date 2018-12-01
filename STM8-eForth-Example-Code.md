@@ -3,16 +3,24 @@
 The following list is incomplete. Please make it grow by adding your code!
 
 ## Projects
+
+Projects contains work that was design to provide some "real world features".
+
+Note that the [W1209 data logging thermostat](https://github.com/TG9541/W1209) also is a showcase project that demonstrates the code density that can be achieved with embedded Forth.
+
 Title|Author|Type|Hardware
 -|-|-|-
 [Solar Water Heating w/ wireless transmission](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4)|tg9541|project|MINDEV board, nRF24L01, KTY10, SSR
 [W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209
 [Morse Beacon](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|VK6TT|project|PLL
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
-
-Note that the [W1209 data logging thermostat](https://github.com/TG9541/W1209) is a showcase project that demonstrates the code density that can be achieved with embedded Forth.
   
 ## Libraries
+
+This section contains building blocks for applications. Eelkhoorn's [Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth) library really is worth checking out. 
+
+Note that an alternative version of the nRF24L01 library is [here](https://github.com/TG9541/stm8ef-nRF24L01).
+
 Title|Author|Type|Hardware
 -|-|-|-
 [Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic, I2C, SD-card, OLED display
@@ -20,9 +28,10 @@ Title|Author|Type|Hardware
 [STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|VK6TT|library|nRF24L01+
 [STM8S with Nokia 3110 LCD](https://github.com/TG9541/stm8ef/blob/9de5cd7ab4eda20e0e01952afe4969a04ce3ba37/lib/hw/pd8544.fs#L59)|tg9541|library|PD8544 LCD
 
-Eelkhoorn's [Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth) library really is worth checking out. An alternative version of the nRF24L01 library is [here](https://github.com/TG9541/stm8ef-nRF24L01).
-
 ## Demos
+
+Examples in docs, prove-of-concept code, and solution snippets go here.
+ 
 Title|Author|Type|Hardware
 -|-|-|-
 [W1209 examples](https://github.com/TG9541/stm8ef/wiki/Board-W1209)|tg9541|demo|W1209
@@ -30,4 +39,3 @@ Title|Author|Type|Hardware
 [CN2596 power supply](https://github.com/TG9541/stm8ef/wiki/Board-CN2596)|tg9541|demo|CN2596
 [STM8S103F3 RC servo control](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)|tg9541|demo|generic, RC-servo
 [C0135 example](https://github.com/TG9541/stm8ef/wiki/Board-C0135)|tg9541|demo|C0135
-
