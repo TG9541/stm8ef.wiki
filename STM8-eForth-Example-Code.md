@@ -30,7 +30,7 @@ Title|Author|Type|Hardware
 
 ## Demos
 
-Examples in docs, prove-of-concept code, and solution snippets go here.
+Examples in docs, prove-of-concept code, and solution snippets go here. Some of the demos are quite elaborate and can be used as starting points for projects (e.g. the CN2596 power supply or the W1209/HC-SR04 distance measurements).
  
 Title|Author|Type|Hardware
 -|-|-|-
