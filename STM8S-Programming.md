@@ -1,26 +1,22 @@
 # STM8 Development tools
 
-Noye: this page contains some of my first steps with the STM8S. Some of it maybe is possibly outdated, and some of it redundant. I leave it here in the hope that it may be useful to others.
+This page contains some of the authors first steps with the STM8S using Open Source software. Some of it is maybe outdated and some of it redundant. I leave it here in the hope that it may be useful to others.
 
-Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. However, I prefer using Linux, and FOSS tools, most of which are also available for Windows and macOS. Some use a [Raspberry Pi for STM8 eForth development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), and for some use cases the Win10 WSL might work. It's also possible to use [Travis-CI](https://travis-ci.org/TG9541/stm8ef) for building (and testing!) STM8 code without any local tool installation.
+Most commercial tools for STM8 (like the *free to use* [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) only work on Windows. I prefer using Linux and FOSS tools because it's a much better fit for Continuous Integration and for keeping control of tool configurations. Most of the tools are also available for macOS and Windows (the Windows10 WSL is a big step ahead!). Using a [Raspberry Pi for STM8 eForth development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502) works for some users. It's also possible to apply [Travis-CI](https://travis-ci.org/TG9541/stm8ef) for building (and testing!) STM8 code without any local tool installation.
 
-If you're a C programmer, the lightweight eForth system in this repository can help you test STM8 features interactively, or it can be used to do something new (e.g. use it as a scripting engine for your C application) - [getting started is easy](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started). Sometimes Forth  is [the solution you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
+If you're a C programmer (like this author) the lightweight STM8 eForth system can help you test STM8 features interactively, or it can be used to prototype new ideas (e.g. use Forth as a scripting engine for your C application). [Getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) is easy, and Forth might be just the [the solution you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
 
 ## Flashing the STM8
 
-In a circuit, STM8 devices can be flashed in several ways:
+Once soldered to a PCB, STM8 devices can be flashed in several ways:
 
 * [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface,
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
 * or IAP with a user defined method ([that's what STM8EF does](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash))
  
-After the initial programming with ICP `TG9541/STM8EF` code uses IAP for writing Forth code into the Flash memory.
+E.g., after the initial programming with ICP, STM8 eForth code uses IAP for compiling machine code directly into the Flash memory.
 
-Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO PD1/SWIM is input mode ICP programming works anyway (at least after some retries).
-
-### ST-LINK Utility for Windows
-
-For Windows please follow the instructions on the STMicroelectronics [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
+Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes a retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't even have the `NRST` pin.
 
 ### STM8FLASH for Linux Systems
 
@@ -82,6 +78,10 @@ If you need different settings for the `option` bytes, here is how to do it:
 echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
+
+### ST-LINK Utility for Windows
+
+For Windows please follow the instructions on the STMicroelectronics [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
 
 ## SDCC
 
