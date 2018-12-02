@@ -1,10 +1,10 @@
 # Practical STM8 eForth Programming
 
-It's certainly right to call interactive programming [practical](https://www.merriam-webster.com/dictionary/practical), and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
+Interactive programming is [practical](https://www.merriam-webster.com/dictionary/practical) in the literal sense, and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
 
-The idea of using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/).
+Using interactive programming for embedded control isn't a new idea: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. More recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/), but PLC programming, a huge trade, often works in the same way.
 
-STM8 eForth, like early Forth systems, is very compact: on an STM8S003F3P6, a cheap µC with 8K Flash and 1K RAM, it consumes about half of the memory resources when serving both as programming environment and as a library for application code. It provides operating system features like a shell, scripting, multitasking, interrupt handlers, and character I/O redirection!
+STM8 eForth, like most early Forth systems, is very compact: on an STM8S003F3P6, a µC with 8K Flash and 1K RAM, it provides operating system features, e.g. a shell, scripting, debugging, simple multitasking, or character I/O redirection, in about half the memory (and it even doubles as a library for application code).
  
 Forth is a very simple but highly extensible programming language. A program can be as simple as this:
 
@@ -12,17 +12,15 @@ Forth is a very simple but highly extensible programming language. A program can
 : hello ." Hello World!" ;
 ```
 
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing new words into a dictionary.
+The development of STM8 eForth has a focus on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem in this "walk through".
 
-The development of STM8 eForth has a focus on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem!
+## Getting Started and Interacting with the µC
 
-## Getting Started and Interacting with a µC
-
-For flashing the Forth binary to a board, please refer to [Getting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) in the breakout-board section. For communicating with the board to your PC, you'll find information in [[STM8 eForth Programming Tools]].
+For flashing the Forth binary to a board please refer to [eGetting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) and to [[STM8 eForth Programming Tools]] page for PC tools.
 
 The following items are recommended:
 
-* a [[supported board|STM8S Value Line Gadgets]] or a bare µC and on a [[breakout board|Breakout Boards]])
+* a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a [[breakout board|Breakout Boards]]
 * a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. ST-LINK V2 compatible
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
@@ -122,6 +120,8 @@ TheAnswer ?
 Of course, finding the question is more complicated.
 
 ## Defining Words
+
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary.
 
 In Forth, code units (functions, subroutines) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
