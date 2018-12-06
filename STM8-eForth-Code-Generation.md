@@ -1,14 +1,13 @@
-STM8 eForth Code Generation
+STM8 eForth is an Subroutine Threaded (STC) Forth with 16bit word width. STC means that executing compiled code does't require an "Inner Interpreter" since compiled Forth is simply executable machine code with subroutine calls.
 
-STM8 eForth is an Subroutine Threaded (STC) Forth with 16bit word width. STC means that compiled code threads don't require an "Inner Interpreter". A "thread" of compiled Forth words is executable machine code with subroutine calls.
-
-The STM8 eForth compiler now uses the following optimizations:
+However instead of just "calling" everything, the STM8 eForth compiler applies the following optimizations:
 * native BRANCH (JP <TARGET>) instead of `CALL BRANCH <TARGET>` 
 * EXIT (RET) instead of (`CALL EXIT`)
 * relative CALL (CALLR) for Forth words that are within reach (2 bytes opcode)
 * pseudo-opcode for DOLIT (TRAP <LITERAL>) instead of `CALL DOLIT <LITERAL>`
 * [[Alias words|STM8 eForth Alias Words]] for indirect dictionary entries with target evaluation at compile-time 
 
+Compiled Forth code and assembly code can be mixed as long as certain rules are followed.
 Forth code can be mixed with assembly code in the following way:
 
 The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes what words using a n extended data-flow notation:
