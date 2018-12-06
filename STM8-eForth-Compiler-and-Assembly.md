@@ -3,13 +3,13 @@
 STM8 eForth is an Subroutine Threaded (STC) Forth with 16bit word width. STC means that executing compiled code does't require an "Inner Interpreter" since compiled Forth is simply executable machine code with subroutine calls.
 
 However instead of just "calling" everything, the STM8 eForth compiler applies the following optimizations:
-* native BRANCH (JP <TARGET>) instead of `CALL BRANCH <TARGET>` 
-* EXIT (RET) instead of (`CALL EXIT`)
-* relative CALL (CALLR) for Forth words that are within reach (2 bytes opcode)
-* pseudo-opcode for DOLIT (TRAP <LITERAL>) instead of `CALL DOLIT <LITERAL>`
+* STM8 `JP <TARGET>` instead of `CALL BRANCH <TARGET>` 
+* STM8 `RET` instead of `CALL EXIT`
+* STM8 `CALLR` (relative `CALL`) for Forth words that are within reach (2 bytes opcode)
+* pseudo-opcode for `DOLIT` with `TRAP <LITERAL>` instead of `CALL DOLIT <LITERAL>`
 * [[Alias words|STM8 eForth Alias Words]] for indirect dictionary entries with target evaluation at compile-time 
 
-Compared with standard eForth STC code, these optimizations lead to improved code density (in many cases comparable to DTC code).  
+Compared with standard eForth STC code, these optimizations lead to improved code density (in many cases on a par with 16bit DTC code).  
 
 ## Forth Words in Assembly
 
@@ -62,7 +62,7 @@ The following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bi
 ; IMMEDIATE
 ```
 
-In compiled Forth code A, Y, and YTEMP are working registers that, after the execution of most core Forth words, may contain the TOS value. Assembly can be mixed with core Forth words as follows:
+In compiled Forth code `A`, `Y`, and `YTEMP` are working registers that, after the execution of most core Forth words, may contain the TOS value. Assembly can be mixed with core Forth words as follows:
 
 The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes the effect on flags and scratchpad variables in an extended data-flow notation:
 
