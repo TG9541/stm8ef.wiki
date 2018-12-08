@@ -1,20 +1,19 @@
 # Practical STM8 eForth Programming
 
-Interactive programming is [practical](https://www.merriam-webster.com/dictionary/practical) in the literal sense, and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth.
+Interactive programming is [practical](https://www.merriam-webster.com/dictionary/practical) in the literal sense, and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth. The STM8 eForth project focuses on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem with this "walk through".
 
-Using interactive programming for embedded control isn't a new idea: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was quite common in the 1980s. More recent examples are [eLua](http://www.eluaproject.net/) or [MicroPython](https://micropython.org/), but PLC programming, a huge trade, often works in the same way.
+Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s, and recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way. STM8 eForth, is such an interactive programming system.
 
-STM8 eForth, like most early Forth systems, is very compact: on an STM8S003F3P6, a µC with 8K Flash and 1K RAM, it provides operating system features, e.g. a shell, scripting, debugging, simple multitasking, or character I/O redirection, in about half the memory (and it even doubles as a library for application code).
- 
-Forth is a very simple but highly extensible programming language. A program can be as simple as this:
+Like early Forth systems it's very compact: on the STM8S003F3P6 with 8K Flash and 1K RAM, it provides operating system features (e.g. scripting, debugging, simple multitasking, and character I/O redirection) using just about half the available memory. 
+
+Forth is a very simple programming language - "Hello World" in Forth is simply this:
 
 ```Forth
 : hello ." Hello World!" ;
 ```
+Best of all, Forth is extremely modular and extensible. The dictionary of words, a Forth system's building blocks, is the library for application code.
 
-The development of STM8 eForth has a focus on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem in this "walk through".
-
-## Getting Started and Interacting with the µC
+## Programming STM8 eForth to a µC
 
 For flashing the Forth binary to a board please refer to [eGetting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) and to [[STM8 eForth Programming Tools]] page for PC tools.
 
@@ -27,15 +26,43 @@ The following items are recommended:
 
 You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware. 
 
-STM8 eForth uses a terminal emulation program and a standard serial interface for accessing the console (or telnet in the simulation use case).
+STM8 eForth uses a terminal emulation program and a serial interface communicating with the console (or telnet in the simulation use case).
+
+Once connected, when you power on your board you should see something like this:
+
+```Forth
+STM8eForth 2.2.23 ok
+``` 
+Type `WORDS<enter>` to show the dictionary:
+
+```
+WORDS
+  IRET SAVEC RESET RAM NVM LOCK ULOCK WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CON
+STANT CREATE DOES> ] : ; OVERT ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF 
+AGAIN UNTIL BEGIN +LOOP LOOP DO NEXT FOR COMPILE LITERAL CALL, C, , [COMPILE] ' 
+hi CR [ NAME> \ ( .( ? . U. TYPE U.R .R SPACE KEY DECIMAL HEX <# SIGN HOLD #S # 
+#> ERASE FILL CMOVE HERE COUNT +! DEPTH PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/
+ EXG */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = 2DUP ROT ?D
+UP BG TIM BL OUT last '?KEY 'EMIT BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DR
+OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
+ ?RX ADC@ ADC! OUT! COLD 'BOOT ok
+```
+
+Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
+
+Now it's maybe a good time to enter the "Hello World" program above.
 
 ## RPN, or learning to work with the Stack
 
-If you've familiar with a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions in Forth.
-
-The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `(12 + 7) * 5 =` on a scientific calculator, is equivalent to `12 <enter> 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 <enter> 12 <enter> 7 + *` will also work - the factor `5` is stored on the stack. 
-
 Forth is a stack based language: the data-flow between subroutines ("words") happens through a stack, and variables or parameters are most often unnecessary.
+
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide, but it's also possible to work with 8bit or 32bit data.
+
+A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, will be represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
+
+If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine.
+
+The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `(12 + 7) * 5 =` on a scientific calculator, is equivalent to `12 <enter> 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 <enter> 12 <enter> 7 + *` will also work, and no brackets are needed.
 
 Interactive code execution in Forth follows the simple calculator pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
 
@@ -43,7 +70,7 @@ Interactive code execution in Forth follows the simple calculator pattern: put d
 12 7 + 5 * .<enter> -20 ok
 ```
 
-Pressing `<enter>` starts the evaluation. `12` and `7` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
+Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
 
 Numbers entered and printed in Forth depend on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
@@ -55,23 +82,11 @@ HEX<enter> ok
 &16 .<enter> 10 ok
 ```
 
-A simple Forth like STM8EF is untyped: and all information on the stack, including addresses, is represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
+Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary. 
 
-Accessing memory is the most basic operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
+Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
 
-```Forth
-HEX<enter> ok
-AA55 0 !<enter> ok
-1 C@ .<enter> 55 ok
-0 10 dump<enter>
-   0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
-```
-
-The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access. When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). The word `dump` is handy for debugging.
-
-On the lowest level of Forth there are also words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements). Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
-
-The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing them:
+The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing anything:
 
 ```Forth
 6 7 -1 2<enter> ok
@@ -87,41 +102,48 @@ A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from th
 
 Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error. For performance reasons, a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that).
 
-It's noteworthy that Forth doesn't just at least one *data stack*, Forth also provides access to the *return stack*. The words `>R`, `R>` and `R@` can be used to either store temporary values for more complicated data flows, or for manipulating the program flow. The return stack should be used with care.
-  
-## Variables and Constants
-
-Forth variables provide a simple way to access memory locations. STM8 eForth uses a small number of variables to access memory cells that control it's behavior.
+### Accessing Memory
+ 
+Accessing memory is one of the basic operations in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
-2 BASE !<enter> ok
-$AA55 .<enter> 1010101001010101 ok
-DECIMAL BASE ?<enter> 10 ok
+HEX<enter> ok
+AA55 0 !<enter> ok
+1 C@ .<enter> 55 ok
+0 10 dump<enter>
+   0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
 ```
-The active number radix is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
 
-Defining own variables is very simple:
+The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access. When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
+
+The address of Forth words can accessed with `'` (tick), and the word `DUMP` is handy for debugging:
 
 ```Forth
-VARIABLE apples
-10 apples !
--2 apples +!
-apples ?
+' hi 10 DUMP
+8D07  CD 89 BB 12  A 53 54 4D 38 65 46 6F 72 74 68 20  _____STM8eForth  ok
 ```
-When you press `<enter>` at the end of each line, the result of the variable query should be 8.
+Note that manipulating the control flow in Forth is easy since addresses are also data.
 
-Defining numeric constants is equally simple:
+## Interpreter and Compiler
+
+Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary. 
+
+When compiling text to code, the interpreter has a similar role as the C preprocessor:
 
 ```Forth
-42 CONSTANT TheAnswer
-TheAnswer ?
+: param ( -- n )   \ use the interpreter for calculating a parameter
+  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
+param .<enter> 230 ok
 ```
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
 
-Of course, finding the question is more complicated.
+Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+
+In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
+
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## Defining Words
-
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary.
 
 In Forth, code units (functions, subroutines) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
@@ -159,33 +181,53 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 
 Note that in Forth, code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words, like `IF`, `ELSE`, or `THEN`, rely on storing addresses for unresolved branch targets on the data stack (just like the data between arithmetic words in `2 3 + 4 *`).
 
-## Interpreter and Compiler
+## Variables and Constants
 
-In Forth, there is no fundamental difference between compiler and interpreter. During compilation, the role of the interpreter is similar to a C preprocessor:
+Defining numeric constants in Forth is simple:
 
 ```Forth
-: param ( -- n )   \ use the interpreter for calculating a parameter
-  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
-param .<enter> 230 ok
+42 CONSTANT TheAnswer
+TheAnswer ?
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
+Forth variables are simply named memory locations. STM8 eForth uses a small set of variables to access memory cells that control it's behavior:
 
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+```Forth
+2 BASE !<enter> ok
+$AA55 .<enter> 1010101001010101 ok
+DECIMAL BASE ?<enter> 10 ok
+```
+The active number radix is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
 
-## Special STM8 eForth Properties
+Defining variables is also simple:
 
-Before we begin with code examples, some properties of STM8 eForth are worth mentioning. 
+```Forth
+VARIABLE apples
+10 apples !
+-2 apples +!
+apples ?
+```
+When you press `<enter>` at the end of each line, the result of the variable query should be 8.
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source gets compiled code to executable machine code (refer to [[Code Generation|STM8 eForth Code Generation]]), and 16 bit word width means that data stack, return stack, a memory cell, and addresses are all 16 bit wide (words that deal with 8 memory cells or 32 bit data exist, too).
+If you need more than one cell, an "array", you can get additional memory with `ALLOT`:
 
-Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
+```Forth
+\ make an array with 6 cells
+VARIABLE array 5 2* ALLOT 
+```
+For accessing cells in an array works with simple math:
 
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+```Forth
+500 2 2* array + !
+```
+
+In `NVM` mode, STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOC`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
 ## Example STM8 Forth Code
 
-The following section contains some simple idioms, patterns, and example programs. [[Board-W1209]] contains some more examples for startup code with an interactive background task that uses W1209 I/O.
+The following section contains some simple idioms, patterns, and example programs. The page [[STM8 eForth Example Code]] contains links to projects, libraries and demos, and the Wiki sidebar lists detailed technical information with more examples. 
+
+Note that Forth code the [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) often contain usage examples in the comment section. 
 
 ### Reading an Analog Port
 
