@@ -31,15 +31,14 @@ The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, i
    ;
 ```
 
-Since STM8 addressing modes using the `X` registers are more compact than those using the `Y` register, the helper word `DOXCODE` can be used for writing compact assembly code. Here is the CRC-16-ANSI code from the STM8 eForth library as an example:
+Since STM8 addressing modes using the `X` registers are more compact than those using the `Y` register, the helper word `DOXCODE` can be used for writing compact assembly code. A typical case is the CRC-16-ANSI code from the STM8 eForth library:
 
 ```Forth
-\ STM8: CRC-16-ANSI,  polynomial x16 + x15 + x2 + 1
 #require DOXCODE
 
 \ CRC-16-ANSI (seed with -1 for Modbus CRC)
 : CRC16 ( n c -- n )
-   XOR DOXCODE [
+   ( n c ) XOR ( n ) DOXCODE [
       $A608 ,  \         LD      A,#8
       $54 C,   \ 1$:     SRLW    X
       $2407 ,  \         JRNC    2$
@@ -52,6 +51,8 @@ Since STM8 addressing modes using the `X` registers are more compact than those 
       $26F3 ,  \         JRNE    1$
    ] ;
 ```
+
+If, for code size reasons, a table based CRC is out of the question, for the STM8 this is about as compact and as fast as it gets. 
 
 ## Mixing Forth Code and Assembly
 
