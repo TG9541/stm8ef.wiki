@@ -13,7 +13,7 @@ STM8 eForth (bytes)| Standard STC (bytes)| DTC (bytes)| Comment
 
 The optimizations in STM8 eForth improve code density. Depending on the amount of control structures and literals, the result can be comparable to DTC code.
 
-Note that the [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background) for "headerless" code depends on the optimization for `BRANCH`, the STM8 opcode `JP` as the first byte in the code field. This feature, together with the STC capabilities for in-line assembly, can be used for writing dense code, similar to hand-optimized assembly ([XH-M194/board.fs](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) is an example).
+Note that the [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background) for "headerless" code depends on the optimization for `BRANCH`, the STM8 opcode `JP` as the first byte in the code field. This feature, together with the STC capabilities for in-line assembly, can be used for writing dense code, similar to hand-optimized assembly ([XH-M194/board.fs](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) is a good example).
 
 ## Forth Words in Assembly
 
@@ -21,7 +21,7 @@ The STM8 `X` register serves as the Data Stack Pointer, and Forth words in assem
 
 The STM8 eForth [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) contains a number of words that create machine code at compile time. 
 
-The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, the above code performs a little "dance" between `X` and `Y` registers. [SLR](https://github.com/TG9541/stm8ef/blob/master/lib/SRL) is a good example: 
+The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, it's useful to make the `X` and `Y` registers do a little "dance". An example is [SLR](https://github.com/TG9541/stm8ef/blob/master/lib/SRL) in the library: 
 
 ```Forth
 \ SRL: shift right logical (unsigned divide by 2)
