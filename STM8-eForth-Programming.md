@@ -50,7 +50,7 @@ OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
 
 Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
 
-Now it's maybe a good time to enter the "Hello World" program above.
+Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
 
 ## RPN, or learning to work with the Stack
 
