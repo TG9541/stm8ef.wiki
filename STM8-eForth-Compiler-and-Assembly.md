@@ -99,7 +99,7 @@ On reset, the program execution begins at $806B which hooks into COLD, which cal
 The mechanics of this are not vital. But look at COLD in the listing FORTH.RST and you will see at line 519 COLD initialises the UART. Which is fine until you discover your device hanging off the UART has yet to initialise and a latch-up of that attached device occurs. 
 
 The fix? With an AVR we would set a fuse to delay start up until more clock cycles have passed. With the STM8 we can do this from the terminal prompt:
-
+```
 NVM HERE \ pushes address we are about to start writing op-codes to onto the stack 
       $90AE , 12500 ,  \     LDW   Y, #(t*8)
       $A604 ,          \ 1$: LD    A, #4
@@ -109,16 +109,16 @@ NVM HERE \ pushes address we are about to start writing op-codes to onto the sta
       $26F7 ,          \     JRNE  1$
       $CC C, $8002 @ , \     JP    #(RESET)  remember, $8002 was were the reset vector was pointing to.
 $8002 ! RAM            \ save the address we started writing the op-codes at into the reset vector.
-
+```
 Now, every time the device is turned on it calls this piece of code which does nothing more than insert a delay before COLD is executed. With a value of 125 the routine above will result in a 1ms delay (125 * 8µs) before COLD will be even called. A value of 12500 would delay just 100ms. Depending on the required delay some bytes can be saved by removing the inner loop.
 
 If at a later date you wish to RESET then you must restore the reset vector first with:
-
+```
 NVM 
 $8002 @ $E +  \ Get the address of the new reset vector, add $E bytes to where the old reset vector was saved, 
 @ 8002 !      \ get the old reset vector address and save it back into the reset vector
 RAM
-
+```
 'BOOT will, of course, work normally.
 
 
