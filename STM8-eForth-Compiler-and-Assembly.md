@@ -4,16 +4,16 @@ STM8 eForth is a [Subroutine Threaded (STC) Forth](https://www.bradrodriguez.com
 
 In order to reduce the (sometimes substantial) overhead, STM8 eForth compiler applies the following optimizations:
 
-STM8 eForth (bytes)| Standard STC (bytes)| DTC bytes| Comment
+STM8 eForth (bytes)| Standard STC (bytes)| DTC (bytes)| Comment
 -|-|-|-
-`RET` (1)| `CALL EXIT` (3) |2|
-`JP <TARGET>` (3) | `CALL BRANCH <TARGET>` (5) | 4 | also see [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background)
-`CALLR <rel>` (2) | `CALL <target>` (3) | 2 | only calls "within reach" 
-`TRAP <LITERAL>` (3) |`CALL DOLIT <LITERAL>` (5) | 4 | `TRAP` serves as a pseudo-opcode 
+`RET` (1)| `CALL EXIT` (3) | `EXIT` (2) |
+`JP <TARGET>` (3) | `CALL BRANCH <TARGET>` (5) | `BRANCH <target>` (4) | also see [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background)
+`CALLR <rel>` (2) | `CALL <target>` (3) | `<target>` (2) | only calls "within reach" 
+`TRAP <literal>` (3) |`CALL DOLIT <literal>` (5) | `DOLIT <literal>` (4) | `TRAP` serves as a pseudo-opcode 
 
-These optimizations lead to improved code density, in many cases, depending on the amount of control structures and literals, on a par with 16bit DTC code.
+The optimizations in STM8 eForth improve code density. Depending on the amount of control structures and literals, the result can be comparable to DTC code.
 
-The [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background) for "headerless" code, and the optimizations for in-line assembly, can further help reducing code size.
+Note that the [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background) for "headerless" code depends on the optimization for `BRANCH`, the STM8 opcode `JP` as the first byte in the code field. This feature, together with the STC capabilities for in-line assembly, can be used for writing dense code, similar to hand-optimized assembly ([XH-M194/board.fs](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) is an example).
 
 ## Forth Words in Assembly
 
