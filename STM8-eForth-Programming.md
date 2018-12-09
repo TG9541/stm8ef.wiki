@@ -4,7 +4,7 @@ Interactive programming is [practical](https://www.merriam-webster.com/dictionar
 
 Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s, and recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way. STM8 eForth, is such an interactive programming system.
 
-Like early Forth systems it's very compact: on the STM8S003F3P6 with 8K Flash and 1K RAM, it provides operating system features (e.g. scripting, debugging, simple multitasking, and character I/O redirection) using just about half the available memory. 
+Like early Forth systems it's very compact: on the STM8S003F3P6 with 8K Flash and 1K RAM, it provides operating system features (e.g. scripting, debugging, simple multitasking, and character I/O redirection) using just about half of the memory resources. 
 
 Forth is a very simple programming language - "Hello World" in Forth is simply this:
 
@@ -13,9 +13,7 @@ Forth is a very simple programming language - "Hello World" in Forth is simply t
 ```
 Best of all, Forth is extremely modular and extensible. The dictionary of words, a Forth system's building blocks, is the library for application code.
 
-## Programming STM8 eForth to a µC
-
-For flashing the Forth binary to a board please refer to [eGetting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) and to [[STM8 eForth Programming Tools]] page for PC tools.
+## Flashing STM8 eForth to an STM8 Device
 
 The following items are recommended:
 
@@ -23,6 +21,8 @@ The following items are recommended:
 * a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. ST-LINK V2 compatible
 * a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
+
+For a detailed description please refer to [eGetting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) and to [[STM8 eForth Programming Tools]] page for PC tools.
 
 You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware. 
 
@@ -52,19 +52,21 @@ Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com
 
 Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
 
-## RPN, or learning to work with the Stack
+## RPN, or Working with the Stack
 
-Forth is a stack based language: the data-flow between subroutines ("words") happens through a stack, and variables or parameters are most often unnecessary.
+Forth is a stack based language: the data-flow between subroutines ("words") happens through a data stack. Assigning results to temporary variables is most often unnecessary!
 
 STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide, but it's also possible to work with 8bit or 32bit data.
 
-A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, will be represented as 16bit numbers (i.e. two 16 numbers for 32 bit data).
+A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
-If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine.
+If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
 
-The input `12 + 7 = * 5 =` on a conventional pocket calculator, or `(12 + 7) * 5 =` on a scientific calculator, is equivalent to `12 <enter> 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 <enter> 12 <enter> 7 + *` will also work, and no brackets are needed.
+the input `12 + 7 = * 5 =` on a conventional pocket calculator (`(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 ENTER 12 ENTER 7 + *` will also work, and no brackets are needed.
 
-Interactive code execution in Forth follows the simple calculator pattern: put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter.
+Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input:
+
+"put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter".
 
 ```Forth
 12 7 + 5 * .<enter> -20 ok
