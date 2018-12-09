@@ -12,7 +12,7 @@ Note that STM8 Medium and High Density devices have enough RAM to store at least
 
 ### Using `e4thcom`
 
-`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided. ([Win10](Running-E4thCom-on-Windows-10)). The transfer method used in `e4thcom` is recommended as of [release v2.2.15](https://github.com/TG9541/stm8ef/releases).
+`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided (there have been attempts to support [Window10 WSL](Running-E4thCom-on-Windows-10)). As of [release v2.2.15](https://github.com/TG9541/stm8ef/releases) the transfer method used in `e4thcom` is the default.
 
 ![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
 
@@ -44,20 +44,22 @@ Filenames must not contain whitespace characters, and under Linux the character 
 
 Source files can, of course, include other source files.
 
-`e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` is the directory from which e4thcom was started).
+`e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` or `.` is the directory from which e4thcom was started).
 
 The author suggests the following organization for source code:
 
-* project-specific source code in `cwd`
-* hardware-specific in `cwd/mcu`
-* symlink to (or copy of) target specific words or aliases in `cwd/target`
-* target-independent code in `cwd/lib`.
+* `cwd` project sources
+* `cwd/lib` STM8 eForth library
+* `cwd/target` symlink to `out/<board>/target`
+* `cwd/mcu` hardware-specific words 
 
-`TG9541/STM8EF` the directories `lib` and `mcu` which are also included in the binary release. Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
+The folders can be created and populated by downloading a binary release and creating a symlink to `out/<board>/target`. The [W1209 Makefile](https://github.com/TG9541/W1209/blob/master/Makefile) automates this (i.e. run `make target`).
+
+Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
 
 ### Using `codeload.py`
 
-The code transfer command line tool `codeload.py` written in Python 2.7 emulates the features of e4thcom. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives.
+The code transfer command line tool `codeload.py` written in Python 2.7 emulates the features of e4thcom above. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives.
 
 ```
 thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
@@ -78,7 +80,9 @@ optional arguments:
   -q, --quiet           don't print status messages to stdout
 ```
 
-`codeload.py` is intended to be platform independent. However, up to bbf69e1 it has only be tested on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (positive or negative).
+`codeload.py` is a core part of the STM8 eForth Continous Integration framework: it can be used to load `main.fs` or `board.fs` and run [automated tests](https://travis-ci.org/TG9541/stm8ef/jobs/447673379#L484) or [install code](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) for periphery support.
+
+Note that `codeload.py` was intended to be platform independent but up to bbf69e1 the author only used it on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (negative as well as positive).
 
 ### Using `picocom` and `ascii-xfr`
 
