@@ -26,7 +26,7 @@ The following items are recommended:
 
 You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware. 
 
-STM8 eForth uses a terminal emulation program and a serial interface communicating with the console (or telnet in the simulation use case).
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console (or telnet in the simulation use case).
 
 Once connected, when you power on your board you should see something like this:
 
@@ -48,7 +48,7 @@ OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
  ?RX ADC@ ADC! OUT! COLD 'BOOT ok
 ```
 
-Depending on configuration in a board's `globalconf.inc` only a subset of the words listed in `words.md` is linked (visible). However, the [[alias feature|STM8 eForth Alias Words]] can be used to access words that are part of the binary, but not linked.
+Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
 Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
 
