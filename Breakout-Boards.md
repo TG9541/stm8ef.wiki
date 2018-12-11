@@ -23,6 +23,8 @@ For testing time critical routines (e.g. interrupt driven communication) a [chea
 
 For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
 
+Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpress.com/2017/10/24/berkenalan-dengan-board-stm8s103f3p6-yang-mungil/) that guides the reader through using the ST-Link dongle, flashing STM8 eForth and setting up a serial console.
+
 ## STM8S103F3P6 Breakout Board
 
 For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.60 boards provide the following features:
