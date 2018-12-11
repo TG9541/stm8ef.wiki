@@ -1,14 +1,16 @@
 Breakout boards, demo boards, and prototyping oriented products like Arduino, are a good way for exploring a µC architecture, for testing new design ideas, and for software-hardware integration test in a so called [PiL test](http://ieeexplore.ieee.org/document/7530751/?reload=true) (an alternative is using "virtual hardware", e.g. the one used in [[Build and Test Automation|STM8 eForth Build and Test Automation]]).
  
-The configurations `MINDEV` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), or "STM8S Medium, Density" devices (e.g. STM8S005K6, STM8S105K4) in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most, if not all, STM8S breakout boards. There is initial support for "STM8S High Density" (e.g. STM8S207RB) and "STM8L Medium Density" (STM8L051F3). The binary releases also contain configurations with a 2-wire serial interface: `STM8S001J3`, and `SWIMCOM` for "STM8S Low Density" (e.g. STM8Sx03F3, or STM8Sx03K3).
+The configurations `MINDEV` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), or "STM8S Medium, Density" devices (e.g. STM8S005K6, STM8S105K4) in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most STM8S breakout boards.
 
-However, it's easy to [make other configurations](https://github.com/TG9541/stm8ef#steps-for-creating-a-new-board-variant) (e.g. serial communication, I/O-support, Forth features).
+There is initial support for "STM8S High Density" (e.g. STM8S207RB) and "STM8L Medium Density" (STM8L051F3). The binary releases also contain configurations with a 2-wire serial interface: `STM8S001J3`, and `SWIMCOM` for "STM8S Low Density" (e.g. STM8Sx03F3, or STM8Sx03K3).
+
+However, it's easy to [build other configurations](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial communication, I/O-support, Forth features).
 
 ## Getting Started
 
-For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere from 14 to 60 days. Depending on how patient you are, ordering from local suppliers may be worth the premium.
+For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere between 14 and 60 days. Depending your patience ordering from a local dealer may be worth the premium.
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain historic mobile phones will also work (e.g. Siemens S35).
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain old mobile phones will also work (e.g. Siemens S35).
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
@@ -39,8 +41,7 @@ For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "
 
 ### Serial Interface
 
-The `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication: 
-
+The `MINDEV` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication:
 
 Pin STM8S103F3P6| Port |Connect to
 -|-|-
@@ -52,8 +53,9 @@ Alternatively the SWIMCOM image which provides half-duplex communication through
 
 ### Limitations of common STM8S103F3P6 Breakout Boards 
 
-* for battery powered devices it might be necessary to remove the 3.3V regulator, and the power LED. When using an ST-LINK adapter for power supplying only 3.3V may be used (otherwise the 3.3 V regulator on the backside of the board will overheat!).
-* when the I2C interface on ports B4 and B5 is used, the LED at B5 may have a negative impact on the bus performance.
+* for battery powered devices it might be necessary to remove the 3.3V regulator and the power LED
+* when using the 5V power supply of a Chinese ST-LINK-V2 dongle, the 3.3 V regulator on the backside of the board will overheat - only the 3.3V supply may be used!
+* when the I2C interface on ports B4 and B5 is used, the LED at B5 may have some impact on the bus
 
 ### Simple Demo
 
@@ -61,16 +63,21 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 
 ```
 \ Blinky using the background task
-\ type "0 BG !" to stop the task
-: blinky TIM $40 AND 0= OUT! ;
+
+: blinky 
+   TIM $40 AND 0= OUT!
+   ;
+
 ' blinky BG !
+
+\ type "0 BG !" to stop the task
 ```
 
 Please refer to [[STM8 eForth Programming]] and to [[STM8 eForth Background Task]] for your next steps. For interactive programming [e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-e4thcom) is recommended. 
 
 ### Building MINDEV
 
-To build STM8 eForth for this target run `make BOARD=MINDEV flash`. 
+To build STM8 eForth for this target run `make BOARD=MINDEV flash`.
 
 ## STM8S105K4T6 Breakout Board
 
