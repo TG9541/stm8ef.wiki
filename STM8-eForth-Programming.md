@@ -238,7 +238,8 @@ The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 
 The following example shows how to read AIN3, which is an alternative function of PD2:
 
 ```Forth
-: conv ADC! ADC@ ;
+: conv ( -- n )
+   ADC! ADC@ ;
 3 conv . 771 ok
 ```
 `ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
@@ -252,7 +253,13 @@ The STM8SEF board support provides the word `OUT!` for setting the binary state 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
 ```Forth
-: task TIM 128 AND IF 1 ELSE 0 THEN OUT! ;
+: task ( -- )
+   TIM 128 AND IF 
+      1 
+   ELSE 
+      0 
+   THEN OUT! ;
+
 ' task BG !
 ```
 
@@ -267,10 +274,12 @@ You can set individual port bits with the `B!` command `BitState Address Bit# B!
 Redefining OUT! to use PD0 ...
 
 ```Forth
-    : OUT! 1 $5011 0 B! 0= NEGATE $500F 0 B! ; \redefine OUT!
+: OUT! ( n -- ) \ redefine OUT!
+   1 $5011 0 B!
+   ( n ) 0= NEGATE $500F 0 B! ; 
 ```
 
-You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr)
+You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
 
 
 ### 7S-LED Display Character Output
@@ -291,9 +300,15 @@ Please refer to [[STM8 eForth Board Character IO]] for a detailed discussion, an
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
 ```Forth
-: timer TIM 655 / ;
-: ain 5 ADC! ADC@ 100 1023 */ ;
-: show timer . ain . BKEY . CR ;
+: timer ( -- n )
+   TIM 655 / ;
+
+: ain ( -- n )
+   5 ADC! ADC@ 100 1023 */ ;
+
+: show ( -- )
+   timer . ain . BKEY . CR ;
+
 ' show bg !
 ```
 
@@ -301,24 +316,25 @@ The word `show` displays the values scaled to 0..99 from the `BG` timer, the sen
 
 ### eForth Counted Loop with `FOR .. NEXT`
 
-STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf). Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
+STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf).
 
 ```Forth
-: count DO I . LOOP ;
-20 10 count 10 11 12 13 14 15 16 17 18 19 ok
+: countdown ( n -- ) 
+   FOR I . NEXT ;
 
-: countdown DO I . -1 +LOOP ;
+9 countdown 9 8 7 6 5 4 3 2 1 0 ok
+```
+Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
+
+```Forth
+: countdown ( n n -- )
+   DO 
+      I . -1 
+   +LOOP ;
 10 20 countdown 20 19 18 17 16 15 14 13 12 11 10 ok
 ```
 
 However, the `DO..LOOP` structure is optional: "pure eForth" implements a `FOR .. NEXT` loop which runs "from start down-to 0".
-
-```Forth
-: countdown ( n -- ) 
-   FOR I . NEXT
-;
-9 countdown 9 8 7 6 5 4 3 2 1 0 ok
-```
 
 A loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
@@ -333,8 +349,7 @@ A loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "id
       ."  limit"
       R> DROP \ remove the FOR loop counter
    THEN
-   DROP    \ drop limit
-;
+   DROP ;   \ drop limit
 ```
 
 In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
@@ -349,7 +364,11 @@ The following example defines a simple greeting word before falling back to the 
 
 ```Forth
 NVM
-: mystart CR 3 FOR I . NEXT CR ." Hi!" CR ;
+: mystart ( -- )
+   CR 3 FOR
+      I . 
+   NEXT CR ." Hi!" CR ;
+
 ' mystart 'BOOT !
 RAM
 ```
@@ -421,7 +440,9 @@ If an existing word in is re-defined in eForth the old definition can be used in
 ```Forth
 16 32 64 .S
  16 32 64 <sp  ok
-: .S BASE @ >R HEX .S R> BASE ! ; reDef .S ok
+
+: .S ( -- )
+   BASE @ >R HEX .S R> BASE ! ;<enter> reDef .S ok
  10 20 40 <sp  ok
 ```
 
@@ -440,7 +461,7 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 ```Forth
 #require RECURSE
 
-: fibonacci 
+: fibonacci ( n -- n )
    DUP 2 < IF 
       DROP 1
    ELSE 
@@ -462,11 +483,20 @@ On a µC with limited RAM, recursion should be used with care. However, for some
 \ https://rosettacode.org/wiki/Tree_traversal#Forth
 \ minor modifications for eForth
 
-: node ( l r data -- node ) here >r , , , r> ;
-: leaf ( data -- node ) 0 0 rot node ;
-: >data  ( node -- ) @ ;
-: >right ( node -- ) 2+ @ ;
-: >left  ( node -- ) 2+ 2+ @ ;
+: node ( l r data -- node ) 
+    here >r , , , r> ;
+
+: leaf ( data -- node )
+   0 0 rot node ;
+
+: >data  ( node -- )
+   @ ;
+
+: >right ( node -- )
+   2+ @ ;
+
+: >left  ( node -- )
+    2+ 2+ @ ;
 
 : preorder ( xt tree -- )
   dup 0= if 2drop exit then
@@ -546,19 +576,21 @@ Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-fort
 ```Forth
 DECIMAL
 : HASH ( -- )
-  42 EMIT
-;
+   42 EMIT ;
 
 : .row ( c -- )
-  CR 1 7 FOR
-    2DUP AND IF HASH ELSE SPACE THEN 2*
-  NEXT 2DROP
-;
+   CR 1 7 FOR
+      2DUP AND IF HASH ELSE SPACE THEN 2*
+   NEXT 2DROP ;
 
 : SHAPE ( 8 times n -- )
-  CREATE 7 FOR C, NEXT
-  DOES> DUP 7 FOR DUP R@ + C@ .row NEXT DROP CR
-;
+   CREATE 7 FOR 
+      C, 
+   NEXT
+   DOES>
+      DUP 7 FOR
+         DUP R@ + C@ .row 
+      NEXT DROP CR ;
 
 HEX AA AA FE FE 38 38 38 FE SHAPE castle
 7F 46 16 1E 16 06 0F 00 SHAPE F
