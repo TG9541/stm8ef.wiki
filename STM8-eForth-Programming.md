@@ -188,7 +188,7 @@ In compilation mode, the return stack can be used to store temporary values, for
 
 ## Variables and Constants
 
-Besides to ':' there are other defining words that consume a text symbol and create a dictionary entry from that.
+Besides to `:` (colon) there are other defining words that consume a text symbol and create a dictionary entry from it.
 
 Defining numeric constants in Forth with `CONSTANT` is simple:
 
@@ -197,7 +197,7 @@ Defining numeric constants in Forth with `CONSTANT` is simple:
 TheAnswer ?
 ```
 
-Note that `CONSTANT` has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
+Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
 
 Forth variables are named memory locations. STM8 eForth uses a small set of variables to access memory cells that control it's behavior:
 
@@ -233,6 +233,8 @@ For accessing cells in an array works with simple math:
 ```
 
 In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOC`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
+
+Note that in STM8 eForth, the defining words `CONSTANT` and `VARIABLE` can only be used in Interpreter Mode.
 
 ## Example STM8 Forth Code
 
