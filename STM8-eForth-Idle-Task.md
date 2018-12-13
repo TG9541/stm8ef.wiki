@@ -6,7 +6,7 @@ Here is an example:
 
 ```Forth
 #require 'IDLE   
-\ note: 'IDLE is "$0066 CONSTANT 'IDLE" (fixed memory address)
+\ note: 'IDLE is "$0066 CONSTANT 'IDLE" (fixed memory adbe dress)
 
 VARIABLE tally
 
@@ -21,6 +21,10 @@ VARIABLE tally
 When the console waits for input, `idletask` makes a board outputs flash (e.g. LED). An STM8 with 16MHz clock flashes the LED about 34 times per minute. This means that one IDLE loop iteration takes about 8.65µs = 34s/60/65536.
 
 In an `'IDLE` task, Forth interpreter words can be used with the help of the [EVALUATE](https://github.com/TG9541/stm8ef/blob/master/lib/EVALUATE) feature.
+
+For an example it's possible to evaluate strings sent from a guest, e.g. via a wireless interface. Under very specific conditions it's even possible to compile code to     
+
+## IDLE Task Restrictions and Limitations
 
 The following restrictions apply:
 * the run time of an idle task must not exceed 1ms
