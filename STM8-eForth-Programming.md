@@ -126,28 +126,11 @@ The address of Forth words can accessed with `'` (tick), and the word `DUMP` is 
 ```
 Note that manipulating the control flow in Forth is easy since addresses are also data.
 
-## Interpreter and Compiler
+## Defining Words
 
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary. 
 
-When compiling text to code, the interpreter has a similar role as the C preprocessor:
-
-```Forth
-: param ( -- n )   \ use the interpreter for calculating a parameter
-  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
-param .<enter> 230 ok
-```
-From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) *Stack Comment* in : `( -- n )` indicates that the new word `param` consumes nothing and puts a "single-length signed number" on the stack.
-
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
-
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
-
-In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
-
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
-
-## Defining Words
+This enables a bottom-up approach to programming: through program-test iterations, and refactoring, a "domain specific language" emerges (note that for most conventional programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
 
 In Forth, code units (functions, subroutines) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
@@ -156,14 +139,14 @@ The Forth console can be used for defining new words. Usually, a Forth programme
 Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
 ```Forth
-: by-2   ( w -- w )  \ multiply w by -2
+: by-2   ( n -- n )  \ multiply w by -2
   -2 * ;<enter> ok
 10 by-2 .<enter> -20 ok
 ```
 
 The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
 
-This enables a bottom-up approach to programming: through program-test iterations, and refactoring, a "domain specific language" emerges (note that for most conventional programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
+From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) stack comment: `( n -- n )` indicates that the new word `by-2` consumes a "single-length signed number" and puts another one on the stack.
 
 In a simple Forth, there is next to no syntax checking (in Forth syntax is a convention). There are very few requirements for the choice of the word identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
 
@@ -184,6 +167,24 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 ```
 
 Note that in Forth, code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words, like `IF`, `ELSE`, or `THEN`, rely on storing addresses for unresolved branch targets on the data stack (just like the data between arithmetic words in `2 3 + 4 *`).
+
+## Interpreter and Compiler Interaction
+
+When compiling text to code, the interpreter has a similar role as the C preprocessor:
+
+```Forth
+: param ( -- n )   \ use the interpreter for calculating a parameter
+  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
+param .<enter> 230 ok
+```
+
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
+
+Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+
+In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
+
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## Variables and Constants
 
