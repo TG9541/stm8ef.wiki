@@ -15,28 +15,31 @@ Best of all, Forth is extremely modular and extensible. The dictionary of words,
 
 ## Flashing STM8 eForth to an STM8 Device
 
-The following items are recommended:
+For [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) the following items are recommended:
 
-* a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a [[breakout board|Breakout Boards]]
-* a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. ST-LINK V2 compatible
-* a "TTL" serial interface adapter (or a PC with a serial interface, and a level shifter)
+* a [[breakout board|Breakout Boards]] or a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]]
+* a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
+* a "TTL" serial interface adapter or a PC with a serial interface and a MAX232 level shifter
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
 
-For a detailed description please refer to [eGetting Started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) and to [[STM8 eForth Programming Tools]] page for PC tools.
+For a detailed description please refer to the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) on the breakout board page.
 
-You can run first experiments with the help of the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) instead of using hardware. 
+Instead of using hardware, it's possible to run first experiments with the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim). 
 
 STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console (or telnet in the simulation use case).
 
-Once connected, when you power on your board you should see something like this:
+Once connected, after resetting your board, you should see something like this:
 
 ```Forth
-STM8eForth 2.2.23 ok
+STM8eForth 2.2.22 ok
 ``` 
-Type `WORDS<enter>` to show the dictionary:
+
+Congrats, flashing STM8 eForth to your board worked!
+
+Now type `WORDS<enter>` to show the dictionary:
 
 ```
-WORDS
+WORDS<enter>
   IRET SAVEC RESET RAM NVM LOCK ULOCK WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CON
 STANT CREATE DOES> ] : ; OVERT ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF 
 AGAIN UNTIL BEGIN +LOOP LOOP DO NEXT FOR COMPILE LITERAL CALL, C, , [COMPILE] ' 
@@ -47,6 +50,8 @@ UP BG TIM BL OUT last '?KEY 'EMIT BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DR
 OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
  ?RX ADC@ ADC! OUT! COLD 'BOOT ok
 ```
+
+If this also works you're all set. If not, please check your serial interface (e.g. RxD and TxD might be swapped).
 
 Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
