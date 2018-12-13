@@ -168,6 +168,8 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 
 Note that in Forth, code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words, like `IF`, `ELSE`, or `THEN`, rely on storing addresses for unresolved branch targets on the data stack (just like the data between arithmetic words in `2 3 + 4 *`).
 
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+
 ## Interpreter and Compiler Interaction
 
 When compiling text to code, the interpreter has a similar role as the C preprocessor:
@@ -184,18 +186,20 @@ Note that immediate words like `[` and `LITERAL` can be defined by labeling a ne
 
 In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
 
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
-
 ## Variables and Constants
 
-Defining numeric constants in Forth is simple:
+Besides to ':' there are other defining words that consume a text symbol and create a dictionary entry from that.
+
+Defining numeric constants in Forth with `CONSTANT` is simple:
 
 ```Forth
 42 CONSTANT TheAnswer
 TheAnswer ?
 ```
 
-Forth variables are simply named memory locations. STM8 eForth uses a small set of variables to access memory cells that control it's behavior:
+Note that `CONSTANT` has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
+
+Forth variables are named memory locations. STM8 eForth uses a small set of variables to access memory cells that control it's behavior:
 
 ```Forth
 2 BASE !<enter> ok
@@ -204,7 +208,7 @@ DECIMAL BASE ?<enter> 10 ok
 ```
 The active number radix is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
 
-Defining variables is also simple:
+For user variables the defining word `VARIABLE` can be used:
 
 ```Forth
 VARIABLE apples
@@ -212,6 +216,7 @@ VARIABLE apples
 -2 apples +!
 apples ?
 ```
+
 When you press `<enter>` at the end of each line, the result of the variable query should be 8.
 
 If you need more than one cell, an "array", you can get additional memory with `ALLOT`:
@@ -220,13 +225,14 @@ If you need more than one cell, an "array", you can get additional memory with `
 \ make an array with 6 cells
 VARIABLE array 5 2* ALLOT 
 ```
+
 For accessing cells in an array works with simple math:
 
 ```Forth
 500 2 2* array + !
 ```
 
-In `NVM` mode, STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOC`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
+In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOC`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
 ## Example STM8 Forth Code
 
