@@ -137,6 +137,8 @@ When compiling text to code, the interpreter has a similar role as the C preproc
   [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
 param .<enter> 230 ok
 ```
+From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) *Stack Comment* in : `( -- n )` indicates that the new word `param` consumes nothing and puts a "single-length signed number" on the stack.
+
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
 
 Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
