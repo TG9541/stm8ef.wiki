@@ -97,17 +97,25 @@ The board shown below has the following features:
 
 @barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).
 
-### STM8S-Discovery Board
+## STM8S-Discovery Board
 
-[STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html) [manual](https://www.st.com/content/ccc/resource/technical/document/user_manual/30/f0/2f/7e/96/5a/44/80/CD00250600.pdf/files/CD00250600.pdf/jcr:content/translations/en.CD00250600.pdf)
+The [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html) ([manual](https://www.st.com/content/ccc/resource/technical/document/user_manual/30/f0/2f/7e/96/5a/44/80/CD00250600.pdf/files/CD00250600.pdf/jcr:content/translations/en.CD00250600.pdf)) used to be the original STM8 target.
 
-* [STM8S105C6T6][S105] (16K Flash, 2K RAM, 1K EEPROM)
+The board has the following features:
+
+* [STM8S105C6T6][S105] (32K Flash, 2K RAM, 1K EEPROM)
 * 16MHz crystal (or 16MHz HSI)
 * STLINK built in, with 4 Pin SWIM target interface 
 * serial interface via `PD5` and `PD6`  
-* blue LED on `PD0` (low active, mapped to bit0 of `OUT!`) [Breakout board and firmware uses PE5]
+* blue LED on `PD0` (low active, mapped to bit0 of `OUT!`)
 * reset switch
 * Micro USB connector for power supply (with 3.3V regulator, red "power LED")
+
+Port|Fn|Connect to|Pin STM8S105C6|Discovery Bd
+-|-|-|-|-
+PD5|TX|serial interface "TTL" RxD |46|CN4-10
+PD6|RX|serial interface "TTL" TxD |47|CN4-11
+
 
 Serial 
 RX CN4-11  PD5
@@ -115,22 +123,28 @@ TX CN4-10  PD6
 
 If you power externally (eg. from the USB-Serial adaptor), not the usb on the discovery STLink, then after programming, remove links SB1,SB2 next to  SWIM connector.
 
+Note that the STM8105K4T6 Breakout board binary uses PE5 as the LED output - the `OUT!` can be changed easily:
+
+```Forth
     1 $5011 0 B!   \  PD0 is output in DDR
     0 $500F 0 B!   \ led ON (low)
     1 $500F 0 B!   \ led off
+```
 
 Redefine OUT! for [Simple Demo](#simple-demo)
 
+```Forth
     : OUT! 1 $5011 0 B! 0= NEGATE $500F 0 B! ; \\redefine OUT!
+```
 
 ### Serial Interface
 
 The `STM8S105K4` binary in the [binary release](https://github.com/TG9541/stm8ef/releases) bundle uses the UART port for communication:
 
-Pin STM8S105K4|Port|Fn|Connect to|Pin STM8S105C6|Discovery Bd
--|-|-|-|-|-
-13|PD5|TX|serial interface "TTL" RxD |46|CN4-10
-14|PD6|RX|serial interface "TTL" TxD |47|CN4-11
+Pin STM8S105K4|Port|Fn|Connect to
+-|-|-|-
+13|PD5|TX|serial interface "TTL" RxD
+14|PD6|RX|serial interface "TTL" TxD
 1|GND||serial interface "GND"
 
 ### Building STM8S105K4
