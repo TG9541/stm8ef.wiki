@@ -4,6 +4,7 @@
    * [[Example Code|STM8 eForth Example Code]]
    * [[Compile Forth to Flash|STM8 eForth Compile to Flash]]
    * [[Forth Background Task|STM8 eForth Background Task]]
+   * [[Forth Idle Task|STM8 eForth Idle Task]]
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
    * [[Compiler and Assembly|STM8 eForth Compiler and Assembly]]
    * [[Board Character IO|STM8 eForth Board Character IO]]
