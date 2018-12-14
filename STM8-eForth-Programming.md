@@ -279,7 +279,7 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 ' task BG !
 ```
 
-You can set individual port bits with the `B!` command `BitState Address Bit# B!`.
+You can set individual port bits with the STM8 eForth word `B!` (bit store) which accepts `BitState`, `Address`, and `Bit#` as input from the stack:
 
 ```Forth
     1 $5011 0 B!   \  PD0 is output in PD_DDR
@@ -287,16 +287,20 @@ You can set individual port bits with the `B!` command `BitState Address Bit# B!
     1 $500F 0 B!   \ led off
 ```
 
-Redefining OUT! to use PD0 ...
+`B!` can be used, e.g. for defining a word that sets the LED of the LED of STM8S Discovery:
 
 ```Forth
-: OUT! ( n -- ) \ redefine OUT!
+: PD0! ( n -- )  \ write to PD0
    1 $5011 0 B!
-   ( n ) 0= NEGATE $500F 0 B! ; 
+   ( n ) 0= NEGATE $500F 0 B! ;
+
+: OUT! ( n -- )  \ overwrite OUT! to use the STM8S Discovery LED
+   PD0! ;
 ```
 
-You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
+Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM8 eForth library words like `]B!`, `]BC` or `]CB` directly compile bit manipulation instructions into the code. 
 
+You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
 
 ### 7S-LED Display Character Output
 
