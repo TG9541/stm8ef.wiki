@@ -9,7 +9,7 @@
    * [[Background Task|STM8 eForth Background Task]]
    * [[Idle Task|STM8 eForth Idle Task]]
    * [[Using Alias Words|STM8 eForth Alias Words]]
-   * [[Wordlist Extension|STM8 eForth Wordlist Extension]]
+   * [[Word List Extensions|STM8 eForth Word List Extensions]]
    * [[Compiler and Assembly|STM8 eForth Compiler and Assembly]]
    * [[Build and Test Automation|STM8 eForth Build and Test Automation]]
 * [[STM8S Value Line Gadgets]]
