@@ -8,7 +8,7 @@ Thanks to an STM8 eForth core feature Alias Words directly return the aliased co
 
 Alias Words enable many new use cases:
 
-* add unlinked Forth words in Flash to the dictionary permanently (NVM, EEPROM) or temporarily (RAM)
+* add unlinked Forth words to a dictionary chain in Flash, EEPROM, or RAM
 * keep words accessible after redefinition
 * keep source code that uses static XTs (execution tokens) maintainable
 * provide words for code positions halfway into a colon definition (!)
@@ -34,21 +34,27 @@ For an example: the words `ULOCKF` and `LOCKF` were removed from the standard di
 For programmers using a windows terminal the following procedure using the example DIGIT will allow dictionary entries to be added for any words which have been left out of the dictionary.
 
 ```
-NVM \ if you want to create the dictionary entry in flash for use in a later session
+\ create the dictionary entry in flash for use in a later session
+NVM 
 
-: DIGIT [ $CC C, $88F1 , OVERT  
-\ this is the file DIGIT in the target sub-directory for the board you are using
-\ in forth.rst, DIGIT: is at $88F1 (the address when the binary using forth.asm was assembled)
+: DIGIT [ $CC C, $88F1 , OVERT
+\  $88F1 is the address of the label DIGIT: from the assembly run of forth.asm
+\ this is contents of the file ./out/<BOARD>/target/DIGIT
+\ in ./out/<BOARD>/forth.rst search for DIGIT
 
 words \ we now see Digit in the dictionary
  DIGIT IRET SAVEC RESET RAM .... <snip>
 
-RAM \ the dictionary entry for DIGIT was added to NVM - switch to RAM to make the entry permanent
+\ the dictionary entry for DIGIT was added to NVM
+\ - switch to RAM to make the entry permanent
+RAM
 
-cold \ do a cold restart or power cycle
+\ do a cold restart or power cycle
+cold 
 STM8eForth 2.2.22 ok
+\ we check if DIGIT is still there ..
  words
- DIGIT IRET SAVEC RESET RAM <snip> \ we see DIGIT is still there
+ DIGIT IRET SAVEC RESET RAM <snip>
  9 digit . 57 ok  \ and it works as expected
 ````
 
