@@ -64,7 +64,9 @@ Look in the target folder for the binary you are using, e.g. \out\W1209-FD\targe
 
 ## Alias Words in the EEPROM
 
-The STM8 core will execute code from Flash and from RAM but an attempt to execute code from an EEPROM address will cause a reset. Using the ALIAS feature it's still possible to have dictionary entries in the EEPROM, and Flash space can be preserved for executable code by combining "headerless code" in Flash with ALIAS entries in the EEPROM!
+When working with memory constraint STM8 devices with just 8K Flash it would be nice if the EEPROM could be used to make the code memory space larger.
+
+Unfortunately, the STM8 core will execute code from Flash and from RAM but an attempt to execute code from an EEPROM address will cause a reset. Using the ALIAS feature it's still possible to have dictionary entries in the EEPROM, and Flash space can be preserved for executable code by combining "headerless code" in Flash with ALIAS entries in the EEPROM!
 
 The library feature `EEALIAS` does the following:
 * find the root of the dictionary in Flash memory
@@ -122,13 +124,31 @@ When the dictionary entries in the EEPROM are no longer needed, load `EEALIAS` a
 
 The file `aliaslist.fs` in a board's target folder contains load instruction for Alias of all the board binary's headerless words (with the exception of some highly specific words, e.g. `dodoes`).
 
-Loading these aliases to the EEPROM is easy with e4thcom:
+With e4thcom loading these aliases to the EEPROM is equally easy as loading to Flash memory:
 
 ```Forth
 #include EEALIAS
 #include aliaslist.fs
 EECLOSE
 ```
+This results in the following dictionary list:
+
+```
+words
+  IRET SAVEC RESET RAM NVM LOCK ULOCK WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CON
+STANT CREATE DOES> ] : ; OVERT ." $" ABORT" AFT REPEAT WHILE AHEAD ELSE THEN IF 
+AGAIN UNTIL BEGIN +LOOP LOOP DO NEXT FOR COMPILE LITERAL CALL, C, , [COMPILE] ' 
+hi CR [ NAME> \ ( .( ? . U. TYPE U.R .R SPACE KEY DECIMAL HEX <# SIGN HOLD #S # 
+#> ERASE FILL CMOVE HERE COUNT +! DEPTH PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/
+ EXG */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = 2DUP ROT ?D
+UP BG TIM BL last '?KEY 'EMIT BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP D
+ROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX! ?RX
+ ADC@ ADC! COLD 'BOOT NUMBER? do$ dm+ QUIT $"| A@ $COMPILE CUPPER DOXCODE SPACES
+ _TYPE PRESET AFLAGS (+loop) QUERY ?STACK DNEGATE ?UNIQUE doVAR NAME? PAD Y@ str
+ TAP DIGIT? EXTRACT YFLAGS WORD $," PACK$ .OK 1 0 EVAL find ?branch COMPILE? PAR
+SE >CHAR .ID ABORT TOKEN DIGIT ^H SAME? -1 $INTERPRET kTAP ACCEPT ."| $,n  ok
+```
+Note that loading `aliaslist.fs` to Flash memory would add the words `$,n` to `NUMBER?` after `IRET` instead of before `'BOOT`.
 
 ## Alias Words Technical Background
 
