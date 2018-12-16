@@ -116,8 +116,19 @@ E COUNT +! DEPTH PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/ EXG */ */MOD M* * UM* 
 - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 
 2! EXIT EXECUTE LEAVE EMIT ?KEY TX! ?RX ADC@ ADC! COLD 'BOOT DNEGATE DIGIT SPACES  ok
 ```
-
 When the dictionary entries in the EEPROM are no longer needed, load `EEALIAS` and run `EERESET` and `WIPE` instead of EECLOSE to unlink the dictionary in the Flash ROM. This step is necessary if the application needs to use the EEPROM.
+
+### Loading all the Hidden Words
+
+The file `aliaslist.fs` in a board's target folder contains load instruction for Alias of all the board binary's headerless words (with the exception of some highly specific words, e.g. `dodoes`).
+
+Loading these aliases to the EEPROM is easy with e4thcom:
+
+```Forth
+#include EEALIAS
+#include aliaslist.fs
+EECLOSE
+```
 
 ## Alias Words Technical Background
 
