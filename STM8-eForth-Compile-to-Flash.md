@@ -39,11 +39,11 @@ The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/S
 
 ## Forth VARIABLE in NVM mode
 
-In eForth, a VARIABLE creates a words in the dictionary, which contain the word `DOVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of `DOVAR` is to put the address of the "parameter field" (the first RAM cell after `DOVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
+In eForth, a VARIABLE creates a words in the dictionary, which contain the word `doVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of `doVAR` is to put the address of the "parameter field" (the first RAM cell after `doVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
 
-From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `DOVAR` is replaced by `DOVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
+From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `doVAR` is replaced by `doVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
 
-Arrays in RAM are also supported, e.g.:
+Arrays in RAM are also supported, however, since `CREATE` doesn't have a mode dependent behavior (it always uses `doVAR`), a work-around is required:
 
 ```
 : CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
@@ -52,12 +52,13 @@ NVM
 VARIABLE abc 9 CELLS ALLOT
 RAM
 
-abc 10 cells $55 FILL
+abc 10 CELLS $55 FILL
 ```
+Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF. Like a word defined with `VARIABLE` it points to RAM the variable pool in RAM.
 
-The word `cells` is a helper word for using the `CELLS` idiom for address calculations.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the variable word `abc` and transparently allocate `(1+9)` cells (20 bytes) of RAM storage. `RAM` switches back to RAM mode. The array (in RAM) represented by the word `abc` is filled bytewise with the value 0xFF. The variable `abc` "survives" a reset, but the memory it points to is volatile (RAM).
+### Assumed Workflow for VARIABLE RAM Allocation
 
-The following programming workflow is assumed:
+RAM allocation with `VARIABLE` is very intuitive but it relies on assumptions about a workflow:
 
 1. start a session by flashing the µC, or by typing `COLD` or `RESET`
 2. optionally write some test code in `RAM` mode, define and use temporary `RAM` mode helper words, or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
@@ -72,7 +73,7 @@ Requirements, assumptions and technical details of the feature are described in 
 
 The STM8S also offers EEPROM memory (from 128 bytes up to 2 KiB) which can be used for storing data. There is no EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases EEPROM addresses need to stay the same when extending a program).
 
-## Creating Autostart Forth Applications
+## Creating Auto-Start Forth Applications
 
 Due to the STM8 IAP feature, in `NVM` it's possible to write to random Flash memory addresses. This means that constants (e.g. the startup code vector) can be modified, too!
 
