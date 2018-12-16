@@ -43,7 +43,7 @@ In eForth, a VARIABLE creates a words in the dictionary, which contain the word 
 
 From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `doVAR` is replaced by `doVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
 
-Arrays in RAM are also supported, however, since `CREATE` doesn't have a mode dependent behavior (it always uses `doVAR`), a work-around is required:
+Arrays in RAM are also supported, however, since `CREATE` also has other use cases (e.g. `CREATE ... DOES>`, constant data structures in NVM) it doesn't have a mode dependent behavior, and a work-around is required:
 
 ```
 : CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
@@ -54,7 +54,9 @@ RAM
 
 abc 10 CELLS $55 FILL
 ```
-Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF. Like a word defined with `VARIABLE` it points to RAM the variable pool in RAM.
+Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF.
+
+Note that `ALLOT`ing space in NVM requires yet another work-around (e.g. defining a helper word like `: DALLOT CP +! ;`).
 
 ### Assumed Workflow for VARIABLE RAM Allocation
 
