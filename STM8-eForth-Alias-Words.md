@@ -2,7 +2,7 @@
 
 Alias Words is a unique STM8 eForth feature for creating secondary dictionary entries for compiled code.
 
-This makes it possible to build a smaller binary distribution with a much more compact dictionary without access to any of the less needed words. Alias Words are the mechanism by which dictionary entries for hidden machine code words are added at a later date as needed.
+This makes it possible to build a smaller binary distribution with a much more compact dictionary without loosing access to any of the less needed words. Alias Words are the mechanism by which dictionary entries for hidden machine code words are added at a later date as needed.
 
 Thanks to an STM8 eForth core feature Alias Words directly return the aliased code address. Therefore removing Alias definitions won't break the code using them, and the can be used as "scaffolding" in RAM during the build process. 
 
@@ -31,7 +31,7 @@ For an example: the words `ULOCKF` and `LOCKF` were removed from the standard di
 ;
 ```
 
-For programmers using a windows terminal the following procedure using the example DIGIT will allow dictionary entries to be added for any words which have been left out of the dictionary.
+For programmers using a pure text terminal (e.g. on Windows) the following procedure using the example DIGIT will allow dictionary entries to be added for any words which have been left out of the dictionary.
 
 ```
 \ create the dictionary entry in flash for use in a later session
