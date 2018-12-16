@@ -191,7 +191,7 @@ Note that immediate words like `[` and `LITERAL` can be defined by labeling a ne
 
 In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
 
-## Variables and Constants
+## Constants, Variables and Arrays 
 
 Besides to `:` (colon) there are other defining words that consume a text symbol and create a dictionary entry from it.
 
@@ -224,11 +224,11 @@ apples ?
 
 When you press `<enter>` at the end of each line, the result of the variable query should be 8.
 
-If you need more than one cell, an "array", you can get additional memory with `ALLOT`:
+If you need more than one cell, want to `CREATE` an array, you can use the same thing that creates a variable, but define the amount of memory bytes you need with `ALLOT`:
 
 ```Forth
-\ make an array with 6 cells
-VARIABLE array 5 2* ALLOT 
+\ Create an array with 6 cells
+CREATE array 6 2* ALLOT 
 ```
 
 For accessing cells in an array works with simple math:
@@ -237,9 +237,9 @@ For accessing cells in an array works with simple math:
 500 2 2* array + !
 ```
 
-In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOC`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
+In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
-Note that in STM8 eForth, the defining words `CONSTANT` and `VARIABLE` can only be used in Interpreter Mode.
+Note that in STM8 eForth, the defining words `CONSTANT`,`VARIABLE` and `CREATE` can only be used in Interpreter Mode.
 
 ## Example STM8 Forth Code
 
