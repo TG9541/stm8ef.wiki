@@ -146,7 +146,7 @@ VOC eeprom  i2c eeprom DEFINITIONS
 FORTH DEFINITIONS
 ```
 
-The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the words `2`, require  and they require no space in the ROM. An I2C library might well have nodes for different types of I2C devices (e.g. `i2c rtc`).
+The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the literals `2` and sid, and the word `write` get compiled to the NVM. In the same manner, an I2C library might have "nodes" for different types of I2C devices (e.g. `i2c rtc`, `i2c port`, etc).
 
 The new words C@ and C! can now be used like this:
 ```
