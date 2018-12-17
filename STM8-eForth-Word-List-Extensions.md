@@ -146,7 +146,7 @@ VOC eeprom  i2c eeprom DEFINITIONS
 FORTH DEFINITIONS
 ```
 
-The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the literals `2` and sid, and the word `write` get compiled to the NVM. In the same manner, an I2C library might have "nodes" for different types of I2C devices (e.g. `i2c rtc`, `i2c port`, etc).
+The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the literals `2` and `sid`, and the word `write` get compiled to the NVM. In a similar way, an I2C library might have "branches" and "leafs" for different types of I2C devices and their features (e.g. `i2c rtc`, `i2c port`, etc).
 
 The new words C@ and C! can now be used like this:
 ```
@@ -154,4 +154,4 @@ $AA 200 i2c eeprom C!
 200 i2c eeprom C@ .
 ```
 
-The `CURRENT` and the `VOC` front-end require a total of 599 bytes Flash and 8 bytes RAM memory, but on a STM8 Meium Density or High Density device (16K .. 32K Flash ROM) it's really worth it!
+The `CURRENT` and the `VOC` front-end require a total of 599 bytes Flash and 8 bytes RAM memory. Tthat's often too much for a Low Density device, but on a STM8 Medium Density or High Density device (16K .. 32K Flash ROM) it's really worth it!
