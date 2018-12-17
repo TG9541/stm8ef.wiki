@@ -6,7 +6,7 @@ In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.ph
 
 From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. The most important of these words is `CURRENT`. With the help of the e4thcom (or codeload.py) dependency management feature, `CURRENT` patches and extends an existing STM8 eForth binary.
 
-Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for RAM based systems but not so adequate for NVM/Flash based ones.
+Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for RAM based systems but not so adequate for NVM/Flash based ones. Manfred Mahlow states that word lists in ROM were inspired by [NOFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth. 
 
 Here we use the single stm8ef word list for all words in the dictionary. Words that are not created as a member of the Forth word list are then tagged with the word list identifier (wid) of the word list they are assigned to.
 
@@ -34,7 +34,6 @@ i: IMMED, c: COMPO, t:TAGGE
 ```
 
 Tagging a word means to compile the wid in front of the words link-field and to set the lexicon tag bit ( TAGGE = 0x20 ) in the (count) byte at the words name address. This bit is not used by the stm8ef core itself.
-
  
 Loading the `CURRENT` library file with `#require` does the following:
 
@@ -49,21 +48,24 @@ This extension adds 310 bytes to the Flash size, and requires 6 bytes of RAM. Si
 
 The optional library word `FORTH` sets the variable `CONTEXT` to 0 and thus provides a functionality well known from many other Forth systems.
 
-## Word List Flavors
+## Using the Word List Feature
 
-* `VOCABULARY` ORDER .VOC NVM VOCABULARY DEFINITIONS FORTH
+Manfred Mahlow implemented 3 different flavors for using word lists in STM8 eForth: basic `WORDLIST`, traditional Forth-83 style `VOCABULARY`, and the novelty `VOC`.
+
 * `VOC` NVM VOC VP0 VP FORTH DEFINITIONs
 
-### Plain Word List feature with WORDLIST
+### Basics with WORDLIST
 
-The following example session demonstrates the definition of a word with a wid ≠ 0. 
+A basic word lists implements the creation of wid tags with `WORDLIST`, and uses direct manipulation of `CURRENT` and `CONTEXT`.
+
+The following example session demonstrates the feature by defining a a word with a wid ≠ 0: 
 
 ```Forth
 #require WORDLIST
 WORDLIST CONSTANT wid0 ok
 wid0 CURRENT ! ok
 CURRENT ? -27611 ok
- : .S ( -- ) ."  This is .S in the wordlist wid0 " .S ; ok
+: .S ( -- ) ."  This is .S in the wordlist wid0 " .S ; ok
 words
  wid0  WORDLIST ?RAM CURRENT CONTEXT find IRET SAVEC ... 
 .S
@@ -90,3 +92,45 @@ By resetting `CONTEXT` to 0 (that's the `FORTH` context), the original search co
 WORDS         
  wid0  WORDLIST ?RAM CURRENT CONTEXT find IRET ...
 ```
+
+## Old School `VOCABULARY`
+
+The traditional method emulates the [Forth-79](https://www.complang.tuwien.ac.at/forth/fth79std/FORTH-79.TXT) words `VOCABULARY` and `DEFINITIONS`. Additionally the word `ORDER` from [NOFORTH V](http://home.hccnet.nl/anij/nof/noforth.html) is supported.
+
+Installation of `VOCABULARY` also brings some helper words:
+
+```Forth
+#require CURRENT
+#require VOCABULARY
+\ ...
+WORDS
+  ORDER .VOC NVM VOCABULARY DEFINITIONS FORTH WIPE CURRENT CONTEXT find IRET ...
+```
+* `NVM` prevents compiling code to flash while vocabulary in RAM is active (`CURRENT` > 0)
+* `ORDER` presents the search order for vocabularies defined by `CONTEXT`
+* `.VOC` shows the name of a vocabulary, e.g. `CURRENT @ .VOC`. 
+
+The following session demonstrates the VOCABULARY feature:
+```Forth
+VOCABULARY myvoc ok
+myvoc ok
+words
+ ok
+ORDER myvoc FORTH ok
+DEFINITIONS
+: .S ( -- ) ."  This is .S in myvoc " .S ; ok
+words
+ .S ok
+.S This is .S in myvoc 
+ 0 <sp  ok
+FORTH ok
+.S
+ 0 <sp  ok
+ORDER FORTH FORTH ok
+```
+Note that `VOCABULARY`, unlike the basic `WORDLIST` feature, also works for temporary vocabularies in RAM.
+
+## Vocabulary Prefixes with `VOC`
+
+`VOC` brings the idea of a "namespace identifier" to an µC Forth.
+ 
