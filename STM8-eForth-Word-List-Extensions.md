@@ -6,35 +6,87 @@ In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.ph
 
 From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. The most important of these words is `CURRENT`. With the help of the e4thcom (or codeload.py) dependency management feature, `CURRENT` patches and extends an existing STM8 eForth binary.
 
-The Word List feature extends the dictionary with an WID (Word List Identifier) and a tag-bit in the length-encoding header byte in the following way:
+Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for RAM based systems but not so adequate for NVM/Flash based ones.
+
+Here we use the single stm8ef word list for all words in the dictionary. Words that are not created as a member of the Forth word list are then tagged with the word list identifier (wid) of the word list they are assigned to.
+
+Any unique non-zero number can be used as a tag (wid). Zero is reserved for the FORTH word list. The words of the FORTH word list are not tagged.
+
+This is easy to implement in NVM based systems and adding and forgetting words does not require any extra internal garbage handling.
+
+ID | Mask | Comment
+-|-|-
+IMEDD   |     0x80      | lexicon immediate bit
+COMPO   |     0x40      | lexicon compile only bit
+TAGGE   |     0x20      | lexicon tag bit
+MASKK   |     0x1F7F    | lexicon bit mask
+
+
+The Word List feature extends the dictionary with an wid (Word List Identifier) and a tag-bit in the length-encoding header byte in the following way:
 
 ```
-tag-bit X=0 (untagged)
-               |Link|i,c,X,Length|Name|Body|
+tag-bit t=0 (untagged)
+               |Link|i,c,t,Length|Name|Body|
 
-tag-bit X=1 (tagged)
-           |WID|Link|i,c,X,Length|Name|Body|
+tag-bit t=1 (tagged)
+           |wid|Link|i,c,t,Length|Name|Body|
+i: IMMED, c: COMPO, t:TAGGE
 ```
 
-In eForth, the bit location of the tag-bit was originally vacant.
+Tagging a word means to compile the wid in front of the words link-field and to set the lexicon tag bit ( TAGGE = 0x20 ) in the (count) byte at the words name address. This bit is not used by the stm8ef core itself.
+
  
-The `CURRENT` library file does the following:
+Loading the `CURRENT` library file with `#require` does the following:
 
-* define variable `CURRENT` for holding the active WID ("0" for Wordlist `FORTH`) 
-* make `$,n` add a WID field and set the tag-bit of a new dictionary entry unless `CURRENT` equals 0
+* define variable `CURRENT` for holding the active wid ("0" for Wordlist `FORTH`) 
+* make `$,n` add a wid field and set the tag-bit of a new dictionary entry unless `CURRENT` equals 0
 * redefine `CONTEXT` as an array
 * extend `find` and `WORDS` with tag-bit evaluation
 * make `NAME?` respect a search order of tagged and untagged words
 * make `UNIQUE?` search only in compilation context
 
-This extension adds about 320 bytes to the Flash size, and requires 6 bytes of RAM. Since applying `CURRENT` patches the existing binary, it's necessary to use `PERSIST` to protect the changes (otherwise a `RESET` would render the patched Forth kernel unusable). 
+This extension adds 310 bytes to the Flash size, and requires 6 bytes of RAM. Since applying `CURRENT` patches the existing binary and applies `PERSIST` to protect the changes (otherwise a `RESET` would render the patched Forth kernel unusable).
+
+The optional library word `FORTH` sets the variable `CONTEXT` to 0 and thus provides a functionality well known from many other Forth systems.
 
 ## Word List Flavors
 
-The library word `FORTH` sets `CONTEXT` to 0, and thus provides a functionality well known from many other Forth systems.
-
-The flavor of the Word List feature is the user's choice:
-
-* `WORDLIST` WORDLIST ?RAM
 * `VOCABULARY` ORDER .VOC NVM VOCABULARY DEFINITIONS FORTH
 * `VOC` NVM VOC VP0 VP FORTH DEFINITIONs
+
+### Plain Word List feature with WORDLIST
+
+The following example session demonstrates the definition of a word with a wid ≠ 0. 
+
+```Forth
+#require WORDLIST
+WORDLIST CONSTANT wid0 ok
+wid0 CURRENT ! ok
+CURRENT ? -27611 ok
+ : .S ( -- ) ."  This is .S in the wordlist wid0 " .S ; ok
+words
+ wid0  WORDLIST ?RAM CURRENT CONTEXT find IRET SAVEC ... 
+.S
+ <sp  ok
+```
+ 
+The new word `WORDLIST` creates an unique ID for a word list (i.e. the address of a byte in the Flash dictionary), stored as constant `wid0`, which gets assigned to `CURRENT`. The following re-definition of `.S` uses that wid, to the effect that the new definition remains invisible (`WORD`) and can't be found (`.S` still uses the original code).
+
+Assigning `wid0` to `CONTEXT changes that:
+
+```Forth
+wid0 CONTEXT ! ok
+.S This is .S in the wordlist wid0 
+ <sp  ok
+WORDS
+ .S ok
+```
+The new definition of `.S` is now visible and active (but it's the only thing that `WORDS` shows).
+
+By resetting `CONTEXT` to 0 (that's the `FORTH` context), the original search conditions are restored. 
+
+```Forth
+0 CONTEXT !
+WORDS         
+ wid0  WORDLIST ?RAM CURRENT CONTEXT find IRET ...
+```
