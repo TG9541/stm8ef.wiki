@@ -130,7 +130,28 @@ ORDER FORTH FORTH ok
 ```
 Note that `VOCABULARY`, unlike the basic `WORDLIST` feature, also works for temporary vocabularies in RAM.
 
-## Vocabulary Prefixes with `VOC`
+## Namespace Prefixes with `VOC`
 
-`VOC` brings the idea of a "namespace identifier" to an µC Forth.
- 
+`VOC` brings the idea of "namespace prefixes" to embedded Forth. The rationale is to keep the vocabulary uncluttered and the source code readable, while using short and targeted words (e.g. `C!`for writing to a serial EEPROM).
+
+It's even possible to create a hierarchy of namespaces (i.e. by defining a `VOC` prefix within another "namespace":
+
+```Forth
+#require i2c
+i2c DEFINITIONS
+VOC eeprom  i2c eeprom DEFINITIONS
+  $50 CONSTANT sid
+  : C@ ( a -- c )  1 SWAP i2c eeprom sid i2c read ;
+  : C! ( c a -- )  2 i2c eeprom sid i2c write ;
+FORTH DEFINITIONS
+```
+
+The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the words `2`, require  and they require no space in the ROM. An I2C library might well have nodes for different types of I2C devices (e.g. `i2c rtc`).
+
+The new words C@ and C! can now be used like this:
+```
+$AA 200 i2c eeprom C!
+200 i2c eeprom C@ .
+```
+
+The `CURRENT` and the `VOC` front-end require a total of 599 bytes Flash and 8 bytes RAM memory, but on a STM8 Meium Density or High Density device (16K .. 32K Flash ROM) it's really worth it!
