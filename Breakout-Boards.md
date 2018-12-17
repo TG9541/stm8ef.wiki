@@ -157,7 +157,16 @@ On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Develop
 
 ![STM8S207RBT6 Development Board](https://img.staticbg.com/thumb/view/oaupload/banggood/images/E0/19/ed1ff987-a842-4f48-84d6-6962405def33.jpeg)
 
-The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page should work without modification.
+The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page works without modification.
+
+### Serial Interface
+
+The `STM8S207RB` binary uses UART1 for communication 
+
+Pin STM8S207F3P6|Port|Connect to
+-|-|-
+10 | PA4 UART1_RX | PC: serial interface "TTL" TxD 
+11 | PA5 UART1_TX | PC: serial interface "TTL" RxD 
 
 ## A Homemade STM8S003F3P6 Breakout Board
 
