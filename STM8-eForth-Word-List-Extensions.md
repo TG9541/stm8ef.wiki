@@ -1,26 +1,20 @@
 # Word List Extensions for STM8 eForth
 
-In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List feature for two embedded µC Forth systems, Mecrisp-Stellaris and STM8 eForth.
+In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List implementation using wid-tags in Flash memory for the embedded µC Forth systems Mecrisp-Stellaris and STM8 eForth. Manfred Mahlow states that word lists in ROM were inspired by [NOFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth.
+
+This wiki page provides an overview of the implementation for STM8 eForth. From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. 
 
 ## Word List Kernel Changes
 
-From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. The most important of these words is `CURRENT`. With the help of the e4thcom (or codeload.py) dependency management feature, `CURRENT` patches and extends an existing STM8 eForth binary.
+The most important of these words is `CURRENT`. With the help of the e4thcom (or codeload.py) dependency management feature `#require`, `CURRENT` patches and extends an existing STM8 eForth binary.
 
-Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for RAM based systems but not so adequate for NVM/Flash based ones. Manfred Mahlow states that word lists in ROM were inspired by [NOFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth. 
+Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for traditional Forth systems that keep the dictionary in RAM. For embedded Forth systems, that maintain a unified dictionary list in Flash,this isn't a good option.
 
-Here we use the single stm8ef word list for all words in the dictionary. Words that are not created as a member of the Forth word list are then tagged with the word list identifier (wid) of the word list they are assigned to.
+Like traditional Forth systems, the new implementation still has a default word list called `FORTH`. The words of the FORTH word list are not tagged. All other word lists get an additional word list identifier (wid-tag) of the word list they belong to.
 
-Any unique non-zero number can be used as a tag (wid). Zero is reserved for the FORTH word list. The words of the FORTH word list are not tagged.
+Any unique non-zero number can be used as a tag (wid). Zero is reserved for the `FORTH` word list. 
 
-This is easy to implement in NVM based systems and adding and forgetting words does not require any extra internal garbage handling.
-
-ID | Mask | Comment
--|-|-
-IMEDD   |     0x80      | lexicon immediate bit
-COMPO   |     0x40      | lexicon compile only bit
-TAGGE   |     0x20      | lexicon tag bit
-MASKK   |     0x1F7F    | lexicon bit mask
-
+This is easy to implement in Flash based embedded Forth systems since adding and forgetting words doesn't require any internal garbage handling.
 
 The Word List feature extends the dictionary with an wid (Word List Identifier) and a tag-bit in the length-encoding header byte in the following way:
 
@@ -33,12 +27,21 @@ tag-bit t=1 (tagged)
 i: IMMED, c: COMPO, t:TAGGE
 ```
 
-Tagging a word means to compile the wid in front of the words link-field and to set the lexicon tag bit ( TAGGE = 0x20 ) in the (count) byte at the words name address. This bit is not used by the stm8ef core itself.
- 
+The lexicon mask constants, used e.g. in `find`, now have the following values:
+
+ID | Mask | Comment
+-|-|-
+IMEDD   |     0x80      | lexicon immediate bit
+COMPO   |     0x40      | lexicon compile only bit
+TAGGE   |     0x20      | lexicon tag bit (previously unused in STM8 eForth)
+MASKK   |     0x1F7F    | lexicon bit mask
+
+Technically "tagging a word" means "compile the wid id in front of the word's link-field and set the lexicon tag bit ( TAGGE = 0x20 ) in the (count) byte at the word's name address".
+
 Loading the `CURRENT` library file with `#require` does the following:
 
-* define variable `CURRENT` for holding the active wid ("0" for Wordlist `FORTH`) 
-* make `$,n` add a wid field and set the tag-bit of a new dictionary entry unless `CURRENT` equals 0
+* define the variable `CURRENT` that holds the wid for new definitions ("0" for Wordlist `FORTH`) 
+* extend `$,n` to add a wid field and set the tag-bit of a new dictionary entry, unless `CURRENT` equals 0
 * redefine `CONTEXT` as an array
 * extend `find` and `WORDS` with tag-bit evaluation
 * make `NAME?` respect a search order of tagged and untagged words
