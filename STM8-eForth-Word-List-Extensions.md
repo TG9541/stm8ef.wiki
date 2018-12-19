@@ -55,8 +55,6 @@ The optional library word `FORTH` sets the variable `CONTEXT` to 0 and thus prov
 
 Manfred Mahlow implemented 3 different flavors for using word lists in STM8 eForth: basic `WORDLIST`, traditional Forth-83 style `VOCABULARY`, and the novelty `VOC`.
 
-* `VOC` NVM VOC VP0 VP FORTH DEFINITIONs
-
 ### Basics with WORDLIST
 
 A basic word lists implements the creation of wid tags with `WORDLIST`, and uses direct manipulation of `CURRENT` and `CONTEXT`.
