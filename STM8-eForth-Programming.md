@@ -1,40 +1,40 @@
 # Practical STM8 eForth Programming
 
-Interactive programming is [practical](https://www.merriam-webster.com/dictionary/practical) in the literal sense, and this page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth. The STM8 eForth project focuses on ease of use, but there is always room for improvement. You're invited to open a support ticket if you face a problem with this "walk through".
+This page makes an attempt to provide a "hands-on" (i.e. practical) introduction to Forth. The STM8 eForth project focuses on ease of use but there is always room for improvement: if you face a problem with this "walk through"  please open a support ticket!
 
-Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s, and recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way. STM8 eForth, is such an interactive programming system.
+STM8 eForth, is an interactive programming system. Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way.
 
-Like early Forth systems it's very compact: on the STM8S003F3P6 with 8K Flash and 1K RAM, it provides operating system features (e.g. scripting, debugging, simple multitasking, and character I/O redirection) using just about half of the memory resources. 
+Like early Forth systems STM8 eForth is very compact: on a STM8S003F3P6 with 8K Flash and 1K RAM it uses just about half of the memory resource while providing operating system features like e.g. scripting, debugging, simple multitasking, and character I/O redirection.
 
-Forth is a very simple programming language - "Hello World" in Forth is simply this:
+Forth is a very simple programming language - "Hello World" in Forth is this:
 
 ```Forth
-: hello ." Hello World!" ;
+: hello ."  Hello World!" ;
 ```
-Best of all, Forth is extremely modular and extensible. The dictionary of words, a Forth system's building blocks, is the library for application code.
+
+Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth building blocks, is also a library for application code!
 
 ## Flashing STM8 eForth to an STM8 Device
 
-For [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) the following items are recommended:
+For working with STM8 eForth the following items are recommended:
 
-* a [[breakout board|Breakout Boards]] or a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]]
-* a programming adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
+* a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a basic [[breakout board|Breakout Boards]] 
+* an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter or a PC with a serial interface and a MAX232 level shifter
 * a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
 
-For a detailed description please refer to the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) on the breakout board page.
-
+The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up. 
 Instead of using hardware, it's possible to run first experiments with the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim). 
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console (or telnet in the simulation use case).
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case).
 
-Once connected, after resetting your board, you should see something like this:
+When resetting your board, you should see something like this:
 
 ```Forth
 STM8eForth 2.2.22 ok
 ``` 
 
-Congrats, flashing STM8 eForth to your board worked!
+Congrats, you just managed flashing STM8 eForth to your board!
 
 Now type `WORDS<enter>` to show the dictionary:
 
@@ -51,17 +51,19 @@ OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
  ?RX ADC@ ADC! OUT! COLD 'BOOT ok
 ```
 
-If this also works you're all set. If not, please check your serial interface (e.g. RxD and TxD might be swapped).
+If this also works you're all set.
+
+Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
 Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
 
-## RPN, or Working with the Stack
+## Working with the Stack
 
-Forth is a stack based language: the data-flow between subroutines ("words") happens through a data stack. Assigning results to temporary variables is most often unnecessary!
+Forth is a stack based language: the data-flow between subroutines ("words") uses the data stack, and most often assigning parameters or results to temporary variables isn't needed!
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide, but it's also possible to work with 8bit or 32bit data.
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code compiles to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
 
 A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
@@ -107,7 +109,9 @@ SWAP<enter> ok
 
 A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from the stack, and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
 
-Note that running `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow but this won't trigger an error. For performance reasons, a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that).
+Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons, in a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack balance of all the words they design (otherwise known as unit test). 
+
+Note: [[STM8 eForth Build and Test Automation]] describes how to automate tests in STM8 eForth.
 
 ### Accessing Memory
  
