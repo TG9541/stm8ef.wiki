@@ -1,16 +1,20 @@
-Breakout boards, demo boards, and prototyping oriented products like Arduino, are a good way for exploring a µC architecture, for testing new design ideas, and for software-hardware integration test in a so called [PiL test](http://ieeexplore.ieee.org/document/7530751/?reload=true) (an alternative is using "virtual hardware", e.g. the one used in [[Build and Test Automation|STM8 eForth Build and Test Automation]]).
+Breakout boards and demo board are a good way for exploring µC architectures and for testing new design ideas.
  
-The configurations `MINDEV` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), or "STM8S Medium, Density" devices (e.g. STM8S005K6, STM8S105K4) in the [binary releases](https://github.com/TG9541/stm8ef/releases) will work for most STM8S breakout boards.
+The STM8 eForth [binary releases](https://github.com/TG9541/stm8ef/releases) contains configurations that will work for most breakout boards:
 
-There is initial support for "STM8S High Density" (e.g. STM8S207RB) and "STM8L Medium Density" (STM8L051F3). The binary releases also contain configurations with a 2-wire serial interface: `STM8S001J3`, and `SWIMCOM` for "STM8S Low Density" (e.g. STM8Sx03F3, or STM8Sx03K3).
+* `MINDEV`,`CORE`, `SWIMCOM` and `DOUBLECOM` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), 
+* `STM8S105K4` for "STM8S Medium Density" devices (e.g. STM8S005K6, STM8S105K6) 
+* `STM8S207RB` for "STM8S High Density" devices
+* `STM8L051F3` for "STM8L Low Density" devices (except STM8L101)
+* `STM8L-DISCOVERY` for "STM8L Medium Density" devices
 
-However, it's easy to [build other configurations](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial communication, I/O-support, Forth features).
+It's easy to [build other configurations](hhttps://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial communication, I/O-support, Forth features).
 
 ## Getting Started
 
-For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an STLink V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere between 14 and 60 days. Depending your patience ordering from a local dealer may be worth the premium.
+For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an ST-Link V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere between 14 and 60 days. Depending your patience ordering from a local dealer may be worth the premium. 
 
-You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain old mobile phones will also work (e.g. Siemens S35).
+You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain old mobile phones will also work (e.g. Siemens S35). In most cases some easy soldering will be necessary.
 
 Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
 -|-|-|-
