@@ -1,8 +1,8 @@
 # Word List Extensions for STM8 eForth
 
-In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List implementation using wid-tags in Flash memory for the embedded µC Forth systems Mecrisp-Stellaris and STM8 eForth. Manfred Mahlow states that word lists in ROM were inspired by [noFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth.
+In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List implementation using wid-tags in Flash memory for the embedded µC Forth systems Mecrisp-Stellaris and STM8 eForth. Manfred Mahlow states that word lists in ROM were inspired by [noForth](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth.
 
-This wiki page provides an overview of the implementation for STM8 eForth. From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. 
+This wiki page provides an overview of the implementation for STM8 eForth. From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder.
 
 ## Word List Kernel Changes
 
@@ -36,11 +36,11 @@ COMPO   |     0x40      | lexicon compile only bit
 TAGGE   |     0x20      | lexicon tag bit (previously unused in STM8 eForth)
 MASKK   |     0x1F7F    | lexicon bit mask
 
-Technically "tagging a word" means "compile the wid id in front of the word's link-field and set the lexicon tag bit ( TAGGE = 0x20 ) in the (count) byte at the word's name address".
+Technically "tagging a word" means "compile the wid id in front of the word's link-field and set the lexicon tag bit (`TAGGE = 0x20`) in the `count` byte at the word's name address".
 
 Loading the `CURRENT` library file with `#require` does the following:
 
-* define the variable `CURRENT` that holds the wid for new definitions ("0" for Wordlist `FORTH`) 
+* define the variable `CURRENT` that holds the wid for new definitions ("0" for word list `FORTH`) 
 * extend `$,n` to add a wid field and set the tag-bit of a new dictionary entry, unless `CURRENT` equals 0
 * redefine `CONTEXT` as an array
 * extend `find` and `WORDS` with tag-bit evaluation
@@ -57,7 +57,7 @@ Manfred Mahlow implemented 3 different flavors for using word lists in STM8 eFor
 
 ### Basics with `WORDLIST`
 
-`WORDLIST` implements the creation of wordlist identifiers (wid) to be used for the direct manipulation of
+`WORDLIST` implements the creation of word list identifiers (wid) to be used for the direct manipulation of
 `CURRENT` and `CONTEXT`.
 
 The following example session demonstrates this feature:
@@ -67,7 +67,7 @@ The following example session demonstrates this feature:
 WORDLIST CONSTANT wid0 ok
 wid0 CURRENT ! ok
 CURRENT ? -27611 ok
-: .S ( -- ) ."  This is .S in the wordlist wid0 " .S ; ok
+: .S ( -- ) ."  This is .S in the word list wid0 " .S ; ok
 words
  wid0  WORDLIST ?RAM CURRENT CONTEXT find IRET SAVEC ... 
 .S
@@ -80,7 +80,7 @@ Assigning `wid0` to `CONTEXT changes that:
 
 ```Forth
 wid0 CONTEXT ! ok
-.S This is .S in the wordlist wid0 
+.S This is .S in the word list wid0 
  <sp  ok
 WORDS
  .S ok
@@ -156,7 +156,8 @@ FORTH DEFINITIONS
 The prefixes `i2c` and `eeprom` are `IMMEDIATE` (executed during compile time). In the definition of `C!` only the literals `2` and `sid`, and the word `write` get compiled to the NVM. In a similar way, an I2C library might have "branches" and "leafs" for different types of I2C devices and their features (e.g. `i2c rtc`, `i2c port`, etc).
 
 The new words C@ and C! can now be used like this:
-```
+
+```Forth
 $AA 200 i2c eeprom C!
 200 i2c eeprom C@ .
 ```
