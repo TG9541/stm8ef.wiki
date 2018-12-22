@@ -16,17 +16,17 @@ STM8 eForth (bytes)| Standard STC (bytes)| DTC (bytes)| Comment
 `CALLR <rel>` (2) | `CALL <target>` (3) | `<target>` (2) | only calls "within reach" 
 `TRAP <literal>` (3) |`CALL DOLIT <literal>` (5) | `DOLIT <literal>` (4) | `TRAP` serves as a pseudo-opcode 
 
-The optimizations in STM8 eForth improve code density. Depending on the amount of control structures and literals, the result can be comparable to DTC code.
+The optimizations in STM8 eForth improve code density. Depending on the amount of control structures and literals the result can be comparable to DTC code.
 
 Note that the [ALIAS feature](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words#alias-words-technical-background) for "headerless" code depends on the optimization for `BRANCH`, the STM8 opcode `JP` as the first byte in the code field. This feature, together with the STC capabilities for in-line assembly, can be used for writing dense code, similar to hand-optimized assembly ([XH-M194/board.fs](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) is a good example).
 
 ## Forth Words in Assembly
 
-The STM8 `X` register serves as the Data Stack Pointer, and Forth words in assembly must leave the value of `X` unchanged (except for stack pointer manipulation).
+The STM8 `X` register serves as the Data Stack Pointer. Except for intended stack pointer manipulations, Forth words in assembly must leave the value of `X` unchanged.
 
-The STM8 eForth [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) contains a number of words that create machine code at compile time. 
+The STM8 eForth [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) contains a number of words that create machine code at compile time. Especially words that write constants to memory, set or reset bits, or inject special opcodes like `HALT` are useful.
 
-The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, it's useful to make the `X` and `Y` registers do a little "dance". An example is [SRL](https://github.com/TG9541/stm8ef/blob/master/lib/SRL) in the library: 
+The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, it's useful to make the `X` and `Y` registers perform a little "dance" around the Opcode `EXGW`. An example is [SRL](https://github.com/TG9541/stm8ef/blob/master/lib/SRL) in the library: 
 
 ```Forth
 \ SRL: shift right logical (unsigned divide by 2)
@@ -36,7 +36,7 @@ The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, i
    ;
 ```
 
-Since STM8 addressing modes using the `X` registers are more compact than those using the `Y` register, the helper word `DOXCODE` can be used for writing compact assembly code. Here is the CRC-16-ANSI code from the STM8 eForth library as an example:
+STM8 addressing modes that use the `X` register are more compact than those using the `Y` register. The helper word `DOXCODE` can be used for writing compact assembly code by providing an "execution capsule" for TOS in `X`. Here is the CRC-16-ANSI code from the STM8 eForth library as an example:
 
 ```Forth
 \ STM8: CRC-16-ANSI,  polynomial x16 + x15 + x2 + 1
@@ -83,6 +83,8 @@ The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/mast
 
 For programming in assembly this stack comment can be read as: "*After execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the flags `Z` (zero) and `N` (negative) correspond to `n`*"). The Forth stack comment conventions as described [here](http://www.forth.org/forth_style.html).
 
+There are special words for passing data to or from the stack to `A` or `Y`, or for using these registers as index to the memory. Sometimes it's also useful to use the flags `C` or `N`. The interpreter mode can be used as an inline assembler.
+
 ## Forth Cross-Assembler in e4thcom
 
 There is an experimental Forth cross-assembler in e4thcom. Some STM8 op-codes can not yet be rendered, and it's not fully tested. If you're interested in testing it, please write an [issue](https://github.com/TG9541/stm8ef/issues). 
@@ -91,16 +93,16 @@ There is an experimental Forth cross-assembler in e4thcom. Some STM8 op-codes ca
 
 This section uses the MINDEV board as an example. Enough information is provided to allow you to apply these concepts to the other supported boards. 
 
-During the start-up process the STM8 chip waits until the power supply voltage rises to an acceptable voltage, sets default register values and then starts program execution at the reset vector address, $8000. Looking at the file MINDEV.ihx with the ST visual programmer one can see that the first four bytes of machine code at $8000 is 
-$82 $00 $80 $6B. This is the Reset Vector address. 
+During the start-up process the STM8 chip waits until the power supply voltage rises to an acceptable voltage, sets default register values and then starts program execution at the reset vector address, $8000. Looking at the file MINDEV.ihx with the ST visual programmer one can see that the first four bytes of machine code at $8000 is `$82 $00 $80 $6B`. This is the Reset Vector address. 
 
-On reset, the program execution begins at $806B which hooks into COLD, which calls 'BOOT and then we jump to QUIT to start interpreting.
+On reset, the program execution begins at $806B which hooks into `COLD`, which calls `'BOOT` and then we jump to `QUIT` to start interpreting.
 
-The mechanics of this are not vital. But look at COLD in the listing FORTH.RST and you will see at line 519 COLD initialises the UART. Which is fine until you discover your device hanging off the UART has yet to initialise and a latch-up of that attached device occurs. 
+The mechanics of this are not vital. But look at `COLD` in the listing FORTH.RST and you will see at line 519 `COLD` initialises the UART. Which is fine until you discover your device hanging off the UART has yet to initialise and a latch-up of that attached device occurs. 
 
 The fix? With an AVR we would set a fuse to delay start up until more clock cycles have passed. With the STM8 we can do this from the terminal prompt:
-```
-NVM HERE \ pushes address we are about to start writing op-codes to onto the stack 
+
+```Forth
+NVM HERE \ pushes address we are about to start writing op-codes to onto the stack
       $90AE , 12500 ,  \     LDW   Y, #(t*8)
       $A604 ,          \ 1$: LD    A, #4
       $4A C,           \ 2$: DEC   A
@@ -113,13 +115,15 @@ $8002 ! RAM            \ save the address we started writing the op-codes at int
 Now, every time the device is turned on it calls this piece of code which does nothing more than insert a delay before COLD is executed. With a value of 125 the routine above will result in a 1ms delay (125 * 8µs) before COLD will be even called. A value of 12500 would delay just 100ms. Depending on the required delay some bytes can be saved by removing the inner loop.
 
 If at a later date you wish to RESET then you must restore the reset vector first with:
-```
+
+```Forth
 NVM 
 $8002 @ $E +  \ Get the address of the new reset vector, add $E bytes to where the old reset vector was saved, 
 @ 8002 !      \ get the old reset vector address and save it back into the reset vector
 RAM
 ```
-'BOOT will, of course, work normally.
+
+`'BOOT` will, of course, work normally.
 
 
 
