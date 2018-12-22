@@ -1,6 +1,6 @@
 # Word List Extensions for STM8 eForth
 
-In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List implementation using wid-tags in Flash memory for the embedded µC Forth systems Mecrisp-Stellaris and STM8 eForth. Manfred Mahlow states that word lists in ROM were inspired by [NOFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth.
+In the talk [Forth WORDLISTs im Flash](https://wiki.forth-ev.de/lib/exe/fetch.php/events:forth_wordlists_im_flash.pdf) at the Convention of the German Forth Society 2018, Manfred Mahlow presented a lightweight Word List implementation using wid-tags in Flash memory for the embedded µC Forth systems Mecrisp-Stellaris and STM8 eForth. Manfred Mahlow states that word lists in ROM were inspired by [noFORTH](http://home.hccnet.nl/anij/nof/noforth.html), a MSP430 oriented µC-Forth.
 
 This wiki page provides an overview of the implementation for STM8 eForth. From STM8 eForth release 2.2.21 on, the Word List feature is delivered as a set of words in the `lib` folder. 
 
@@ -10,9 +10,9 @@ The most important of these words is `CURRENT`. With the help of the e4thcom (or
 
 Traditionally contexts / word lists / namespaces are implemented in Forth as linked lists. This is memory efficient and easy to do for traditional Forth systems that keep the dictionary in RAM. For embedded Forth systems, that maintain a unified dictionary list in Flash,this isn't a good option.
 
-Like traditional Forth systems, the new implementation still has a default word list called `FORTH`. The words of the FORTH word list are not tagged. All other word lists get an additional word list identifier (wid-tag) of the word list they belong to.
+Like traditional Forth systems, the new implementation still has a default word list called `FORTH`. The words of the FORTH word list are not tagged. All other words are tagged with the word list identifier(wid) of the word list they belong to.
 
-Any unique non-zero number can be used as a tag (wid). Zero is reserved for the `FORTH` word list. 
+Any unique non-zero number can be used as a tag (wid-tag). Zero is reserved for the `FORTH` word list. 
 
 This is easy to implement in Flash based embedded Forth systems since adding and forgetting words doesn't require any internal garbage handling.
 
@@ -55,11 +55,12 @@ The optional library word `FORTH` sets the variable `CONTEXT` to 0 and thus prov
 
 Manfred Mahlow implemented 3 different flavors for using word lists in STM8 eForth: basic `WORDLIST`, traditional Forth-83 style `VOCABULARY`, and the novelty `VOC`.
 
-### Basics with WORDLIST
+### Basics with `WORDLIST`
 
-A basic word lists implements the creation of wid tags with `WORDLIST`, and uses direct manipulation of `CURRENT` and `CONTEXT`.
+`WORDLIST` implements the creation of wordlist identifiers (wid) to be used for the direct manipulation of
+`CURRENT` and `CONTEXT`.
 
-The following example session demonstrates the feature by defining a a word with a wid ≠ 0: 
+The following example session demonstrates this feature:
 
 ```Forth
 #require WORDLIST
@@ -73,7 +74,7 @@ words
  <sp  ok
 ```
  
-The new word `WORDLIST` creates an unique ID for a word list (i.e. the address of a byte in the Flash dictionary), stored as constant `wid0`, which gets assigned to `CURRENT`. The following re-definition of `.S` uses that wid, to the effect that the new definition remains invisible (`WORD`) and can't be found (`.S` still uses the original code).
+The new word `WORDLIST` creates an unique ID (wid) for a word list (i.e. the address of a byte in the Flash dictionary), stored as constant `wid0`, which gets assigned to `CURRENT`. The following re-definition of `.S` uses that wid, to the effect that the new definition remains invisible (`WORD`) and can't be found (`.S` still uses the original code).
 
 Assigning `wid0` to `CONTEXT changes that:
 
@@ -84,9 +85,14 @@ wid0 CONTEXT ! ok
 WORDS
  .S ok
 ```
+
+The new word list is now on top of the dictionary search order and the new `.S` is visible and hides `.S` of
+the FORTH core. (`WORDS` always only shows the words of the `CONTEXT` word list, so the new `.S` is the
+only thing it shows here).
+
 The new definition of `.S` is now visible and active (but it's the only thing that `WORDS` shows).
 
-By resetting `CONTEXT` to 0 (that's the `FORTH` context), the original search conditions are restored. 
+By resetting `CONTEXT` to 0 (that's the `FORTH` context), the original search order is restored. 
 
 ```Forth
 0 CONTEXT !
@@ -96,7 +102,7 @@ WORDS
 
 ## Old School `VOCABULARY`
 
-The traditional method emulates the [Forth-79](https://www.complang.tuwien.ac.at/forth/fth79std/FORTH-79.TXT) words `VOCABULARY` and `DEFINITIONS`. Additionally the word `ORDER` from [NOFORTH V](http://home.hccnet.nl/anij/nof/noforth.html) is supported.
+The traditional method emulates the [Forth-79](https://www.complang.tuwien.ac.at/forth/fth79std/FORTH-79.TXT) words `VOCABULARY`, `DEFINITIONS` and `ORDER`.
 
 Installation of `VOCABULARY` also brings some helper words:
 
@@ -123,10 +129,10 @@ DEFINITIONS
 words
  .S ok
 .S This is .S in myvoc 
- 0 <sp  ok
+ <sp  ok
 FORTH ok
 .S
- 0 <sp  ok
+ <sp  ok
 ORDER FORTH FORTH ok
 ```
 Note that `VOCABULARY`, unlike the basic `WORDLIST` feature, also works for temporary vocabularies in RAM.
@@ -142,7 +148,7 @@ It's even possible to create a hierarchy of namespaces (i.e. by defining a `VOC`
 i2c DEFINITIONS
 VOC eeprom  i2c eeprom DEFINITIONS
   $50 CONSTANT sid
-  : C@ ( a -- c )  1 SWAP i2c eeprom sid i2c read ;
+  : C@ ( a -- c )  1 i2c eeprom sid i2c read ;
   : C! ( c a -- )  2 i2c eeprom sid i2c write ;
 FORTH DEFINITIONS
 ```
