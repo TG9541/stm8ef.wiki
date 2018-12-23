@@ -4,7 +4,7 @@ The (XH-)W1401 is a "hackable" thermostat with I/O and UI elements (analog input
 
 The board has three 2-digit 7S-LED displays without decimal point, however, retrofitting the DP is possible.
 
-**Note:** since the beginning of the year 2018, in many products STM8S003F3P6 controller chips were often replaced with Nuvoton MCS51 chips which is compatible at a pin function level but not on the software level. In that case retrofitting an STM8Sx03F3P6 chip is required for using STM8 eForth    
+**Note:** since the beginning of the year 2018, in many [products|STM8S Value Line Gadgets]], STM8S003F3P6 controllers were replaced with a Nuvoton MCS51 chip which is compatible at a pin function level but not on the software level. In that case retrofitting an STM8Sx03F3P6 chip is required for using STM8 eForth. If you buy such a variant of this board please provide feedback through [GitHub Issues](https://github.com/TG9541/stm8ef/issues)! 
 
 The board has the following features:
 
@@ -25,7 +25,7 @@ Starting from release STM8 eForth v2.2.7 the source code in the `master` branch 
 STM8 eForth currently supports the following board features:
  
 * 2-wire serial interface through PD1/SWIM
-* 7S-LED through vectored I/O (auto-off with time delay while the serial interface active)
+* 7S-LED through vectored I/O (auto-off with time delay while the serial interface is active)
 * board keys through vectored I/O
 * relay/red LED, and green LED through `OUT!`
 * buzzer with programmable pitch (`BEEP_CSR` HW-register)
@@ -39,14 +39,14 @@ The 4 keys are mapped as follows:
 
 Key|?KEYB|BKEY
 -|-|-
-"⇧ START"|"A" (0x41)|0x01
-"START ⇩"|"B" (0x42)|0x02
-"⇧ STOP"|"D" (0x44)|0x04
-"STOP ⇩"|"H" (0x48)|0x08
+"⇧ START"|"A", 65|0x01
+"START ⇩"|"B", 66|0x02
+"⇧ STOP"|"D", 68|0x04
+"STOP ⇩"|"H", 72|0x08
 
-Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the code 0x45 (ASCII "E").
+Pressing multiple keys leads to an ASCII code corresponding to the value of the bit-field (e.g. "SET" and "-" result in the numeric code 69 (0x45) or ASCII "E".
 
-The [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
+Please refer to the [W1209 Pulse Generator](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-pulse-generator) code for a simple demonstration of the key input features. 
 
 ### Board UI Character Output
 
@@ -64,6 +64,8 @@ The following code displays different data (all scaled to a range of 0..99) on t
 ```
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` runs in the background, it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
+
+The [7S-LED group feature](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#7s-led-display-character-output) simplifies the usage of 7S-LED display groups (see [issue #20](https://github.com/TG9541/stm8ef/issues/20) for details).
 
 ### Board Digital Outputs
 
@@ -98,7 +100,6 @@ The half-duplex interface is designed to work with e4thcom, or with the example 
 
 The following sketch shows how to connect a serial interface adapter using the [SWIMCOM method](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards):
 
-
 ```
 ................  
   XH-W1401     .
@@ -121,9 +122,9 @@ Note: the W1401 assigns GND to pin 1, which is an unusual feature.
 
 ## W1401 Hardware Description
 
-The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register, and using GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) is a bit complicated. To make the serial interface work together with the LED display the shift register clock pulses are very short compared to the serial interface bit time. The board support code implements a 64ns clock pulse, which most serial interface devices filter out. It's also possible to use a simple RC filter (e.g. 47R/10nF) to hide the pulses from UARTs with different noise filter characteristics (e.g. the interrupt driven implementation in this project).
+The XH-W1401 thermostat module uses PD1 to clock a 74HC164 shift register. Using GPIO PD1/SWIM for 4 tasks (SWIM for flashing, half-duplex RX and TX) in the board support was a bit complicated, but it works reliably: to make the serial interface work together with the LED display the shift register clock pulses had to be very short compared to the serial interface bit time. The board support code implements a 64ns clock pulse, which most serial interface devices will filter out. It's also possible to use a simple RC filter (e.g. 47R/10nF) to hide the pulses from UARTs with insufficient noise filter characteristics. The board support code, however, uses one more work-around: blanking the display during serial communication.
 
-The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) may fail. However, programming through SWIM is possible if NRST isn't connected (SWIM only).
+The capacitor connected to NRST (C7) is over-sized and ICP (in circuit programming) might fail. However, programming through SWIM is possible even if NRST isn't connected (SWIM only mode like in the STM8S001J3 which requires two attempts for programming).
 
 ![XH-W1209-back](http://www.smartclima.com/wp-content/uploads/2015/01/XH-W1401-2.jpg)
 
@@ -189,4 +190,4 @@ Only 7 bits of the shift register are used, the decimal point (DP) isn't connect
 14 VCC
 ```
 
-The DP segment isn't connected, but it's possible to hand-wire 74HC164 pin 13 to pin2 of the L5621 and L3621 7S-LED displays.
+Note: the DP segment isn't connected, but it's possible to hand-wire 74HC164 pin 13 to pin2 of the L5621 and L3621 7S-LED displays.
