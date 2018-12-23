@@ -40,3 +40,4 @@ Title|Author|Type|Hardware
 [STM8S103F3 RC servo control](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)|tg9541|demo|generic, RC-servo
 [C0135 example](https://github.com/TG9541/stm8ef/wiki/Board-C0135)|tg9541|demo|C0135
 [Compiler and Assembly](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compiler-and-Assembly) |tg9541|docs|generic
+[WS2812 with (very) relaxed timing](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)|tg9541|demo|PCB w/ 8xWS2812B, MINDEV
