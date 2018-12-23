@@ -179,10 +179,15 @@ Finally, the interpreted phrase `' start 'BOOT !` sets the word `start` as the i
 For transient response test of a DC/DC converter a periodically switched load was required. The following code turns the W1209 into a simple but useful piece of lab equipment:
 
 ```Forth
+66 CONSTANT keyset
+66 CONSTANT key+
+68 CONSTANT key-
+
 NVM
 \ W1209 pulse generator relay output 50% duty cycle
 \ keys "+", "-": variable frequency Tmin = 2*25ms
 \ key "SET": pulse on/off
+
 VARIABLE pulse    \ pulse time in 5ms increments
 VARIABLE onoff    \ bool
 : inc   ( -- )    \ increment pulse interval
@@ -193,9 +198,9 @@ VARIABLE onoff    \ bool
 : toggle ( -- )   \ toggle pulse on/off
   onoff @ NOT onoff ! ;
 : dokey  ( -- )   \ do key actions
-    DUP 66 = IF inc THEN
-    DUP 68 = IF dec THEN
-    65 = IF toggle THEN ;
+    DUP key+ = IF inc THEN
+    DUP key- = IF dec THEN
+    keyset = IF toggle THEN ;
 : task ( -- )     \ pulse background task
     pulse @ DUP . \ display pulse duration
     TIM OVER 2* MOD <
