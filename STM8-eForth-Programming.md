@@ -358,28 +358,8 @@ Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LO
 10 20 countdown 20 19 18 17 16 15 14 13 12 11 10 ok
 ```
 
-However, the `DO..LOOP` structure is optional: "pure eForth" implements a `FOR .. NEXT` loop which runs "from start down-to 0".
-
-A loop structure similar to `DO .. LEAVE .. LOOP` can be implemented with an "idiomatic" combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
-
-```Forth
-: myLoop ( n1 n2 -- )
-   FOR
-      DUP I = NOT WHILE
-      I . \ limit not reached
-   NEXT
-      ."  end"
-   ELSE
-      ."  limit"
-      R> DROP \ remove the FOR loop counter
-   THEN
-   DROP ;   \ drop limit
-```
-
-In this example, `5 10 myloop` prints `10 9 8 5 6 limit`, and `5 4 myloop` prints `4 3 2 1 0 end`.
-
-`WHILE` puts a the address of its conditional branch target on the stack above the start address of `FOR` the for loop (which is used when compiling `NEXT`). During compilation, `ELSE` then uses this address to make `WHILE` exit to the code block delimited by `THEN`. Note that the `ELSE` clause is responsible of removing the loop counter from the return stack.
-
+However, the `DO..LOOP` structure is optional: "pure eForth" implements a `FOR .. NEXT` loop which runs "from start down-to 0". Please refer to the discussion of [[eForth FOR .. NEXT]] for details.
+ 
 ### Defining Start-up Code
 
 For embedded Forth applications it's necessary to do initialization, start a background tasks, and to run the actual control code. 
