@@ -245,30 +245,59 @@ For accessing cells in an array works with simple math:
 
 In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
-## Example STM8 Forth Code
+## Counted Loops in STM8 eForth
 
-The following section contains some simple idioms, patterns, and example programs. The page [[STM8 eForth Example Code]] contains links to projects, libraries and demos, and the Wiki sidebar lists detailed technical information with more examples. 
-
-Note that Forth code the [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) often contain usage examples in the comment section. 
-
-### Reading an Analog Port
-
-The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC.
-
-The following example shows how to read AIN3, which is an alternative function of PD2:
+Like all eForth implementations provides the counted loop structure `FOR .. NEXT`:
 
 ```Forth
-: conv ( -- n )
-   ADC! ADC@ ;
-3 conv . 771 ok
+: countdown ( n -- ) 
+   FOR I . NEXT ;
+
+9 countdown 9 8 7 6 5 4 3 2 1 0 ok
 ```
-`ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
 
-Note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of the ports PD5 and PD6. These GPIO pins are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
+`FOR .. NEXT` has some surprising properties, and "pure eForth" uses idiomatic structures as a work around. Please refer to the discussion of [[eForth FOR .. NEXT]] for details.
 
-### Setting Board Outputs
+Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
 
-The STM8SEF board support provides the word `OUT!` for setting the binary state of up to 16 relays, LEDs or other digital output devices specific to that board (new board support packages should the mapping in `board.fs` or in `boardcore.inc`).
+Here is a basic example:
+
+```Forth
+: test-doloop ( n n -- )
+   DO
+      I .
+   LOOP ;
+```
+The input `5 -3 test-doloop` results in the output ` -3 -2 -1 0 1 2 3 4 ok`.
+
+With `DO .. +LOOP` any loop increment can be used, including negative numbers or even variables: 
+
+```Forth
+: test-do+loop ( n n -- )
+   DO 
+      I .
+   -2 +LOOP ;
+11 20 test-do+loop 20 18 16 14 12 ok
+```
+
+Aborting counted loops with `LEAVE` is straightforward: aborting `DO .. LOOP` structure automatically removes loop counter and limit from the return stack:
+
+```Forth
+: test-leave ( n n n -- )
+   DO
+      I .
+      DUP I = IF
+         ."  leaving!"
+      THEN
+   LOOP DROP ;
+2 4 0 test-leave 0 1 2 leaving! ok
+```
+
+If memory foot print is an issue, as an STM8 eForth build option, the `DO..LOOP` structure can removed from the core (the "pure eForth" counted loop structure `FOR .. NEXT` usually gets the job done).
+
+## Setting Board Outputs
+
+The STM8 eForth board support provides the word `OUT!` for setting the binary state of up to 16 relays, LEDs or other digital output devices specific to that board (new board support packages should the mapping in `board.fs` or in `boardcore.inc`).
 
 The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#c0135-stm8s103-relay-control-board), the relay of a [W1209 thermostat](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#w1209-thermostat-board) or the status LED of a [STM8S103F3P6 Breakout Board](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#stm8s103f3p6-breakout-board) with a frequency of about 0.75 Hz ( 1/(128 * 5 msec) ):
 
@@ -306,7 +335,7 @@ Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM
 
 You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
 
-### 7S-LED Display Character Output
+## 7S-LED Display Character Output
 
 Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple.
 
@@ -338,29 +367,23 @@ The following code displays different data (all scaled to a range of 0..99) on t
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` [[runs in the background|STM8 eForth Background Task]], it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
 
-### eForth Counted Loop with `FOR .. NEXT`
+## Reading an Analog Port
 
-STM8EF is based on eForth, a Forth dialect that [builds all higher level words out of a small set of primitives](http://www.exemark.com/FORTH/eForthOverviewv5.pdf).
+The STM8S003F3 and STM8S103F3 both have 5 usable multiplexed ADC channels (AIN2 to AIN6). The words `ADC!` and `ADC@` provide access to the STM8 ADC.
 
-```Forth
-: countdown ( n -- ) 
-   FOR I . NEXT ;
-
-9 countdown 9 8 7 6 5 4 3 2 1 0 ok
-```
-Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
+The following example shows how to read AIN3, which is an alternative function of PD2:
 
 ```Forth
-: countdown ( n n -- )
-   DO 
-      I . -1 
-   +LOOP ;
-10 20 countdown 20 19 18 17 16 15 14 13 12 11 10 ok
+: conv ( -- n )
+   ADC! ADC@ ;
+3 conv . 771 ok
 ```
+`ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
 
-However, the `DO..LOOP` structure is optional: "pure eForth" implements a `FOR .. NEXT` loop which runs "from start down-to 0". Please refer to the discussion of [[eForth FOR .. NEXT]] for details.
- 
-### Defining Start-up Code
+Note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of the ports PD5 and PD6. These GPIO pins are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
+
+
+## Defining Start-up Code
 
 For embedded Forth applications it's necessary to do initialization, start a background tasks, and to run the actual control code. 
 
@@ -388,6 +411,78 @@ Hi!
 ```
 
 The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
+
+### Defining *Defining Words* with `CREATE .. DOES>`
+
+As an extension of eForth, STM8 eForth supports defining *defining words* with `CREATE..DOES>`. *Defining words*, like `CREATE`, `VARIABLE`, or `:` can be compared to classes with a constructor and a single method in an OOP language (e.g. Java).
+
+As an example, the definition of the *defining word* `VALUE`, which is similar to `CONSTANT`:
+
+```Forth
+: VALUE CREATE , DOES> @ ;
+```
+
+New VALUE instances can now be defined with in the following way:
+
+```Forth
+10000 VALUE ONE
+31415 VALUE PI
+
+: circumference ( n -- C )
+   2* PI ONE */ ;
+
+500 circumference . 3141 ok
+```
+
+The clause between `CREATE` and `DOES>` is executed during "define time", whereas the clause between `DOES>` and `;` is the run time part of the new word (note: `DOES>` replaces the normal run time code of `CREATE` at compile time). 
+
+For prototyping and for high-level code, `CREATE .. DOES>` is useful, and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time, and run time words are better.
+
+Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
+
+```Forth
+DECIMAL
+: HASH ( -- )
+   42 EMIT ;
+
+: .row ( c -- )
+   CR 1 7 FOR
+      2DUP AND IF HASH ELSE SPACE THEN 2*
+   NEXT 2DROP ;
+
+: SHAPE ( 8 times n -- )
+   CREATE 7 FOR 
+      C, 
+   NEXT
+   DOES>
+      DUP 7 FOR
+         DUP R@ + C@ .row 
+      NEXT DROP CR ;
+
+HEX AA AA FE FE 38 38 38 FE SHAPE castle
+7F 46 16 1E 16 06 0F 00 SHAPE F
+```
+
+The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The run time part prints these bytes as bit patterns:
+
+```Forth
+F<enter>
+#######
+ ##   #
+ ## #
+ ####
+ ## #
+ ##
+####
+    
+ ok
+```
+
+## Example STM8 Forth Code
+
+The following section contains some simple idioms, patterns, and example programs. The page [[STM8 eForth Example Code]] contains links to projects, libraries and demos, and the Wiki sidebar lists detailed technical information with more examples. 
+
+Note that Forth code the [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) often contain usage examples in the comment section. 
 
 ### Copying characters into a buffer
 
@@ -550,70 +645,6 @@ cr tree @ max-depth .     \ 4
 ```
 
 Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code, including tree definition, and 4 traversal routines, compile to 385 bytes of binary code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html). In practical applications, often only one traversal routine is needed, and tree building words sometimes can be left out of the binary.
-
-### Defining *Defining Words* with `CREATE .. DOES>`
-
-As an extension of eForth TG9541/STM8EF supports defining *defining words* with `CREATE..DOES>`.  *Defining words*, like `CREATE`, `VARIABLE`, or `:`, can be compared to classes in an OOP language, like Java, with a single method besides the constructor.
-
-As an example, the definition of the *defining word* `VALUE`:
-
-```Forth
-: VALUE CREATE , DOES> @ ;
-```
-
-New VALUE instances can now be defined with in the following way:
-
-```Forth
-10000 VALUE ONE
-31415 VALUE PI
-: circumference ( n -- C )
-   2* PI ONE */ ;
-\ test
-500 circ . 3141 ok
-```
-The clause between `CREATE` and `DOES>` is executed during "define time", whereas the clause between `DOES>` and `;` is the runtime part of the new word (note: `DOES>` replaces the normal runtime code of `CREATE` at compile time). 
-
-For prototyping and for high-level code, `CREATE .. DOES>` is useful, and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time, and run time words are better.
-
-Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
-
-```Forth
-DECIMAL
-: HASH ( -- )
-   42 EMIT ;
-
-: .row ( c -- )
-   CR 1 7 FOR
-      2DUP AND IF HASH ELSE SPACE THEN 2*
-   NEXT 2DROP ;
-
-: SHAPE ( 8 times n -- )
-   CREATE 7 FOR 
-      C, 
-   NEXT
-   DOES>
-      DUP 7 FOR
-         DUP R@ + C@ .row 
-      NEXT DROP CR ;
-
-HEX AA AA FE FE 38 38 38 FE SHAPE castle
-7F 46 16 1E 16 06 0F 00 SHAPE F
-```
-
-The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The runtime part prints these bytes as bit patterns:
-
-```Forth
-F<enter>
-#######
- ##   #
- ## #
- ####
- ## #
- ##
-####
-    
- ok
-```
 
 ## Further Reading
 
