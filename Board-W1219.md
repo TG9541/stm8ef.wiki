@@ -1,34 +1,49 @@
 # W1219 Thermostat module
 
-The XH-W1219 thermostat module with its STM8S µC and I/O (sensor input, keys, double display, relay) can be re-programmed for automation tasks, e.g. timing, control, or counting. At about $2.60 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
+The XH-W1219 is a thermostat module with basic I/O (sensor input, keys, double display, relay) and an STM8S003F3P6 controller that can be re-programmed. Besides temperature control possible applications are automation tasks, e.g. timing, closed loop control, or counting. At a price of about $3.00 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
+
+**Please Note**: 
+
+* when shopping for the W1219 please be aware that vendors often offer a [different board](https://www.aliexpress.com/item/Green-Red-5V-Digital-LED-Temperature-Controller-Control-Module-Thermostat-Switch-NTC-Waterproof-Mini-Sensor-Board/32897300618.html) than the one described below, even if the offer shows a picture of the W1219! The only hint those vendors provide is the dimensions "47x40mm", much smaller than the 60x43mm² of the real W1219 board.
+* Although no W1219 boards with a Nuvoton chip have been spotted in the wild the warning [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#the-case-for-tinkering-with-stm8s-chinese-gadgets) applies. 
+
+If you receive a board that doesn't have a STM8S003F3P6 chip or that is otherwise different to the description below, please let us know it by writing an [issue](https://github.com/TG9541/stm8ef/issues).  
 
 The board has the following features:
 
-* STM8S003F3P6
-* 2x3 digit red and green 7S-LED display with 74HC164 segment driver, 
-* 3 keys, 
-* 1 LED,
-* relay (rated 20A/125VAC), 
-* 10k NTC temperature sensor header
+* STM8S003F3P6 (16MHz, 8K Flash, 1K RAM 128-640 bytes EEPROM)
+* 3 digit red and 3 digit green 7S-LED display with a 74HC164 segment driver 
+* 3 keys (set, +, -)
+* 1 independent LED
+* 1 relay rated 20A/125VAC 
+* sensor header, for the included 10k NTC temperature sensor
+* pads for programming header (refer to [serial console](https://github.com/TG9541/stm8ef/wiki/Board-W1219/#serial-console))
 
 ![XH-W1219-front](http://www.smartclima.com/wp-content/uploads/2017/02/Digital-Thermostat-XH-W1219-4.jpg)
 
 ## W1219 Board Support
 
-A HEX file for the XH-W1219, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with ample free Flash memory for typical control applications.
+A HEX file for the XH-W1219, optimized for embedded control tasks, is part of the [binary release](https://github.com/TG9541/stm8ef/releases). The default configuration provides a complete interactive Forth system with sufficient free Flash memory for typical control applications. 
 
-Most Forth programs written for the W1209 should work on the XH-W1219 with only minor modifications (e.g. `5 ADC!` instead of `6 ADC!`).
+With minor modifications, most STM8 eForth programs written for the W1209 should work on the XH-W1219 (e.g. `5 ADC!` instead of `6 ADC!`, adaptions to dual display). The page [[Board W1209]] provides more examples on programming W12xx thermostat boards in STM8 eForth.  
+
 
 ### Analog Header
 
-The analog header is designed for a "China standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. It can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and after removing the 20k pull-up it can also be used for other purposes. However, please keep in mind that there is no voltage reference, and that any analog input signal should be formed with the internal 5V power supply as the reference ("ratiometric input").
+The analog header is designed for the "Wxxxx standard 10k NTC sensor", and it has a 20k pull-up resistor to +5.0V. The input can be used with many sensors that change resistance (LDR, PTC, certain types of pressure sensors etc), and with minor modifications (e.g. removal of the 20k pull-up) it can be used for other purposes.
+
+Note that there is no voltage reference, and that any analog input signal should be formed with the internal 5V power supply as the reference ("ratiometric input").
 
 The following code snippet reads and displays the sensor header's analog input on the upper (red) 7S-LED display, and the timer ticker on the lower (green) 7S-LED display:
 
-```
-: ain 5 ADC! ADC@ ;
-: showAin ain . TIM 65 / U. CR ;
-' showAin BG !
+```Forth
+: read_Ain ( -- n ) 
+   5 ADC! ADC@ ;
+
+: show_Ain ( -- )
+   read_Ain . TIM 65 / U. CR ;
+
+' show_Ain BG !
 ```
 
 ### Board Digital Outputs
@@ -43,7 +58,9 @@ The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `
 
 ### Board UI Character IO
 
-The W1219 board provides 3 keys and two 3-digit 7S-LED displays (red and green). The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section. STM8 eForth code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays).
+The W1219 board provides 3 keys and two 3-digit 7S-LED displays (red and green). 
+
+The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section. STM8 eForth code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays). Please refer to the Wiki page on [[STM8 eForth Board Character IO]].
 
 The LED display is organized in right-aligned 3-digit groups that each work similar to the display of a pocket calculator. `SPACE` switching between the groups works, and `CR` moves to the upper group.
 
