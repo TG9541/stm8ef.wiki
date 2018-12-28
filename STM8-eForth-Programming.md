@@ -176,10 +176,11 @@ Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is 
 0 test<enter> false ok
 5 test<enter> true ok
 ```
+This looks very unusual, indeed. If you think of `THEN` as `ENDIF` it's easy to get used to it.
 
-Note that in Forth, code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words, like `IF`, `ELSE`, or `THEN`, rely on storing addresses for unresolved branch targets on the data stack (just like the data between arithmetic words in `2 3 + 4 *`).
+Note that in Forth executable code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words like `IF`, `ELSE`, or `THEN` rely on storing addresses for yet unresolved branch targets (`HERE`) on the data stack, as if it were an arithmetic expression.
 
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by typing `RAM` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
+STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
 ## Interpreter and Compiler Interaction
 
