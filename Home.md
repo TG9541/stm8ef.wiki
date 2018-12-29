@@ -16,7 +16,7 @@ Some topics, mainly community discussions, are easiest to find by clicking on *P
 
 TG9541/STM8EF is an improved version of [Dr. C.H.Ting's STM8 eForth](http://www.forth.org/svfig/kk/07-2010.html) for the STM8S Discovery. With the kind permission of the original author it provides a [permissive FOSS license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
-STM8 eForth has found its place as a tiny, but very usable, embedded Forth system thanks to innovations and valuable contributions from experienced and skilled members of the Forth community. Thanks a lot :-)
+Thanks to innovations and contributions from experienced and skilled members of the Forth community STM8 eForth has found its place as a tiny but very usable embedded Forth system. Thanks a lot :-)
 
 The STM8 architecture has some properties that make it very well suited for interactive embedded Forth systems. Experienced Forth practitioners have found STM8 eForth to be very usable, even when compared with open-source µC Forth systems which have a richer feature set, or that target more powerful hardware (good examples are [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M).
 
