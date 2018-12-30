@@ -57,3 +57,9 @@ The Alternate Function options if the STM8S001J3 are identical with the STM8S903
 * AIN7 is connected to an internal bandgap reference
 
 The timer and the bandgap reference features are undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
+
+Whoever assigned the GPIOs to SO8 pins must have a particular set of requirements. A final assessment if the solution we now see should also look at limitations, like the position of bond pads on the die that may have led to the "non features" and restrictions of usability we see now:
+
+* when UART1_TX is mapped to GPIO PA3, UART1_RX is hidden (mapped to GPIO PF4, not connected)
+* high risk of lock-out when using a full-duplex UART (why share PD1 pin with PD5, not PD6?)
+* no SPI MISO - the SPI is limited to the rarely used half-duplex mode
