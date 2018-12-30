@@ -14,7 +14,7 @@ Once soldered on a PCB, STM8 devices can be flashed in several ways:
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
 * or IAP with a user defined method ([that's what STM8 eForth does](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash))
  
-After the initial programming with ICP, STM8 eForth uses IAP for compiling machine code directly into the Flash memory.
+After the initial programming with ICP, STM8 eForth uses IAP for compiling machine code directly into the Flash memory. Flash can be used just like RAM - the STM8 core will be stalled until a the complete read-modify-write process is complete. It's slow but it's trivially easy to use!
 
 Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
 
