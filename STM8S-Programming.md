@@ -285,7 +285,7 @@ For writing code where the exact execution time is crucial the following approac
 
 STM8EF uses a timer for optional UART simulation code. There are several examples for [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that bit-banging on the STM8S is feasible, but so far non is known to be usable. Examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o) are rare.
 
-### STM8 16 bit register access
+### STM8 16 Bit Register Access
 
 The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf):
 
@@ -296,7 +296,7 @@ Note: Do not use the LDW instruction to read the 16-bit counter. It reads the LS
 
 Or also **7.3.2 Write sequence for 16-bit TIM1_ARR register**:
 
-* 16-bit values are loaded in the TIM1_ARR register through preload registers. This must be performed by two write instructions, one for each byte. The MS byte must be written first. The shadow register update is blocked as soon 
+*16-bit values are loaded in the TIM1_ARR register through preload registers. This must be performed by two write instructions, one for each byte. The MS byte must be written first. The shadow register update is blocked as soon 
 as the MS byte has been written, and stays blocked until the LS byte has been written. Do not use the LDW instruction as this writes the LS byte first which produces incorrect results.*
 
 The bottom line is: check the reference manual before coding your hardware register access routines. 
