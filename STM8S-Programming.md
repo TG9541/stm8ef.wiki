@@ -1,4 +1,4 @@
-# STM8 Development tools
+# Getting Started with STM8 Programming
 
 This page originally documented some of the authors first steps with STM8 programming using Open Source software. As it has become quite popular it sometimes receives some updates.
 
@@ -28,7 +28,7 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 
 The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS.
 
-#### STM8FLASH Installation
+### STM8FLASH Installation
 
 The following steps for installing stm8flash worked for me:
  
@@ -85,13 +85,13 @@ stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 
 For Windows please follow the instructions on the STMicroelectronics [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
 
-## SDCC
+## Using SDCC for STM8
 
 Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found by browsing the source code.
 
 Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that, unlike other embedded compilers, SDCC won't allocate RAM address 0x0000 (the initialization of RAM starts at address 0x0001, too).
 
-## SDCC: using the Assembler
+### SDCC: using the Assembler
 
 The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. 
 
@@ -119,7 +119,7 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 
 In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
-## SDCC: the Simulator uCsim
+### SDCC: the Simulator uCsim
 
 The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
 
@@ -170,23 +170,16 @@ Note:
 
 The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembly component are the object files in SDCC).
 
-From the `led.c` example below I first created an assembly module with the "clock()" routine using the procedure in the previous section. I observed that `x` contains the function's return value.
+SDCC 3.6.0 and the current development branch SDCC 3.8.4 R10768 do parameter passing in the following way:
 
-# Problems & Solutions
+* parameters are copied to the return stack in the relevant size, ready for access with "SP indirect addressing", and in the reverse order of the definition
+* 8bit return values are in A
+* 16bit return values are in X
+* 32bit return values are in MSW X - LSW Y
+* 64bit return values are passed with a [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
+* returning structs isn't implemented (error 54).
 
-This section contains some of the problems I encountered, and their solutions.
-
-## Install SDCC
-
-```
-sdcc -v
-SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8 3.6.0 #9615 (Linux)
-published under GNU General Public License (GPL)
-```
-
-* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (https://github.com/vdudouyt/stm8flash14.8 MB) from [here](http://sdcc.sourceforge.net/)
-* Install GLIBC backport (search for error message)
-
+There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines).
 
 ## Minimal SDCC test: led.c
 
@@ -245,7 +238,24 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
-## Code Execution from Different Memory Areas
+
+## Problems & Solutions
+
+This section contains some of the problems I encountered, and their solutions.
+
+### Install SDCC
+
+```
+sdcc -v
+SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8 3.6.0 #9615 (Linux)
+published under GNU General Public License (GPL)
+```
+
+* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (https://github.com/vdudouyt/stm8flash14.8 MB) from [here](http://sdcc.sourceforge.net/)
+* Install GLIBC backport (search for error message)
+
+
+### Code Execution from Different Memory Areas
 
 The STM8 applies Harvard architecture (separate instruction and data buses) although the core's bus interface hides that fact: a bus bridge maps all memory classes into a linear memory layout. However, access to RAM doesn't have the performance advantage of a 32 bit fetch, and the code run from RAM is slower than code from Flash memory.
 
@@ -263,7 +273,7 @@ STM8eForth 2.2.20 ok
 ```
 As of STM8 eForth v2.2.21 certain Forth dictionary entries can be created in the EEPROM so that some space in the Flash memory can be conserved. Please refer to [issue #178](https://github.com/TG9541/stm8ef/issues/178).
 
-# Time Critical Code
+### Time Critical Code
 
 The STM8S architecture has a 3-stage pipeline, and the length of instructions varies from 1 to 5 bytes with an average size of 2 bytes. A fetch from Flash gets 4 bytes (aligned at 32bit boundaries) in one clock cycle filling a pre-fetch buffer. In linear code, this makes the execution time less dependent on the instruction length. However, after a branch, the pipeline is flushed, and code execution time then depends heavily on the location of instructions relative to a 32bit boundary. When moving a group of "spin loop" instructions by just one byte large execution time changes can be observed!
 
@@ -275,46 +285,24 @@ For writing code where the exact execution time is crucial the following approac
 
 STM8EF uses a timer for optional UART simulation code. There are several examples for [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that bit-banging on the STM8S is feasible, but so far non is known to be usable. Examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o) are rare.
 
-## STM8 16 bit register access
+### STM8 16 bit register access
 
-The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf). The bottom line is: check the reference manual first, then code your hardware register access routines. Also note that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit reversed byte order read- and write operations.
+The following behavior is all but well documented in the [STM8S Reference Manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf):
+
+E.g. **17.3.1 Reading and writing to the 16-bit counter**:
+
+*An 8-bit buffer is implemented for the read. Software must read the MS byte first, after which the LS byte value is buffered automatically ... This buffered value remains unchanged until the 16-bit read sequence is completed. 
+Note: Do not use the LDW instruction to read the 16-bit counter. It reads the LS byte first and returns an incorrect result.*
+
+Or also **7.3.2 Write sequence for 16-bit TIM1_ARR register**:
+
+* 16-bit values are loaded in the TIM1_ARR register through preload registers. This must be performed by two write instructions, one for each byte. The MS byte must be written first. The shadow register update is blocked as soon 
+as the MS byte has been written, and stays blocked until the LS byte has been written. Do not use the LDW instruction as this writes the LS byte first which produces incorrect results.*
+
+The bottom line is: check the reference manual before coding your hardware register access routines. 
+
+Note that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit reversed order-of-access read- and write operations that can be readily used when the reference manual requires a "MS byte first" 16 bit access.
  
-https://sourceforge.net/p/sdcc/mailman/message/32241127/ 
-
-```
-As you know the STM8 is and 8-bit uC, so reading from or writing to 16b peripheral 
-registers (SFR) takes place in 2 steps. And I found that the sequence of access 
-matters for 16b peripheral registers (SFR), and is different for read and write:
-write: byteH+byteL is ok, but byteL+byteH (or word write in C) fails
-read: byteL+byteH (and word read in C) is ok, but byteH+byteL fails
-
-I observed this behavior for SDCC v3.4 RC2, and also for Cosmic C-compiler 4.3.7. 
-Hope this note helps avoiding bugs, and saving debugging time. 
-```
-
-More: 
-
-```
-Unfortunately, AFAIK, this is not the same for all 16-bit sfrs.
-
-In particular, some of the timer-related registers we always need to
-access the high byte first, followed by the low byte (both on reads
-and write):
-
-Examples from the STM8L101:
-
-For the TIM_CNTR register, the high byte must be read first, followed
-by the low byte.
-
-For the TIM_AAR register, the high byte must be written first,
-followed by the low byte.
-
-But I think it is only the timer registers that are high byte first.
-...
-If we can, we often want to read / write the low byte first,
-since ldw is faster than to ld, and ldw reads / writes the low byte first.
-```
-
 ## STM8S Programming Primers
 
 ### Linux Primers
