@@ -243,18 +243,6 @@ stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx
 
 This section contains some of the problems I encountered, and their solutions.
 
-### Install SDCC
-
-```
-sdcc -v
-SDCC : mcs51/z80/z180/r2k/r3ka/gbz80/tlcs90/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8 3.6.0 #9615 (Linux)
-published under GNU General Public License (GPL)
-```
-
-* Install binary sdcc-3.6.0-i386-unknown-linux2.5.tar.bz2 (https://github.com/vdudouyt/stm8flash14.8 MB) from [here](http://sdcc.sourceforge.net/)
-* Install GLIBC backport (search for error message)
-
-
 ### Code Execution from Different Memory Areas
 
 The STM8 applies Harvard architecture (separate instruction and data buses) although the core's bus interface hides that fact: a bus bridge maps all memory classes into a linear memory layout. However, access to RAM doesn't have the performance advantage of a 32 bit fetch, and the code run from RAM is slower than code from Flash memory.
@@ -302,7 +290,25 @@ as the MS byte has been written, and stays blocked until the LS byte has been wr
 The bottom line is: check the reference manual before coding your hardware register access routines. 
 
 Note that TG9541/STM8EF provides the words `2C@` and `2C!` for 16 bit reversed order-of-access read- and write operations that can be readily used when the reference manual requires a "MS byte first" 16 bit access.
- 
+
+### UART Transmit Interrupt Handling
+
+Sending the contents of a buffer with UART `TXE` and `TC` interrupt events turned out not to work as I had expected, and there is little guidance on how to initialize, start, spin down and end a transmission.
+
+It turns out that most has to be done with the interrupt interrupt enable flags `TIEN` and `TCIEN` in `UART_CR2`.
+
+This is what worked for me:
+
+* both `TIEN` and `TCIEN` should be normally disabled
+* after setting up buffers and pointers, enable `TIEN` to start a transmission
+* in the ISR, during the transmission, writing to `UART_DR` clears the interrupt event
+* in the ISR, when the buffer is empty, disable `TIEN` and enable `TCIEN` to spin down the ISR chain
+* in the ISR, read `UART_SR` to check if `TC` is set. If that's the case, clear `TCIEN` 
+
+The advantage of this procedure is that media access control, e.g. for RS485, can be woven into the ISR chain.
+
+Example code (in Forth) is [here](https://gist.github.com/TG9541/7f340dea90538f654eb6faa0f32093ac).
+
 ## STM8S Programming Primers
 
 ### Linux Primers
