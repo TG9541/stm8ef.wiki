@@ -1,18 +1,18 @@
 Breakout boards and demo board are a good way for exploring µC architectures and for testing new design ideas.
  
-The STM8 eForth [binary releases](https://github.com/TG9541/stm8ef/releases) contains configurations that will work for most breakout boards:
+The STM8 eForth [binary releases](https://github.com/TG9541/stm8ef/releases) contains configurations that will work for most breakout boards with STM8S and STM8L devices with at least 8K Flash:
 
-* `MINDEV`,`CORE`, `SWIMCOM` and `DOUBLECOM` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), 
+* `CORE`, `MINDEV`, `SWIMCOM` and `DOUBLECOM` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), 
 * `STM8S105K4` for "STM8S Medium Density" devices (e.g. STM8S005K6, STM8S105K6) 
 * `STM8S207RB` for "STM8S High Density" devices
-* `STM8L051F3` for "STM8L Low Density" devices (except STM8L101)
-* `STM8L-DISCOVERY` for "STM8L Medium Density" devices
+* `STM8L051F3` for "STM8L Low Density" devices (except STM8L001 and STM8L101)
+* `STM8L-DISCOVERY` for "STM8L Medium Density" devices (e.g. STM8L152C6)
 
 It's easy to [build other configurations](hhttps://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial communication, I/O-support, Forth features).
 
 ## Getting Started
 
-For ordering from Chinese suppliers set aside about $4.00 for a breakout board, an ST-Link V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires. Budget delivery from China takes anywhere between 14 and 60 days. Depending your patience ordering from a local dealer may be worth the premium. 
+Set aside about $4.00 for basic breakout board, an ST-Link V2 programmer, a "TTL serial interface", a mini breadboard, and some patch wires when ordering from Chinese suppliers. Keep in mind that budget delivery from China can take anywhere between 12 and 80 days and that there is some risk of loss. If want to play it safe, ordering from a local dealer may be worth the premium. Feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you're not sure about how to get started, and need advice.
 
 You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain old mobile phones will also work (e.g. Siemens S35). In most cases some easy soldering will be necessary.
 
@@ -265,7 +265,9 @@ GND------------>>----------o serial GND
 ................
 ```
 
-It's also possible to remap `UART1_TX` to pad5 `PA3`, e.g. by using the `OPT!` word in the library:
+It's also possible to remap `UART1_TX` to pad5 `PA3`, e.g. by using the `OPT!` word in the library. Note that this also [maps `UART1_RX` to the hidden GPIO `PF4`](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3). This limits the console UART options to half-duplex (e.g. using the `STM8S001J3` binary).
+
+Mapping can be done by [setting the option bytes with STM8FLASH](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#resetting-stm8s-devices-to-factory-defaults) or from within Forth (e.g. by the application binary):
 
 ```Forth
 \ alternative function remapping STM8S001J3 "PA3 = UART_TX"
@@ -281,7 +283,7 @@ It's also possible to remap `UART1_TX` to pad5 `PA3`, e.g. by using the `OPT!` w
    ;
 ```
 
-Alternative pin mapping with the `STM8S001J3`binary:
+With the `STM8S001J3`binary, executing `OptPA3TX` leads to the following alternative pin mapping:
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
