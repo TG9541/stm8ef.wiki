@@ -226,21 +226,21 @@ There are many other more or less cheap devices available that *might be* based 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
 
-If you apply the code to any STM8 based target, the STM8 eForth community would be happy to hear from you! 
+If you apply the code to any STM8 based target, the STM8 eForth community is always happy to hear about it! 
 
 ### Steps for creating a board variant
 
-For creating a variant, copy and rename a base variant folder (e.g. CORE). Running `make BOARD=<folderName> flash` builds the code, and transfers it to the target.
+For creating a variant, copy and a base variant folder (e.g. [CORE](https://github.com/TG9541/stm8ef/tree/master/CORE)) to a new folder. Running `make BOARD=<folderName> flash` builds the code, and transfers it to the target.
 
-When working on 3rd party boards, it's recommended to have at least two boards for reverse engineering: one in original state, and one for testing new code. If you've identified a target board of general interest, please [open a ticket here](https://github.com/TG9541/stm8ef/issues), or contact the STM8 eForth [Hackaday.io project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets).
+When working on 3rd party boards, it's recommended to have at least two boards for reverse engineering: one in original state, and one for testing new code. If you've identified a target board of general interest, please [open a ticket](https://github.com/TG9541/stm8ef/issues) or contact the STM8 eForth [Hackaday.io project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets).
 
-Please keep the following in mind:
+Keep the following in mind:
 
 * when working on unknown boards make sure to have at least a basic understanding of the schematics and workings of the board! The author(s) of this software can't help you reverse-engineering an unsupported board. Working knowledge of electronics is required!
 * the original ROM contents of most boards is read-protected and can't be read. Once erased the original function can't be restored (your board will be useless unless you write your own code)!
 * if your target board is designed to supply or control connected devices (e.g. a power supply unit) it's recommended not to assume fail-safe properties of the board (e.g. the output voltage of a power supply board might rise to the maximum without the proper software). Disconnect any connected equipment, and if possible only supply the µC with a current limiting power supply!
 
-Other than that, please share your results, and fun!
+Other than that please share your results and have fun!
 
 ## Recommended Tools
 
