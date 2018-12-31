@@ -8,7 +8,7 @@ The STM8 eForth [binary releases](https://github.com/TG9541/stm8ef/releases) con
 * `STM8L051F3` for "STM8L Low Density" devices (except STM8L001 and STM8L101)
 * `STM8L-DISCOVERY` for "STM8L Medium Density" devices (e.g. STM8L152C6)
 
-It's easy to [build other configurations](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial communication, I/O-support, Forth features).
+It's easy to build other [STM8 eForth configurations](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial console, I/O-support), e.g. by [adding features to the `CORE` configuration](https://github.com/TG9541/stm8ef/tree/master/CORE).
 
 ## Getting Started
 
