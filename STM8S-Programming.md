@@ -1,24 +1,24 @@
 # Getting Started with STM8 Programming
 
-This page originally documented some of the authors first steps with STM8 programming using Open Source software. As it has become quite popular it sometimes receives some updates.
+This page first documented the authors first steps with STM8 programming with Open Source Software. It has become quite popular, and now its purpose is to provide a general introduction to this topic.
 
-Most commercial tools for STM8 (like the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) require Windows. The author prefers Linux FOSS tools like the [SDCC toolchain](http://sdcc.sourceforge.net/) because they support [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) with Docker containers much better. That way it's possible to build and test STM8 code without a local tool installation! Most tools described below also run on macOS and Windows, or run natively on Windows10 WSL. Some people even use a [Raspberry Pi for STM8 development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502).
+Most commercial tools for STM8 (e.g. the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) require Windows. Linux FOSS tools, like the [SDCC toolchain](http://sdcc.sourceforge.net/), can be used inDocker containers which is much better for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef): STM8 code can be built and tested in a cloud computing environment. Most tools available for Linux also support macOS and Windows, or run as Linux binaries on Windows10 WSL. Some people use a [Raspberry Pi for STM8 development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502).
 
-If you're a C programmer (like this author) the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) can help you in testing STM8 features, or it can be used to try new ideas (e.g. use Forth as a scripting engine for your C application). If you're looking for a breakout board the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section might also be interesting. In some cases Forth might be [the solution you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
+If you're a C programmer (like the author) you may find the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) useful for testing STM8 features, to prototype new ideas (e.g. use Forth as a scripting engine for your C application), or to test your new circuit board step by step. In some cases Forth might be [the solution you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/). If you're looking for an STM8 breakout board the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) page might also be interesting.
 
 ## Flashing the STM8
 
-Once soldered on a PCB, STM8 devices can be flashed in several ways:
+When soldered on a PCB, STM8 devices can be flashed in one of the following ways:
 
 * [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface,
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
-* or IAP with a user defined method ([that's what STM8 eForth does](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash))
+* or IAP with a user defined method, e.g. with a tool like [stm8gal](https://github.com/gicking/stm8gal)
  
-After the initial programming with ICP, STM8 eForth uses IAP for compiling machine code directly into the Flash memory. 
-
-Flash can be literally used like RAM: the STM8 core will be stalled until a read-modify-write process is complete. It's slow but it's trivially easy to use! Once, there was a bug in the STM8 eForth kernel that would cause, under certain conditions, the use Flash memory also as scratch-pad in interpreter mode. The bug was discovered because of core stalling, and not because of wear-out. A development chip survived many thousand writes without noticeable effect, and this demonstrated that STM8 Flash memory won't wear out easily. Of course, one should never exceed the specified number of write cycles in "production systems", but a development system will be safe, even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line).
+After the initial programming with ICP, [STM8 eForth uses IAP](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash) for compiling machine codedirectly to the Flash memory. 
 
 Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
+
+**Flash can be literally used like RAM:** *when writing one or more bytes, the Flash memory bridge perform a read-modify-write process and the STM8 core will be stalled until it's complete. That's not fast but it's trivially easy to use! At a time, there was a bug in the STM8 eForth kernel that caused the usage of Flash memory as the scratch-pad in interpreter mode. The bug was discovered because of unexplained core stalling, and not because of wear-out. A development chip survived many thousand write cycles without noticeable effect: this demonstrates that STM8 Flash memory won't wear out easily. Of course, one should never exceed the specified number of write cycles in "production systems", but a development system will be safe, even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line).*
 
 ### STM8FLASH for Linux Systems
 
@@ -89,11 +89,11 @@ For Windows please follow the instructions on the STMicroelectronics [STVP-STM32
 
 Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found by browsing the source code.
 
-Notable gaps in the documentation for STM8 include linker, the assembly-C-interface, and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). It's noteworthy that, unlike other embedded compilers, SDCC won't allocate RAM address 0x0000 (the initialization of RAM starts at address 0x0001, too).
+Notable gaps in the documentation for STM8 include linker, the assembly-C-interface (but see [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming/_edit#combining-c-and-assembly)), and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). Unlike other some other embedded C compilers, SDCC won't allocate RAM address 0x0000 to avoid that a test for `NULL` accidentally goes wrong (note that the initialization of RAM starts at address 0x0001, too).
 
 ### SDCC: using the Assembler
 
-The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as a part of the code generation chain. 
+The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as an integral part of the code generation. 
 
 There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
