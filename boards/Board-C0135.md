@@ -2,7 +2,7 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module with a STM8S103F3P6 controller. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. Its price is often below $8.00 which makes it an interesting board for small control applications. Some of its weaker points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). Next to STM8S103F3P6 breakout boards, this relay board is maybe the best choice for getting started with STM8 eForth.
 
-**Note**: there are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads (which is a clear disadvantage) and it's unknown if other differences exist.
+**Note**: we known of two board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads (which is a clear disadvantage) and it's unknown if other differences exist.
 
 The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page. On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135].
 
@@ -20,6 +20,8 @@ The relay board has the following characteristics:
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
 
 ## C0135 Forth Support
+
+**Note**: a Forth based MODBUS node solution is WIP (discussion and code see [Issue #238](https://github.com/TG9541/stm8ef/issues/238)). 
 
 The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 with set of features optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
 
