@@ -1,6 +1,6 @@
 # Getting Started with STM8 Programming
 
-This started as a notebook to document the authors first steps with Open Source Software for programming STM8 chips. As it has attracted visitors, its purpose now is to provide a more general introduction into this subject.
+This page once started as a scratchpad to document the authors first steps with Open Source Software for programming STM8 chips. It has attracted visitors and its purpose is now  to share some information on this subject.
 
 Most commercial tools for STM8 (e.g. the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) require Windows. Linux FOSS tools, like the [SDCC toolchain](http://sdcc.sourceforge.net/), can be used inDocker containers which is much better for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef): STM8 code can be built and tested in a cloud computing environment. Most tools available for Linux also support macOS and Windows, or run as Linux binaries on Windows10 WSL. Some people use a [Raspberry Pi for STM8 development](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502).
 
