@@ -1,18 +1,20 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module with a STM8S103F3P6 controller. It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. Its price is often below $8.00 which makes it an interesting board for small control applications. Some of its weaker points can also be turned into an advantage (e.g. unprotected 3.3V GPIOs on input terminals can be used as analog inputs). Next to STM8S103F3P6 breakout boards, this relay board is maybe the best choice for getting started with STM8 eForth.
+The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3P6 (sometimes STM8S003F3P6). It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. The input terminals are connected to unprotected 3.3V GPIOs, two of which can be used as analog inputs, timer inputs or, e.g., PWM outputs. The retail price can be as low as $8.00 which makes it an interesting board for small control applications. 
 
-**Note**: we known of two board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes the the V1.06 variant. The V1.00 variant doesn't provide UART header pads (which is a clear disadvantage) and it's unknown if other differences exist.
+**Note1**: The stock firmware MODBUS server implementation doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). A Forth based MODBUS server implementation that allows for many new applications is WIP (discussion and code see [Issue #238](https://github.com/TG9541/stm8ef/issues/238)).
 
-The board used to be advertised as "C0135", but that moniker was abandoned. If you search "C0135", you may still find the board, and maybe this is due to this GitHub page. On the usual sourcing sites (e.g. AliExpress), search for ["Relay STM8S103"][C0135].
+**Note2**: there are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.
+
+The board used to be advertised as "C0135", but that moniker has since been abandoned. The usual sourcing sites (e.g. AliExpress) quite reliably list the board when you search for ["Relay STM8S103"][C0135].
 
 The relay board has the following characteristics:
 
 * STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
 * 3.3V internal supply voltage (not "5V" as often advertised!)
-* 8MHz crystal (which can be replaced with 16MHz, but one can also use the HSI to get full performance)
-* Unprotected inputs, two of them with analog input option
-* RS485 interface (e.g. for Modbus)
+* 8MHz crystal (the HSI can be used for 16MHz operation)
+* unprotected inputs, two of them with an analog input option
+* RS485 interface (e.g. for MODBUS)
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
@@ -20,8 +22,6 @@ The relay board has the following characteristics:
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
 
 ## C0135 Forth Support
-
-**Note**: a Forth based MODBUS node solution is WIP (discussion and code see [Issue #238](https://github.com/TG9541/stm8ef/issues/238)). 
 
 The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 with set of features optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
 
@@ -182,10 +182,8 @@ Doing a design review with the engineer who made this board would be fun:
 
 * The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC.
 
-* The 8MHz crystal is nice, but 16MHz would have been better. Fortunately, for practical tasks the accuracy of the internal 16MHz HSI clock is sufficient (across the full temperature range it stays within the tolerance of typical UARTS). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
+* The 8MHz crystal is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
 
-A simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice for application of the board. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) also as analog inputs.
+* For typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
 
-Note: this author has extensive experience with high-quality plug-type screw terminals, a cheap knock-off of which was used for the relay outputs. Compared with automotive connectors this type of connectors is very susceptible to [fretting corrosion](http://www.pvdijk.com/pdf/a_design_solution.pdf). Better make sure that the contacts are not exposed to micro-movements through vibrations, wire strain, or thermal expansion.
-
-If life or property is at risk, please use all necessary precautions that the state of the art requires. Other than that, the board is a very good target for experiments, and fun to work with. It's highly recommended for learning, training, and hobby purposes.
+The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where life or property are at stake.
