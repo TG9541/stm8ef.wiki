@@ -443,28 +443,39 @@ Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-fort
 
 ```Forth
 DECIMAL
+
 : HASH ( -- )
-   42 EMIT ;
+  42 EMIT
+;
 
 : .row ( c -- )
-   CR 1 7 FOR
-      2DUP AND IF HASH ELSE SPACE THEN 2*
-   NEXT 2DROP ;
+  CR 1 7 FOR
+    2DUP AND IF HASH ELSE SPACE THEN 2*
+  NEXT 2DROP
+;
 
-: SHAPE ( 8 times n -- )
-   CREATE 7 FOR 
-      C, 
-   NEXT
-   DOES>
-      DUP 7 FOR
-         DUP R@ + C@ .row 
-      NEXT DROP CR ;
+: SHAPE ( idstr 8-times-n -- )
+  \ define time behavior
+  CREATE 7 FOR 
+    C, 
+  NEXT
+DOES> 
+  \ run time behavior - gets reference to define time data
+  ( a ) DUP 7 FOR
+    ( a ) DUP I + C@ ( a c ) .row 
+  NEXT
+  ( a ) DROP CR
+;
 
 HEX AA AA FE FE 38 38 38 FE SHAPE castle
 7F 46 16 1E 16 06 0F 00 SHAPE F
 ```
 
-The "define time" behavior uses a `FOR .. NEXT` loop for storing 8 bytes in the dictionary. The run time part prints these bytes as bit patterns:
+The new word `SHAPE` uses `CREATE` to build a new "`CREATE`-like" *defining word*. `SHAPE` uses a `FOR .. NEXT` loop for storing 8 bytes in the array it will *create* when `SHAPE` is executed. This is called the *define time behavior*. `DOES>` links a *run time* behavior to words defined with `SHAPE` (in the same way as `CREATE` normally returns the address of the defined array). 
+
+When we define a word like `F` or `castle` with `SHAPE`, the definition consumes 8 words from the stack and stores it in the dictionary together with a the reference to the run *time code*.
+
+We can use `F` like any other Forth word:
 
 ```Forth
 F<enter>
@@ -478,6 +489,8 @@ F<enter>
     
  ok
 ```
+
+When we execute `F`, the run time code receives the address of the 8 byte array stored at *define time* and the *run time* code is applied to it.   
 
 ## Example STM8 Forth Code
 
