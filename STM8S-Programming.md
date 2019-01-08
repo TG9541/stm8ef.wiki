@@ -89,23 +89,21 @@ For Windows please follow the instructions on the STMicroelectronics [STVP-STM32
 
 Most examples for the STM8 controller family are based on a commercial C compiler. The FOSS SDCC tool chain offers support for STM8 and other 8-bit µCs and the generated code is [quite good](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/). The [SDCC documentation](http://sdcc.sourceforge.net/doc/sdccman.pdf) for STM8 is rather thin, but what's not documented in the docs can be found by browsing the source code.
 
-Notable gaps in the documentation for STM8 include linker, the assembly-C-interface (but see [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming/_edit#combining-c-and-assembly)), and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). Unlike other some other embedded C compilers, SDCC won't allocate RAM address 0x0000 to avoid that a test for `NULL` accidentally goes wrong (note that the initialization of RAM starts at address 0x0001, too).
+Notable gaps in the documentation for STM8 include linker, the assembly-C-interface (but see [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming/_edit#combining-c-and-assembly)), and the hard-coded startup code (function `stm8_genInitStartup` in `/sdcc/src/stm8/main.c`). SDCC won't allocate RAM address 0x0000 to avoid that a test for `NULL` accidentally goes wrong. When you use the RAM location 0x000000 in Assembly or Forth be aware that SDCC's RAM initialization starts at address 0x0001, too.
 
 ### SDCC: using the Assembler
 
-The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as an integral part of the code generation. 
+The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as an integral part of the code generator chain. The ASxxxx assembler suite supports many µCs and µPs, and it offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
-There is nothing wrong with the ASxxxx assembler suite, which supports many µCs  and µPs, and which offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
+Due to licensing concerns the ASXXXX fork has been out of sync with the upstream development for a long time, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, it's not documented in the SDCC project which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the existing documentation of the SDCC assembler interface concentrates on the MCS51 architecture. 
 
-Due to licensing concerns the ASXXXX fork used to be out of sync with the upstream development, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, there is no documentation which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. 
-
-Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the tool chain documentation centers on the MCS51 architecture. I actually had to read the SDCC sources, and to experiment with generated C code, to figure out how to work with STM8 assembly code, and what to put in the Makefile.   
+From the outset, I had planned to enable mixing Forth with C which meant that I had to work with the ASxxxx fork used in SDCC. Since little is documented, figuring out how to work with STM8 assembly code, and how to work with mixed sources in the Makefile, required reading the SDCC sources and to experimenting with generated C code.
 
 In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I observed the following: 
 
-* `SDASSTM8` doesn't pass all tests in the ASXXXX tool chain's *tst8.asm test file (minor issues, e.g. `RLWA X,A` must be replaced with `RLWA X` and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* `SDASSTM8` doesn't pass all tests in the ASXXXX 4.x.x tool chain's *tst8.asm test file (the issues are minor, e.g. `RLWA X,A` must be replaced with `RLWA X` and the feature *Base STM8 Instructions with External symbols* is unsupported).
 * the new directive `.optsdcc` passes the SDCC target parameter (e.g. `-mstm8`) to the linker
-* conditional assembly with boolean expressions doesn't always work as expected (as a work-around arithmetic expressions can be used)
+* conditional assembly with boolean expressions doesn't always work as expected. As a work-around I used arithmetic expressions, e.g. multiplication instead of AND or addition instead of OR.
 * comparing `stm8pst.c` shows that the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in SDCC:
   * `.ifdef`, `.ifndef`, `.ifb`, `.ifnb`, `.ifidn`, and `.ifdif`
   * `.iifdef`, `.iifndef` `.iifb`, `.iifnb`, `.iifidn`, and `.iifdif`
@@ -116,6 +114,7 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 * startup code, and linker features for STM8 are hard coded, and depend on `main.c`
 * in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). [Defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works in a different way.
 * in recent SDCC development revisions (e.g. 9933) start-up code may be placed in the unused interrupt vectors 0x806C .. 0x807f
+* the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons, so I don't use them. One bug, related to expansion of macros with strings that contain assembler deliminator characters ("," and ";") triggered a segfault. The bug and a patch I proposed is described [here](https://sourceforge.net/p/sdcc/bugs/2626/).  
 
 In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
