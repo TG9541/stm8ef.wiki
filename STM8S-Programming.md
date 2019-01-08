@@ -101,7 +101,8 @@ From the outset, I had planned to enable mixing Forth with C which meant that I 
 
 In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6` (rev. 9930), I observed the following: 
 
-* `SDASSTM8` doesn't pass all tests in the ASXXXX 4.x.x tool chain's *tst8.asm test file (the issues are minor, e.g. `RLWA X,A` must be replaced with `RLWA X` and the feature *Base STM8 Instructions with External symbols* is unsupported).
+* `SDASSTM8` doesn't pass all tests in the ASXXXX 4.x.x tool chain's *tst8.asm test file (the issues are minor, e.g. `RLWA X,A` must be replaced with `RLWA X` and the feature *Base STM8 Instructions with External symbols* is unsupported)
+* the patched version supports "r,(offs,SP)" addressing for `ADC`, `ADCW`, `SUB` and `SUBW` (added to ASXXXX only in version 5.3)
 * the new directive `.optsdcc` passes the SDCC target parameter (e.g. `-mstm8`) to the linker
 * conditional assembly with boolean expressions doesn't always work as expected. As a work-around I used arithmetic expressions, e.g. multiplication instead of AND or addition instead of OR.
 * comparing `stm8pst.c` shows that the following [`ASxxxx V5.20`](http://shop-pdp.net/ashtml/asmlnk.htm) are missing in SDCC:
@@ -120,9 +121,9 @@ In SDCC it's not possible to *define* symbols on the command line (at least up t
 
 ### SDCC: the Simulator uCsim
 
-The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) can [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`.
+The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) was the first to support [running STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`: thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on, basic Flash control is provided. Running Forth, and compiling Forth code into simulated Flash memory just works.
 
-Thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on, basic Flash control is provided. Running Forth, and compiling Forth code into simulated Flash memory just works.
+A more stable support with "lockstep" between UART simulation and the telnet-UART interface was introduced in SDCC R10770 (see [details](https://sourceforge.net/p/sdcc/discussion/1864/thread/358ee716b0/)).
 
 Run `sstm8` in a first terminal window:
 ```
@@ -169,16 +170,17 @@ Note:
 
 The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembly component are the object files in SDCC).
 
-SDCC 3.6.0 and the current development branch SDCC 3.8.4 R10768 do parameter passing in the following way:
-
-* parameters are copied to the return stack in the relevant size, ready for access with "SP indirect addressing", and in the reverse order of the definition
-* 8bit return values are in A
-* 16bit return values are in X
-* 32bit return values are in MSW X - LSW Y
-* 64bit return values are passed with a [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
+Both the old stable SDCC 3.6.0 and the current development branch (e.g. SDCC 3.8.4 R10768) do parameter passing in the following way:
+1. parameters are copied to the return stack in the relevant size, ready for access with "SP indirect addressing", and in the reverse order of the definition
+2. Return values are passed in registers:
+* 8bit: A
+* 16bit: X
+* 24bit: X and YL 
+* 32bit: X (MSW) and Y (LSW)
+* 64bit: [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
 * returning structs isn't implemented (error 54).
 
-There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines).
+There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines). This interface is now mentioned in development branch of the SDCC documentation and can be considered "somewhat stable".  
 
 ## Minimal SDCC test: led.c
 
