@@ -2,7 +2,7 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3P6 (sometimes STM8S003F3P6). It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. The input terminals are connected to unprotected 3.3V GPIOs, two of which can be used as analog inputs, timer inputs or, e.g., PWM outputs. The retail price can be as low as $8.00 which makes it an interesting board for small control applications. 
 
-**Note1**: The stock firmware MODBUS server implementation doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). A Forth based MODBUS server implementation that allows for many new applications is WIP (discussion and code see [Issue #238](https://github.com/TG9541/stm8ef/issues/238)).
+**Note1**: The stock firmware MODBUS server implementation doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). **A Forth based MODBUS server implementation that allows for many new applications is WIP (discussion and code see [Issue #238](https://github.com/TG9541/stm8ef/issues/238))**.
 
 **Note2**: there are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.
 
