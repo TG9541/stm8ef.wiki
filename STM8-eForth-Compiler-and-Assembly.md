@@ -62,7 +62,7 @@ STM8 addressing modes that use the `X` register are more compact than those usin
 
 Compiled Forth code and assembly code can be mixed as long as `X`, the Data Stack Pointer, remains unchanged (except for stack pointer manipulation).
 
-The following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bit>`:
+The interpreter mode can be used to assemble machine code. For an example the following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bit>`:
 
 ```Forth
 \ STM8EF : ]B!                                                         MM-170927
@@ -71,6 +71,14 @@ The following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bi
      ROT 0= 1 AND SWAP 2* $10 + + $72 C, C, , ]
 ; IMMEDIATE
 ```
+There are more words in the library that directly compile STM8 machine code:
+
+Word | Description
+-|-
+]BC | copy bit from memory location to C flag
+]CB | copy bit from C flag to memory location
+]B? | copy bit from memory location to Boolean on data stack
+]C! | copy byte constant to memory location
 
 In compiled Forth code `A`, `Y`, and `YTEMP` are working registers that, after the execution of most core Forth words, may contain the TOS value. Assembly can be mixed with core Forth words as follows:
 
@@ -83,7 +91,18 @@ The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/mast
 
 For programming in assembly this stack comment can be read as: "*After execution of `@` the register `Y` contains the `TOS` (top of stack) value, and the flags `Z` (zero) and `N` (negative) correspond to `n`*"). The Forth stack comment conventions as described [here](http://www.forth.org/forth_style.html).
 
-There are special words for passing data to or from the stack to `A` or `Y`, or for using these registers as index to the memory. Sometimes it's also useful to use the flags `C` or `N`. The interpreter mode can be used as an inline assembler.
+There are Forth words for passing data to or from the stack and `A` or `Y`, e.g. for using these registers as index to the memory, or for coding inner loops of low-level peripherals access or interrupt routines:
+
+Word | Description
+-|-
+ \>A | pull data stack to A and Flags
+ A@ | push contents of A:shortAddr to data stack
+ A> | push A to data stack
+ \>Y | pull data stack to Y and Flags
+ Y@ | push contents of Y:Addr to data stack
+ Y> | push Y to data stack
+
+These words are available as [ALIAS definitions](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words) in a `out/<board/target`.
 
 ## Forth Cross-Assembler in e4thcom
 
