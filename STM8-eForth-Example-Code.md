@@ -27,6 +27,7 @@ Title|Author|Type|Hardware
 [GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|RigTig|library|generic
 [STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|VK6TT|library|nRF24L01+
 [STM8S with Nokia 3110 LCD](https://github.com/TG9541/stm8ef/blob/9de5cd7ab4eda20e0e01952afe4969a04ce3ba37/lib/hw/pd8544.fs#L59)|tg9541|library|PD8544 LCD
+[MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135 or MINDEV
 
 ## Demos
 
