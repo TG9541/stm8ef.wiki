@@ -11,10 +11,10 @@ The board used to be advertised as "C0135", but that moniker has since been aban
 The relay board has the following characteristics:
 
 * STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
-* 3.3V internal supply voltage (not "5V" as often advertised!)
+* 12V power supply for relays, 3.3V internal supply voltage (not "5V" as often advertised!)
 * 8MHz crystal (the HSI can be used for 16MHz operation)
-* unprotected inputs, two of them with an analog input option
-* RS485 interface (e.g. for MODBUS)
+* unprotected GPIOs on terminals, two of them with analog input, two with counter/PWM option
+* RS485 interface (e.g. for MODBUS), or
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
 ![C0135](https://ae01.alicdn.com/kf/HTB1B5y.JFXXXXaWXpXXq6xXFXXXc/High-Quality-5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board.jpg_640x640.jpg)
@@ -25,7 +25,7 @@ The relay board has the following characteristics:
 
 The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 with set of features optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
 
-If you're new to STM8S programming this is a very friendly board for getting started. Please refer to the [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki for detailed information.
+If you're new to STM8S programming this is a friendly board for [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started)). There are [ongoing experiments with MODBUS](https://github.com/TG9541/stm8ef/issues/238)).
   
 ### Analog Inputs
 
