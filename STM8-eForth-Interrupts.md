@@ -1,6 +1,6 @@
 # Low-level Interrupts in Forth
 
-For working with certain STM8S peripherals low-level interrupts are required. 
+For working with certain STM8S peripherals low-level interrupts are required.
 
 For coding interrupts in Forth, STM8 eForth has a lightweight context switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. By default, the data stack is 8 cells deep, which should be more than sufficient for the use case. Low-level interrupts run with the highest "software priority" (i.e. higher than the background task).
 
@@ -9,16 +9,38 @@ Low level interrupt code depends on the following words:
 * `SAVEC`: save the context
 * `IRET`: restore the context and return from the interrupt
 
+The very nature if interrupt code (real time, context change) makes interactive debugging difficult but it's of course possible to test performing interrupts using the interactive console, and to test words, e.g. buffer or protocol handlers, interactively before using them in a interrupt routine. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
+
 Note that STM8 eForth has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and an [[Idle Task|STM8 eForth Idle Task]], e.g. for implementing protocols with string evaluation. For these use cases no interrupt code is required.
+
+## Architecture differences in STM8 Families
+
+Unfortunately the significantly different architecture STM8S and STM8L requires careful implementation of STM8 eForth interrupts. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
+
+As an example, the STM8 Families STM8S and STM8L have strikingly different architectures, and trade-offs for external interrupt configuration:
+
+STM8S uses configuration per port (PA, PB, PC, PD, PE) 
+* STM8S assigns one interrupt vector and one edge/level configuration to a port (EXTI_CR1 for ports A through D, EXTI_CR2 for port E)
+* interrupts are enabled or disabled per GPIO (Px_CR2)
+* interrupts remain active as long as the interrupt condition is present
+* the ports PF, PG, PH and PH can't produce external interrupts
+* one TLI (top level interrupt) is assigned to either PC3 or PD7
+ 
+STM8L provides more versatile, but also more complex features (see [STM8L reference manual 12.6)](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf))
+* configuration per port (PB/PG, PD/PH, PE/PF) or per GPIO index Px0 ... Px7 (PA, PB, PC, PD, PE) and PF0
+* for both modes interrupts are enabled or disabled per GPIO (Px_CR2)
+* interrupts remain active unless EXTI_SRx is cleared by writing a `1` to the corresponding bit
+
+The differences between other peripherals is less obvious, however, sometimes key features, like STM8L USART DMA, make family dependent implementations attractive.
 
 ## Wake-Up Timer Interrupt Example
 
-As an example, the following code implements an AWU (Auto Wake Up) handler.
+As a simple example, the following code implements an AWU (Auto Wake Up) handler.
 
 The AWU is used to provide an internal wake-up time base that can be used to return from the MCU "Active-Halt" power saving mode. This time base can be clocked by the low speed internal (LSI) RC oscillator clock or by the HSE crystal oscillator clock (both divided by a prescaler). Usage of the register names commencing with "AWU_" below are explained in the [STM8S Reference Manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf), Chapter 12.
 
 
-```
+```Forth
 RAM
 #require :NVM
 
@@ -27,14 +49,11 @@ RAM
 
 DECIMAL
 
-:NVM              \ interrupt handler, headless code
+:NVM              \ interrupt handler, "headerless" code
    SAVEC
    AWU_CSR1 C@
    IRET
-;RAM ( xt )
-
-NVM 
-( xt ) INT_AWU !
+;NVM ( xt ) INT_AWU !
 
 : initawu  ( -- ) \ AWU period about 1s
   31 AWU_APR C!   12 AWU_TBR C!   16 AWU_CSR1 C!
@@ -49,7 +68,7 @@ RAM
 initawu HALT \ test - will return after the AWU period
 ```
 
-The "nameless" interrupt handler is initiated with `:NVM` (put start address on stack, switch to `NVM` mode, start compiler mode). It first does a Forth VM context switch with `SAVEC`. Reading `AWU_CSR1` then clears the AWU interrupt flag, and `IRET` restores the Forth VM context, and returns to with the STM8 IRET instruction. The stack can be left unbalanced (`DROP` isn't required). `;RAM` switches back to interpreter mode, and the start address of the handler (which is still on the stack) is then written to the AWU interrupt vector.
+The "nameless" interrupt handler is initiated with `:NVM` (put start address on stack, switch to `NVM` mode, start compiler mode). It first does a Forth VM context switch with `SAVEC`. Reading `AWU_CSR1` then clears the AWU interrupt flag, and `IRET` restores the Forth VM context, and returns to with the STM8 IRET instruction. The stack can be left unbalanced (`DROP` isn't required). `;NVM` switches back to interpreter mode, and the start address of the handler (the execution token xt which is still on the stack) is then written to the AWU interrupt vector.
 
 `initawu` initializes the Auto Wakeup Timer with about 1s delay, and the word `HALT` encodes the STM8 HALT instruction that shuts down the CPU clock until an interrupt occurs. 
 
