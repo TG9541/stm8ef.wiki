@@ -36,9 +36,11 @@ When resetting your board, you should see something like this:
 STM8eForth 2.2.22 ok
 ``` 
 
-Congrats, you just managed flashing STM8 eForth to your board!
+If that works, congrats: your board now runs STM8 eForth!
 
-Now type `WORDS<enter>` to show the dictionary:
+Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
+
+Type `WORDS<enter>` to show the dictionary:
 
 ```
 WORDS<enter>
@@ -55,17 +57,15 @@ OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
 
 If this also works you're all set.
 
-Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
-
 Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
 Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
 
 ## Working with the Stack
 
-Forth is a stack based language: the data-flow between subroutines ("words") uses the data stack, and most often assigning parameters or results to temporary variables isn't needed!
+Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. In most cases, assigning parameters, or results, to temporary variables isn't necessary!
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code compiles to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
 
 A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
@@ -78,12 +78,12 @@ Interactive code execution in Forth follows the same RPN calculator pattern, exc
 "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter".
 
 ```Forth
-12 7 + 5 * .<enter> -20 ok
+12 7 + 5 * .<enter> 95 ok
 ```
 
-Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed to the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. This simple console user interface is known as a "REPL" (Read Evaluate Print Loop).
+Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back. `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop).
 
-Numbers entered and printed in Forth depend on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
+How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
 DECIMAL<enter> ok
