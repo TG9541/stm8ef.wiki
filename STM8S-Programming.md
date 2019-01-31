@@ -10,15 +10,16 @@ If you're used to programming C (like this author) you may find the lightweight 
 
 ## Flashing the STM8
 
-When soldered on a PCB, STM8 devices can be flashed in one of the following ways:
+The normal way of programming an STM8 device is after soldering it on a PCB using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For programming an ICP connector, usually with the pins `VCC`, `PD1/SWIM`, `GND` and `NRST` is exposed. 
 
-* [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming) through the SWIM interface,
+Note that sometimes PCB manufacturers chose to program uCs before assembly, and their design doesn't provide an ICP connector with the result that the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
+
+Alternative ways of programming STM8 devices are:
+
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
 * or IAP with a user defined method, e.g. with a tool like [stm8gal](https://github.com/gicking/stm8gal)
  
-After the initial programming with ICP, [STM8 eForth uses IAP](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash) for compiling machine codedirectly to the Flash memory. 
-
-Note that in some boards the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
+After the initial programming with ICP, [STM8 eForth uses IAP](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash) for compiling machine code directly to the Flash memory. 
 
 **Flash can be literally used like RAM:** *when writing one or more bytes, the Flash memory bridge perform a read-modify-write process and the STM8 core will be stalled until it's complete. That's not fast but it's trivially easy to use! At a time, there was a bug in the STM8 eForth kernel that caused the usage of Flash memory as the scratch-pad in interpreter mode. The bug was discovered because of unexplained core stalling, and not because of wear-out. A development chip survived many thousand write cycles without noticeable effect: this demonstrates that STM8 Flash memory won't wear out easily. Of course, one should never exceed the specified number of write cycles in "production systems", but a development system will be safe, even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line).*
 
