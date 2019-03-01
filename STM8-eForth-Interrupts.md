@@ -1,25 +1,25 @@
 # Low-level Interrupts in Forth
 
-For working with certain STM8S peripherals low-level interrupts are required.
+Working with certain STM8S peripherals requires using low-level interrupts.
 
-For coding interrupts in Forth, STM8 eForth has a lightweight context switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. By default, the data stack is 8 cells deep, which should be more than sufficient for the use case. Low-level interrupts run with the highest "software priority" (i.e. higher than the background task).
+Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. By default, the data stack is 8 cells deep, which should be more than sufficient for most applications. Low-level interrupts run with the highest "software priority". ISRs have a higher priority than the background task but one ISR can't preempt another.
+
+Note that STM8 eForth also has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and an [[Idle Task|STM8 eForth Idle Task]], e.g. for implementing protocols with string evaluation. These use cases don't require interrupt code.
 
 Low level interrupt code depends on the following words:
 
 * `SAVEC`: save the context
 * `IRET`: restore the context and return from the interrupt
 
-The very nature if interrupt code (real time, context change) makes interactive debugging difficult but it's of course possible to test performing interrupts using the interactive console, and to test words, e.g. buffer or protocol handlers, interactively before using them in a interrupt routine. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
-
-Note that STM8 eForth has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and an [[Idle Task|STM8 eForth Idle Task]], e.g. for implementing protocols with string evaluation. For these use cases no interrupt code is required.
+The very nature if interrupt code (real time, context change) makes interactive debugging difficult but it's possible to test ISRs using the interactive console. A good way to do that is to test words, e.g. buffer or protocol handlers, interactively before using them in a interrupt routine. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
 
 ## Architecture differences in STM8 Families
 
-Unfortunately the significantly different architecture STM8S and STM8L requires careful implementation of STM8 eForth interrupts. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
+Unfortunately there are significant architecture differences between STM8S and STM8L which often require different  implementations of ISRs. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
 
 As an example, the STM8 Families STM8S and STM8L have strikingly different architectures, and trade-offs for external interrupt configuration:
 
-STM8S uses configuration per port (PA, PB, PC, PD, PE) 
+STM8S uses "configuration per port" for PA, PB, PC, PD and PE: 
 * STM8S assigns one interrupt vector and one edge/level configuration to a port (EXTI_CR1 for ports A through D, EXTI_CR2 for port E)
 * interrupts are enabled or disabled per GPIO (Px_CR2)
 * interrupts remain active as long as the interrupt condition is present
@@ -31,7 +31,7 @@ STM8L provides more versatile, but also more complex features (see [STM8L refere
 * for both modes interrupts are enabled or disabled per GPIO (Px_CR2)
 * interrupts remain active unless EXTI_SRx is cleared by writing a `1` to the corresponding bit
 
-The differences between other peripherals is less obvious, however, sometimes key features, like STM8L USART DMA, make family dependent implementations attractive.
+Other peripherals often have less obvious or minor differences, however, sometimes key features, like STM8L USART DMA, make family dependent code rather attractive.
 
 ## Wake-Up Timer Interrupt Example
 
