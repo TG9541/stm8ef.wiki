@@ -2,14 +2,14 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3P6 (sometimes STM8S003F3P6). It offers 4 relays (NO, NC), 4 input terminals, and an RS485 interface. There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.
 
-There is now a GitHub project for a [**STM8 eForth based MODBUS**](https://github.com/TG9541/stm8ef-modbus) implementation. The stock firmware MODBUS server implementation doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). 
+The stock firmware MODBUS server implementation doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)) but there is a GitHub project that provides a [**STM8 eForth based MODBUS**](https://github.com/TG9541/stm8ef-modbus) implementation. 
 
-The board used to be advertised as "C0135", but that moniker has since been abandoned. The usual sourcing sites (e.g. AliExpress) quite reliably list the board when you search for ["Relay STM8S103"][C0135].
+The board used to be listed as "C0135", but that label has since been abandoned. The usual sourcing sites (e.g. AliExpress) reliably list the board when you search for ["Relay STM8S103"][C0135].
 
 The relay board has the following characteristics:
 
 * STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
-* 12V power supply for relays, 3.3V internal supply voltage (not "5V" as often advertised!)
+* 12V power supply for relays, 3.3V internal supply voltage (not "5V" as often advertised)
 * 8MHz crystal (the HSI can be used for 16MHz operation)
 * unprotected GPIOs on terminals, two of them with analog input, two with counter/PWM option
 * RS485 interface (e.g. for MODBUS), or
@@ -23,9 +23,9 @@ The input terminals are connected to unprotected 3.3V GPIOs, two of which can be
 
 ## C0135 Forth Support
 
-The [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 with set of features optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
+If you're new to STM8S programming this is a friendly board for [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started): the [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 that's optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
 
-If you're new to STM8S programming this is a friendly board for [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started)). Note that there is also [a MODBUS implementation in STM8 eForth](https://github.com/TG9541/stm8ef-modbus).
+Note that there is also [a MODBUS implementation in STM8 eForth](https://github.com/TG9541/stm8ef-modbus) that uses the SWIMCOM image so that a Forth console works in parallel with the MODBUS RS485 or RS232 interface.
   
 ### Analog Inputs
 
