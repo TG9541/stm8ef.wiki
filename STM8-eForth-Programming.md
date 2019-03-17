@@ -4,7 +4,7 @@ This page provides a "hands-on" (i.e. practical) introduction to Forth.
 
 STM8 eForth, is an interactive programming system. Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way.
 
-Like 1980s Forth systems, STM8 eForth is an interactive system that provides operating system features like e.g. scripting, debugging, simple multitasking, and character I/O redirection. STM8 eForth is still very compact: on a cheap STM8 µC, e.g. the STM8S003F3P6 with 8K Flash and 1K RAM, it uses about half the Flash memory and about 300 bytes RAM.
+Like 1980s Forth systems, STM8 eForth is an interactive system that provides operating system features like e.g. scripting, debugging, simple multitasking, and character I/O redirection. STM8 eForth is still very compact: on a cheap STM8 µC, e.g. the STM8S003F3P6 with 8K Flash and 1K RAM, it uses about half the Flash memory and about 300 bytes RAM. A lot of Forth code fits in the free memory!
 
 Forth is a very simple programming language - "Hello World" in Forth is this:
 
