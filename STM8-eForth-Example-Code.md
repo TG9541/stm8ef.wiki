@@ -10,7 +10,7 @@ Note that the [W1209 data logging thermostat](https://github.com/TG9541/W1209) a
 
 Title|Author|Type|Hardware
 -|-|-|-
-[Solar Water Heating w/ wireless transmission](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4)|tg9541|project|MINDEV board, nRF24L01, KTY10, SSR
+[Solar Water Heating w/ wireless transmission](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4)|tg9541|project|MINDEV board, nRF24L01, [W1209 NTC](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4#file-ntctheta), SSR
 [W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209
 [Morse Beacon](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|VK6TT|project|PLL
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
