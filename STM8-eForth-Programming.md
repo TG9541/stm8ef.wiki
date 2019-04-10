@@ -2,9 +2,9 @@
 
 This page provides a "hands-on" (i.e. practical) introduction to Forth. 
 
-STM8 eForth, is an interactive programming system. Using interactive programming for embedded control isn't new: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s. Recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often works in the same way.
+In the style of 1980s Forth systems, STM8 eForth is an interactive system that provides OS features (e.g. scripting, debugging, simple multitasking, and character I/O redirection). STM8 eForth is very compact: even on a low-end STM8 µC like the STM8S003F3P6 with 8K Flash and 1K RAM it needs just half of the Flash memory and a third of the RAM. The remaining memory is suficient for a lot of Forth code.
 
-Like 1980s Forth systems, STM8 eForth is an interactive system that provides operating system features like e.g. scripting, debugging, simple multitasking, and character I/O redirection. STM8 eForth is still very compact: on a cheap STM8 µC, e.g. the STM8S003F3P6 with 8K Flash and 1K RAM, it uses about half the Flash memory and about 300 bytes RAM. A lot of Forth code fits in the free memory!
+Using interactive programming for embedded control is a time-honored method: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s, and recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/). PLC programming, a huge trade, often also works that way (e.g. for debugging and commissioning).
 
 Forth is a very simple programming language - "Hello World" in Forth is this:
 
@@ -18,17 +18,15 @@ The STM8 eForth project focuses on ease of use and there is always room for impr
 
 ## Flashing STM8 eForth to an STM8 Device
 
-For working with STM8 eForth the following items are recommended:
+For getting started with STM8 eForth set aside $5 to $10 for the following items:
 
 * a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a basic [[breakout board|Breakout Boards]] 
 * an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter or a PC with a serial interface and a MAX232 level shifter
-* a terminal program ([e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best, but plain terminal program like Picocom or Hyperterm will also work)
 
-The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up. 
-Instead of using hardware, it's possible to run first experiments with the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim). 
+The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up. Instead of using hardware, it's possible to run first experiments with the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim). 
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case).
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
 When resetting your board, you should see something like this:
 
@@ -36,9 +34,7 @@ When resetting your board, you should see something like this:
 STM8eForth 2.2.22 ok
 ``` 
 
-If that works, congrats: your board now runs STM8 eForth!
-
-Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
+If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 Type `WORDS<enter>` to show the dictionary:
 
