@@ -157,20 +157,22 @@ For building STM8 eForth for this target run `make BOARD=STM8S105K4`.
 
 ## STM8S207RBT6 Breakout Board
 
-On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Development Board" has appeared: 32K Flash can be used for Forth and the remaining 96K Flash can be used for storing data. 6K RAM, six times as much as the RAM in an STM8S003F3, should be sufficient for most STM8 applications.
+On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Development Board" has appeared: 32K Flash can be used for Forth and the remaining 96K Flash can be used for storing data. 6K RAM, six times as much as the RAM in an STM8S003F3, is plenty for STM8 eForth applications.
 
 ![STM8S207RBT6 Development Board](https://img.staticbg.com/thumb/view/oaupload/banggood/images/E0/19/ed1ff987-a842-4f48-84d6-6962405def33.jpeg)
 
-The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page works without modification.
+The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page works right away. 
 
 ### Serial Interface
 
-The `STM8S207RB` binary uses UART1 for communication 
+The STM8S207/208 provide two UARTS. As of release 2.2.23 only UART1 is supported and used for the console:
 
 Pin STM8S207F3P6|Port|Connect to
 -|-|-
 10 | PA4 UART1_RX | PC: serial interface "TTL" TxD 
 11 | PA5 UART1_TX | PC: serial interface "TTL" RxD 
+
+It shouldn't be a problem to use the secondary UART3 for protocols like [MODBUS](https://github.com/TG9541/stm8ef-modbus), and, together with the simulated COM port, up to 3 serial connections can be used.
 
 ## A Homemade STM8S003F3P6 Breakout Board
 
