@@ -1,15 +1,15 @@
 # Compile to Flash Memory
 
-Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary `immediate` words, for [[alias words|STM8 eForth Alias Words]], or for unit testing. STM8 eForth allows writing applications to Flash memory in a convenient way. 
+Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary [[alias words|STM8 eForth Alias Words]], `immediate` words, constants, or unit [testing](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Build-and-Test-Automation#using-utilstesterfs). STM8 eForth supports a convenient workflow for selecting the appropriate type of memory. 
 
 The following core words control the STM8 eForth memory mode:
 
 Word|Description|Availability
 -|-|-
-`NVM`|Switch to *Non Volatile Memory* mode|Core dictionary
-`RAM`|Switch to `RAM` mode, make the dictionary in Flash permanent|Core dictionary
+`NVM`|Switch to *Non Volatile Memory* mode (Flash)|Core dictionary
+`RAM`|Switch to `RAM` mode and make dictionary changes in Flash permanent|Core dictionary
+`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Extension dictionary (`#require WIPE`)
 `RESET`|Restore original dictionary initialization pointers from shadow pointers(i.e. remove dictionary entries added in `NVM` mode)|Core dictionary
-`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Alias (`target/`)
 
 The following listing shows an example session:
  
@@ -27,8 +27,8 @@ There are several extension words in the STM8 eForth `lib/` folder. With e4thcom
   
 Word|Description|Availability
 -|-|-
-`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer)|Library (`lib/`)
-`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM`|Library (`lib/`)
+`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|Extension dictionary (`#require PERSIST`)
+`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
 
 The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
 
