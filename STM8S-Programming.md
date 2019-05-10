@@ -83,6 +83,9 @@ If you need different settings for the `option` bytes, here is how to do it:
 echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
+#### Resetting an STM8 with STVP
+
+The Windows tool STVP provided by ST only shows the normal, not the inverted memory cells (which makes sense). The sequence `0x00 0x00 0x00 0x00 0x00 0x00` for `OPT0` to `OPT5` of an STM8S Low Density device will be converted to the sequence `0x00 0x00 0xFF 0x00 0xFF 0x00 0xFF 0x00 0xFF 0x00 0xFF`. 
 
 ### ST-LINK Utility for Windows
 
