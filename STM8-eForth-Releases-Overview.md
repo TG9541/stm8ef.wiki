@@ -1,4 +1,4 @@
-# STM8 eForth Releases Overview
+# STM8 eForth Releases
 
 The release notes for STM8 eForth binary releases contain documentation and sometimes example code. The following table links to the release note pages.
 
