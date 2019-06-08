@@ -30,12 +30,13 @@ STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef
 When resetting your board, you should see something like this:
 
 ```Forth
-STM8eForth 2.2.22 ok
+STM8eForth 2.2.23 ok
 ``` 
 
 If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
-Type `WORDS<enter>` to show the dictionary:
+
+In Forth, code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
 ```
 WORDS<enter>
@@ -68,9 +69,7 @@ If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_
 
 the input `12 + 7 = * 5 =` on a conventional pocket calculator (`(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 ENTER 12 ENTER 7 + *` will also work, and no brackets are needed.
 
-Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input:
-
-"put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter".
+Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter".
 
 ```Forth
 12 7 + 5 * .<enter> 95 ok
@@ -88,7 +87,16 @@ HEX<enter> ok
 &16 .<enter> 10 ok
 ```
 
-Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary. 
+Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary:
+
+Word|stack effect|description
+-|-|-
+`DROP` | ( a -- ) | remove top of stack
+`NIP` | ( b a -- a ) | remove ext item after top of stack
+`DUP` | ( a -- a a ) | duplicate top of stack
+`OVER` | ( b a -- b a b ) | duplicate next item after top of stack
+`SWAP` | ( b a -- a b ) | swap topmost items on stack
+`ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 
 Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
 
@@ -137,8 +145,6 @@ Note that manipulating the control flow in Forth is easy since addresses are als
 Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary. 
 
 This enables a bottom-up approach to programming: through program-test iterations, and refactoring, a "domain specific language" emerges (note that for most conventional programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
-
-In Forth, code units (functions, subroutines) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
 The Forth console can be used for defining new words. Usually, a Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.
 
