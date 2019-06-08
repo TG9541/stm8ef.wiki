@@ -92,7 +92,7 @@ Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the 
 Word|stack effect|description
 -|-|-
 `DROP` | ( a -- ) | remove top of stack
-`NIP` | ( b a -- a ) | remove ext item after top of stack
+`NIP` | ( b a -- a ) | remove next item after top of stack
 `DUP` | ( a -- a a ) | duplicate top of stack
 `OVER` | ( b a -- b a b ) | duplicate next item after top of stack
 `SWAP` | ( b a -- a b ) | swap topmost items on stack
@@ -151,8 +151,11 @@ The Forth console can be used for defining new words. Usually, a Forth programme
 Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
 
 ```Forth
-: by-2   ( n -- n )  \ multiply w by -2
-  -2 * ;<enter> ok
+:                    \ enter compilation state and start word definition
+  by-2   ( n -- n )  \ "by-2" is the new dictionary entry ( comment w/ stack effect )
+  -2 *               \ compile: multiply "n" by "-2"
+;                    \ finalize dictionary entry, leave compilation state
+
 10 by-2 .<enter> -20 ok
 ```
 
