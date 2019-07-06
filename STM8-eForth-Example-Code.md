@@ -14,6 +14,7 @@ Title|Author|Type|Hardware
 [W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209
 [Morse Beacon](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|VK6TT|project|PLL
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
+[LCD Character Displays](https://github.com/VK6TT/STM8-eForth-LCD-LIbrary)|VK6TT|project|Character LCD's e.g. 16 characters x 2 lines
   
 ## Libraries
 
