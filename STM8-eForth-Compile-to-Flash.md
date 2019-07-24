@@ -2,6 +2,12 @@
 
 Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary [[alias words|STM8 eForth Alias Words]], `immediate` words, constants, or unit [testing](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Build-and-Test-Automation#using-utilstesterfs). STM8 eForth supports a convenient workflow for selecting the appropriate type of memory. 
 
+**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
+
+**Note:**: STM8L101 devices (e.g. STM8L101F3, STM8L001J3), unlike other STM8L families, have limited IAP features, and it's not yet clear if they can be supported by STM8 eForth.
+
+## Basic Memory Control Words
+
 The following core words control the STM8 eForth memory mode:
 
 Word|Description|Availability
@@ -20,22 +26,25 @@ NVM ok
 : b 1 . ; ok
 RAM ok
 WORDS
- a  b IRET SAVEC RESET RAM NVM WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CONSTANT CREATE ] : ; OVERT ." AFT REPEAT WHILE ELSE THEN IF AGAIN UNTIL BEGIN NEXT FOR LITERAL C, , ' CR [ \ ( .( ? . U. TYPE SPACE KEY DECIMAL HEX FILL CMOVE HERE +! PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< = DNEGATE 2DUP ROT ?DUP BL BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R R@ R> C! C@ ! @ 2@ 2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
+ a  b IRET SAVEC RESET RAM NVM WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CONSTANT CREATE ] : ; OVERT ." AFT REPEAT 
+WHILE ELSE THEN IF AGAIN UNTIL BEGIN NEXT FOR LITERAL C, , ' CR [ \ ( .( ? . U. TYPE SPACE KEY DECIMAL HEX FILL 
+CMOVE HERE +! PICK 0= ABS NEGATE NOT 1+ 1- 2+ 2- 2* 2/ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX 
+< U< = DNEGATE 2DUP ROT ?DUP BL BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R R@ R> C! C@ ! @ 2@ 
+2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
 ```
+Note the extra blank between `a` (in RAM) and `b` (in Flash memory): that's the result of a dummy (empty) dictionary entry in RAM dictionary section that was required for [[Word List Extensions|STM8 eForth Word List Extensions]]. It's also a useful reminder of what's in RAM.
+ 
+## Memory Control for Advanced Use-Cases
 
 There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
   
 Word|Description|Availability
 -|-|-
 `PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|Extension dictionary (`#require PERSIST`)
+`MARKER`|Create a temporary baseline for code in RAM|Extension dictionary (`#require MARKER`)
 `:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
 
 The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
-
-**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
-
-**Note:**: STM8L101 devices (e.g. STM8L101F3, STM8L001J3), unlike other STM8L families, have limited IAP features, and it's not yet clear if they can be supported by STM8 eForth.
-
 
 ## Forth VARIABLE in NVM mode
 
