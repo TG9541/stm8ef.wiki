@@ -1,6 +1,6 @@
 # "XH-M194 5-way Timer Relay Control Module"
  
-The board is advertised as "5-way" although it has 6 relay channels, and there is no obvious reason why it shouldn't be called a "6-way Relay" module.  
+The board is advertised as "5-way" although it has 6 relay channels, and there is no obvious reason why it shouldn't be called a "6-way Relay" module. It's also not a "Value Line Gadget" since it's powered by an Access Line device (16-32K Flash, 2K RAM).
 
 The XH-M194 board has the following characteristics:
 
@@ -12,13 +12,13 @@ The XH-M194 board has the following characteristics:
 
 The following features are supported:
 
-* Serial console through PD1/SWIM
+* Half-duplex serial console pin PD1/SWIM
 * LED display (serial console has priority over colon dots)
-* DS1302 clock register and RAM access
+* DS1302 clock (register and RAM access), time decoding
 * 6 relays and 6 green LEDs controlled by `OUT!`
 * 6 keys mapped through `BKEY` and `?KEYB`
 
-There are no analog or digital inputs - the hardware would have to be modified to provide any.
+There are no analog or digital inputs - the hardware has to be modified to obtain some (e.g. remove green LEDs and re-purpose GPIOs).
 
 ### DS1302 RTC
 
