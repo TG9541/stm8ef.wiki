@@ -97,11 +97,15 @@ exec picocom \
     /dev/ttyUSB0
 ```
 
-## Using a Serial Interface with 2-Wire Communication
+## Using a Serial Interface for 2-Wire Communication
 
-The Forth console can be configured to use 3-wire interfaces in full-duplex, or 2-wire interface in half-duplex mode. A 2-wire interface is supported natively by the STM8 UART. For STM8S based boards without access to UART pins the generic binary `SWIMCOM` is provided: it performs 2-wire communication through PD1 on the SWIM ICP header.
+Normally the Forth console uses the STM8 UART as a 3-wire interfaces (Rx, Tx and GND) in full-duplex mode. Alternatively STM8 eForth can be configured to "half-duplex" mode where it sends and receives through a 2-wire interface (shared Rx/TX-pin and GND).
 
-The following simple wired-or interface can be used:
+The STM8 UART provides native support for 2-wire half-duplex, and for [[STM8 Low Density Devices]] the binary `STM8S001J3` implements this interface configuration (it also works for e.g. STM8S003F3, STM8S903K3, etc). 
+
+For boards that don't offer access to UART pins the generic binary `SWIMCOM` can be used (for 2-wire communication PD1 on the SWIM ICP header is the default but any other GPIO that supports interrupts can be configured in `globconf.inc`).
+
+The following simple wired-or interface can be used to interface an STM8 2-wire interface to a PC UART converter:
 
 ```
 
@@ -117,4 +121,5 @@ GND------------>>----------o serial GND
                .
 ................
 ```
-Please note that some exemplars of the common CH340 USB serial converter IC won't work in this simple 2-wire configuration. Other interface chips, e.g. CP2102 or PL2303, are known to work well.
+
+Please note that some exemplars of the common CH340 USB serial converter IC have been reported not to work in this simple configuration. Other interface chips, e.g. CP2102 or PL2303, are known to work well.
