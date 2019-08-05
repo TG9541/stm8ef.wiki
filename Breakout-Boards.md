@@ -244,7 +244,7 @@ It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, bu
 
 Although it's possible to disable the UART through the console and thus regain access to `PD1/SWIM` the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases) which uses UART1_TX in bi-directional half-duplex mode (2-wire mode) is safer option. 
 
-With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-with-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with picocom, or e4thcom.
+With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with picocom, or e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
