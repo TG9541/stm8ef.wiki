@@ -122,4 +122,4 @@ GND------------>>----------o serial GND
 ................
 ```
 
-Please note that some exemplars of the common CH340 USB serial converter IC have been reported not to work in this simple configuration. Other interface chips, e.g. CP2102 or PL2303, are known to work well.
+Common USB interface chips, e.g. CH340, CP2102 or PL2303, are known to work well. Please note that a common type of CH340 USB serial converters applies a 1k5 resistor in series with the TxD signal which makes the interface unreliable. Refer to [issue #269](https://github.com/TG9541/stm8ef/issues/269) for additional information. 
