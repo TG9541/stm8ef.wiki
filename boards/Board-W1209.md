@@ -263,25 +263,23 @@ Using a "pogo pin" programming cable makes soldering a pin header to the ICP pad
 
 ### Serial Communication through the Analog Header
 
-**Note: there are indications that the communicating through the sensor header doesn't work with all serial "TTL" adapters. The author now recommends using a `PL2303` adapter.** It's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17) .
-
-The analog input is on PD6, which is also the RS232 RX pin. For using the sensor connector as a communication interface a half-duplex single wire "communication bus" was implemented: TIM4 produces a 0.104 ms ticker interrupt RS232 timing. Half-duplex works surprisingly well for an interactive console.
+The analog input is on PD6, which is also the RS232 RX pin. The sensor connector cab be used as [half-duplex two-wire](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) a communication interface. The implementation uses a TIM4 interrupt for the RS232 timing. Half-duplex "communication bus" works surprisingly well for an interactive console.
 
 Here is the simple circuit for connecting a USB-RS232 adapter to this "wired-OR" communication bus:
 
 ```
-             .      .----o CH340 TxD
+             .      .----o "TTL TxD"
      (5V)    .      |
        |     .     ---
        |     .     / \  1N4148
       20k    .     ---
        |     .      |
-PD6----*----->>-----*----o CH340 RxD
+PD6----*----->>-----*----o "TTL RxD"
        |     . J1.1 NTC header
        X <- C1 removed, or replaced with max. 22nF
        |     .
        |     .
-GND----*----->>----------o CH340 GND
+GND----*----->>----------o "TTL GND"
              . J1.2 NTC header
    W1209     .
              .
@@ -290,9 +288,12 @@ GND----*----->>----------o CH340 GND
 
 A standard "TTL" interface and a diode are required. The 470nF capacitor "C1" (the one next to the sensor connector) needs to be remove from the W1209 PCB (e.g. use a soldering iron with some extra tin on the tip for better heat transfer to the pads).
 
-Note: due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs ADC1 has 3pF sampling capacity and a correctly placed 4.7nF would have been sufficient for 10 bit accuracy. Using the ADC without capacitor works too, but some averaging of the conversion results is necessary. If you'd intend to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ). 
+Notes:
+* it's also possible to communicate through a different easily accessible GPIO, e.g. PC5 ("-" key). Please refer to [issue #17](https://github.com/TG9541/stm8ef/issues/17)
 
-Please note that the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin).
+* due to the rather poor design of the PCB there is a lot of noise on the analog input even if the C1 is in place, and averaging is always necessary. Even a 470nF capacitor doesn't help if it isn't placed close to the µC. According to the STM8S specs ADC1 has 3pF sampling capacity and a correctly placed 4.7nF would have been sufficient for 10 bit accuracy. Using the ADC without capacitor works too, but some averaging of the conversion results is necessary. If you'd intend to use the connector as a COM-port and also want to apply a capacitor to the analog input, at 9600 bit/s C1=10nF should be OK (Tbit ~ 5τ), and even 22nF should work (Tbit ~ 2τ)
+
+* the STM8S UART1 also has a half-duplex "bus-mode", where the same GPIO is used intermittently for Rx and Tx. Unfortunately, this mode only works with PD5 (the TX pin)
 
 ## Technical description
 
