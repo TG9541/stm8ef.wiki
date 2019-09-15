@@ -2,8 +2,6 @@
 
 STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent. 
 
-**Warning:** a substitute chip for the STM8S003F3P6 made by Nuvoton, not compatible with STM8 code, now appears on many boards, e.g. on the popular W1209. The Nuvoton chip is based on MCS51 architecture, hence it's incompatible with STM8 eForth. It's advisable to specify your µC requirements prior to an order even though pictures of a board show an STM8S003F3P6 chip!
-
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
 Many cheap Chinese control boards are based on low-cost STM8S µCs:
@@ -21,6 +19,10 @@ Most "cheap gadgets" are the result of "not so great" engineering. However, many
 [STM8 eForth](https://github.com/TG9541/stm8ef) is like an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking and an autostart feature. It's like an early 80s BASIC computer that runs on the µC, and it can be used as building blocks for your application. A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but it's also possible to connect a keyboard and a display with the help of character I/O drivers.
 
 Many boards are easy to reverse-engineer, and this Wiki presents the result. In the [releases section](https://github.com/TG9541/stm8ef/releases), for some popular boards binaries are provided. The section [recommended rools](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) contains a "shopping list" to get you started.
+
+**Warning:** a substitute chip for the STM8S003F3P6 made by Nuvoton, not compatible with STM8 code, now appears on many boards, e.g. on the popular W1209. The Nuvoton chip is based on MCS51 architecture, hence it's incompatible with STM8 eForth. It's advisable to specify your µC requirements prior to an order even though pictures of a board show an STM8S003F3P6 chip! 
+
+In most cases, replacing the chip with an STM8S003F3P6 is easy. In any case it's easier than designing, making and populating your own PCB!
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
