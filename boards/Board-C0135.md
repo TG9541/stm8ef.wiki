@@ -17,7 +17,26 @@ The relay board has the following characteristics:
 
 The input terminals are connected to unprotected 3.3V GPIOs, two of which can be used as analog inputs, timer inputs or, e.g., PWM outputs. The retail price can be as low as $8.00 which makes it an interesting board for small control applications.
 
-![C0135](https://user-images.githubusercontent.com/5466977/52519844-fb3c6580-2c61-11e9-8f36-5a031338e6e5.png)
+## Getting Started
+
+Set aside about $10 for the C0135 board, an ST-Link V2 programmer, and a "TTL serial interface". Keep in mind that budget delivery from China can take anywhere between 10 and 60 days, so better order now, and enjoy having it handy on the next rainy sunday morning :-).Feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you need advice.
+
+![C0135_Text](https://user-images.githubusercontent.com/5466977/64919487-9f176200-d7ab-11e9-9a4f-00d0d6d24ceb.png)
+
+For getting started, get a C0135 board ($6 to $8), and the items below:
+
+Programmer|TTL-Serial-Interface|test-clips|and/or a soldering iron
+-|-|-|-
+![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![test-clips](https://user-images.githubusercontent.com/5466977/64919984-48f9ed00-d7b2-11e9-97f9-51145d98a687.png)|![soldering-iron](https://user-images.githubusercontent.com/5466977/64920134-eefa2700-d7b3-11e9-82e1-57d708614227.png)
+
+* a cheap USB ST-Link-V2 dongle (about $2 - the ST-Link adapter on any STM8S/STM32 ST Discovery Board works, too)
+* a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 based ($0.50 to $0.80 - the serial interface of many Arduino boards or USB interfaces for old mobile phones should also work)
+* test clips for connecting the ST-Link or the RS232 dongle to the C0135 interface pads 
+* Better: get some single row headers and a soldering iron (basic soldering irons with temperature control for below $5, like the one depicted above, are surprisingly usable)
+
+For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
+
+Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpress.com/2017/10/24/berkenalan-dengan-board-stm8s103f3p6-yang-mungil/) that guides the reader through using the ST-Link dongle, flashing STM8 eForth and setting up a serial console.
 
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
 
