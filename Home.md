@@ -16,28 +16,29 @@ Some topics, mainly community contributions, can be accessed by clicking *Pages*
 
 TG9541/STM8EF is an improved version of [Dr. C.H.Ting's STM8 eForth](http://www.forth.org/svfig/kk/07-2010.html) for the STM8S Discovery. With the kind permission of the original author it provides a [permissive FOSS license](https://github.com/TG9541/stm8ef/blob/master/LICENSE.md).
 
-The STM8 architecture is very well suited for interactive embedded Forth systems. Thanks to innovations and contributions from experienced and skilled members of the Forth community STM8 eForth has found its place as a tiny but very usable embedded Forth system. Thanks a lot :-)
+Thanks to innovations and contributions from experienced and skilled members of the Forth community STM8 eForth has found its place as a tiny but very usable embedded Forth system. Thanks a lot :-)
 
-STM8 eForth aims to be a very lightweight interactive Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio:
+STM8 eForth is a very lightweight interactive Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio:
 
-Carefully designed embedded control features (e.g. background and idle tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach, turn STM8 eForth into a powerful tool. Interactive development is possible even with STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)). STM8S Medium and High Density devices, as well as some STM8L devices, are also supported.
-
-This project has the following goals:
-
-* provide an easy to use [Forth kit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming) for STM8 µCs
-* provide board support for [common low-cost Chinese control boards][WG1]
-* maximize the product *features* * *free space* (for fun and profit)
-* engage with the Forth community on core, development environment, libraries, and applications,
-
-[WG1]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets
+The STM8 architecture is very well suited for interactive embedded Forth systems. STM8 eForth provides carefully designed embedded control features (e.g. background and idle tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach. Interactive development is possible even with STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)), but STM8S Medium and High Density devices, as well as most devices of the STM8L family, are also supported.
 
 STM8 eForth favors a practical approach with respect to standardization: when gaps in the original eForth functionality have to be filled, Forth-79, Forth-83, FIG-Forth, ANS-Forth or later standardization attempts are taken for inspiration.
 
 Experienced Forth practitioners found STM8 eForth very usable, even when compared with open-source µC Forth systems that have a richer feature set, or that target more powerful hardware.
 
-The GitHub repository has a sister project [eForth for Cheap STM8S Gadgets on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets). There are other projects HaD projects and GitHub repositories that use STM8 eForth code (some or listed in [[STM8 eForth Example Code]]).
+## Goals of the STM8 eForth Project
 
-[![Krihelimeter](http://krihelinator.xyz/badge/TG9541/stm8ef)](http://krihelinator.xyz/repositories/TG9541/stm8ef)
+This project has the following goals:
+
+* provide an easy to use [Forth kit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming) for STM8 µCs
+* engage with the Forth community on core, development environment, libraries, and applications,
+* support projects that apply STM8 eForth for embedded control 
+* provide board support for [common low-cost Chinese control boards][WG1]
+* maximize the product *features* * *free space* (for fun and profit)
+
+[WG1]: https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets
+
+The GitHub repository has a sister project [eForth for Cheap STM8S Gadgets on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets). There are other projects HaD projects and GitHub repositories that use STM8 eForth code (some or listed in [[STM8 eForth Example Code]]).
 
 ## About eForth
 
@@ -45,7 +46,7 @@ eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]
 
 eForth is based on a set of about 30 Forth core words written in assembly or C instead of using meta-compilation from another Forth system. Higher level words, e.g. for interpreter and compiler, are written in Forth. eForth was designed with portability in mind there are [implementations](http://www.forth.org/eforth.html) for many µCs and µPs. 
 
-Originally eForth was a DTC Forth, some later implementation, like STM8 eForth, use the STC approach.
+Originally eForth was a DTC Forth (versions 1.x use an "inner interpreter"), some later implementation, like STM8 eForth, use the STC approach (versions 2.x use subroutine calls).
 
 ## About Forth
 
