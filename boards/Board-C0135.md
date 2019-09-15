@@ -19,7 +19,7 @@ The input terminals are connected to unprotected 3.3V GPIOs, two of which can be
 
 ## Getting Started
 
-Set aside about $10 for the C0135 board, an ST-Link V2 programmer, and a "TTL serial interface". Keep in mind that budget delivery from China can take anywhere between 10 and 60 days, so better order now, and enjoy having it handy on the next rainy sunday morning :-).Feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you need advice.
+Set aside about $10 for the C0135 board, an ST-Link V2 programmer, and a "TTL serial interface". Keep in mind that budget delivery from China can take anywhere between 10 and 60 days, so better order now, and enjoy having it handy on the next rainy Sunday morning.
 
 ![C0135_Text](https://user-images.githubusercontent.com/5466977/64919487-9f176200-d7ab-11e9-9a4f-00d0d6d24ceb.png)
 
@@ -33,6 +33,8 @@ Programmer|TTL-Serial-Interface|test-clips|and/or a soldering iron
 * a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 based ($0.50 to $0.80 - the serial interface of many Arduino boards or USB interfaces for old mobile phones should also work)
 * test clips for connecting the ST-Link or the RS232 dongle to the C0135 interface pads 
 * Better: get some single row headers and a soldering iron (basic soldering irons with temperature control for below $5, like the one depicted above, are surprisingly usable)
+
+The Forth community cares about on-boarding, so please feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you have any questions!
 
 For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
 
