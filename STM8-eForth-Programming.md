@@ -1,6 +1,6 @@
 # Practical STM8 eForth Programming
 
-This page provides a "hands-on" (i.e. practical) introduction to Forth. 
+This page provides a "hands-on" introduction to Forth. STM8 eForth is not a "toy language" - it brings a proven approach for interactive programming to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
 
 Forth is a very simple programming language - "Hello World" in Forth is this:
 
@@ -339,6 +339,20 @@ You can set individual port bits with the STM8 eForth word `B!` (bit store) whic
 Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM8 eForth library words like `]B!`, `]BC` or `]CB` directly compile bit manipulation instructions into the code. 
 
 You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
+
+The easiest way is using the `\res` feature of [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) and [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py):
+
+```Forth
+\res MCU: STM8S103
+\res export PB_ODR
+#require ]B!
+
+: LED.on ( -- )  [ 0 PB_ODR 5 ]B! ;
+: LED.off ( -- ) [ 1 PB_ODR 5 ]B! ;
+```
+Since the library function `]B!` produces the STM8 instructions `BSET` or `BRES` the code density of `LED.on` and `LED.off` is optimal. 
+
+The [WS2812 demo](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b) is an example for time-critical code that mixes Forth and assembly instruction.
 
 ## 7S-LED Display Character Output
 
