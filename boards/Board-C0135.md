@@ -52,10 +52,10 @@ Note that there is also [a MODBUS implementation in STM8 eForth](https://github.
 
 The STM8 eForth words `ADC!` and `ADC@` control the analog inputs: with `ADC!` a channel can be selected, and with `ADC@` the selected channel can be converted and read. 
 
-Input #|Terminal
+Terminal|STM8S ADC
 -|-
-AIN4|IN1
-AIN3|IN2
+IN1|ADC channel 4
+IN2|ADC channel 3
 
 The following code shows how to use analog inputs:   
 
@@ -68,11 +68,16 @@ The following code shows how to use analog inputs:
 \ measure the open IN1, and print the result
 ain1 . 646 ok
 ```
-The reference voltage is the 3.3V regulated power supply. Unless a reference voltage is available (e.g. by replacing the µC with an STM8S903F3P6, or by using one of the inputs to read a reference source), only ratiometric measurement is possible (e.g. connect a sensor element to the board's regulated 3.3V supply).
+
+The reference voltage is the 3.3V regulated power supply, and the accuracy will be in the order of "%" unless ratiometric measurement is applied: by connecting a resistive sensor (e.g. an NTC) to the board's 3.3V supply the error cancels out.
+
+Alternatives are replacing the µC with an STM8S903F3P6, or by using one of the inputs to read an external reference source, and do some calculations.
+
+The ADC conversion can be noisy. That's not necessarily a bad thing since if the noise is "benign" (i.e. there is no variable offset): noise can be used to trade acquisition time for resolution by using a digital low-pass filter (the [W1209](https://github.com/TG9541/W1209/blob/master/measure.fs) sensor code is an example - it also removes ADC digit chattering).
 
 ### Digital Outputs
 
-The word `OUT!` puts a binary pattern to the relay outputs. Each relay has a status LED which is controlled by the same GPIO as the relay. The outputs are assigned as follows: 
+The word `OUT!` puts a binary pattern to the relay outputs. Each relay has a status LED which is controlled by the same GPIO as the relay. The outputs are assigned as follows:
 
 OUT bit value|assigned to output
 -|-
