@@ -195,6 +195,8 @@ According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_06191
 
 `/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the RS485 bus is blocked in the  case of (most) µC failures.
 
+In the (not unlikely case) that you plan to use a cheap "Black-Green USB-RS485" interface on the PC side for testing there is a [review on Hack-a-Day](https://hackaday.io/project/167532-modbus-things-with-stm8-eforth/log/168474-finding-the-culprit).
+
 ## C0135 design review
 
 Doing a design review with the engineer who made this board would be fun:
