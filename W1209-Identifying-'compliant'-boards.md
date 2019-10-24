@@ -1,4 +1,7 @@
 ## Background
+
+Note: buying a W1209 board today means drawing something from a grab bag! Besides the variants reported below, there are also reports of boards with slightly changed [GPIO-LED assignment](https://github.com/TG9541/stm8ef/issues/253) or [unidentified µCs](https://github.com/TG9541/stm8ef/issues/153#issuecomment-544602347) (i.e. neither STM8S003F3P6 nor [N76E003AT20](https://github.com/TG9541/stm8ef/issues/156))!
+
 Since the original forth implementation the W1209 boards have begun to morph into functionally similar but electrically different boards.
 
 Here then is a check list of what to look for when buying one of these boards.
