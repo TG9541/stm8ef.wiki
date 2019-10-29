@@ -119,11 +119,28 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
   * `.msg`, `.assume`, and `.error` 
   * `.msb`, `.lohi`, `.hilo`, `.8bit`, `.16bit`, `.24bit`, and `.32bit`
 * startup code, and linker features for STM8 are hard coded, and depend on `main.c`
-* in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). [Defining interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Interrupts) works in a different way.
+* in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Defining [[interrupts in Forth|STM8 eForth Interrupts]] works by simply writing a pointer to the interrupt vector (which should also work in C).
 * in recent SDCC development revisions (e.g. 9933) start-up code may be placed in the unused interrupt vectors 0x806C .. 0x807f
-* the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons, so I don't use them. One bug, related to expansion of macros with strings that contain assembler deliminator characters ("," and ";") triggered a segfault. The bug and a patch I proposed is described [here](https://sourceforge.net/p/sdcc/bugs/2626/).  
+* the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons (e.g. macros used just before end of include files). 
+* Expansion of macros with strings that contain assembler deliminator characters ("," and ";") can result in a segfault. The bug is described [here](https://sourceforge.net/p/sdcc/bugs/2626/) and a patch I proposed has since been applied. Using octal escapes for "," and ";" [helps](https://github.com/TG9541/stm8ef/issues/259).  
 
 In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
+
+### Combining C and Assembly
+
+The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembly component are the object files in SDCC).
+
+Both the old stable SDCC 3.6.0 and the current development branch (e.g. SDCC 3.8.4 R10768) do parameter passing in the following way:
+1. parameters are copied to the return stack in the relevant size, ready for access with "SP indirect addressing", and in the reverse order of the definition
+2. Return values are passed in registers:
+* 8bit: A
+* 16bit: X
+* 24bit: X and YL 
+* 32bit: X (MSW) and Y (LSW)
+* 64bit: [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
+* returning structs isn't implemented (error 54).
+
+There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines). This interface is now mentioned in development branch of the SDCC documentation and can be considered "somewhat stable".  
 
 ### SDCC: the Simulator uCsim
 
@@ -171,22 +188,6 @@ Note:
 
 * led.lk contains the `.area` declarations for `HOME = 0x8000`, and `DATA = 0x0001`.
 * the test works fine with `DATA = 0x0000`. In a [talk at Fosdem 2015](https://archive.fosdem.org/2015/schedule/event/8bit_compiler/) the authors states that this is due to concerns about null-pointers.
-
-### Combining C and Assembly
-
-The SDCC manual section *3.2.3 Projects with Multiple Source Files* describes how a main component can be linked with outer object files (the `.rel` output files from the assembly component are the object files in SDCC).
-
-Both the old stable SDCC 3.6.0 and the current development branch (e.g. SDCC 3.8.4 R10768) do parameter passing in the following way:
-1. parameters are copied to the return stack in the relevant size, ready for access with "SP indirect addressing", and in the reverse order of the definition
-2. Return values are passed in registers:
-* 8bit: A
-* 16bit: X
-* 24bit: X and YL 
-* 32bit: X (MSW) and Y (LSW)
-* 64bit: [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
-* returning structs isn't implemented (error 54).
-
-There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines). This interface is now mentioned in development branch of the SDCC documentation and can be considered "somewhat stable".  
 
 ## Minimal SDCC test: led.c
 
