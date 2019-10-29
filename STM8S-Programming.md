@@ -122,7 +122,7 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 * in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Defining [[interrupts in Forth|STM8 eForth Interrupts]] works by simply writing a pointer to the interrupt vector (which should also work in C).
 * in recent SDCC development revisions (e.g. 9933) start-up code may be placed in the unused interrupt vectors 0x806C .. 0x807f
 * the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons (e.g. macros used just before end of include files). 
-* Expansion of macros with strings that contain assembler deliminator characters ("," and ";") can result in a segfault. The bug is described [here](https://sourceforge.net/p/sdcc/bugs/2626/) and a patch I proposed has since been applied. Using octal escapes for "," and ";" [helps](https://github.com/TG9541/stm8ef/issues/259).  
+* expansion of macros with strings that contain assembler deliminator characters ("," and ";") can result in a segfault. The bug is described [here](https://sourceforge.net/p/sdcc/bugs/2626/) and a patch I proposed has since been applied. Using octal escapes for "," and ";" [helps](https://github.com/TG9541/stm8ef/issues/259).  
 
 In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
 
@@ -140,11 +140,11 @@ Both the old stable SDCC 3.6.0 and the current development branch (e.g. SDCC 3.8
 * 64bit: [hidden pointer](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/#1251)
 * returning structs isn't implemented (error 54).
 
-There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines). This interface is now mentioned in development branch of the SDCC documentation and can be considered "somewhat stable".  
+There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235) about mixing C with Forth (or assembler routines). According to [this thread](https://sourceforge.net/p/sdcc/discussion/1864/thread/b139acda53/?limit=25#0afb) it can be considered "somewhat stable" even if it's an implementation detail of the backend, and it was documented in the development branch of the SDCC documentation (which means it's now semi-official).
 
 ### SDCC: the Simulator uCsim
 
-The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) was the first to support [running STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`: thanks to the kind support by the uCsim author, from development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on, basic Flash control is provided. Running Forth, and compiling Forth code into simulated Flash memory just works.
+The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) was the first that could [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`. Thanks to the kind support from the uCsim author from the development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on basic Flash control has been provided. Running Forth, and compiling Forth code into simulated Flash memory, just works.
 
 A more stable support with "lockstep" between UART simulation and the telnet-UART interface was introduced in SDCC R10770 (see [details](https://sourceforge.net/p/sdcc/discussion/1864/thread/358ee716b0/)).
 
@@ -247,9 +247,9 @@ sdcc -mstm8 --std-c99 led.c
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
 
-## Problems & Solutions
+## Various problems & solutions
 
-This section contains some of the problems I encountered, and their solutions.
+This section contains some of the problems I encountered and their solutions.
 
 ### Code Execution from Different Memory Areas
 
@@ -275,11 +275,13 @@ The STM8S architecture has a 3-stage pipeline, and the length of instructions va
 
 For writing code where the exact execution time is crucial the following approaches can be taken:
 
-* for coarse granularity (e.g. 100µs) use a timer 
-* copy (small) routines to RAM for execution
-* in Flash, unroll loops, or align code carefully on 32bit boundaries
+* for coarse granularity (e.g. 100µs) use a timer
+* in Flash, unroll loops, or align code carefully with 32bit boundaries
+* copy (small) routines to RAM for execution 
 
-STM8EF uses a timer for optional UART simulation code. There are several examples for [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that bit-banging on the STM8S is feasible, but so far non is known to be usable. Examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o) are rare.
+STM8EF uses a timer for optional UART simulation code. 
+
+Examples are some examples for [generating video on the STM8](https://www.youtube.com/watch?v=hbuSWlb2a6o), and there have been attempts for implementing [virtual USB on the STM8S103F3](https://hackaday.com/2014/03/02/software-usb-on-the-stm8/) which demonstrate that time-critical STM8S bit-banging is feasible. So far, however, non of this has been shown to be as usable as solutions with non-pipeline µCs.
 
 ### STM8 16 Bit Register Access
 
