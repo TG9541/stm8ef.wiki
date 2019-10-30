@@ -4,6 +4,12 @@ Note: buying a W1209 board today means drawing something from a grab bag! Beside
 
 Since the original forth implementation the W1209 boards have begun to morph into functionally similar but electrically different boards.
 
+STM8 eForth currently provides binaries for the following variants:
+ 
+* the original board with the two serial interface variants [W1209](https://github.com/TG9541/stm8ef/tree/master/W1209) (two-wire serial interface through the sensor header) and [W1209-FD](https://github.com/TG9541/stm8ef/tree/master/W1209-FD) (three-wire serial interface through keys)
+* [W1209-CA](https://github.com/TG9541/stm8ef/tree/master/W1209-CA), a 1st variant with a Common-Anode (CA) LED display
+* [W1209-CA-V2](https://github.com/TG9541/stm8ef/tree/master/W1209-CA-V2), a 2nd variant with a Common-Anode (CA) LED display
+
 Here then is a check list of what to look for when buying one of these boards.
 
 ## 1. Micro
@@ -34,3 +40,5 @@ The difference between this variation and the common cathode varieties is very h
 
 ## Conclusion
 At present as long as you get a board with an ST micro there is a binary version of STM8ef available to support it. The majority of boards are common cathode. Unless you knew you had a common anode board, first try the regular W1209-FD hex image when flashing.
+
+It's also not difficult to trace the LED display pins to the STM8S003F3P6 GPIOs. Please write a ticket (issue) if you find something new! Converting boards from Nuvoton to STM8S is often possible, at least it's not harder than making and populating your own PCB.
