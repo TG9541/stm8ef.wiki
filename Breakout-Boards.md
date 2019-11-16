@@ -99,6 +99,8 @@ The board shown below has the following features:
 
 ![STM8S105K4](https://ae01.alicdn.com/kf/HTB1LiObPXXXXXXxXVXXq6xXFXXXY/Free-1pcs-STM8S-stm8s1-stm8s105-stm8s105k-stm8s105k4-development-board-core-board-stm8s105k4t6-system-board-minimum-system.jpg_220x220.jpg)
 
+Note that 16K STM8S105 devices usually have full 32K Flash memory. If you use the extra memory the caveat is that there are no guarantees.
+
 @barewires wrote about his experience with STM8EF on a similar STM8S105K4 breakout-board [here](http://forum.hobbycomponents.com/viewtopic.php?f=87&t=1576).
 
 ### Serial Interface
