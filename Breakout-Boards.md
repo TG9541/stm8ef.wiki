@@ -159,9 +159,18 @@ For building STM8 eForth for this target run `make BOARD=STM8S105K4`.
 
 ## STM8S207RBT6 Breakout Board
 
-On the usual Chinese market sites a low cost (about $3.50) "STM8S207RBT6 Development Board" has appeared: 32K Flash can be used for Forth and the remaining 96K Flash can be used for storing data. 6K RAM, six times as much as the RAM in an STM8S003F3, is plenty for STM8 eForth applications.
+A low cost (sometimes below $3.00) "STM8S207RBT6 Development Board" is available on the usual Chinese retail sites. [STM8S207RBT6][S207] is a "High-Density STM8S Performance Line" device with 128K Flash and a rich set of peripherals. The device has 6K RAM, six times as much as the RAM in an STM8S003F3, and this is plenty for STM8 eForth applications.
+
+Since the STM8 eForth core uses 16bit addressing only the lower 32K Flash memory are directly accessible by Forth. By building extensions with "extended addressing" it's possible to use the 96K Flash memory for storing data (or for code with `CALLF` and `JUMPF` or interrupt routines). 
 
 ![STM8S207RBT6 Development Board](https://img.staticbg.com/thumb/view/oaupload/banggood/images/E0/19/ed1ff987-a842-4f48-84d6-6962405def33.jpeg)
+
+The board has the following features:
+
+* [STM8S207RBT6][S207] (32K+96K Flash, 6K RAM, 2K EEPROM)
+* Mini USB connector for power supply (with 3.3V regulator, red "power LED")
+* Reset switch and 4 Pin ICP header (SWIM, NRST)  
+* 16MHz HSI or optional crystal (up to 24MHz)
 
 The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8ef/releases) page works right away. 
 
@@ -298,3 +307,4 @@ Pin STM8S001J3M3|Port|Connect to
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
 [S105]: http://www.st.com/content/ccc/resource/technical/document/datasheet/e1/a6/12/61/ea/f1/4b/b3/CD00200092.pdf/files/CD00200092.pdf/jcr:content/translations/en.CD00200092.pdf
+[S207]: https://www.st.com/resource/en/datasheet/stm8s207rb.pdf
