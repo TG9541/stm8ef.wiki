@@ -46,9 +46,11 @@ Analog inputs can be used with the words `ADC!` (select a channel), and `ADC@` (
 AIN . 1010 ok
 ```
 
+Note that the converted ADC value is very noisy. It's advisable to use a moving average (e.g. the method of double low-pass filer with fixed point arithmetic and linearisation used in the [W1209 data logging thermostat](https://github.com/TG9541/W1209/blob/master/measure.fs)).
+ 
 The former default W1209 Forth binary used the sensor header as a serial interface for the Forth console. An [example program](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-switching-between-sensor-and-rs232) demonstrates switching between "analog input" and "serial communication". 
 
-If more than one analog input must be read, it's also possible to use the GPIO `PC4/AIN2` (the `+` key) with a minor board modification.
+If the application requires reading more than one analog input, it's possible to use the GPIO `PC4/AIN2` (the `+` key) with a only minor board modifications.
 
 ### Digital Outputs
 
