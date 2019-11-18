@@ -1,6 +1,6 @@
 # W1209 Thermostat Board
 
-The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. It can be reprogrammed for control, timing, or counting. At a price below $1.50 it can be used for "set and forget" applications.
+The W1209 thermostat module has a STM8S controller, a sensor input, keys, LED display, and a relay. Applications of the board aren't limited to temperature control: it can be reprogrammed for other embedded control tasks like timing, counting, or even [ultrasonic distance measurement](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7). At a unit price of below $1.50 it can be used for many "set and forget" applications.
 
 **Note: there have been reports of more or less compatible W1209 clones. Please refer to the [identifying W1209 boards](https://github.com/TG9541/stm8ef/wiki/W1209-Identifying-'compliant'-boards) page for more information!**
 
