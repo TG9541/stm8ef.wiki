@@ -90,7 +90,7 @@ echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
 
-In order to produce PWM on `PC6` of an STM8S103F3P6 Bit0 of `OPT2` needs to be set (from the [datasheet(https://www.st.com/resource/en/datasheet/stm8s003f3.pdf): *Port C5 alternate function = TIM2_CH1; port C6 alternate function = TIM1_CH1; port C7 alternate function = TIM1_CH2.*).
+In order to produce PWM on `PC6` of an STM8S103F3P6 Bit0 of `OPT2` needs to be set (from the [STM8S103F3P6 datasheet](https://www.st.com/resource/en/datasheet/stm8s003f3.pdf): *Port C5 alternate function = TIM2_CH1; port C6 alternate function = TIM1_CH1; port C7 alternate function = TIM1_CH2.*).
 
 Note that all option bytes but `OPT0` need to be written normal and bit-inverted. Thus setting `OPT2` to 1 works like this: 
 
