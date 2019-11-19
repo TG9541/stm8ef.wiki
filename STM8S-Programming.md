@@ -10,18 +10,18 @@ If you're used to programming C (like this author) you may find the lightweight 
 
 ## Flashing the STM8
 
-The normal way of programming an STM8 device is after soldering it on a PCB using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For programming an ICP connector, usually with the pins `VCC`, `PD1/SWIM`, `GND` and `NRST` is exposed. 
+The normal way of programming an STM8 device is soldering it on a circuit board and using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) "In Circuit Programming" (ICP). For programming at least `PD1/SWIM` needs to be accessible. Usually there is an ICP connector with the pins `VCC`, `PD1/SWIM`, `GND` and `NRST` (ST's demo boards used this order but I've seen all kinds of variants).
 
-Note that sometimes PCB manufacturers chose to program uCs before assembly, and their design doesn't provide an ICP connector with the result that the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
+Note that sometimes PCB manufacturers chose to program uCs before assembly, and their design doesn't provide an ICP connector. Often `PD1/SWIM` can be traced but the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
 
 Alternative ways of programming STM8 devices are:
 
 * [IAP](http://www.st.com/content/ccc/resource/technical/document/application_note/0d/59/82/a6/87/d5/4f/3b/CD00176595.pdf/files/CD00176595.pdf/jcr:content/translations/en.CD00176595.pdf) (In Application Programming) with factory ROM code,
 * or IAP with a user defined method, e.g. with a tool like [stm8gal](https://github.com/gicking/stm8gal)
  
-After the initial programming with ICP, [STM8 eForth uses IAP](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash) for compiling machine code directly to the Flash memory. 
+After the initial programming with ICP, [STM8 eForth uses IAP](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Compile-to-Flash) for compiling machine code directly into memory. 
 
-**Flash can be literally used like RAM:** *when you write one or more bytes to the unlocked Flash memory, the memory bridge performs a read-modify-write process during which the STM8 core will be halted (i.e. even code execution from RAM will be stalled). That isn't fast but it's easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed.*
+**Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
 ### STM8FLASH for Linux Systems
 
@@ -30,6 +30,8 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
 The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS.
+
+An ordinary ICP adapter applies serial resistors in the control lines. I always took care of not swapping supply lines, but I've never seen confusing `PD1/SWIM` and `NRST` (even with `GND` or `VCC`) causing damage to a device.
 
 ### STM8FLASH Installation
 
@@ -77,13 +79,29 @@ Writing binary file 11 bytes at 0x4800... OK
 Bytes written: 11
 ```
 
-If you need different settings for the `option` bytes, here is how to do it:
+### Setting STM8 Option Bytes from the Command Line
+
+Any option bytes settings can be easily programmed from the command line.
+
+Here is how to create defaults:
 
 ```
 echo "00 00 ff 00 ff 00 ff 00 ff 00 ff" | xxd -r -p > factory_defaults.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w factory_defaults.bin
 ```
-#### Resetting an STM8 with STVP
+
+In order to produce PWM on `PC6` of an STM8S103F3P6 Bit0 of `OPT2` needs to be set (from the [datasheet(https://www.st.com/resource/en/datasheet/stm8s003f3.pdf): *Port C5 alternate function = TIM2_CH1; port C6 alternate function = TIM1_CH1; port C7 alternate function = TIM1_CH2.*).
+
+Note that all option bytes but `OPT0` need to be written normal and bit-inverted. Thus setting `OPT2` to 1 works like this: 
+
+```
+echo "00 00 ff 01 fe 00 ff 00 ff 00 ff" | xxd -r -p > set_opt2_to_1.bin
+stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w set_opt2_to_1.bin
+```
+
+Hint: in STM8 eForth the library word [`OPT!`](https://github.com/TG9541/stm8ef/blob/master/lib/OPT!) can be used for interactive or program controlled setting of option bytes (an example is the [servo control demo](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)).
+
+### Setting STM8 Option Bytes with STVP
 
 The Windows tool STVP provided by ST only shows the normal, not the inverted memory cells (which makes sense). The sequence `0x00 0x00 0x00 0x00 0x00 0x00` for `OPT0` to `OPT5` of an STM8S Low Density device will be converted to the sequence `0x00 0x00 0xFF 0x00 0xFF 0x00 0xFF 0x00 0xFF 0x00 0xFF`. 
 
