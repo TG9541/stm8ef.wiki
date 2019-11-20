@@ -131,9 +131,11 @@ The word `RESET` provides a reset to default feature for the vocabulary in NVM a
 
 ## Background: eForth and Memory
 
-The original STM8 eForth, like e.g. [Forth79](https://www.complang.tuwien.ac.at/forth/fth79std/FORTH-79.TXT), keeps the dictionary (the linked list of compiled Forth words) in RAM. As a STC (Subroutine Threaded Code) Forth, it assumes a *von Neumann Architecture* (unified data/code memory).
+For embedded applications, small µCs, lacking mass storage and large RAM, have to store the Forth dictionary in ROM memory. Many low-end µCs use *Harvard architecture*, and can't run machine code from RAM  (e.g. PIC16, MCS51, or AVR). Many [implementations](https://www.bradrodriguez.com/papers/moving1.htm ) work around this by using DTC (Direct Threaded Code) or ITC (Indirect Threaded Code).
 
-It used to take advantage of keeping the dictionary in RAM in the following the way:
+Originally STM8 eForth kept newly compiled Forth words in RAM. The core dictionary was in the Flash memory. As a STC Forth (Subroutine Threaded Code), STM8 eForth depends on *von Neumann Architecture* (unified data/code memory). 
+
+Basically using RAM for user code works in the following the way:
 
 * a dictionary header gets modified after writing the name string of a word, or even after linked for linking (`COMPILE-ONLY`, `IMMEDIATE`)
 * the branch target of "structure words" (e.g. `IF`) is written by the "closing structure word" (e.g. `THEN`) to a memory location stored on the stack
@@ -141,35 +143,37 @@ It used to take advantage of keeping the dictionary in RAM in the following the 
 * the `PAD` RAM area for formatted character is defined relative to `head` (which assumes that the dictionary is in RAM)
 * the eForth interpreter `EVAL` uses `PACK$` through `TOKEN` just like the compiler. Hereby words from the input stream are copied to the `head` of the dictionary for address look-up. This is code efficient but it assumes that the dictionary is in RAM
 
-For embedded applications, small µCs have to store the Forth dictionary in ROM memory, and many low-end µCs are apply *Harvard architecture*, and can't run machine code from RAM  (e.g. PIC16, MCS51, or AVR). 
+The disadvantage is, of course, that any user code disappears when switching of the power supply. Also the available RAM imposes serious limitations on the size of the user code.  
 
 ## Memory in STM8 eForth
 
 The STM8 family applies a *modified Harvard architecture*: an internal bus bridge simulates a unified address space which makes it behave like a "von Neumann" system, with a minor speed penalty when running code from RAM. Running code from EEPROM isn't possible. Dr. C.H. Ting's original STM8 eForth uses RAM to store user defined words. New Forth words therefore don't "survive" the next a power-cycle.
 
-The STM8 bus bridge makes it possible to write directly to Flash memory, and the IAP (In Application Programming) feature automatically "stalls" the CPU core during write operations (*erase* is implicit).
+The STM8 bus bridge makes it possible to write directly to Flash memory, and the IAP (In Application Programming) feature automatically "stalls" the CPU core during write operations (*erase* works transparently).
 
-The improved STM8 eForth implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently).
+The improved STM8 eForth in this repository implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently).
 
 As eForth was designed as an easily portable minimal Forth, code for maintaining multiple dictionaries (along with multi-user features) was removed for Dr. C.H. Ting's [Firmware Engineering Workshop](http://www.forth.org/eforth.html). The solution here is to add new words in RAM to the head of the list, while words in Flash get inserted just in front of the first word in RAM. 
 
 Most of the functionality relies on the words `VARIABLE`, `ALLOT`, `HERE`, `CONTEXT`, and `OVERT`, which observe the modes `NVM` and `RAM`, as well as the semantics of compiler and interpreter:
 
-* STM8 eForth has two instances of `CP` (context pointer) for RAM and Flash: the active `CP` is swapped by switching modes
-* in mode `NVM`, `HERE` points to wither RAM or Flash depending on the semantics (compile or interpret)
-* `CREATE` temporarily switches semantics from *interprete* to *compile*, restricting the use of `VARIABLE`, and `CREATE`, to interpreter mode (this shouldn't be a problem in small embedded systems)
+* STM8 eForth has two instances of `CP` (context pointer) for RAM and Flash: the active `CP` is swapped when switching modes
+* in mode `NVM`, `HERE` points to either RAM or Flash depending on the semantics (compile or interpret)
+* `CREATE` temporarily switches semantics from *interprete* to *compile*, restricting the use of `VARIABLE`, and `CREATE`, to interpreter mode (this shouldn't be a problem for small embedded systems)
 * the dictionary is maintained in a single list, by always linking the dictionary part in Flash back to the part in RAM (RAM words always appear first in a dictionary search)
 * the compiler word `CALL,` makes sure that words in RAM can't be compiled into `NVM` words. 
 * when switching from mode `NVM` to mode `RAM`, the NVM context pointers are persisted to Flash memory
 
-With the word `NVM` the Flash memory is unlocked, and the CP (head of list) is set to NVM in compiler mode (after `:` or `]`), and to RAM in interpreter mode after `;` or `[`). 
+The word `NVM` unlocks the Flash memory. The CP (head of the dictionary list) is set to NVM in compiler mode (after `:` or `]`), and to RAM in interpreter mode after `;` or `[`). 
 
-**Note:** when the Flash memory us unlocked, write operations to the Core are possible! While this may be used for patching the Forth core, it can also render it unusable! 
+**Note:** when the Flash memory us unlocked, write operations to the core code are possible! While this may be used for patching the Forth core it can also render it unusable! 
 
 The word `RAM` stores the pointers to the last word (LAST), and to the *head of list* to the initialization table in Flash memory. It then changes the *head of list* pointer to RAM.
 
 ## Limitations of Compile to Flash
 
-One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet only concern the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing 1000 or 10000 times is likely to work for a development device (which can be replaced if it fails). In the future the concept can be extended to using EEPROM for memory cells with frequent write operations.
+One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet of entry level devices are only relevant if you care about the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing to a Flash memory cell 1000 or 10000 times is likely to work (of course, a development device can always be replaced if it fails). 
 
-However, the main "stress factor" has been mitigated: temporary storage for the interpreter is always in RAM, even in `NVM` mode. Please note that there are some edge cases where this trade-off may cause problems (e.g. when using `,` in a colon definition). It's recommended to file an issue to discuss workarounds or improvements.
+However, the main "stress factor" has been addressed: temporary storage for the interpreter is always in RAM, even in `NVM` mode. Please note that there are some edge cases where this trade-off may cause problems (e.g. when using `,` in a colon definition).
+
+Another thing to keep in mind is that a limited amount of RAM (32 bytes) is set aside for`VARIABLE` definitions at start-up. It's possible to define all variables that are needed in a Forth context (module, library), and to issue a `COLD` or `WIPE` before defining more words in RAM. 
