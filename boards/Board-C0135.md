@@ -25,14 +25,15 @@ Set aside about $10 for the C0135 board, an ST-Link V2 programmer, and a "TTL se
 
 For getting started, get a C0135 board ($6 to $8), and the items below:
 
-Programmer|TTL-Serial-Interface|test-clips|and/or a soldering iron
+Programmer|TTL-Serial-Interface|soldering tools|or test-clips 
 -|-|-|-
-![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![test-clips](https://user-images.githubusercontent.com/5466977/64919984-48f9ed00-d7b2-11e9-97f9-51145d98a687.png)|![soldering-iron](https://user-images.githubusercontent.com/5466977/64920134-eefa2700-d7b3-11e9-82e1-57d708614227.png)
+![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![soldering-iron and pin headers](https://user-images.githubusercontent.com/5466977/69313210-32986380-0c31-11ea-8780-159231a49549.png)|![test-clips](https://user-images.githubusercontent.com/5466977/64919984-48f9ed00-d7b2-11e9-97f9-51145d98a687.png)
 
 * a cheap USB ST-Link-V2 dongle (about $2 - the ST-Link adapter on any STM8S/STM32 ST Discovery Board works, too)
 * a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 based ($0.50 to $0.80 - the serial interface of many Arduino boards or USB interfaces for old mobile phones should also work)
-* test clips for connecting the ST-Link or the RS232 dongle to the C0135 interface pads 
-* Better: get some single row headers and a soldering iron (basic soldering irons with temperature control for below $5, like the one depicted above, are surprisingly usable)
+* some single row headers and a soldering iron (basic soldering irons with heater controls for ab $5, like the one shown, are usable - digital control for $15 is better)
+* instead of soldering test clips can be used for connecting the ST-Link or the RS232 dongle to the C0135 interface pads
+
 
 The Forth community cares about on-boarding, so please feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you have any questions!
 
