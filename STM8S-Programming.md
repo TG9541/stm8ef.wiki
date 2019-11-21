@@ -23,6 +23,8 @@ After the initial programming with ICP, [STM8 eForth uses IAP](https://github.co
 
 **Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
+**STM8L101 is different**: IAP in STM8Lx5x devices, e.g. STM8S050J3M3 or STM8L152R8T6, works like in STM8S. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, have IAP features incompatible with STM8S. I don't give up easily, but I'm not likely to provide STM8 eForth support for these.
+
 ### STM8FLASH for Linux Systems
 
 For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compatible adapter, e.g. a $2 device like this one:
