@@ -16,14 +16,15 @@ Set aside about $4.00 for basic breakout board, an ST-Link V2 programmer, a "TTL
 
 You can also start with one of the supported [[STM8S Value Line Gadgets]], or with an STM8 Discovery board (which also provides an ST-LINK interface). For the serial console the serial interface of many Arduino boards, and USB interfaces for certain old mobile phones will also work (e.g. Siemens S35). In most cases some easy soldering will be necessary.
 
-Programmer|TTL-Serial-Interface|Breadboard|Patch Wires
+Programmer|TTL-Serial-Interface|Breadboard|Soldering Tools
 -|-|-|-
-![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![Breadboard](https://ae01.alicdn.com/kf/HTB1oZ52RpXXXXcsXVXXq6xXFXXXy/Quality-mini-bread-board-breadboard-8-5CM-x-5-5CM-400-holes.jpg_220x220.jpg)|![Patch Wires](https://ae01.alicdn.com/kf/HTB1TlUVOpXXXXcgXXXXq6xXFXXXj/40pcs-New-Dupont-Wire-Jumper-Cable-10cm-2-54mm-Male-Male-1P-For-Arduino-For-Raspberry.jpg_220x220.jpg)
+![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![Breadboard](https://ae01.alicdn.com/kf/HTB1oZ52RpXXXXcsXVXXq6xXFXXXy/Quality-mini-bread-board-breadboard-8-5CM-x-5-5CM-400-holes.jpg_220x220.jpg)|![soldering-iron and pin headers](https://user-images.githubusercontent.com/5466977/69313210-32986380-0c31-11ea-8780-159231a49549.png)
 
-* an STM8S103F3P6 breakout board (if not bundled with the board add some single row pin headers)
+* a breakout board, e.g. STM8S103F3P6 
 * a cheap USB ST-Link-V2 dongle ($1.80), or any STM8S/STM32 ST Discovery Board
 * a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.50 to $0.80)
 * a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
+* some single row headers and a soldering iron (if you don't own one: irons for below $5 with heater dial are usable - better get one with digital control starting from $15)
 
 For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
 
