@@ -1,6 +1,6 @@
 ## Transferring Forth Code
 
-STM8EF stores compiled code on the target. However, since STM8 Low Density devices just have 1 KiB RAM, not enough to support a disk block buffer for source code, and it would be complicated to have an editor for "traditional" Forth screens in it. The only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature. In the normal use case, STM8 eForth source code is stored on a host computer, and transferred to the embedded system line-by-line 
+STM8EF stores compiled code on the target. However, since STM8 Low Density devices just have 1 KiB RAM, not enough to support a disk block buffer for source code, and it would be complicated to have an editor for "traditional" Forth screens in it. The only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature. That's fine for interactive programming but in many use cases, STM8 eForth source code will be stored on a host computer, and transferred to the embedded system. 
 
 This can be done with the following tools:
 * [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) using the STM8EF plugin (`#include` and `#require`, synchronization)
