@@ -1,14 +1,17 @@
 ## Transferring Forth Code
 
-STM8EF stores compiled code on the target. However, since STM8 Low Density devices just have 1 KiB RAM, not enough to support a disk block buffer for source code, and it would be complicated to have an editor for "traditional" Forth screens in it. The only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature. That's fine for interactive programming but in many use cases, STM8 eForth source code will be stored on a host computer, and transferred to the embedded system. 
+STM8 eForth uses a serial interface (or any other character I/O device that you provide) for the interactive console. Typically, STM8 eForth source code will be stored on a host computer, and transferred to the embedded system. 
 
 This can be done with the following tools:
-* [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) using the STM8EF plugin (`#include` and `#require`, synchronization)
-* [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py) (`#include` and `#require`, synchronization)
-* [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh) using uCsim (`#include` and `#require`, synchronization, simulated STM8S)
-* [ascii-xfr](https://linux.die.net/man/1/ascii-xfr) (flat files, no synchronization, last resort)
 
-Note that STM8 Medium and High Density devices have enough RAM to store at least one "screen buffer" (i.e. 64x16 chars, 1 KiB), and they have the potential to support a [Forth file system](https://www.forth.com/starting-forth/3-forth-editor-blocks-buffer/). Maybe this will be explored in the future.
+Tool|Description|Features
+-|-|-
+[e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom)| The "official" STM8 eForth interactive terminal provides an STM8EF plugin|`#include`, `#require`, `res`, `\\`, synchronization
+[codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py)|A command line tool for non-interactive programming and automated testing|`#include`, `#require`, `res`, `\\`, synchronization
+[simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh)|A command line tool for automated testing and code generation using uCsim|`#include`, `#require`, `res`, `\\`, synchronization
+[ascii-xfr](https://linux.die.net/man/1/ascii-xfr)|Picoterm standard ASCII upload plug-in with flat files, no synchronization, last resort|-
+
+Note: at least on STM8 Low Density devices with 1KiB RAM there isn't enough space to support a disk block buffer for source code, and it would be complicated to support an editor for "traditional" Forth screens (the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature). STM8 Medium and High Density devices have enough RAM to store at least one "screen buffer" (i.e. 64x16 chars, 1 KiB), and they have the potential to support a [Forth file system](https://www.forth.com/starting-forth/3-forth-editor-blocks-buffer/). Maybe this will be explored in the future.
 
 ### Using `e4thcom`
 
