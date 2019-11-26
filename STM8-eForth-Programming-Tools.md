@@ -87,6 +87,17 @@ optional arguments:
 
 Note that `codeload.py` was intended to be platform independent but up to bbf69e1 the author only used it on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (negative as well as positive).
 
+### Using `simload.sh`
+
+In order to support build and test automation `simload.sh` wraps [uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim) and `codeload.py`.
+
+It accepts a board name as a parameter, and performs the following actions:
+* load the board's binary file (`out\<BOARD>\<BOARD>.ihx`) into uCsim
+* set a breakpoint at `HI` and patch the communication routines to use plain UART I/O
+* transfer the Forth code in `main.fs` or, if not present, in `<BOARD>/board.fs` using `codeload.py` 
+
+The recommended execution environment for `simload.sh` is [tg9541/docker-sdcc](https://github.com/TG9541/docker-sdcc).
+
 ### Using `picocom` and `ascii-xfr`
 
 The following [picocom](https://github.com/npat-efault/picocom) wrapper works for full-duplex and wired-or half-duplex with implicit echo (e.g. [[W1209|https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#serial-communication-through-the-analog-header]]). It also sets a suitable line delay for programming [[Forth to NVM|STM8 eForth Compile to Flash]] without handshake:
