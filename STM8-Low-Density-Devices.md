@@ -1,8 +1,5 @@
 # STM8 Low Density Devices
 
-STM8 Low Density devices are among the cheapest microcontrollers available that are powerful enough to host an interactive programming environment. They can be divided in Standard (S) and Low Power (L) devices, and both families have at least two major variants.
-
-## STM8S Low Density Devices
 
 In the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented as product lines: 
 
@@ -11,18 +8,22 @@ In the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density",
 * x=2: "Performance Line"
 * x=9: "Application Specific Line"
 
-The datasheets of the "Value Line" devices sometimes hide the fact that they are rebranded "low density", "medium density" or "high density" chips.
+"Value", "Access" and "Performance" don't have anything to do with the performance: the datasheets of the "Value Line" devices sometimes hide the fact that they are rebranded "low density", "medium density" or "high density" chips, and it's all about what's guaranteed in the specs (an STM8S007 has the same "performance" as an STM8S207, but the guaranteed Flash write cycles are very different). 
 
-STM8S "low density" devices in the appear to consist of two consist mainly of two different families:
+Some industrial STM8S devices are actually re-packaged automotive STM8AF devices (including "medium density" and "high density"), and these sometimes have hidden features worth exploring.
+
+STM8 Low Density devices are among the cheapest micro-controllers available that are powerful enough to host an interactive programming environment. They can be divided in Standard (S) and Low Power (L) devices, and both families have at least two major variants.
+
+## STM8S Low Density Devices
+
+STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive (labelled "application specific"):
 
 Family|Other labels
 -|-
 STM8S103|STM8S003
-STM8AF6223|STMS903, STM8S001J3M3, STM8AF6226
+STM8AF6223|STM8S903, STM8S001J3M3
 
-Both families have a very similar set of peripherals, but the STM8AF6223 family is more versatile, as we'll see below. Likewise, "medium density" and "high density" devices have industrial and automotive variants that sometime have hidden features worth exploring.
-
-## Common Features of Low Density Devices
+Both families have a very similar set of peripherals, but the STM8AF6223 family is more versatile. , as we'll see below.
 
 ### STM8S003F3 and STM8S103F3
 
