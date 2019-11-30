@@ -1,7 +1,6 @@
 # STM8 Low Density Devices
 
-
-In the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented as product lines: 
+STM8 micro-controllers have different sets of peripherals, memory, cores, and processes. For example, in the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented as product lines: 
 
 * x=0: "Value Line"
 * x=1: "Access Line"
