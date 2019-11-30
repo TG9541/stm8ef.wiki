@@ -7,9 +7,9 @@ STM8 micro-controllers have different sets of peripherals, memory, cores, and pr
 * x=2: "Performance Line"
 * x=9: "Application Specific Line"
 
-"Value", "Access" and "Performance" don't have anything to do with the performance: the datasheets of the "Value Line" devices sometimes hide the fact that they are rebranded "low density", "medium density" or "high density" chips, and it's all about what's guaranteed in the specs (an STM8S007 has the same "performance" as an STM8S207, but the guaranteed Flash write cycles are very different). 
+"Value", "Access" and "Performance" don't have anything to do with the performance: the datasheets of the "Value Line" devices sometimes hide the fact that they are rebranded "low density", "medium density" or "high density" chips, and it's all about what's guaranteed in the specs (an STM8S007 has the same "performance" as an STM8S207, and the "value" depends on much your application depends on retaining Flahs contents after, say, 5000 erase-write cycles). 
 
-Some industrial STM8S devices are actually re-packaged automotive STM8AF devices (including "medium density" and "high density"), and these sometimes have hidden features worth exploring.
+Some industrial STM8S devices are actually re-packaged automotive STM8AF devices, and these sometimes have hidden "application specific" features worth exploring.
 
 STM8 Low Density devices are among the cheapest micro-controllers available that are powerful enough to host an interactive programming environment. They can be divided in Standard (S) and Low Power (L) devices, and both families have at least two major variants.
 
@@ -73,7 +73,7 @@ The Alternate Function options if the STM8S001J3 are identical with the STM8S903
 
 The timer and the bandgap reference features are undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
 
-When comparing the description of UART1 LIN features between the STM8AF6223 and Table 52 of the STM8S Reference Manual [RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) it's a curious fact that "NA" doesn't mean "Not Available" but "Not Applicable". It's likely that there are two styles of UART1, and that STM8S903 and STM8S001 devices indeed support LIN Slave Mode (i.e. automatic synchronization and baudrate measurement).  
+When comparing the UART features in Table 52 of the STM8S Reference Manual [RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) it's a curious fact that "NA" doesn't mean "Not Available" but "Not Applicable". Since it's hard to see that there are should be two styles of UART1 (one in STM8S903 and STM8S001 devices, the other in STM8S103), it's likely that the name "UART1" in the STM8S903 and STM8S001 datasheets is misleading, and that these devices have a "UART4" ("LINUART") with full LIN features like the STM8AF6223. This remains to be tested. 
 
 Whoever assigned the GPIOs to SO8 pins must have a particular set of requirements. A final assessment if the solution we now see should also look at constraints, like the position of bond pads on the die that may have caused some "non features" and restrictions of usability:
 
@@ -90,4 +90,4 @@ STM8 Low Density devices consist of two distinct families:
 
 The STM8L101 family has the lowest power consumption, and 1.5K instead of only 1K RAM but it lacks RTC and ADC and there are important differences and limitations with respect to non-volatile memory (e.g. Flash and EEPROM are unified) and IAP (in application programming). It certainly is the right device for power critical applications that don't Right now no STM8 eForth support is planned.
 
-The STM8L051 family behaves much more similar to STM8S devices. While it's often superior (e.g. RTC, 12 Bit ADC, Vcap not required), the peripherals sometimes show important changes (GPIO interrupts) and it's absurdly difficult to spot differences and commonalities (one should think that it's easy for a company like ST to provide a comparison...). 
+The STM8L051 family behaves much more similar to STM8S devices. While it's often superior (e.g. RTC, 12 Bit ADC, Vcap not required), the peripherals sometimes show important changes (GPIO interrupts) and it's absurdly difficult to spot differences and commonalities (one should think that it's easy for a company like ST to provide a comparison...).
