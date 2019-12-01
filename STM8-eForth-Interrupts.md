@@ -13,25 +13,21 @@ Low level interrupt code depends on the following words:
 
 The very nature if interrupt code (real time, context change) makes interactive debugging difficult but it's possible to test ISRs using the interactive console. A good way to do that is to test words, e.g. buffer or protocol handlers, interactively before using them in a interrupt routine. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
 
-## Architecture differences in STM8 Families
+## Guidelines for STM8 eForth Interrupt Code
+When writing interrupt handlers in Forth, the following practice is recommended:
 
-Unfortunately there are significant architecture differences between STM8S and STM8L which often require different  implementations of ISRs. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
+* interrupts should only be used for low-level code, e.g. for using µC peripherals that require interrupts to work
+* care should be taken regarding data- and return stack use (8 levels should be more than sufficient, the return stack must be balanced)
+* only the data processing that's absolutely required should be performed in interrupt routines. The rest should be done in a low-priority task (e.g. background)
+* the code should be fast - if in doubt use pin-debugging with a scope or a simple logic analyzer for testing the timing
+* high-level words, e.g, output string formatting, should not be used unless a proper context switch has been done (example: background task code in `forth.asm`)
+* when using character I/O potential side effects should be carefully assessed
 
-As an example, the STM8 Families STM8S and STM8L have strikingly different architectures, and trade-offs for external interrupt configuration:
+### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
-STM8S uses "configuration per port" for PA, PB, PC, PD and PE: 
-* STM8S assigns one interrupt vector and one edge/level configuration to a port (EXTI_CR1 for ports A through D, EXTI_CR2 for port E)
-* interrupts are enabled or disabled per GPIO (Px_CR2)
-* interrupts remain active as long as the interrupt condition is present
-* the ports PF, PG, PH and PH can't produce external interrupts
-* one TLI (top level interrupt) is assigned to either PC3 or PD7
- 
-STM8L provides more versatile, but also more complex features (see [STM8L reference manual 12.6)](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf))
-* configuration per port (PB/PG, PD/PH, PE/PF) or per GPIO index Px0 ... Px7 (PA, PB, PC, PD, PE) and PF0
-* for both modes interrupts are enabled or disabled per GPIO (Px_CR2)
-* interrupts remain active unless EXTI_SRx is cleared by writing a `1` to the corresponding bit
+When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used since these use the `TRAP` instruction which is also a non-maskable interrupt (like RESET or TLI). 
 
-Other peripherals often have less obvious or minor differences, however, sometimes key features, like STM8L USART DMA, make family dependent code rather attractive.
+A work-around is using in-line machine code for loading numbers to the stack (e.g. using `A>` or `Y>`). One should also carefully check if any of the STM8 eForth words used in the TLI-ISR code use literals!
 
 ## Wake-Up Timer Interrupt Example
 
@@ -74,12 +70,22 @@ The "nameless" interrupt handler is initiated with `:NVM` (put start address on 
 
 When `initawu` followed by `HALT` is executed, the CPU stops, and returns through the execution of the Auto Wake-Up Timer interrupt.
 
-## Guidelines for STM8 eForth Interrupt Code
-When writing interrupt handlers in Forth, the following practice is recommended:
+### Architecture differences in STM8 Families
 
-* interrupts should only be used for low-level code, e.g. for using µC peripherals that require interrupts to work
-* care should be taken regarding data- and return stack use (8 levels should be more than sufficient, the return stack must be balanced)
-* only the data processing that's absolutely required should be performed in interrupt routines. The rest should be done in a low-priority task (e.g. background)
-* the code should be fast - if in doubt use pin-debugging with a scope or a simple logic analyzer for testing the timing
-* high-level words, e.g, output string formatting, should not be used unless a proper context switch has been done (example: background task code in `forth.asm`)
-* when using character I/O potential side effects should be carefully assessed
+Unfortunately there are significant architecture differences between STM8S and STM8L which often require different  implementations of ISRs. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
+
+As an example, the STM8 Families STM8S and STM8L have strikingly different architectures, and trade-offs for external interrupt configuration:
+
+STM8S uses "configuration per port" for PA, PB, PC, PD and PE: 
+* STM8S assigns one interrupt vector and one edge/level configuration to a port (EXTI_CR1 for ports A through D, EXTI_CR2 for port E)
+* interrupts are enabled or disabled per GPIO (Px_CR2)
+* interrupts remain active as long as the interrupt condition is present
+* the ports PF, PG, PH and PH can't produce external interrupts
+* one TLI (top level interrupt) is assigned to either PC3 or PD7
+ 
+STM8L provides more versatile, but also more complex features (see [STM8L reference manual 12.6)](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf))
+* configuration per port (PB/PG, PD/PH, PE/PF) or per GPIO index Px0 ... Px7 (PA, PB, PC, PD, PE) and PF0
+* for both modes interrupts are enabled or disabled per GPIO (Px_CR2)
+* interrupts remain active unless EXTI_SRx is cleared by writing a `1` to the corresponding bit
+
+Other peripherals often have less obvious or minor differences, however, sometimes key features, like STM8L USART DMA, make family dependent code rather attractive.
