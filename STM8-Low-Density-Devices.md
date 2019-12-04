@@ -17,12 +17,19 @@ STM8 Low Density devices are among the cheapest micro-controllers available that
 
 STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive (labelled "application specific"):
 
-Family|Other labels
+Base|Other labels
 -|-
 STM8S103|STM8S003
 STM8AF6223|STM8S903, STM8S001J3M3
 
-Both families have a very similar set of peripherals, but the STM8AF6223 family is more versatile. , as we'll see below.
+Both bases have a very similar set of peripherals and variants for ether 32 or less than 32 pins, but the STM8AF6223 "family" is more versatile:
+* ADC channel with bandgap reference
+* one more ADC channel possible
+* cascadable timers
+* UART supports LIN baudrate synchronization
+* UART GPIO pins reconfigurable from PD5-PD6 to PA3/PF4  
+
+The STM8S103 features are more or less a subset of those of the STM8AF6223, so most applications written for the first device should work on the second. 
 
 ### STM8S003F3 and STM8S103F3
 
