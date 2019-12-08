@@ -1,16 +1,20 @@
 # Autostart Forth Code
-Interactive systems are nice, but in most cases embedded systems should just reliably execute binary code directly after power-on. STM8 eForth provides a middle ground:
+Interactive systems are nice, but in most cases embedded systems should just reliably execute binary code directly after power-on.
 
-* use an interactive system to compile binary code to RAM or Flash memory and test it 
-* write a "start-up word" and place it in the start-up chain of the interactive system
+STM8 eForth provides a middle ground:
+
+* it's an interactive system for compiling binary code to RAM or Flash memory and for testing it 
+* a "start-up word" can execute compiled code before or while running the interactive system
 
 By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt handlers|STM8 eForth Interrupts]] that don't require a start-up word).
 
-This page explains how to do work with `NVM` these things and it also provides the technical background.  
+This page explains how to make autostart applications and provides the technical background of the STM8 eForth `NVM` (non-volatile memory) features.
 
 ## Creating Auto-Start Forth Applications
 
-Due to the STM8 IAP feature, in `NVM` it's possible to write to random Flash memory addresses. This means that constants (e.g. the startup code vector) can be modified, too!
+STM8 IAP (In Application Programming) features make writing to random Flash memory very easy: code and constants (e.g. the startup code vector) can be modified on the fly! 
+
+In STM8 eForth the Flash memory can be unlocked with the word `NVM` (Non-Volatile Memory), which also moves the head of the Forth dictionary to Flash memory.
 
 As an example, the following code snippet demonstrates how to define a new greeting word, and set it as the start word:
 
