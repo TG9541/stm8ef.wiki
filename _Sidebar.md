@@ -3,7 +3,7 @@
    * [[Releases Overview|STM8 eForth Releases Overview]]
 * [[STM8 eForth Programming]]
    * [[Example Code|STM8 eForth Example Code]]
-   * [[Autostart Forth from Flash|STM8 eForth Compile to Flash]]
+   * [[Start Code from Flash|STM8 eForth Compile to Flash]]
    * [[Programming Tools|STM8 eForth Programming Tools]]
    * [[Board Character IO|STM8 eForth Board Character IO]]
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
