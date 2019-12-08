@@ -1,18 +1,26 @@
 # Background Task
 
-TG9541/STM8EF supports a background task, a very simple to use feature for simple `INPUT-PROCESS-OUTPUT` control tasks that can be developed, and tested, interactively. It is sufficient for most "Ladder Logic" or Arduino-style embedded control applications. A "task word" is called in a 5ms cycle (it shouldn't exceed 4ms runtime else the interactive console gets slowed down or stalls). It provides a complete context switch for the Forth virtual machine. As the design goal never was full multitasking the background task doesn't provide multitasking features like semaphores. Resource sharing with the foreground task (usually the console) must be managed on the application layer (usually through exclusive access). There is a trade-off: no interpreter and parser words that influence the console are allowed in a background task.
+In STM8 eForth, the Background Task feature makes interactive development and and test of `INPUT-PROCESS-OUTPUT` control or UI tasks easy. It is sufficient for most simple "Ladder Logic" or Arduino-style embedded control applications.
+
+The Background Task feature provides a context switch of the Forth virtual machine, and it doesn't need any multitasking features, like semaphores, since no resources are shared with the foreground task (the console).
+
+There is a trade-off: no interpreter and parser words that influence the console are allowed in a background task (check out the [[Idle Task|STM8 eForth Idle Task]] if you need that). 
 
 ## Background Task Properties
 
+Control tasks don't require a console as they use analog or digital I/O. Developing and testing the background task can be done interactively: With the Forth command line the task operation can be inspected, and parameters can be altered.
+
 The background task feature has the following properties:
 
+* fast preemptive context switch of eForth VM with dedicated data stack and PAD
 * the variable `BG` holds the address of a background task word
-* fast preemptive context switch of eForth VM with dedicated data stack and pad
-* the background task's own `BASE` and `HLD` get initialized with every run
-* `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and pushbuttons)
-* cyclic increment of 16 bit timer ticker variable `TIM`
+* the background task has it's own `BASE` (initialized to 10 before each cycle)
+* `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and push buttons)
+* number output with `.` or `<# .. # .. #>` will just work (there is a small PAD, `HLD` gets initialized before each cycle)
+* time can be measured by using the cyclic increment of the 16 bit "timer ticker" `TIM`
+* the "task word" is called in a 5ms cycle, which can be changed by changing the `T2` reload value. 
 
-Control tasks are often non-interactive and use analog or digital I/O. Developing and testing the background task can be done interactively. With the Forth command line the task operation can be inspected, and parameters can be altered.
+The run time  shouldn't exceed 1ms, or whatever the character rate of serial IO is (or else the interactive console will stall). 
 
 ## Background Task Examples
 
@@ -47,34 +55,33 @@ VARIABLE monaddr
 
 The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
 
-The startup routine is vectored, and using `'BOOT` an initialization word can be started to set the background vector BG.
+The startup routine is vectored, and using `'BOOT` an initialization word can be started to set the background vector `BG`.
 
-# Background task PoC
+# Background Task technical background 
 
-**Note: the following technical details about the background task from the PoC are outdated. However, some of the details of the final design are explained here**
+**Note: the following write-up from the PoC gives an overview of the solution**
 
-The Background task PoC does a context switch, where the essential data of the Forth virtual CPU is retained. There is a small dedicated data stack, which gets reset with every tick. In theory, the data stack could be shared, but in practice determining the SP in an interrupt routine is somewhat tricky (it may be in X, or in XTEMP).
+The Background task PoC does a context switch, where the essential data of the Forth virtual CPU is retained. There is a small dedicated data stack, which gets reset with every cycle tick. In theory, the data stack could be shared with the console, but in practice determining the SP in an interrupt routine is tricky (it might be in `X`, `Y`, `YTEMP` or even on the return stack).
 
 Using the background task is simple:
 
 * write a word that doesn't require input from the stack
 * write the address of the word to the address provided by `BG`
+* at the end of stack doesn't need to be balanced
 
 Example:
 
 ```
 VARIABLE timer
-: tSet TIM 300 + timer ! ;
-: tTest TIM timer @ - 0 < ;
-: delay KEY@ IF tSet THEN tTest IF 1 ELSE 0 THEN OUT! ;
+: tSet   TIM 300 + timer ! ;
+: tTest   TIM timer @ - 0 < ;
+: delay   KEY@ IF tSet THEN tTest IF 1 ELSE 0 THEN OUT! ;
 ' delay BG !
 ```
 
-Press a key on the W1209 (or run `tSet` from the Forth command line) to activate the relay for about 1.5 s.
+Press a key on the W1209 (or run `tSet` from the Forth command line) to activate the relay for about 1.5 s (note: there is catch: since `TIM`, a 16 bit counter, rolls over the pulse will repeat every 328s).  
 
-
-There is problem with this lightweight approach: the state of the Forth system is stored in the `USR` area (0x60 .. 0x7F). As we won't use the outer interpreter, or the compiler in the background task, not all data in `USR` is relevant. However, formatted output uses some `USR` variables, and memory in PAD!
-
+The main problem that this lightweight approach needs to solve is that the state of the Forth system is stored in the `USR` area (0x60 .. 0x7F). As we won't use the outer interpreter, nor the compiler in the background task, only some `USR` data is relevant: formatted output uses some `USR` variables and PAD memory.
 
 ## Memory layout
 
@@ -101,7 +108,7 @@ SPP-DEPTH..032Fh : SSP (data stack, growing down)
 -----------------+
 ```
 
-When no background process is running, a memory dump of the area with SPP, BSSP, TIB, and RPP can look like this:
+When no background process is running, a memory dump of the area with `SPP`, `BSSP`, `TIB`, and `RPP` can look like this:
 
 ```
 HEX 300 F0 DUMP
@@ -122,7 +129,7 @@ HEX 300 F0 DUMP
  3E0   0 21 C1 23 33  3 24  0 CF  0 82 6F 8C A7  0  0  A! #0_A%__(_:__o
  3F0  95 30  0  C 95 6D  0  0  0 10 89 78 91 8B 91 CD  _____|_____x___M  <- RPP 96 bytes
 ```
-Note that the TIB was filled with `j` for better visibility.
+Note that the `TIB` was filled with `j` for better visibility.
 
 On the W1209, the following code brings the background task ticker counter `TIM` on the 7S-LED display:
 
@@ -130,8 +137,6 @@ On the W1209, the following code brings the background task ticker counter `TIM`
 : show BASE @ HEX TIM 7S . BASE ! ;
 ' show BG !
 ```
-
-Note that the current PoC doesn't have a dedicated `USR` area for the background task. As a consequence, when the output formatting routines are used in the background for the 7S-LED display, the output of DUMP will be mangled.
 
 The following code stops the background routine, and dumps the RAM contents:
 
@@ -156,8 +161,10 @@ HEX 300 F0 DUMP
  3F0  95 30  0  C 95 6D  0  0  0 10 89 78 91 8B 91 CD  _____|_____x___M
 ```
 
+Since the Background Task doesn't have a dedicated `USR` area, the `USR` variable `HLD`, used by the output formatting routines, must be saved in the context switch (else if numbers were printed on a 7S-LED display in the background the output of `DUMP` would be mangled).
+
 Conclusions:
 
-* for simple background code the BSPP area with 16 cells (32 bytes) is sufficient
+* for simple background code the `BSPP` area with 16 cells (32 bytes) is sufficient
 * working without a dedicated `USR` area works for simple tasks 
 * at least the output routines must have a different set of `USR` variables
