@@ -1,7 +1,7 @@
-# Start Code from Flash
+# Autostart Forth Code
 Interactive systems are nice, but in most cases embedded systems should just reliably execute binary code directly after power-on. STM8 eForth provides a middle ground:
 
-* compile binary code to RAM or `NVM` (Flash memory) and test it with an interactive system
+* use an interactive system to compile binary code to RAM or Flash memory and test it 
 * write a "start-up word" and place it in the start-up chain of the interactive system
 
 By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt handlers|STM8 eForth Interrupts]] that don't require a start-up word).
