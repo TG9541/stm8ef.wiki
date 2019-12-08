@@ -16,8 +16,7 @@ As an example, the following code snippet demonstrates how to define a new greet
 
 ```
 NVM
-: mystart ( -- )
-  CR 3 FOR   R@ . NEXT  CR ." Hi!" CR
+: mystart   CR 3 FOR   R@ .  NEXT   CR ." Hi!" CR
 ;
 ' mystart 'BOOT !
 RAM
@@ -25,7 +24,7 @@ RAM
 
 `NVM` unlocks Flash memory IAP write access, and makes `here` point to the top of the dictionary in the non-volatile memory. `mystart` implements a new start-up word (it counts down from 3 to 0, and prints some text). `'` (tick) retrieves the address of the code of `mystart`, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word. `RAM` than switches back to volatile memory mode, and it thereby stores the dictionary pointers permanently, and locks the Flash memory.
 
-When you run `COLD` (or the board is powered-cycled) the new start-up code prints the following:
+When you powered-cycle the board (or run `COLD`) the new start-up code prints the following:
  
 ```
 COLD
@@ -57,6 +56,8 @@ RAM
 
 The word `RESET` provides another way to start over: it resets the vocabulary in NVM and RAM, and it also resets the `'BOOT` vector and other initialization values.
 
+**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
+
 ## Basic Memory Control Words
 
 Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary [[alias words|STM8 eForth Alias Words]], `immediate` words, constants, or unit [testing](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Build-and-Test-Automation#using-utilstesterfs). STM8 eForth supports a convenient workflow for selecting the appropriate type of memory. 
@@ -87,8 +88,6 @@ WORDS
  R@ R> C! C@ ! @ 2@ 2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
 ```
 Note the extra blank between `a` (in RAM) and `b` (in Flash memory): that's the result of a dummy (empty) dictionary entry in RAM dictionary section that was required for [[Word List Extensions|STM8 eForth Word List Extensions]]. It's also a useful reminder of what's in RAM.
-
-**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
 
 ## Forth VARIABLE in NVM mode
 
