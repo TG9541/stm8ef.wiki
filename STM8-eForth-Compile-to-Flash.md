@@ -16,13 +16,18 @@ As an example, the following code snippet demonstrates how to define a new greet
 
 ```
 NVM
-: mystart   CR 3 FOR   R@ .  NEXT   CR ." Hi!" CR
+: mystart ( -- )
+   CR 3 FOR I . NEXT CR ." Hi!" CR
 ;
 ' mystart 'BOOT !
 RAM
 ```
-
-`NVM` unlocks Flash memory IAP write access, and makes `here` point to the top of the dictionary in the non-volatile memory. `mystart` implements a new start-up word (it counts down from 3 to 0, and prints some text). `'` (tick) retrieves the address of the code of `mystart`, `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word. `RAM` than switches back to volatile memory mode, and it thereby stores the dictionary pointers permanently, and locks the Flash memory.
+This is what happens:
+* `NVM` unlocks Flash memory write access and sets `here` to the top of the dictionary in the non-volatile memory
+* `mystart` implements the start-up word (it counts down from 3 to 0, and prints some text)
+* `'` (tick) retrieves the address of the code of `mystart`
+* `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word
+* `RAM` than switches back to volatile memory mode, and it thereby stores the dictionary pointers permanently, and locks the Flash memory.
 
 When you powered-cycle the board (or run `COLD`) the new start-up code prints the following:
  
@@ -44,9 +49,20 @@ NVM
 RAM
 ```
 
-The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. `RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
+The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM`. In a background tasks, character output (e.g. `.`) go to the board UI (e.g. LED display and keys). Of course, you can also run `show` on the console.  
 
-It's now possible to remove word `startup` and to return to the default start-up word (`HI`):
+The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer, to which the literal value from the stack is stored with `!`. 
+
+`RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
+
+Note that `LITERAL` is required for compiling data from the stack into memory. It's also possible to use `CONSTANT` instead of the idiom above:
+
+```
+' show CONSTANT 'show
+: startup 'show BG ! CR ;
+```
+
+It's simple to return to the default start-up word (`HI`):
  
 ```
 NVM
