@@ -4,7 +4,7 @@ Interactive systems are nice, but in most cases embedded systems should just rel
 * compile binary code to RAM or `NVM` (Flash memory) and test it with an interactive system
 * write a "start-up word" and place it in the start-up chain of the interactive system
 
-By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt code|STM8 eForth Interrupts]] that do things in the background and that don't require a start-up word).
+By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt handlers|STM8 eForth Interrupts]] that don't require a start-up word).
 
 This page explains how to do work with `NVM` these things and it also provides the technical background.  
 
