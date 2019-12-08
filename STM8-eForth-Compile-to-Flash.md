@@ -1,89 +1,12 @@
-# Compile to Flash Memory
+# Start Code from Flash
+Interactive systems are nice, but in most cases embedded systems should just reliably execute binary code directly after power-on. STM8 eForth provides a middle ground:
 
-Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary [[alias words|STM8 eForth Alias Words]], `immediate` words, constants, or unit [testing](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Build-and-Test-Automation#using-utilstesterfs). STM8 eForth supports a convenient workflow for selecting the appropriate type of memory. 
+* compile binary code to RAM or `NVM` (Flash memory) and test it with an interactive system
+* write a "start-up word" and place it in the start-up chain of the interactive system
 
-**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
+By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt code|STM8 eForth Interrupts]] that do things in the background and that don't require a start-up word).
 
-**Note:**: STM8L101 devices (e.g. STM8L101F3, STM8L001J3), unlike other STM8L families, have limited IAP features, and it's not yet clear if they can be supported by STM8 eForth.
-
-## Basic Memory Control Words
-
-The following core words control the STM8 eForth memory mode:
-
-Word|Description|Availability
--|-|-
-`NVM`|Switch to *Non Volatile Memory* mode (Flash)|Core dictionary
-`RAM`|Switch to `RAM` mode and make dictionary changes in Flash permanent|Core dictionary
-`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Extension dictionary (`#require WIPE`)
-`RESET`|Restore original dictionary initialization pointers from shadow pointers(i.e. remove dictionary entries added in `NVM` mode)|Core dictionary
-
-The following listing shows an example session:
- 
-```
-RESET ok
-: a 2 . ; ok
-NVM ok
-: b 1 . ; ok
-RAM ok
-WORDS
- a  b IRET SAVEC RESET RAM NVM WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CONSTANT CREATE
- ] : ; OVERT ." AFT REPEAT WHILE ELSE THEN IF AGAIN UNTIL BEGIN NEXT FOR LITERAL C, ,
- ' CR [ \ ( .( ? . U. TYPE SPACE KEY DECIMAL HEX FILL CMOVE HERE +! PICK 0= ABS NEGATE
- NOT 1+ 1- 2+ 2- 2* 2/ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< =
- DNEGATE 2DUP ROT ?DUP BL BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R
- R@ R> C! C@ ! @ 2@ 2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
-```
-Note the extra blank between `a` (in RAM) and `b` (in Flash memory): that's the result of a dummy (empty) dictionary entry in RAM dictionary section that was required for [[Word List Extensions|STM8 eForth Word List Extensions]]. It's also a useful reminder of what's in RAM.
- 
-## Memory Control for Advanced Use-Cases
-
-There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
-  
-Word|Description|Availability
--|-|-
-`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|Extension dictionary (`#require PERSIST`)
-`MARKER`|Create a temporary baseline for code in RAM|Extension dictionary (`#require MARKER`)
-`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
-
-The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
-
-## Forth VARIABLE in NVM mode
-
-In eForth, a VARIABLE creates a words in the dictionary, which contain the word `doVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of `doVAR` is to put the address of the "parameter field" (the first RAM cell after `doVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
-
-From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `doVAR` is replaced by `doVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
-
-Arrays in RAM are also supported, however, since `CREATE` also has other use cases (e.g. `CREATE ... DOES>`, constant data structures in NVM) it doesn't have a mode dependent behavior, and a work-around is required:
-
-```
-: CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
-
-NVM
-VARIABLE abc 9 CELLS ALLOT
-RAM
-
-abc 10 CELLS $55 FILL
-```
-Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF.
-
-Note that `ALLOT`ing space in NVM requires yet another work-around (e.g. defining a helper word like `: DALLOT CP +! ;`).
-
-### Assumed Workflow for VARIABLE RAM Allocation
-
-RAM allocation with `VARIABLE` is very intuitive but it relies on assumptions about a workflow:
-
-1. start a session by flashing the µC, or by typing `COLD` or `RESET`
-2. optionally write some test code in `RAM` mode, define and use temporary `RAM` mode helper words, or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
-3. optionally run `COLD` (or `WIPE`) to readjust the RAM pool
-4. run `NVM` to define words or variables in Flash memory
-5. run `RAM` (or `WIPE`) to make pointers to the newly defined words, and also `VARIABLE` RAM allocation, persistent
-6. return to 2. (test your code, preferably automated), to 3. (`COLD` or `WIPE`) to renew the RAM pool, or to 4. (write more persistent code)
-
-If you need to reserve more than 32 bytes of memory, it's advisable to cycle through the steps 3 to 6 before you write to any variable that uses RAM outside the 32 byte pool area.
-
-Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16).
-
-The STM8S also offers EEPROM memory (from 128 bytes up to 2 KiB) which can be used for storing data. There is no EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases EEPROM addresses need to stay the same when extending a program).
+This page explains how to do work with `NVM` these things and it also provides the technical background.  
 
 ## Creating Auto-Start Forth Applications
 
@@ -94,9 +17,8 @@ As an example, the following code snippet demonstrates how to define a new greet
 ```
 NVM
 : mystart ( -- )
-  CR 3 FOR 
-    R@ . NEXT 
-  CR ." Hi!" CR ;
+  CR 3 FOR   R@ . NEXT  CR ." Hi!" CR
+;
 ' mystart 'BOOT !
 RAM
 ```
@@ -125,11 +47,84 @@ RAM
 
 The example first sets `NVM` mode, then defines `show` to print the value of the background ticker `TIM` (by default, character output like `.` in background tasks go to the board UI, e.g. LED display and pushbuttons). The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer to which the literal value from the stack is stored with `!`. `RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
 
-The word `RESET` provides a reset to default feature for the vocabulary in NVM and RAM. It also resets the `'BOOT` vector and other initialization values.
+It's now possible to remove word `startup` and to return to the default start-up word (`HI`):
+ 
+```
+NVM
+' HI 'BOOT !
+RAM
+```
 
-# Technical background of Compile to Flash
+The word `RESET` provides another way to start over: it resets the vocabulary in NVM and RAM, and it also resets the `'BOOT` vector and other initialization values.
 
-## Background: eForth and Memory
+## Basic Memory Control Words
+
+Words in Flash are required for autostart programs, while words in RAM are very useful as a temporary dictionary, e.g. for defining temporary [[alias words|STM8 eForth Alias Words]], `immediate` words, constants, or unit [testing](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Build-and-Test-Automation#using-utilstesterfs). STM8 eForth supports a convenient workflow for selecting the appropriate type of memory. 
+
+The following core words control the STM8 eForth memory mode:
+
+Word|Description|Availability
+-|-|-
+`NVM`|Switch to *Non Volatile Memory* mode (Flash)|Core dictionary
+`RAM`|Switch to `RAM` mode and make dictionary changes in Flash permanent|Core dictionary
+`RESET`|Restore original dictionary initialization pointers from shadow pointers(i.e. remove dictionary entries added in `NVM` mode)|Core dictionary
+`'BOOT`|Push the address of the boot vector on the stack|Core dictionary
+
+The following listing shows an example session:
+ 
+```
+RESET ok
+: a 2 . ; ok
+NVM ok
+: b 1 . ; ok
+RAM ok
+WORDS
+ a  b IRET SAVEC RESET RAM NVM WORDS .S DUMP IMMEDIATE ALLOT VARIABLE CONSTANT CREATE
+ ] : ; OVERT ." AFT REPEAT WHILE ELSE THEN IF AGAIN UNTIL BEGIN NEXT FOR LITERAL C, ,
+ ' CR [ \ ( .( ? . U. TYPE SPACE KEY DECIMAL HEX FILL CMOVE HERE +! PICK 0= ABS NEGATE
+ NOT 1+ 1- 2+ 2- 2* 2/ */ */MOD M* * UM* / MOD /MOD M/MOD UM/MOD WITHIN MIN MAX < U< =
+ DNEGATE 2DUP ROT ?DUP BL BASE - 0< OR AND XOR + UM+ I OVER SWAP DUP 2DROP DROP NIP >R
+ R@ R> C! C@ ! @ 2@ 2! EXIT EXECUTE EMIT ?KEY 'BOOT COLD ok
+```
+Note the extra blank between `a` (in RAM) and `b` (in Flash memory): that's the result of a dummy (empty) dictionary entry in RAM dictionary section that was required for [[Word List Extensions|STM8 eForth Word List Extensions]]. It's also a useful reminder of what's in RAM.
+
+**Note:** to retain words compiled in `NVM` mode, switching back to `RAM` mode is required. Otherwise the the added words won't be linked after `COLD` or after a power-cycle, and will be overwritten by new definitions!      
+
+## Forth VARIABLE in NVM mode
+
+In eForth, a VARIABLE creates a words in the dictionary, which contain the word `doVAR` in the "code field", and at least one RAM cell in the "parameter field". The role of `doVAR` is to put the address of the "parameter field" (the first RAM cell after `doVAR`) on the data stack, and then return to the calling word. In `NVM` mode the parameter field of a defined word is also in the Flash memory (which makes it a constant).
+
+From STM8EF release v2.2.8 on, there is an extra level of indirection for a VARIABLE in a ROM (in `NVM` mode `doVAR` is replaced by `doVAR@`). A managed RAM pool (assigned by `WIPE`, e.g. in `COLD`) makes the feature transparent to the user (it "just works"). 
+
+Arrays in RAM are also supported, however, since `CREATE` also has other use cases (e.g. `CREATE ... DOES>`, constant data structures in NVM) it doesn't have a mode dependent behavior, and a work-around is required:
+
+```
+: CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
+
+NVM
+VARIABLE abc 9 CELLS ALLOT
+RAM
+
+abc 10 CELLS $55 FILL
+```
+Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF.
+
+Note that `ALLOT`ing space in NVM requires yet another work-around (e.g. defining a helper word like `: DALLOT CP +! ;`).
+
+## Memory Control for Advanced Use-Cases
+
+There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
+  
+Word|Description|Availability
+-|-|-
+`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Extension dictionary (`#require WIPE`)
+`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|Extension dictionary (`#require PERSIST`)
+`MARKER`|Create a temporary baseline for code in RAM|Extension dictionary (`#require MARKER`)
+`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
+
+The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
+
+## Technical background: eForth and Memory
 
 For embedded applications, small µCs, lacking mass storage and large RAM, have to store the Forth dictionary in ROM memory. Many low-end µCs use *Harvard architecture*, and can't run machine code from RAM  (e.g. PIC16, MCS51, or AVR). Many [implementations](https://www.bradrodriguez.com/papers/moving1.htm ) work around this by using DTC (Direct Threaded Code) or ITC (Indirect Threaded Code).
 
@@ -145,11 +140,13 @@ Basically using RAM for user code works in the following the way:
 
 The disadvantage is, of course, that any user code disappears when switching of the power supply. Also the available RAM imposes serious limitations on the size of the user code.  
 
-## Memory in STM8 eForth
+### Memory in STM8 eForth
 
 The STM8 family applies a *modified Harvard architecture*: an internal bus bridge simulates a unified address space which makes it behave like a "von Neumann" system, with a minor speed penalty when running code from RAM. Running code from EEPROM isn't possible. Dr. C.H. Ting's original STM8 eForth uses RAM to store user defined words. New Forth words therefore don't "survive" the next a power-cycle.
 
 The STM8 bus bridge makes it possible to write directly to Flash memory, and the IAP (In Application Programming) feature automatically "stalls" the CPU core during write operations (*erase* works transparently).
+
+**Note:**: STM8L101 devices (e.g. STM8L101F3, STM8L001J3), unlike other STM8L families, have limited IAP features, and it's not yet clear if they can be supported by STM8 eForth.
 
 The improved STM8 eForth in this repository implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently).
 
@@ -170,10 +167,27 @@ The word `NVM` unlocks the Flash memory. The CP (head of the dictionary list) is
 
 The word `RAM` stores the pointers to the last word (LAST), and to the *head of list* to the initialization table in Flash memory. It then changes the *head of list* pointer to RAM.
 
-## Limitations of Compile to Flash
+### Workflow for VARIABLE RAM Allocation
+
+RAM allocation with `VARIABLE` is very intuitive but it relies on assumptions about a workflow:
+
+1. start a session by flashing the µC, or by typing `COLD` or `RESET`
+2. optionally write some test code in `RAM` mode, define and use temporary `RAM` mode helper words, or [define startup words](https://github.com/TG9541/stm8ef/wiki/STM8S-eForth-Programming#defining-start-up-code)
+3. optionally run `COLD` (or `WIPE`) to readjust the RAM pool
+4. run `NVM` to define words or variables in Flash memory
+5. run `RAM` (or `WIPE`) to make pointers to the newly defined words, and also `VARIABLE` RAM allocation, persistent
+6. return to 2. (test your code, preferably automated), to 3. (`COLD` or `WIPE`) to renew the RAM pool, or to 4. (write more persistent code)
+
+If you need to reserve more than 32 bytes of memory, it's advisable to cycle through the steps 3 to 6 before you write to any variable that uses RAM outside the 32 byte pool area.
+
+Requirements, assumptions and technical details of the feature are described in [issue #16](https://github.com/TG9541/stm8ef/issues/16).
+
+The STM8S also offers EEPROM memory (from 128 bytes up to 2 KiB) which can be used for storing data. There is no EEPROM memory allocation (for parameters in EEPROM automatic allocation is problematic, since in most cases EEPROM addresses need to stay the same when extending a program).
+
+### Limitations of Compile to Flash
 
 One of the problems with this approach is that the number of write cycles to Flash memory is limited. However, the 100 write cycles mentioned in the data sheet of entry level devices are only relevant if you care about the guaranteed 20 years data retention at 55°C ambient temperature. At room temperature, writing to a Flash memory cell 1000 or 10000 times is likely to work (of course, a development device can always be replaced if it fails). 
 
 However, the main "stress factor" has been addressed: temporary storage for the interpreter is always in RAM, even in `NVM` mode. Please note that there are some edge cases where this trade-off may cause problems (e.g. when using `,` in a colon definition).
 
-Another thing to keep in mind is that a limited amount of RAM (32 bytes) is set aside for`VARIABLE` definitions at start-up. It's possible to define all variables that are needed in a Forth context (module, library), and to issue a `COLD` or `WIPE` before defining more words in RAM. 
+Another thing to keep in mind is that a limited amount of RAM (32 bytes) is set aside for`VARIABLE` definitions at start-up. It's possible to define all variables that are needed in a Forth context (module, library), and to issue a `COLD` or `WIPE` before defining more words in RAM.
