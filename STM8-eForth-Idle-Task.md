@@ -1,10 +1,22 @@
-# IDLE Task
+# Idle Task
 
-STM8 eForth can run code when the console is idle. It's almost as easy to use as the [[Background Task|STM8 eForth Background Task]] but it runs in the console context and it has no time guarantees. 
+STM8 eForth can run code when the console is idle. It's almost as easy to use as the [[Background Task|STM8 eForth Background Task]] but it runs in the console context whenever the console is waiting for an input character from `?KEY`. 
+
+The following table gives an overview of Background Task and Idle Task properties:
+
+Property|Background Task|Idle Task
+-|-|-
+Max runtime|1ms|(1ms - Background Task runtime)
+Min rate|1/5ms|1/(idle runtime)
+Max rate|1/5ms|1/(console execution time)
+Stack|deficated|shared, must be balanced
+I/O|board I/O|console
+PAD|dedicated|shared
+Interpreter words|can't be use|with `EVALUATE`
 
 Possible applications are fast protocol handlers, interpreters, state machines, and tasks with best-effort fast response in embedded systems. It's even possible to use the interpreter in an Idle Task with the STM8 eForth library word [`EVALUATE`](https://github.com/TG9541/stm8ef/blob/master/lib/EVALUATE)!
 
-IDLE feature was added With issue #187 ([Release 2.2.22](https://github.com/TG9541/stm8ef/releases/tag/2.2.22)). 
+IDLE feature was added in issue [#187](https://github.com/TG9541/stm8ef/issues/187) ([Release 2.2.22](https://github.com/TG9541/stm8ef/releases/tag/2.2.22)). One of the first applications was a [MODBUS protocol handler](https://github.com/TG9541/stm8ef-modbus). 
 
 Here is an example:
 
