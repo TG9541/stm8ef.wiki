@@ -6,19 +6,19 @@ The following table gives an overview of Background Task and Idle Task propertie
 
 Property|Background Task|Idle Task
 -|-|-
-Max runtime|1ms|(1ms - Background Task runtime)
-Min rate|1/5ms|1/(idle runtime)
+Max run-time|1ms|1ms - (Background Task run-time)
+Min rate|1/5ms|1/(Idle Task run-time)
 Max rate|1/5ms|1/(console execution time)
-Stack|deficated|shared, must be balanced
+Stack|dedicated|shared, must be balanced
 I/O|board I/O|console
 PAD|dedicated|shared
-Interpreter words|can't be use|with `EVALUATE`
+Interpreter words|can't be used|use with `EVALUATE`
 
-Possible applications are fast protocol handlers, interpreters, state machines, and tasks with best-effort fast response in embedded systems. It's even possible to use the interpreter in an Idle Task with the STM8 eForth library word [`EVALUATE`](https://github.com/TG9541/stm8ef/blob/master/lib/EVALUATE)!
+Possible applications are fast protocol handlers, interpreters, state machines, and tasks with best-effort fast response in embedded systems. It's even possible to use the interpreter in an Idle Task with the STM8 eForth library word [`EVALUATE`](https://github.com/TG9541/stm8ef/blob/master/lib/EVALUATE). 
 
-IDLE feature was added in issue [#187](https://github.com/TG9541/stm8ef/issues/187) ([Release 2.2.22](https://github.com/TG9541/stm8ef/releases/tag/2.2.22)). One of the first applications was a [MODBUS protocol handler](https://github.com/TG9541/stm8ef-modbus). 
+Note: in order not to drop character in the Forth console input care must be taken not to exceed 1ms run-time (1ms at the default UART setting of 9600 baud or 2ms at 4800 baud). This time interval includes the run-time of higher priority tasks (e.g. Background Task or interrupts). Of course it's also possible to switch between Idle Task and console operation (e.g. by monitoring `?KEY`).
 
-Here is an example:
+Here is an Idle Task example:
 
 ```Forth
 #require 'IDLE   
@@ -36,12 +36,6 @@ VARIABLE tally
 
 When the console waits for input, `idletask` makes a board outputs flash (e.g. LED). An STM8 with 16MHz clock flashes the LED about 34 times per minute. This means that one IDLE loop iteration takes about 8.65µs = 34s/60/65536.
 
-In an `'IDLE` task, Forth interpreter words can be used with the help of the [EVALUATE](https://github.com/TG9541/stm8ef/blob/master/lib/EVALUATE) feature.
+For an example it's possible to evaluate strings sent from a guest, e.g. via a wireless interface. Under specific conditions it's even possible to compile code to `NVM` memory.
 
-For an example it's possible to evaluate strings sent from a guest, e.g. via a wireless interface. Under very specific conditions it's even possible to compile code to `NVM` memory.
-
-## IDLE Task Restrictions and Limitations
-
-The following restrictions apply:
-* the execution time of an idle task must not exceed 1ms (character rate at 9600 baud)
-* character output should first switch the 'EMIT vector (sometimes just printing to the console is OK for debugging)
+IDLE feature was added in issue [#187](https://github.com/TG9541/stm8ef/issues/187) ([Release 2.2.22](https://github.com/TG9541/stm8ef/releases/tag/2.2.22)). One of the first applications was a [MODBUS protocol handler](https://github.com/TG9541/stm8ef-modbus).
