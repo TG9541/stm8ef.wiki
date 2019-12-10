@@ -11,7 +11,7 @@ Here you'll find information on the following topics:
 * [[STM8 Programming tips|STM8S Programming]] with the focus on SDCC (assembler, C-compiler and simulator)
 * some insights into [[STM8 Low Density Devices]]
 
-Some topics, mainly community contributions, can be accessed by clicking *Pages* in the sidebar. The [Issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [Release notes](https://github.com/TG9541/stm8ef/releases) also contain a lot of information.
+Some topics, mainly community contributions, can be accessed by clicking *Pages* in the sidebar. The [Issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[Releases Overview|STM8 eForth Releases Overview]] also contain a lot of information.
 
 ## About STM8 eForth
 
