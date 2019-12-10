@@ -6,11 +6,12 @@ Here you'll find information on the following topics:
  
 * A [[gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]]
 * [[Example Code|STM8 eForth Example Code]] (demos, libraries and projects)
-* [[STM8S Value Line Gadgets]] documents supported boards (e.g. thermostats, breakout boards)
-* Technical documentation, e.g. [start-up code](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#creating-auto-start-forth-applications), [[interrupts|STM8 eForth Interrupts]] or [[programming tools|STM8 eForth Programming Tools]] (see sidebar)
+* [[STM8S Value Line Gadgets]] covers supported boards (e.g. thermostats, breakout boards)
+* Technical documentation, e.g. [[Autostart Forth Code|STM8 eForth Compile to Flash]], [[Background Task|STM8 eForth Background Task]] or [[programming tools|STM8 eForth Programming Tools]] (see sidebar)
 * [[STM8 Programming tips|STM8S Programming]] with the focus on SDCC (assembler, C-compiler and simulator)
+* some insights into [[STM8 Low Density Devices]]
 
-Some topics, mainly community contributions, can be accessed by clicking *Pages* in the sidebar. The [Issue tracker](https://github.com/TG9541/stm8ef/issues?q=is%3Aissue+is%3Aclosed) and the [Release notes](https://github.com/TG9541/stm8ef/releases) also contain a lot of additional information.
+Some topics, mainly community contributions, can be accessed by clicking *Pages* in the sidebar. The [Issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [Release notes](https://github.com/TG9541/stm8ef/releases) also contain a lot of information.
 
 ## About STM8 eForth
 
