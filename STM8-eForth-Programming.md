@@ -1,19 +1,17 @@
 # Practical STM8 eForth Programming
 
-This page provides a "hands-on" introduction to Forth. STM8 eForth is not a "toy language" - it brings a proven approach for interactive programming to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
+This page provides a "hands-on" introduction to Forth. STM8 eForth is no "toy language" - it brings a proven interactive programming method to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
+
+STM8 eForth is an interactive system that provides OS features (e.g. scripting, debugging, easy background task execution and I/O redirection). It is very compact: on a low-end STM8 µC (e.g. the STM8S003F3P6 with 8K Flash and 1K RAM) it leaves more than half of the memory resources for applications (if that's not enough you can still use a beefier STM8 device).
 
 Forth is a very simple programming language - "Hello World" in Forth is this:
 
 ```Forth
 : hello ."  Hello World!" ;
 ```
-Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth building blocks, is also a library for application code!
+Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library.
 
 The STM8 eForth project focuses on ease of use and there is always room for improvement: if you face a problem with this "walk through" please open a support ticket!
-
-STM8 eForth is an interactive system that provides OS features (e.g. scripting, debugging, easy background task execution and I/O redirection). It is very compact: on a low-end STM8 µC (e.g. the STM8S003F3P6 with 8K Flash and 1K RAM) it leaves about half the Flash memory and two thirds of the RAM for Forth applications (if that's not enough you can still use a beefier STM8 device).
-
-Using interactive programming for embedded control is a time-honored method: [MCS BASIC-52](https://www.sciencedirect.com/science/article/pii/0141933185900560) was common in the 1980s, and recent examples are [eLua](http://www.eluaproject.net/) and [MicroPython](https://micropython.org/), and for decades there's been interactive PLC programming in industrial automation.
 
 ## Flashing STM8 eForth to an STM8 Device
 
