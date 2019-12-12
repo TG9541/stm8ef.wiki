@@ -1,8 +1,8 @@
 # Low-level Interrupts in Forth
 
-Working with certain STM8S peripherals requires using low-level interrupts.
+Working with certain STM8S peripherals requires using low-level interrupts. Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. 
 
-Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. By default, the data stack is 8 cells deep, which should be more than sufficient for most applications. Low-level interrupts run with the highest "software priority". ISRs have a higher priority than the background task but one ISR can't preempt another.
+By default, the data stack is 8 cells deep, which should be more than sufficient for most applications. Low-level interrupts run with the highest "software priority". ISRs have a higher priority than the background task but one ISR can't preempt another (except for the TLI, but see below).
 
 Note that STM8 eForth also has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and an [[Idle Task|STM8 eForth Idle Task]], e.g. for implementing protocols with string evaluation. These use cases don't require interrupt code.
 
@@ -11,7 +11,7 @@ Low level interrupt code depends on the following words:
 * `SAVEC`: save the context
 * `IRET`: restore the context and return from the interrupt
 
-The very nature if interrupt code (real time, context change) makes interactive debugging difficult but it's possible to test ISRs using the interactive console. A good way to do that is to test words, e.g. buffer or protocol handlers, interactively before using them in a interrupt routine. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
+The very nature if interrupt code (real time, context change) makes interactive debugging difficult. It's possible to test ISRs with the console if `SAVEC` and `IRET` are removed. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
 
 ## Guidelines for STM8 eForth Interrupt Code
 When writing interrupt handlers in Forth, the following practice is recommended:
