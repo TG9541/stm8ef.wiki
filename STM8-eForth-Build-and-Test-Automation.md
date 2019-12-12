@@ -1,33 +1,6 @@
 # Build and Test Automation
 
-## Using `utils/tester.fs`
-
-The library file [utils/tester.fs](https://github.com/TG9541/stm8ef/blob/master/lib/utils/tester.fs) provides a facility for testing Forth words.
-
-As an example, the core word `SWAP` can be tested with the following code:
-```
-#require utils/tester.fs
-
-T{ 511 1 SWAP -> 1 511 }T
-```
-
-`T{` is just "syntactic sugar", `511 1 SWAP` is what we want to test, `->` saves stack depth and result values, and `}T` compares the saved results with the expected values on the stack.
-
-It's also possible to run regression tests on words that output text to the console. The following example tests `.( ..)` (comment-print):
-
-```
-#require utils/tester.fs
-
-T{e .( abc123) e-> 6 444 }T
-```
-
-`T{e` redirects the console output to a test output word that counts characters, and sums up their ordinal value, `.( abc123)` is the phrase under test, `e->` restores the console output vector, and puts the result of the test output word to the stack. `}T` compares the results with the expected values.
-
-A practical way for getting the compare values is to first run the test with dummy values, and then copy the expected result to the test code.
-
-The effectiveness of the comparison is limited: swapped characters can't be detected. Applying a CRC instead of a sum would improve detection but for automated regression tests the presented approach is sufficient.
-
-Please refer to [test/board.fs](https://github.com/TG9541/stm8ef/blob/master/test/board.fs) for the collection of tests currently run against the STM8 eForth core.
+STM8 eForth uses Travis-CI and Docker containers for build and test automation. The build system is based on old fashioned Make, the test automation is a bit of a unique beast in the world of embedded control.  
 
 ## The Continuous Integration Framework
 
@@ -89,3 +62,32 @@ An automated release to GitHub Releases works by giving Travis-CI a GitHub "acce
   * enter your credentials (will be encrypted and only usable between your Travis-CI and GitHub accounts)
   * compare your new `.travis.yml` with the one in this repository, add missing lines
 * tag your master branch to check if release works
+
+## Using `utils/tester.fs`
+
+The library file [utils/tester.fs](https://github.com/TG9541/stm8ef/blob/master/lib/utils/tester.fs) provides a facility for testing Forth words.
+
+As an example, the core word `SWAP` can be tested with the following code:
+```
+#require utils/tester.fs
+
+T{ 511 1 SWAP -> 1 511 }T
+```
+
+`T{` is just "syntactic sugar", `511 1 SWAP` is what we want to test, `->` saves stack depth and result values, and `}T` compares the saved results with the expected values on the stack.
+
+It's also possible to run regression tests on words that output text to the console. The following example tests `.( ..)` (comment-print):
+
+```
+#require utils/tester.fs
+
+T{e .( abc123) e-> 6 444 }T
+```
+
+`T{e` redirects the console output to a test output word that counts characters, and sums up their ordinal value, `.( abc123)` is the phrase under test, `e->` restores the console output vector, and puts the result of the test output word to the stack. `}T` compares the results with the expected values.
+
+A practical way for getting the compare values is to first run the test with dummy values, and then copy the expected result to the test code.
+
+The effectiveness of the comparison is limited: swapped characters can't be detected. Applying a CRC instead of a sum would improve detection but for automated regression tests the presented approach is sufficient.
+
+Please refer to [test/board.fs](https://github.com/TG9541/stm8ef/blob/master/test/board.fs) for the collection of tests currently run against the STM8 eForth core.
