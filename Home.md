@@ -2,15 +2,17 @@
 
 Welcome to the STM8 eForth Wiki!
 
-Here you'll find information on the following topics:
+A team of authors regularly updates the following topics:
  
-* a [[gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]] and technical documentation (see sidebar)
-* [[Example Code|STM8 eForth Example Code]] (demos, libraries and projects)
+* [[a gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]] and technical docs (see sidebar)
+* [[example code|STM8 eForth Example Code]] (demos, libraries and projects)
 * [[supported boards|STM8S Value Line Gadgets]], e.g. thermostats, breakout boards (see sidebar)
 * [[STM8 programming tips|STM8S Programming]] with a focus on SDCC (assembler, C-compiler and simulator)
-* some findings about [[STM8 Low Density device families|STM8 Low Density Devices]]
+* comparison of [[STM8 Low Density device families|STM8 Low Density Devices]]
 
-Some topics, mainly community contributions, can be accessed by clicking *Pages* in the sidebar. The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of information.
+Most pages are directly listed in the sidebar, while other some topics can be accessed by clicking **Pages**. The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of information.
+
+If you want to contribute a page or work on a topic, please create an issue. 
 
 ## About STM8 eForth
 
@@ -20,11 +22,9 @@ Thanks to innovations and contributions from experienced and skilled members of 
 
 STM8 eForth is a very lightweight interactive Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio:
 
-The STM8 architecture is very well suited for interactive embedded Forth systems. STM8 eForth provides carefully designed embedded control features (e.g. background and idle tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach. Interactive development is possible even with STM8S Low Density devices (for an example see [W1209 data logging thermostat](https://github.com/TG9541/W1209)), but STM8S Medium and High Density devices, as well as most devices of the STM8L family, are also supported.
+The STM8 architecture is very well suited for interactive embedded Forth systems. STM8 eForth provides carefully designed embedded control features (e.g. Background and Idle Tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach for board support. Even with STM8S Low Density devices interactive development is possible (e.g. [W1209 data logging thermostat](https://github.com/TG9541/W1209)). STM8S Medium and High Density devices and most STM8L devices are also supported.
 
-STM8 eForth favors a practical approach with respect to standardization: when gaps in the original eForth functionality have to be filled, Forth-79, Forth-83, FIG-Forth, ANS-Forth or later standardization attempts are taken for inspiration.
-
-Experienced Forth practitioners found STM8 eForth very usable, even when compared with open-source µC Forth systems that have a richer feature set, or that target more powerful hardware.
+Experienced Forth practitioners found STM8 eForth very usable, even when compared with open-source µC Forth systems that have a richer feature set, or that target more powerful hardware. STM8 eForth favors a practical approach with respect to standardization: when gaps in the original eForth functionality have to be filled, inspiration is taken from Forth-79, Forth-83, FIG-Forth or ANS-Forth. Some solutions for embedded devices are cutting-edge (e.g. Manfred Marlow's `VOC` extensions).
 
 ## Goals of the STM8 eForth Project
 
