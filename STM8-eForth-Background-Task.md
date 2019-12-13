@@ -46,8 +46,9 @@ The following code is example for an interactive background task: a very simple 
 \ set = 'A': display address
 \ +   = 'B': increment address
 \ -   = 'D': decrement address 
+NVM
+VARIABLE monaddr
 
-VARIABLE monaddr  
 : inc ( -- )     \ increment monaddr
   1 monaddr +! ; 
 : dec ( -- )     \ decrement monaddr
@@ -59,16 +60,21 @@ VARIABLE monaddr
 : disp ( -- )    \ show monaddr while key pressed
   monaddr BKEY IF ? ELSE  @ C@ . THEN ;
 
-: ledmon ( -- )  \ react on key
+: montask ( -- )  \ react on key
   HEX ?KEY IF cadr ELSE disp THEN ;
 
-128 monaddr !  \ set address
-' ledmon BG !  \ start in background
+: startup ( -- )
+  128 monaddr !  \ set address
+  [ ' montask ] LITERAL BG !  \ start in background
+  HI ;
+
+' startup 'BOOT !
+RAM
 ```
 
-The task will then be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
+The word `montask` will be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
 
-The startup routine is vectored, and using `'BOOT` an initialization word can be started to set the background vector `BG`.
+The initialization word `startup` `'BOOT` an initialization word can be started to set the background vector `BG`.
 
 # Background Task technical background 
 
