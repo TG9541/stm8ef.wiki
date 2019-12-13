@@ -40,7 +40,7 @@ It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
 
 Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). The support code for boards with LCD or LED displays can map background task character I/O to the words `KEY?` and `EMIT`, and a simple form of "keyboard repeat" makes creating menus trivially easy. 
 
-The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board:
+The following very simple RAM monitor for the W1209 board (or similar) is an example for an interactive background task:
 
 ```
 \ Simple W1209 7-Seg Display Memory Monitor
