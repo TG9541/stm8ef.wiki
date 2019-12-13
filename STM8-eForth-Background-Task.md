@@ -41,13 +41,26 @@ Due to dedicated character I/O support background tasks can also be used for imp
 The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board:
 
 ```
-( W1209 memory monitor - key mapping set:'A', +:'B' , -:'D' )
+\ Simple W1209 7-Seg Display Memory Monitor
+\ key mapping 
+\ set = 'A': display address
+\ +   = 'B': increment address
+\ -   = 'D': decrement address 
+
 VARIABLE monaddr  
-: inc ( -- ) 1 monaddr +! ;                            \ increment monaddr
-: dec ( -- ) -1 monaddr +! ;                           \ decrement monaddr
-: cadr ( -- ) DUP 66 = IF inc THEN 68 = IF dec THEN ;  \ react on keys "+" and "-"
-: disp ( -- ) monaddr BKEY IF ? ELSE  @ C@ . THEN ;    \ show monaddr while key pressed
-: ledmon ( -- ) HEX ?KEY IF cadr ELSE disp THEN ;      \ react on key
+: inc ( -- )     \ increment monaddr
+  1 monaddr +! ; 
+: dec ( -- )     \ decrement monaddr
+  -1 monaddr +! ;
+
+: cadr ( -- )    \ react on keys "+" and "-"
+  DUP 66 = IF inc THEN 68 = IF dec THEN ;
+
+: disp ( -- )    \ show monaddr while key pressed
+  monaddr BKEY IF ? ELSE  @ C@ . THEN ;
+
+: ledmon ( -- )  \ react on key
+  HEX ?KEY IF cadr ELSE disp THEN ;
 
 128 monaddr !  \ set address
 ' ledmon BG !  \ start in background
