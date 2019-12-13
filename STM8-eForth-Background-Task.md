@@ -36,7 +36,9 @@ $40 timemask !
 $80 timemask ! \ interactive: slower flashing
 ```
 
-Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). 
+It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
+
+Due to dedicated character I/O support background tasks can also be used for implementing a simple user interface (like a parameter settings menu). The support code for boards with LCD or LED displays can map background task character I/O to the words `KEY?` and `EMIT`, and a simple form of "keyboard repeat" makes creating menus trivially easy. 
 
 The following code is example for an interactive background task: a very simple RAM monitor for the W1209 board:
 
@@ -50,7 +52,8 @@ NVM
 VARIABLE monaddr
 
 : inc ( -- )     \ increment monaddr
-  1 monaddr +! ; 
+  1 monaddr +! ;
+
 : dec ( -- )     \ decrement monaddr
   -1 monaddr +! ;
 
@@ -64,7 +67,7 @@ VARIABLE monaddr
   HEX ?KEY IF cadr ELSE disp THEN ;
 
 : startup ( -- )
-  128 monaddr !  \ set address
+  128 monaddr !  \ initialize address
   [ ' montask ] LITERAL BG !  \ start in background
   HI ;
 
@@ -72,9 +75,7 @@ VARIABLE monaddr
 RAM
 ```
 
-The word `montask` will be executed by the 5ms ticker interrupt. It can be stopped by changing the execution word address to null, e.g. `0 BG !`.
-
-The initialization word `startup` `'BOOT` an initialization word can be started to set the background vector `BG`.
+The word `startup` sets the Background Task address `BG` to `montask` so that it will be executed by the 5ms ticker interrupt. The start-up word is then put into the initialization chain by setting `'BOOT`. The monitor will now run concurrently to the Forth console.
 
 # Background Task technical background 
 
