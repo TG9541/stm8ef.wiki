@@ -1,8 +1,8 @@
 # Getting Started with STM8 Programming
 
-This page once started as a scratchpad for the authors first steps to programming STM8 chips with Open Source Software. Now its purpose is to share information on this subject (and on STM8 eForth too, of course ;-) ).
+This page once started as a scratchpad for the authors first STM8 programming attempts with Open Source Software. It has evolved into a page for sharing information on the same subject (and on STM8 eForth too, of course ;-) ).
 
-Most commercial tools for STM8 (e.g. the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) require Windows to work. Linux FOSS tools, however, can be [used in Docker containers](https://github.com/TG9541/docker-sdcc) which is a perfect fit for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) of embedded systems (something you won't hear commercial tool providers bragging about). The free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain enables building and testing STM8 code in a cloud computing environment! 
+Most commercial tools for STM8 (e.g. the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)) use the Windows platform. Linux FOSS tools, however, can be [used in Docker containers](https://github.com/TG9541/docker-sdcc) and are a perfect fit for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) of embedded systems (something you won't hear commercial tool providers bragging about). The free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain enables building and testing STM8 code in a cloud computing environment! 
 
 Most FOSS tools available are platform independent (e,g. Linux, macOS and Windows). Some can be used as Linux binaries on Windows10 WSL. Some use it on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), on an Odroid, or even on a Mac for STM8 development.
 
