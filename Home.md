@@ -48,6 +48,8 @@ eForth is based on a set of about 30 Forth core words written in assembly or C i
 
 Originally eForth was a DTC Forth (versions 1.x use an "inner interpreter"), some later implementation, like STM8 eForth, use the STC approach (versions 2.x use subroutine calls).
 
+Some eForth loop idioms, like `FOR .. AFT .. THEN .. NEXT` are notoriously "under-documented" - the page [[eForth FOR .. NEXT]] provides the "missing docs".
+
 ## About Forth
 
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others.
