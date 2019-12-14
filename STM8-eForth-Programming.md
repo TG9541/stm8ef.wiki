@@ -198,7 +198,25 @@ param .<enter> 230 ok
 
 Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
 
-In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow. Exchanging data between the *return stack* and the *data stack* with `>R`, `R>` and `R@` should be done with care.
+## Using the Return Stack
+
+Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
+
+The word for moving data between the data stack and the return stack are:
+
+* `>R` pop a word from the data stack and push it to the return stack
+* `R@` read the top of the return stack and push it to the data stack  
+* `R>` pop a word from the return stack and push it to the data stack  
+
+Using the return stack should be done with care: any Forth programmer quickly learns that a `>R` or `R>` too many will crash the program!
+
+Here is an example:
+
+```Forth
+: RROT ( n1 n2 n3 -- n3 n1 n2 )
+  SWAP >R SWAP R> ;
+```
+`RROT` rotates the 3 topmost values on the stack in the opposite direction of `ROT`: `1 2 3 RROT` will result in `3 1 2` on the stack (an alternative implementation would be `: RROT ROT ROT ;` but the one above is faster).
 
 ## Constants and Variables
 
@@ -247,7 +265,7 @@ For accessing cells in an array works with simple math:
 ```
 
 In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
-
+  
 ## Counted Loops in STM8 eForth
 
 Like all eForth implementations provides the counted loop structure `FOR .. NEXT`:
@@ -291,6 +309,7 @@ Aborting counted loops with `LEAVE` is straightforward: aborting `DO .. LOOP` st
       I .
       DUP I = IF
          ."  leaving!"
+         LEAVE
       THEN
    LOOP DROP ;
 2 4 0 test-leave 0 1 2 leaving! ok
