@@ -268,7 +268,7 @@ In `NVM` mode STM8 Forth implements a basic RAM management for variables, which,
   
 ## Counted Loops in STM8 eForth
 
-Like all eForth implementations provides the counted loop structure `FOR .. NEXT`:
+STM8 eForth, like all eForth implementations, provides the counted loop structure `FOR .. NEXT`:
 
 ```Forth
 : countdown ( n -- ) 
@@ -276,10 +276,13 @@ Like all eForth implementations provides the counted loop structure `FOR .. NEXT
 
 9 countdown 9 8 7 6 5 4 3 2 1 0 ok
 ```
+`FOR .. NEXT` keeps the loop counter on the return stack (`I` is an alias for `R@`).
 
-`FOR .. NEXT` has some surprising properties, and "pure eForth" uses idiomatic structures as a work around. Please refer to the discussion of [[eForth FOR .. NEXT]] for details.
+Note that "pure eForth" uses idiomatic structures with `AFT` and `WHILE` with rather surprising properties - refer to [[eForth FOR .. NEXT]] for details.
 
-Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`, and unlike "pure eForth" STM8 eForth provides this structure, too. 
+Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`. Unlike "pure eForth" STM8 eForth provides this structure, too!
+
+`DO .. LOOP` not only keeps both the loop counter and the limit on the return stack. The loop increment can be any number (also negative) and it's easy to `LEAVE` a loop without needing to clean up the return stack.
 
 Here is a basic example:
 
@@ -291,6 +294,23 @@ Here is a basic example:
 ```
 The input `5 -3 test-doloop` results in the output ` -3 -2 -1 0 1 2 3 4 ok`.
 
+Sometimes when one uses nested loops it's necessary to access the outer loop counter. In that case a bit of return stack yoga can help:
+
+```Forth
+: asctable ( -- )
+  5 FOR CR 15 FOR 
+    127 R> R@ SWAP >R 16 * I + - EMIT 
+  NEXT NEXT ;
+asctable
+ !"#$%&'()*+,-./
+0123456789:;<=>?
+@ABCDEFGHIJKLMNO
+PQRSTUVWXYZ[\]^_
+`abcdefghijklmno
+pqrstuvwxyz{|}~ ok 
+```
+Using return stack manipulation in this example is, of course, for demonstration. It's also possible (and easier) to use the data stack for bringing the outer loop counter into the inner loop.
+
 With `DO .. +LOOP` any loop increment can be used, including negative numbers or even variables: 
 
 ```Forth
@@ -301,7 +321,7 @@ With `DO .. +LOOP` any loop increment can be used, including negative numbers or
 11 20 test-do+loop 20 18 16 14 12 ok
 ```
 
-Aborting counted loops with `LEAVE` is straightforward: aborting `DO .. LOOP` structure automatically removes loop counter and limit from the return stack:
+Aborting counted loops with `LEAVE` is straightforward: it automatically removes loop counter and limit from the return stack:
 
 ```Forth
 : test-leave ( n n n -- )
@@ -315,7 +335,7 @@ Aborting counted loops with `LEAVE` is straightforward: aborting `DO .. LOOP` st
 2 4 0 test-leave 0 1 2 leaving! ok
 ```
 
-If memory foot print is an issue, as an STM8 eForth build option, the `DO..LOOP` structure can removed from the core (the "pure eForth" counted loop structure `FOR .. NEXT` usually gets the job done).
+Note that the `DO..LOOP` structure can removed from the core if memory is an issue (as the eForth system shows the "pure eForth" counted loop structure `FOR .. NEXT` usually gets the job done).
 
 ## Setting Board Outputs
 
