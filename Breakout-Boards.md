@@ -34,13 +34,13 @@ Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpr
 
 ## STM8S103F3P6 Breakout Board
 
-For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". The common $0.60 boards provide the following features:
+For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is a "must-have". These boards provide the following features:
 
 * [STM8S103F3P6][S103] (8K Flash, 1K RAM, 640 bytes EEPROM), no crystal
-* 4 Pin SWIM target interface (connects 1:1 to the ST-LINK SWIM connector) 
+* 4 Pin ICP interface (connects 1:1 to the ST-LINK SWIM connector) 
 * a reset switch
 * a Micro USB connector for power supply (with 3.3V regulator, and blue or red "power LED")
-* red LED on port B5 for "blinking LED experiment"
+* red LED on port PB5 for "blinking LED experiment"
 
 ![STM8S003F3P6 breakout](https://ae01.alicdn.com/kf/HTB1NfBaPVXXXXbcXpXXq6xXFXXX6/5pcs-lot-STM8S103F3P6-system-board-STM8S-STM8-development-board-minimum-core-board.jpg_220x220.jpg)
 
@@ -54,17 +54,22 @@ Pin STM8S103F3P6| Port |Connect to
 3|PD6|serial interface "TTL" TxD 
 7|GND|serial interface "GND"
 
-Alternatively the SWIMCOM image which provides half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1) can be used (see section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards)).
+Other images will work too: 
+* the lean-and-mean CORE image
+* the SWIMCOM image with half-duplex communication through STM8S003F3P6 pin17 (SWIM/PD1)
+* the STM8S001J3M3 image that uses pin 2 (PD5/UART_TX) in half-duplex mode 
+
+Section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards) explains how to use half-duplex mode.
 
 ### Limitations of common STM8S103F3P6 Breakout Boards 
 
 * for battery powered devices it might be necessary to remove the 3.3V regulator and the power LED
-* when using the 5V power supply of a Chinese ST-LINK-V2 dongle, the 3.3 V regulator on the backside of the board will overheat - only the 3.3V supply may be used!
-* when the I2C interface on ports B4 and B5 is used, the LED at B5 may have some impact on the bus
+* when using the 5V power supply of an STLINK-V2 dongle, the 3.3 V regulator on the backside of the board will overheat - no more than 3.3V may be connected to the ICP VDD pin!
+* the LED at PB5 might have some effect on the I2C interface (ports PB4 and PB5) 
 
 ### Simple Demo
 
-The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console might look like this:
+The MINDEV binary maps bit0 of the `OUT!` word to the LED on PB5. A simply "blinky" for the console might look like this:
 
 ```
 \ Blinky using the background task
@@ -78,7 +83,7 @@ The LED is mapped to bit0 of the `OUT!` word. A simply "blinky" for the console 
 \ type "0 BG !" to stop the task
 ```
 
-Please refer to [[STM8 eForth Programming]] and to [[STM8 eForth Background Task]] for your next steps. For interactive programming [e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-e4thcom) is recommended. 
+Please refer to [[STM8 eForth Programming]] and to [[STM8 eForth Background Task]] for your next steps. For interactive programming [e4thcom](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-e4thcom) is recommended but any "dumb terminal" at "9600/N/8/1" will work. 
 
 ### Building MINDEV
 
@@ -256,7 +261,7 @@ It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, bu
 
 Although it's possible to disable the UART through the console and thus regain access to `PD1/SWIM` the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases) which uses UART1_TX in bi-directional half-duplex mode (2-wire mode) is safer option. 
 
-With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with picocom, or e4thcom.
+With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with Picocom, or e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
