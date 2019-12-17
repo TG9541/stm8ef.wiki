@@ -311,6 +311,15 @@ pqrstuvwxyz{|}~ ok
 ```
 Using return stack manipulation in this example is, of course, for demonstration. It's also possible (and easier) to use the data stack for bringing the outer loop counter into the inner loop.
 
+```Forth
+: asctable ( -- )
+  5 FOR CR I 15 FOR 
+    127 OVER 16 * I + - EMIT
+  NEXT DROP NEXT ;
+```
+
+Here, `I` is used both for the outer and for the inner loop counter. `OVER` copies the outer loop counter in each inner loop cycle. `DROP` removes it from the stack at the end of the inner loop.
+    
 With `DO .. +LOOP` any loop increment can be used, including negative numbers or even variables: 
 
 ```Forth
