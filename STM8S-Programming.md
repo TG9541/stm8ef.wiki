@@ -10,7 +10,7 @@ If you're looking for an STM8 breakout board the [breakout bpards ](https://gith
 
 If you're used to programming C you may find the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) useful for exploring STM8 features, for testing a new PCB step by step and for test automation, or for prototyping new ideas (e.g. use Forth as a scripting engine in your C application). In some cases Forth might be the interactive feature [you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
 
-In any case it's worth a try: get a binary from the [releases](https://github.com/TG9541/stm8ef/releases) page, and try flashing it to your STM8 board!
+In any case it's worth a try: get a binary from the [releases](https://github.com/TG9541/stm8ef/releases) page, and try flashing your STM8 board - in the next sections you'll need a binary for practicing anyway ;-) 
 
 ## Flashing the STM8
 
@@ -21,7 +21,7 @@ The normal way of programming an STM8 device is soldering it on a circuit board 
 2. identify the VDD (supply) pin and connect 3.3V from your STLINK programmer
 3. connect NRST and SWIM the remaining pins and try to read from your device (see below)
 
-If this doesn't work try different pin combinations in steps 2 and 3. I´ve never seen a STM8 board die that way (I tried ;-) ), avoid using 5V (unless you're certain that your board runs on 5V), and never reverse the GND and VDD.
+If this doesn't work try different pin combinations in steps 2 and 3. I've never seen a STM8 board die that way (I tried ;-) ), avoid using 5V (unless you're certain that your board runs on 5V), and never reverse the GND and VDD.
 
 Note that sometimes PCB manufacturers chose to program uCs before assembly, and their design doesn't provide an ICP connector. Often `PD1/SWIM` can be traced but the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
 
@@ -34,7 +34,7 @@ After the initial programming with ICP, [STM8 eForth uses IAP](https://github.co
 
 **Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
-**STM8L101 is different**: IAP in STM8Lx5x devices, e.g. STM8S050J3M3 or STM8L152R8T6, works like in STM8S. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, have IAP features incompatible with STM8S. I don't give up easily, but I'm not likely to provide STM8 eForth support for these.
+**STM8L101 is different**: IAP in STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) works just like in STM8S. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, use an IAP method that's not compatible with STM8S. I don't give up easily, but don't expect STM8 eForth support for these STM8L101 devices anytime soon.
 
 ### STM8FLASH for Linux Systems
 
@@ -74,7 +74,7 @@ Running `stm8flash` without parameters will show the command line options.
 
 ### Resetting STM8S devices to factory defaults
 
-For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their Blinking LED "intellectual property" by setting the Flash protection option bits. The result is the following error message when you try to do anything useful with your board:
+For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their "Blinking LED intellectual property" by setting the Flash protection option bits. The result is the following error message when you try to actually use your board:
 
 ```
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
@@ -91,6 +91,7 @@ Determine OPT area
 Writing binary file 11 bytes at 0x4800... OK
 Bytes written: 11
 ```
+There is also a defaults file for Medium Density devices (STM8S105). Find out more about differences between the device families [[here|STM8 Low Density Devices]].
 
 ### Setting STM8 Option Bytes from the Command Line
 
@@ -112,7 +113,7 @@ echo "00 00 ff 01 fe 00 ff 00 ff 00 ff" | xxd -r -p > set_opt2_to_1.bin
 stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w set_opt2_to_1.bin
 ```
 
-Hint: in STM8 eForth the library word [`OPT!`](https://github.com/TG9541/stm8ef/blob/master/lib/OPT!) can be used for interactive or program controlled setting of option bytes (an example is the [servo control demo](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)).
+Hint: in STM8 eForth the library word [`OPT!`](https://github.com/TG9541/stm8ef/blob/master/lib/OPT!) can be used for interactive (or program controlled) setting of option bytes (an example is the [servo control demo](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)).
 
 ### Setting STM8 Option Bytes with STVP
 
