@@ -227,7 +227,7 @@ Patched for the cheap [STM8S103F3 breakout board](http://www.aliexpress.com/whol
 
 led.c
 
-```
+```C
 #include <stdint.h>
 
 #define CLK_DIVR	(*(volatile uint8_t *)0x50c6)
