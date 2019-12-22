@@ -1,47 +1,51 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3P6 (sometimes STM8S003F3P6). It offers 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The board used to be listed as "C0135", but that label has since been abandoned. The usual sourcing sites (e.g. AliExpress) reliably list the board when you search for ["Relay STM8S103"][C0135]. The retail price can be as low as $8.00 which makes it an interesting board for small control applications.
+The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] (it used to be listed as "C0135" but that label has been abandoned). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
 
-There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.
+There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.  
 
-If you care for MODBUS: the stock firmware MODBUS server implementation doesn't meet basic timing requirements (some MODBUS clients might not work, see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). Note that there is a GitHub project that provides a [**STM8 eForth based MODBUS**](https://github.com/TG9541/stm8ef-modbus) implementation. 
+The V1.06 variant looks like this:
+
+![C0135_Text](https://user-images.githubusercontent.com/5466977/64919487-9f176200-d7ab-11e9-9a4f-00d0d6d24ceb.png)
 
 The relay board has the following characteristics:
 
-* STM8S103F3P6, SWIM interface on 4 pin header (pins unpopulated)
+* STM8S103F3P6 (sometimes STM8S003F3P6), SWIM interface on 4 pin header (pins unpopulated)
 * 12V power supply for relays, 3.3V internal supply voltage (not "5V" as often advertised)
 * 8MHz crystal (the HSI can be used for 16MHz operation)
 * unprotected GPIOs on terminals, two of them with analog input, two with counter/PWM option
 * RS485 interface (e.g. for MODBUS), or
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
-The inputs are basically unprotected 3.3V GPIOs, and it's possible to use some of them as analog inputs, timer inputs or PWM outputs. 
+The inputs are basically unprotected 3.3V GPIOs, and it's possible to use some of them as analog inputs, timer inputs or PWM outputs. Some sellers [claim][C0135_claim] that the GPIOs are "3V - 30V" inputs. They are not. If you work with with 24V PLC components you may be able to use NPN sensors but be aware that if a sensor loses GND the STM8S103 is likely to be damaged (unless you use a protective circuit, e.g. a zener diode).
+
+If you care for MODBUS: the stock firmware MODBUS implementation doesn't meet basic timing requirements and some MODBUS clients might not work: see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398). Note that there is a GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation.
 
 ## Getting Started
 
-Set aside about $10 for the C0135 board, an ST-Link V2 programmer, and a "TTL serial interface". Keep in mind that budget delivery from China can take anywhere between 10 and 60 days, so better order now, and enjoy having it handy on the next rainy Sunday morning.
-
-![C0135_Text](https://user-images.githubusercontent.com/5466977/64919487-9f176200-d7ab-11e9-9a4f-00d0d6d24ceb.png)
-
-For getting started, get a C0135 board ($6 to $8), and the items below:
+For getting started set aside about $10 for the C0135 board ($6 to $8), an ST-Link V2 programmer and a "TTL serial interface". You'll also need a soldering iron and some pin headers:
 
 Programmer|TTL-Serial-Interface|soldering tools|or test-clips 
 -|-|-|-
 ![Programmer](https://ae01.alicdn.com/kf/HTB1QVvYRXXXXXa5XFXXq6xXFXXXP/ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)|![TTL-Serial](https://ae01.alicdn.com/kf/HTB1x__9OFXXXXc7XVXXq6xXFXXX6/-Free-Shipping-CH340-module-USB-to-TTL-CH340G-upgrade-download-a-small-wire-brush-plate.jpg_220x220.jpg)|![soldering-iron and pin headers](https://user-images.githubusercontent.com/5466977/69313210-32986380-0c31-11ea-8780-159231a49549.png)|![test-clips](https://user-images.githubusercontent.com/5466977/64919984-48f9ed00-d7b2-11e9-97f9-51145d98a687.png)
+
+Here are some hints for your shopping list:
 
 * a cheap USB ST-Link-V2 dongle (about $2 - the ST-Link adapter on any STM8S/STM32 ST Discovery Board works, too)
 * a USB to "TTL" RS232 dongle, e.g. CH340 or PL2303 based ($0.50 to $0.80 - the serial interface of many Arduino boards or USB interfaces for old mobile phones should also work)
 * some single row headers and a soldering iron (basic soldering irons with heater controls for ab $5, like the one shown, are usable - digital control for $15 is better)
 * instead of soldering test clips can be used for connecting the ST-Link or the RS232 dongle to the C0135 interface pads
 
+Keep in mind that budget delivery from China can take anywhere from 10 to 60 days, so better order now, and enjoy having it handy on the next rainy Sunday morning. 
 
-The Forth community cares about on-boarding, so please feel free to open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you have any questions!
+The STM8 eForth community is supportive - please open a [support ticket](https://github.com/TG9541/stm8ef/issues) if you have questions!
 
 For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
 
 Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpress.com/2017/10/24/berkenalan-dengan-board-stm8s103f3p6-yang-mungil/) that guides the reader through using the ST-Link dongle, flashing STM8 eForth and setting up a serial console.
 
 [C0135]: https://www.aliexpress.com/w/wholesale-Relay-STM8S103.html?SearchText=Relay+STM8S103
+[C0135_claim]: https://www.aliexpress.com/item/4000180613620.html
 
 ## C0135 Forth Support
 
@@ -203,16 +207,12 @@ In the (not unlikely case) that you plan to use a cheap "Black-Green USB-RS485" 
 Doing a design review with the engineer who made this board would be fun:
 
 * The inputs are "Arduino grade". Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for careful use:
-  * apply an external protection circuit
-  * keep wires short
-  * consider using the 3.3V supply from header J13 to feed your external circuit
+  * consider using the 3.3V supply from header J13 to feed your external circuit and keep wires short, or 
+  * use "NPN sensors" and apply an external protection circuit (e.g. a 3V zener diode)
 * The PCB space for opto-isolated relay drivers is "waste": a transistor alone would have been sufficient, and the board space could have been better used for basic input protection
 * purpose of the 220 µF electrolytic capacitor in the µC supply is unclear
-
-* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC.
-
+* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC
 * The 8MHz crystal is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
-
 * For typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
 
 The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where life or property are at stake.
