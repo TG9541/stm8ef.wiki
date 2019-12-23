@@ -2,7 +2,7 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] (it used to be listed as "C0135" but that label has been abandoned). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
 
-There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't provide pads for a UART header, which is a clear disadvantage, and it's unknown if other differences exist.  
+There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes V1.06 boards. V1.00 boards variant don't have serial interface (UART) pads, and it's unknown if other differences exist.  
 
 The V1.06 variant looks like this:
 
@@ -11,9 +11,11 @@ The V1.06 variant looks like this:
 The relay board has the following characteristics:
 
 * STM8S103F3P6 (sometimes STM8S003F3P6), SWIM interface on 4 pin header (pins unpopulated)
-* 12V power supply for relays, 3.3V internal supply voltage (not "5V" as often advertised)
+* 12V power supply for relays, internal 3.3V supply (not "5V" as often advertised)
 * 8MHz crystal (the HSI can be used for 16MHz operation)
-* unprotected GPIOs on terminals, two of them with analog input, two with counter/PWM option
+* plain (unprotected) GPIOs on terminals
+  * IN1 ... IN4: 3.3V I/O w/ counter/PWM option (PC6, PC7, PD2, PD3)
+  * IN1 ... IN2: 3.3V analog input option (PD2, PD3)
 * RS485 interface (e.g. for MODBUS), or
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
@@ -192,13 +194,14 @@ Pin STM	Connected to
 19  PD2	IN2 (AIN3, TIM2_CH3)
 20  PD3	IN1 (AIN4, TIM2_CH2)
 ```
+
+![STM8S103F3P6](https://user-images.githubusercontent.com/5466977/28499339-9d925c12-6fb3-11e7-9eae-8b008cb069ee.png)
+
 ## RS485 Interface
 
 According to the datasheet the [SP3485](https://www.exar.com/ds/sp3485_100_061912.pdf) transceiver IC has standard [SN75176B](http://www.ti.com/lit/ds/symlink/sn75176a.pdf) features. It's specified for 3.3V supply but it's 5V tolerant, and the "absolute maximum rating" of 6V indicates that it can be operated at 5V as well (in case someone wants to modify the C0135 board to 5V operation by simply replacing the linear regulator).
 
 ![SP3485](https://user-images.githubusercontent.com/5466977/34650026-2ac4e962-f3ba-11e7-8fe9-5bbcc7faa701.png)
-
-`/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the RS485 bus is blocked in the  case of (most) µC failures.
 
 In the (not unlikely case) that you plan to use a cheap "Black-Green USB-RS485" interface on the PC side for testing there is a [review on Hack-a-Day](https://hackaday.io/project/167532-modbus-things-with-stm8-eforth/log/168474-finding-the-culprit).
 
@@ -206,13 +209,14 @@ In the (not unlikely case) that you plan to use a cheap "Black-Green USB-RS485" 
 
 Doing a design review with the engineer who made this board would be fun:
 
-* The inputs are "Arduino grade". Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for careful use:
+* the inputs are "Arduino grade". Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for careful use:
   * consider using the 3.3V supply from header J13 to feed your external circuit and keep wires short, or 
   * use "NPN sensors" and apply an external protection circuit (e.g. a 3V zener diode)
-* The PCB space for opto-isolated relay drivers is "waste": a transistor alone would have been sufficient, and the board space could have been better used for basic input protection
-* purpose of the 220 µF electrolytic capacitor in the µC supply is unclear
-* The diode-OR for RxD from header J5.3, and the RS485 transceiver is almost pointless, since the RS485 driver is controlled by PB5. On the plus side, one can connect a "TTL" 5V RS232 interface with no risk of damaging the µC
-* The 8MHz crystal is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
-* For typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
+* the PCB space for opto-isolated relay drivers is "waste": a transistor alone would have been sufficient, and the board space could have been better used for basic input protection
+* the purpose of the 220 µF electrolytic capacitor in the µC supply is unclear
+* the RS485 driver's `/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the board will block the RS485 bus in the case of most µC failures! When writing MODBUS code take care that the first thing you do after reset is pulling PB5 low.
+* the diode-OR for RxD from header J5.3, and the RS485 transceiver is pointless, since when PB5 is low the RS485 driver wwill block the UART anyway
+* the 8MHz crystal, instead of 16MHz, is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
+* for typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
 
-The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where life or property are at stake.
+The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where someone's health or property is at stake.
