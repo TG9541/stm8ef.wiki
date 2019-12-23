@@ -209,13 +209,13 @@ In the (not unlikely case) that you plan to use a cheap "Black-Green USB-RS485" 
 
 Doing a design review with the engineer who made this board would be fun:
 
-* the inputs are "Arduino grade". Unprotected port pins on screw terminals, and no 3.3V voltage output, calls for careful use:
+* the inputs are "Arduino grade": unprotected GPIOs on screw terminals, and no 3.3V voltage output, calls for careful use:
   * consider using the 3.3V supply from header J13 to feed your external circuit and keep wires short, or 
-  * use "NPN sensors" and apply an external protection circuit (e.g. a 3V zener diode)
+  * use "NPN sensors" and apply an external protection circuit (e.g. a 3.3V zener diode)
 * the PCB space for opto-isolated relay drivers is "waste": a transistor alone would have been sufficient, and the board space could have been better used for basic input protection
 * the purpose of the 220 µF electrolytic capacitor in the µC supply is unclear
-* the RS485 driver's `/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the board will block the RS485 bus in the case of most µC failures! When writing MODBUS code take care that the first thing you do after reset is pulling PB5 low.
-* the diode-OR for RxD from header J5.3, and the RS485 transceiver is pointless, since when PB5 is low the RS485 driver wwill block the UART anyway
+* the RS485 driver's `/RE` and `DE` are both connected to PB5, pulled high by a R21 (10k). This means that the board will block the RS485 bus in the case of most µC failures! When writing code for RS485 take care that the first thing you do after reset is pulling PB5 low.
+* the diode-OR for RxD from header J5.3, and the RS485 transceiver is pointless, since when PB5 is low the RS485 driver will block the UART anyway
 * the 8MHz crystal, instead of 16MHz, is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
 * for typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
 
