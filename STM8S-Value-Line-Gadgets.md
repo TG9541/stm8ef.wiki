@@ -1,6 +1,6 @@
 ## The Case for Tinkering with STM8S: Chinese Gadgets
 
-STM8S Value Line [STM8S003F3P6][S003] controllers provide powerful on-chip peripherals, and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent. 
+Cheap STM8S Value Line [STM8S003F3P6][S003] controllers have powerful on-chip peripherals and a generous number of port pins. Compared with other low-cost µCs the value/price ratio is excellent.
 
 ![STM8S003F3P6](https://ae01.alicdn.com/kf/HTB1KiyJLXXXXXXSaXXXq6xXFXXXr/Free-shipping-100pcs-lot-STM8S003F3P6-STM8S003F-TSSOP-20-IC.jpg_220x220.jpg)
 
@@ -14,7 +14,7 @@ Many cheap Chinese control boards are based on low-cost STM8S µCs:
 * many [[thermostat boards|STM8S-Value-Line-Gadgets#Thermostats]] in the $2.00 to $4.00 range, e.g. [[W1219|Board W1219]], [[W1401|Board W1401]] or [W1701](https://github.com/TG9541/stm8ef/issues/23)
 * many more boards, see [[Voltmeters|STM8S-Value-Line-Gadgets#Voltmeters]], and [[Other Boards|STM8S-Value-Line-Gadgets#Other-Boards]]. 
 
-Most "cheap gadgets" are the result of "not so great" engineering. However, many boards widely available, and you can't beat the price. No matter how cheap, these boards are more reliable than the average hobby solution (e.g. an Arduino clone with "shields").
+Most "cheap gadgets" are the result of "not so great" engineering. However, many boards widely available, and you can't beat the price. No matter how cheap, these boards are more reliable than the average hobby solution (e.g. an Arduino clone with "shields") even if manufacturers today often use the mostly pin compatible [N76E003AT20](https://github.com/TG9541/stm8ef/issues/156), a MCS-51 type µC, that doesn't have the elegant ICP and IAP programming features of the  STM8. The boards are very affordable even if you have to replace the µC! 
 
 [STM8 eForth](https://github.com/TG9541/stm8ef) is like an interactive OS for STM8 µCs: a ["REPL" console](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) with interpreter and compiler, a "dictionary" of words (e.g. user programs, routines, functions, or constants), easy to use multitasking and an autostart feature. It's like an early 80s BASIC computer that runs on the µC, and it can be used as building blocks for your application. A [serial terminal](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) is used for interacting with the Forth console, but it's also possible to connect a keyboard and a display with the help of character I/O drivers.
 
