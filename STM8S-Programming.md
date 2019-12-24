@@ -2,11 +2,11 @@
 
 This page once was started as a scratchpad for the authors first steps to STM8 programming with OSS. It has since evolved into a page for sharing information on the same subject (and on STM8 eForth too, of course ;-) ).
 
-Most commercial tools for STM8 depend on Windows (e.g. the [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf)). FOSS tools, however, run on Linux and other platforms (often including Windows) and can be [used in Docker containers](https://github.com/TG9541/docker-sdcc). They are a perfect fit for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef), including automated test, of embedded systems. This is something you won't hear commercial tool providers bragging about (try to install a license on [Travis-CI](https://travis-ci.org/TG9541/stm8ef)). On the other hand, the free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain enables building and testing STM8 code in a cloud computing environment, and the quality of the produced code is competitive. 
+FOSS tools run on Linux and other systems (including Windows) and can be [used in Docker](https://github.com/TG9541/docker-sdcc). They are perfect for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) and test automation. This is something you won't hear commercial tool providers bragging about - just try installing a license on [Travis-CI](https://travis-ci.org/TG9541/stm8ef)! The free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain enables building and testing STM8 code in a cloud computing environment, and the quality of the produced code is competitive. 
 
-Most Linux binaries can be used on Windows10 WSL (the rest should work on WSL2 but I didn't try that). Some people have used SDCC (and the additional tools for building STM8 eForth) on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), Odroid, or a Mac.
+Most Linux binaries can be used on Win 10 WSL (the rest should work on WSL2 but I didn't try that). Some people have used SDCC (and the tools for building STM8 eForth) on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), Odroid, or a Mac.
 
-If you're looking for an STM8 breakout board the [breakout bpards ](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) is worth visiting, and then there are [[low cost boards|STM8S Value Line Gadgets]] that might be a good fit for your automation project.
+If you're looking for prototyping hardware the [STM8 breakout board](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) is worth visiting, and then there are [[low cost boards|STM8S Value Line Gadgets]] that might be a good fit for your automation project.
 
 If you're used to programming C you may find the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) useful for exploring STM8 features, for testing a new PCB step by step and for test automation, or for prototyping new ideas (e.g. use Forth as a scripting engine in your C application). In some cases Forth might be the interactive feature [you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
 
@@ -131,6 +131,8 @@ Notable gaps in the documentation for STM8 include linker, the assembly-C-interf
 
 ### SDCC: using the Assembler
 
+I've never used the free-to-use [ST STM8 Assembler](http://www.st.com/content/ccc/resource/technical/document/user_manual/b8/61/d0/68/83/82/4f/2b/CD00056470.pdf/files/CD00056470.pdf/jcr:content/translations/en.CD00056470.pdf) since it requires Windows. Since µC assembler code isn't known for portability (e.g. macros, includes, lifetime of symbols ...) the main question is if it works well in a tool chain (as long as it isn't too limited).
+
 The SDCC tool chain uses a fork of [ASxxxx Cross Assemblers](http://shop-pdp.net/ashtml/asxxxx.htm) V1.7x as an integral part of the code generator chain. The ASxxxx assembler suite supports many µCs and µPs, and it offers powerful features (e.g. macros, paging support). However, the set of directives differs a lot from the standard ST assembler, and hence the original `stm8ef.asm` code had to be converted to ASxxxx syntax with the help of an AWK script.
 
 Due to licensing concerns the ASXXXX fork has been out of sync with the upstream development for a long time, and new features from recent versions of ASxxxx were added selectively (e.g. the macro feature). However, it's not documented in the SDCC project which of the later ASxxxx 4.0 or 5.0 features were added, and which are still missing. Furthermore, the integration of SDASSTM8 into SDCC is rather rough, and the existing documentation of the SDCC assembler interface concentrates on the MCS51 architecture. 
@@ -153,7 +155,8 @@ In `SDAS V2.0.0` of release `SDCC V3.6.0`, and development version `SDCC V3.6.6`
 * startup code, and linker features for STM8 are hard coded, and depend on `main.c`
 * in `SDCC V3.6.0` interrupts can only be defined in `main.c` (this is maybe about to change in development version `SDCC V3.6.6`). Defining [[interrupts in Forth|STM8 eForth Interrupts]] works by simply writing a pointer to the interrupt vector (which should also work in C).
 * in recent SDCC development revisions (e.g. 9933) start-up code may be placed in the unused interrupt vectors 0x806C .. 0x807f
-* the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons (e.g. macros used just before end of include files). 
+* the frequent use of assembler macros in STM8 eForth exposed some bugs in the macro expansion code: some things just don't work for unfathomable reasons (e.g. macros used just before end of include files)
+* macros have to be defined before use (unlike other symbols) 
 * expansion of macros with strings that contain assembler deliminator characters ("," and ";") can result in a segfault. The bug is described [here](https://sourceforge.net/p/sdcc/bugs/2626/) and a patch I proposed has since been applied. Using octal escapes for "," and ";" [helps](https://github.com/TG9541/stm8ef/issues/259).  
 
 In SDCC it's not possible to *define* symbols on the command line (at least up to `SDCC V3.6.6`). A work-around is putting configuration files with defines in folders, and setting the directory search path with the "-I" option (that's how TG9541/STM8EF board-support folders work).
