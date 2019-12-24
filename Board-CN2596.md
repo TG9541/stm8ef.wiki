@@ -2,6 +2,8 @@
 
 Certain very low cost LM2596 based DC/DC converters with an STM8S003F3P6 based voltmeter can be modified into a programmable power supply with little effort. There is an ongoing project [Low-Cost Programmable Power Supply on Hackaday.io](https://hackaday.io/project/19647-low-cost-programmable-power-supply), which demonstrates use cases like [automotive power-supply robustness test](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/55684-cold-cranking-automotive-industry-testing-homebrew-style) ("cold-cranking").
 
+**Note: there is a new "DCDC converter with voltmeter" available that's even more hackable than the old one - check out [this Hack-A-Day log](https://hackaday.io/project/19647-low-cost-programmable-power-supply/log/172244-the-dcdc-mh-works-a-hack-while-waiting-for-santa) - New modding instructions will be published on this page in a while!**
+
 [Release v2.2.8](https://github.com/TG9541/stm8ef/releases/tag/v2.2.8) introduces support for modified CN2596-2 boards.
 
 ## PCB modification for LM2596 control
