@@ -24,7 +24,9 @@ Programmer|TTL-Serial-Interface|Breadboard|Soldering Tools
 * a cheap USB ST-Link-V2 dongle ($1.80), or any STM8S/STM32 ST Discovery Board
 * a USB to "TTL" RS232 dongle, e.g. a CH340 or a PL2303 clone ($0.50 to $0.80)
 * a solderless breadboard, e.g. 170 or 400 points ($0.40 to $1.00), and jumper wires ($0.70 to $1.10)
-* some single row headers and a soldering iron (if you don't own one: irons for below $5 with heater dial are usable - better get one with digital control starting from $15)
+* some single row headers and a soldering iron
+
+Soldering irons for $3 with heater dial are surprisingly usable, better get one with temperature control for a bit more. It's more important that the iron has a ceramics heater element and that it's compatible with quality "HAKKO 900M" soldering tips ([example](https://www.aliexpress.com/item/4000147544786.html)).
 
 For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
 
