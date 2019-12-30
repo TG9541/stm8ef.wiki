@@ -25,3 +25,4 @@
    * [[Board XH M194]]
 * [[STM8 Programming|STM8S Programming]]
    * [[STM8 Low Density Devices]]
+   * [[STM8 Medium and High Density Devices]]
