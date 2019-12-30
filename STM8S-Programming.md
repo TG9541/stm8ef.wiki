@@ -1,10 +1,16 @@
 # Getting Started with STM8 Programming
 
-This page once was started as a scratchpad for the authors first steps to STM8 programming with OSS. It has since evolved into a page for sharing information on the same subject (and on STM8 eForth too, of course ;-) ).
+This page once was started as a scratchpad for the authors first steps to STM8 programming using Free Open Source Software (FOSS). It has since evolved into a page for sharing information on this subject (and on STM8 eForth too, of course ;-) ).
 
-FOSS tools run on Linux and other systems (including Windows) and can be [used in Docker](https://github.com/TG9541/docker-sdcc). They are perfect for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) and test automation. This is something you won't hear commercial tool providers bragging about - just try installing a license on [Travis-CI](https://travis-ci.org/TG9541/stm8ef)! The free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain enables building and testing STM8 code in a cloud computing environment, and the quality of the produced code is competitive. 
+If free-to-use commercial tools are available, why bother using FOSS tools? 
 
-Most Linux binaries can be used on Win 10 WSL (the rest should work on WSL2 but I didn't try that). Some people have used SDCC (and the tools for building STM8 eForth) on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), Odroid, or a Mac.
+First, FOSS tools run on Linux and can be [used in a Docker container](https://github.com/TG9541/docker-sdcc) which is perfect for [Continuous Integration](https://travis-ci.org/TG9541/stm8ef) and test automation. 
+
+This is something you won't hear commercial tool providers bragging about - just try installing a license on [Travis-CI](https://travis-ci.org/TG9541/stm8ef)! While most FOSS tools are available for Windows, automation can be very difficult. This is why some people have used SDCC (and the tools for building STM8 eForth) on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), Odroid, or a Mac. Microsoft now offers the Windows Subsystem for Linux (WSL), and the situation for Windows users has improved: most Linux binaries can be used on WSL, and the rest should work on WSL2 (but I didn't try that).
+
+Second, access to the source code not only allows understanding how the tools work, it also allows improving tools, or engaging with a community of developers in many ways.
+
+I recommend using the free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain which enables building and testing STM8 code in a cloud computing environment. The quality of the produced code is competitive, and the developer community is very active.
 
 If you're looking for prototyping hardware the [STM8 breakout board](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) is worth visiting, and then there are [[low cost boards|STM8S Value Line Gadgets]] that might be a good fit for your automation project.
 
