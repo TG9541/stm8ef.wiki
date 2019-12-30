@@ -48,9 +48,9 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS.
+An ordinary ICP adapter applies serial resistors in the control lines, and when using the 3.3V supply output pin it will happily power up the µC. I've never seen confusing `PD1/SWIM` and `NRST` (even with `GND` or `VCC`) causing damage to a device, but I always take care of not swapping supply lines and I rarely use the 5V output pin. I've received some indications that ST's "official ST-Link" (or cheap clones for $5) need more considerations of the power supply.
 
-An ordinary ICP adapter applies serial resistors in the control lines. I always took care of not swapping supply lines, but I've never seen confusing `PD1/SWIM` and `NRST` (even with `GND` or `VCC`) causing damage to a device.
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS. I've had difficulties using cheap $2 adapters and stm8flash for STM8L101 devices. The situation may have improved, and I give it a new try in the future. 
 
 ### STM8FLASH Installation
 
