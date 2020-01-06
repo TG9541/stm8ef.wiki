@@ -4,13 +4,14 @@ Welcome to the STM8 eForth Wiki!
 
 A team of authors regularly updates the following topics:
  
-* [[a gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]] and technical docs (see sidebar)
+* technical docs (see sidebar)
+* [[a gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]] 
 * [[example code|STM8 eForth Example Code]] (demos, libraries and projects)
 * [[supported boards|STM8S Value Line Gadgets]], e.g. thermostats, breakout boards (see sidebar)
 * [[STM8 programming tips|STM8S Programming]] with a focus on SDCC (assembler, C-compiler and simulator)
-* comparison of [[STM8 Low Density device families|STM8 Low Density Devices]]
+* [[STM8 Low Density device families|STM8 Low Density Devices]] comparison
 
-Most pages are directly listed in the sidebar, while other some topics can be accessed by clicking **Pages**. The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of information.
+Most pages are directly listed in the sidebar, while other some topics can be accessed by clicking **Pages**. The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of useful information.
 
 If you want to contribute a page or work on a topic, please create an issue. 
 
@@ -22,7 +23,7 @@ Thanks to innovations and contributions from experienced and skilled members of 
 
 STM8 eForth is a very lightweight interactive Forth for low-end STM8 µCs with a good "feature-to-binary-size" ratio:
 
-The STM8 architecture is very well suited for interactive embedded Forth systems. STM8 eForth provides carefully designed embedded control features (e.g. Background and Idle Tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach for board support. Even with STM8S Low Density devices interactive development is possible (e.g. [W1209 data logging thermostat](https://github.com/TG9541/W1209)). STM8S Medium and High Density devices and most STM8L devices are also supported.
+The STM8 architecture is very well suited for interactive embedded Forth systems, and STM8S Low, Medium and High Density devices, and most STM8L devices are supported. STM8 eForth provides carefully designed embedded control features (e.g. Background and Idle Tasks, interrupts, RAM and Flash operation), [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) support, and a framework approach for board support. Interactive development is possible even with STM8S Low Density devices (e.g. [W1209 data logging thermostat](https://github.com/TG9541/W1209)).
 
 Experienced Forth practitioners found STM8 eForth very usable, even when compared with open-source µC Forth systems that have a richer feature set, or that target more powerful hardware. STM8 eForth favors a practical approach with respect to standardization: when gaps in the original eForth functionality have to be filled, inspiration is taken from Forth-79, Forth-83, FIG-Forth or ANS-Forth. Some solutions for embedded devices are cutting-edge (e.g. Manfred Marlow's `VOC` extensions).
 
@@ -54,7 +55,11 @@ Some eForth loop idioms, like `FOR .. AFT .. THEN .. NEXT` are notoriously "unde
 
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others.
 
-Traditionally, Forth systems target PCs with mass storage, keyboard and display, which embedded Forth systems often don't have. Examples for other embedded Forth systems are [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Fast Forth](https://github.com/jean-michel/FAST-FORTH) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M.
+Traditionally, Forth systems target PCs with mass storage, keyboard and display, which embedded Forth systems don't have. In some cases Forth is the OS, in other cases Forth runs on top of CP/M, MSDOS, or a later OS with a GUI. A good example for a modern Forth system is [Gforth](https://www.gnu.org/software/gforth/). 
+
+Examples for other embedded Forth systems are [AmForth](http://amforth.sourceforge.net/) for AVR8 and MSP430, [noForth](http://home.hccnet.nl/anij/nof/noforth.html) for MSP430, [Fast Forth](https://github.com/jean-michel/FAST-FORTH) for MSP430, [Mecrisp](http://mecrisp.sourceforge.net/) for MSP430, or [Mecrisp-Stellaris](https://github.com/jeelabs/mecrisp-stellaris) for Cortex-M.
+
+Some CPUs use Forth words as their machine code. A good example is [J1](https://excamera.com/sphinx/fpga-j1.html), or the extraordinary [GA144](http://www.greenarraychips.com/).
 
 There are many on-line Forth resources. Some of the most notable are:
 
