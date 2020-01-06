@@ -2,9 +2,9 @@
 
 This page provides a "hands-on" introduction to Forth. STM8 eForth is no "toy language" - it brings a proven interactive programming method to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
 
-STM8 eForth is an interactive system that provides OS features (e.g. scripting, debugging, easy background task execution and I/O redirection). It is very compact: on a low-end STM8 µC (e.g. the STM8S003F3P6 with 8K Flash and 1K RAM) it leaves more than half of the memory resources for applications (if that's not enough you can still use a beefier STM8 device).
+STM8 eForth is an interactive system that runs on a low-end µC and that provides OS features like scripting, debugging, simple background task execution and I/O redirection. It is very compact: on the low-end STM8S003F3P6 with 8K Flash and 1K RAM it leaves more than half of the memory for applications (i.e. machine code in the Flash memory). If that's not enough you can use a beefier STM8 device (e.g. an STM8S105 with 32K Flash and 2K RAM).
 
-Forth is a very simple programming language - "Hello World" in Forth is this:
+Forth is a very simple programming language - this is "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
