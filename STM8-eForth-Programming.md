@@ -9,6 +9,8 @@ Forth is a very simple programming language - "Hello World" in Forth is this:
 ```Forth
 : hello ."  Hello World!" ;
 ```
+When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string, and `;` ends the definition and returns to interpreter mode. 
+ 
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library.
 
 The STM8 eForth project focuses on ease of use and there is always room for improvement: if you face a problem with this "walk through" please open a support ticket!
