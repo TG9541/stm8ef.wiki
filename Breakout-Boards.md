@@ -197,6 +197,8 @@ It shouldn't be a problem to use the secondary UART3 for protocols like [MODBUS]
 
 Using standard TSSOP breakout PCBs it's fairly simple to make plain STM8S003F3 boards (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts less than $0.60 ($0.35 at the time of writing).
 
+### Method 1: using 0603 capacitors
+ 
 ![Homemade STM8S003F3 Breakout](https://user-images.githubusercontent.com/5466977/28246358-8b02e86e-6a18-11e7-9375-c586723007c0.jpg)
 
 The pads on the 1.27mm TSOP side can be cut in the middle, and used as pads for soldering the capacitors. Pin 8 can be removed from the pin header to prevent short-circuiting the internal supply voltage of the µC core (Vcap).
@@ -208,15 +210,37 @@ Pin TSOP | Pin STM8S003F3P6| circuit| component | note
 13|8|VCAP - VSS | 1µF 0603|
 12|9|VDD - VSS | 100nF 0603 | 0805 in photo
 
-For the units in the photo the following parts were used:
+For the units in the photo the following parts were used (cost estimate Jan/2020):
 
 #| Component| lot of| $/piece
 -|-|-|-
-1|STM8S003F3P6|	10| 0.22
-1|PCB TSSOP20|	10| 0.09
-2| 100nF ceramics capacitor 0603| 100| 0.01
-1| 1uF ceramics capacitor 0603| 100|	0.01
+1|STM8S003F3P6|	10| 0.16
+1|PCB TSSOP20|	10| 0.10
+2| 100nF ceramics capacitor 0603| 100| 0.02
+1| 1uF ceramics capacitor 0603| 100|	0.02
 0.5| 40 pin 2.54mm header |10|0.03
+
+### Method 2: easy assembly
+
+If, as recommended, pin 8 of the pin header row is extracted, a 0603 or 0805 1uF capacitor can be easily soldered on the component side of a standard TSSOP20 breakout PCB:
+
+![image](https://user-images.githubusercontent.com/5466977/71879655-dd57d900-312e-11ea-8c40-7febebe59be3.png) 
+
+On the backside a 1008 (2.5mm x 2.0mm) 100nF capacitor just finds a space on the SOIC20 pads on the backside. When soldered between pins 7 and 9 no cutting pads or adding wires is needed. Today, 1008 capacitors are quite rare, but a small "through hole" ceramics capacitor can also soldered to the pads (or to the pins on the components side).
+
+![image](https://user-images.githubusercontent.com/5466977/71879719-09735a00-312f-11ea-82ad-a0f8fdab2272.png)
+
+This gives the following BOM (cost estimate Jan/2020):
+
+#| Component| lot of| $/piece
+-|-|-|-
+1|STM8S003F3P6|	10| 0.16
+1|PCB TSSOP20|	10| 0.10
+1|any 100nF ceramics capacitor| 100| 0.01
+1| 1uF ceramics capacitor 0603 or 0805| 100|	0.02
+0.5| 40 pin 2.54mm header |10|0.03
+
+No 100nF capacitor was connected to NRST since the STM8S core doesn't need it. In high noise environments using one might be necessary.
 
 ### Power Supply and ICP Programming
 
