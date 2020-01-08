@@ -1,14 +1,3 @@
-STM8 micro-controllers share the core but have different sets of peripherals and memory, and are manufactured with different processes.
-
-Marketing as "product lines" sometimes makes things a bit hard to follow. For example, in the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are presented as product lines: 
-
-* x=0: "Value Line"
-* x=1: "Access Line"
-* x=2: "Performance Line"
-* x=9: "Application Specific Line"
-
-"Value", "Access" and "Performance" don't have anything to do with the performance: the datasheets of the "Value Line" devices sometimes hide the fact that they are "low density", "medium density" or "high density" chips, and it's all about what's guaranteed in the specs (an STM8S007 has the same "performance" as an STM8S207, and the "value" depends on much your application depends on retaining Flash contents after, say, 5000 erase-write cycles). To make things worse, datasheet are often edited without any regard to the underlying silicon. Some findings will be presented below. 
-
 Some industrial STM8S devices are actually rebranded automotive STM8AF devices, and these sometimes have hidden "application specific" features worth exploring.
 
 STM8 Low Density devices are among the cheapest micro-controllers available that are powerful enough to host an interactive programming environment. They can be divided in Standard (S) and Low Power (L) devices, and both families have at least two major variants.
