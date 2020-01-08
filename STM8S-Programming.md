@@ -18,6 +18,32 @@ If you're used to programming C you may find the lightweight [STM8 eForth](https
 
 In any case it's worth a try: get a binary from the [releases](https://github.com/TG9541/stm8ef/releases) page, and try flashing your STM8 board - in the next sections you'll need a binary for practicing anyway ;-) 
 
+## STM8 Devices
+
+All STM8 devices share the same 8 bit core, and the programming manual [PM0044](https://www.st.com/content/ccc/resource/technical/document/programming_manual/43/24/13/9a/89/df/45/ed/CD00161709.pdf/files/CD00161709.pdf/jcr:content/translations/en.CD00161709.pdf) applies.
+
+They can be divided in two main families: 
+
+Family|Industrial-Commercial|Automotive|Manual
+-|-|-|-
+Mainstream|STM8S|STM8AF|[RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) 
+Low Power|STM8L|STM8AL|[RM0031](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf) and [RM0013](https://www.st.com/content/ccc/resource/technical/document/reference_manual/73/41/6f/b1/fd/45/4e/18/CD00184503.pdf/files/CD00184503.pdf/jcr:content/translations/en.CD00184503.pdf) (STM8L101)
+
+The ST marketing department presents "product lines" and things are sometimes a bit hard to follow. For example, in the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are [presented as product lines](https://www.st.com/content/st_com/en/products/microcontrollers-microprocessors/stm8-8-bit-mcus/stm8s-series.html): 
+
+STM8Sx|Line|Examples
+-|-|-
+x=0|Value Line|STM8S001, STM8S003, STM8S005, STM8S007
+x=1|Access Line|STM8S103, STM8S105
+x=2|Performance Line|STM8S207
+x=9|Application Specific Line|STM8S903
+
+"Value", "Access" and "Performance" don't have anything to do with the performance. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and the "value" depends on much your application needs to retaining Flash contents after, say, 500 erase-write cycles.
+
+To make things worse, datasheet appear to have been edited without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
+
+This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for most STM8S devices, and the information on this page applies them quite naturally.
+
 ## Flashing the STM8
 
 The normal way of programming an STM8 device is soldering it on a circuit board and using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For ICP at least `PD1/SWIM` needs to be accessible. Usually there is an ICP connector with the pins `VDD`, `SWIM`, `GND` and `NRST` (this is the order on ST's demo boards but I've seen all kinds of variants).
