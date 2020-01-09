@@ -65,8 +65,9 @@ Section [Other Target-Boards](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-
 
 ### Limitations of common STM8S103F3P6 Breakout Boards 
 
+* The internal power supply for the STM8S103F3P6 is 3.3V. If your application requires a 5V power supply, short-circuit the linear regulator by connecting pins 8 (5V) 9 (3.3V)
+* when using the 5V power supply of an STLINK-V2 dongle, the 3.3 V regulator on the backside of the board will overheat unless you short-circuit the linear regulator!
 * for battery powered devices it might be necessary to remove the 3.3V regulator and the power LED
-* when using the 5V power supply of an STLINK-V2 dongle, the 3.3 V regulator on the backside of the board will overheat - no more than 3.3V may be connected to the ICP VDD pin!
 * the LED at PB5 might have some effect on the I2C interface (ports PB4 and PB5) 
 
 ### Simple Demo
