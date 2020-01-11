@@ -231,7 +231,11 @@ From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/
 
 ## The SDCC Tool Chain by Example
 
-This chapter contains some results from my first steps with SDCC and the STM8S target. 
+This chapter contains some results from my first steps with SDCC and the STM8S target.
+
+At the time of writing ST had imposed overly restrictive licenses to their STM8S Standard Peripheral Library (SPL) that made it using it a legal hazard (under any usage scenario, open source or not). Since the SDCC linker doesn't support libraries as object code like commercial compilers (why should it?) most examples code used direct register address references and flag defines to work with STM8 peripherals. In the meantime 
+
+[Ken Yap](https://github.com/kenyapcomau) pulled together the available [SPL derived header files](https://github.com/the-cave/stm8s-header) and [tools](https://github.com/bschwand/STM8-SPL-SDCC) and [wrote a how-to](https://github.com/kenyapcomau/STM8-SPL-SDCC/wiki/Instructions-for-building-SPL-on-Linux). So, please go ahead and try using the SPL in your STM8 SDDC project! 
 
 ### The SDCC Assembler and Linker
 
