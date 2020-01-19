@@ -4,7 +4,7 @@ STM8 Low Density devices are among the cheapest micro-controllers available that
 
 ## STM8S Low Density Devices
 
-STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive (labelled "application specific"):
+STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive (also called "application specific"):
 
 Base|Similar products
 -|-
@@ -25,11 +25,11 @@ This similarity between the STM8S103 and the STM8AF6223 suggests that the UART i
 
 ### STM8S003F3 and STM8S103F3
 
-STM8S103 is an industrial (i.e. not automotive) STM8S "low density" device. 
+STM8S103 is marketed as a commercial general purpose (i.e. not automotive) STM8S "low density" device. 
 
-A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's basically the same silicon with a different specification (e.g. number of Flash write cycles), and with a specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to 640 bytes may be available).
+A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's the same silicon with a different specification (e.g. number of Flash write cycles), and with a different specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to the same amount as in the higher rated devices may be available). The same is maybe true for the STM8S103F2P6 for which 4K instead of 8K Flash memory are specified.
 
-A new STM8S [low-density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) was published, the "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
+The [STM8S Low-Density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) makes no difference between "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
 
 In the STM8S001J3 datasheet there is a bit of information that's not in the STM8S003 datasheet:
 > Note: The PA2, PB0, PB1, PB2, PB3, PB6, PB7, PC1, PC2, PC7, PD0, PD2, PD4, PD7, PE5 and PF4 GPIOs should be configured after device reset in output push-pull mode with output low-state to reduce the device’s consumption and to improve its EMC immunity. The GPIOs mentioned above are not connected to pins, and they are in input-floating mode after a device reset.
@@ -70,7 +70,7 @@ The Alternate Function options if the STM8S001J3 are identical with the STM8S903
 * AIN6 at GPIO PD6 (the STM8S903 has 6 analog inputs)
 * AIN7 is connected to an internal bandgap reference
 
-The timer and the bandgap reference features are undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
+The timer and the bandgap reference features are undocumented but a test (e.g. querying the ADC7 with `7 ADC! ADC@ .` in STM8 eForth) results in `400` at roughly 3.3V supply, which is consistent with the specs (the STM8S903 datasheet specifies the reference as 1.19 to 1.25V).
 
 When comparing the UART features in Table 52 of the STM8S Reference Manual [RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) it's a curious fact that "NA" doesn't mean "Not Available" but "Not Applicable". Since it's hard to see that there are should be two styles of UART1 (one in STM8S903 and STM8S001 devices, the other in STM8S103), it's likely that the name "UART1" in the STM8S903 and STM8S001 datasheets is misleading, and that these devices have a "UART4" ("LINUART") with full LIN features like the STM8AF6226. This remains to be tested. 
 
@@ -96,4 +96,4 @@ STM8L101F3P6, and to read an STM8L001J3M3 (writing consistently results in "Trie
 
 ### STM8L05x
 
-The STM8L051 family behaves much like STM8S devices. While it's often superior (e.g. RTC, 12 Bit ADC, Vcap not required), the peripherals sometimes show important changes (GPIO interrupts) and it's absurdly difficult to spot differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
+Unlike the STM8L101 and like the Medium/High Density STM8L family members, IAP in the STM8L051 behaves like in STM8S devices. The peripherals are often superior to those in STM8S (e.g. RTC, 12 Bit ADC, Vcap not required), but they also show important changes with respect to the standard family (GPIO interrupts) and it's absurdly difficult to learn about differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
