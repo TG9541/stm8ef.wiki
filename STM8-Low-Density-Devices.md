@@ -6,19 +6,22 @@ STM8 Low Density devices are among the cheapest micro-controllers available that
 
 STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive (labelled "application specific"):
 
-Base|Other labels
+Base|Similar products
 -|-
-STM8S103|STM8S003
-STM8AF6223|STM8S903, STM8S001J3M3
+STM8S103|STM8S003, STM8AF6223
+STM8AF6226|STM8AF6223A, STM8S903, , STM8S001J3M3
 
-Both bases have a very similar set of peripherals and variants for ether 32 or less than 32 pins, but the STM8AF6223 "family" is more versatile:
+Note that the GPIO-pin assignment the STM8AF6223 (TSSOP20 package) is like STM8S103F3P6 and similar to STM8S903F3P6. STM8AF6226 in a 32 pin is like the STM8S903K3 but the STM8AF6223A (the same chip in a 20 pin package) has a pin assignment dissimilar to the STM8S903F3P6.
+
+Both low density device types have a very similar set of peripherals but the STM8AF6226 "family" is more versatile:
 * ADC channel with bandgap reference
-* one more ADC channel possible
+* one more ADC channel available
 * cascadable timers
-* UART supports LIN baudrate synchronization
 * UART GPIO pins reconfigurable from PD5-PD6 to PA3/PF4  
 
-The STM8S103 features are more or less a subset of those of the STM8AF6223, so most applications written for the first device should work on the second. 
+The STM8S103 features are more or less a subset of those of the STM8AF6226, so most applications written for the first device should work on the second.
+
+This similarity between the STM8S103 and the STM8AF6223 suggests that the UART in both devices is of type UART4 (LINUART) and not UART1 like documented in the STM8S103 datasheet. If it doesn't support LIN "Slave Mode" then there are really at least 3 types of STM8S Low Density devices. 
 
 ### STM8S003F3 and STM8S103F3
 
@@ -69,7 +72,7 @@ The Alternate Function options if the STM8S001J3 are identical with the STM8S903
 
 The timer and the bandgap reference features are undocumented. A test (`7 ADC! ADC@ .`) with a production sample results in `400` at 3.3V supply.
 
-When comparing the UART features in Table 52 of the STM8S Reference Manual [RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) it's a curious fact that "NA" doesn't mean "Not Available" but "Not Applicable". Since it's hard to see that there are should be two styles of UART1 (one in STM8S903 and STM8S001 devices, the other in STM8S103), it's likely that the name "UART1" in the STM8S903 and STM8S001 datasheets is misleading, and that these devices have a "UART4" ("LINUART") with full LIN features like the STM8AF6223. This remains to be tested. 
+When comparing the UART features in Table 52 of the STM8S Reference Manual [RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) it's a curious fact that "NA" doesn't mean "Not Available" but "Not Applicable". Since it's hard to see that there are should be two styles of UART1 (one in STM8S903 and STM8S001 devices, the other in STM8S103), it's likely that the name "UART1" in the STM8S903 and STM8S001 datasheets is misleading, and that these devices have a "UART4" ("LINUART") with full LIN features like the STM8AF6226. This remains to be tested. 
 
 Whoever assigned the GPIOs to SO8 pins must have a particular set of requirements. A final assessment if the solution we now see should also look at constraints, like the position of bond pads on the die that may have caused some "non features" and restrictions of usability:
 
@@ -84,6 +87,10 @@ STM8 Low Density devices consist of two distinct families:
 * STM8L101, including STM8L001J3M3 (SO8) 
 * STM8L05x, including STM8L050J3M3 (SO8) 
 
-The STM8L101 family has the lowest power consumption, and 1.5K instead of only 1K RAM but it lacks RTC and ADC and there are important differences and limitations with respect to non-volatile memory (e.g. Flash and EEPROM are unified) and IAP (in application programming). It certainly is the right device for power critical applications that don't Right now no STM8 eForth support is planned.
+### STM8L101 - The Odd One Out
 
-The STM8L051 family behaves much more similar to STM8S devices. While it's often superior (e.g. RTC, 12 Bit ADC, Vcap not required), the peripherals sometimes show important changes (GPIO interrupts) and it's absurdly difficult to spot differences and commonalities (one should think that it's easy for a company like ST to provide a comparison...).
+The STM8L101 family has the lowest power consumption, and 1.5K RAM (instead of only 1K ) but it lacks RTC and ADC and there are important differences and limitations with respect to non-volatile memory (e.g. Flash and EEPROM are unified) and IAP (exiting in application programming requires a device reset). Right now no STM8 eForth support is planned but it's certainly a good device for power critical applications that need some more RAM (e.g. transfer some application code to RAM, disable the Flash memory, and run the code at 38 kHz on a tight power budget).
+
+This said, it's better to use a genuine ST-LINK/V2 adapter (or a Discovery board) for programming the 
+STM8L101F3P6 with an
+The STM8L051 family behaves much more similar to STM8S devices. While it's often superior (e.g. RTC, 12 Bit ADC, Vcap not required), the peripherals sometimes show important changes (GPIO interrupts) and it's absurdly difficult to spot differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
