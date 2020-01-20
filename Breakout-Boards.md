@@ -268,7 +268,9 @@ Custom STM8 eForth board configurations can use any GPIO (or any two GPIOs on th
 
 ## Homemade STM8S001J3M3 Breakout Board
 
-The STM8S001J3M3 is the latest member of the STM8S *low density* family. As described [here](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) it [behaves very much like an STM8S903x3 chip](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) with 1 to 4 GPIOs bonded to the same pin. Out of 8 pins, 3 are used for the power supply (Vss, Vdd, and Vcap, and since NRST was sacrificed, 5 pins are connected to GPIOs. 
+The STM8S001J3M3 is the latest member of the STM8S *low density* family. As described [here](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) it [behaves very much like an STM8S903x3 chip](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) with 1 to 4 GPIOs bonded to the same pin. For testing and development it's possible to use another STM8S Low Densty device (e.g. an STM8S903K3 if you need the extra features) and "construct" an STM8S001J3 by connecting the ports on a breadboard.
+
+Out of 8 pins, 3 are used for the power supply (Vss, Vdd, and Vcap, and since NRST was sacrificed, 5 pins are connected to GPIOs. Unfortunately, ST decided to bond PD1 to PIN8, together with PD3, PD5 and PC6. If your application configures any of those to "output" programming the chip through PD1/SWIM is no longer possible.
 
 ST provided a [reference design](https://community.st.com/docs/DOC-1565-my-project) in the form of a small breakout board.
 
@@ -286,7 +288,7 @@ In order to protect the chip from short circuit, pin3 was removed from the heade
 
 It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, but that's not recommended: as soon as pin8 operates as `UART1_TX` it's no longer possible to access `PD1/SWIM` for programming the chip. 
 
-Although it's possible to disable the UART through the console and thus regain access to `PD1/SWIM` the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases) which uses UART1_TX in bi-directional half-duplex mode (2-wire mode) is safer option. 
+Although in STM8 eForth it's possible to disable the UART through the console and thus regain access to `PD1/SWIM` the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases) which uses UART1_TX in bi-directional half-duplex mode (2-wire mode) is safer option (this binary also works with other STM8S Low Density devices).
 
 With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with Picocom, or e4thcom.
 
@@ -299,12 +301,12 @@ Pin STM8S001J3M3|Port|Connect to
 ```
 
 STM8 device    .      .----o serial TxD "TTL"
-               .      |      (e.g. "PL2303 USB serial converter")
+               .      |      (e.g. "CH340 USB serial converter w/o serial R")
                .     ---
                .     / \  1N4148
                .     ---
-               .      |
-STM8 PD1/SWIM-->>-----*----o serial RxD "TTL"
+STM8S001J3M3   .      |
+Pin8 UART1-TX ->>-----*----o serial RxD "TTL"
                .
 GND------------>>----------o serial GND
                .
