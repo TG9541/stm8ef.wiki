@@ -70,6 +70,29 @@ The "nameless" interrupt handler is initiated with `:NVM` (put start address on 
 
 When `initawu` followed by `HALT` is executed, the CPU stops, and returns through the execution of the Auto Wake-Up Timer interrupt.
 
+## Restart on interrupt example
+
+This example arose in response to a need to restart the STM8 in response to an interrupt on Port A2 when a switch to ground was closed. A number of peripherals were hanging off the STM8 and when resuming from a 'HALT' all had to be re-initialised. 
+
+In my case, the external interrupt could be weeks after the 'HALT' was executed. Instead of jumping back into the setup procedure for the peripherals, it was more expedient to simply force the STM8 to restart. I had no data that needed to be preserved since "HALT" was called so a restart was expedient and avoided the unlikely possibility that stray electric and magnetic fields had corrupted the RAM since last being turned. Here is how I did it:
+
+```Forth
+: SLEEP \ Put the STM8 to sleep with minimal current draw
+   PortPrep \ set all ports to input, with pull-up resistors enabled
+   [ 1 PA_CR2 _MUT ]B! \ enable ext int. on Port A2 _MUT is a constant of 2
+   [ $8E C, ] \ the HALT instruction
+;
+
+\ EXTI0 handler, forces power on reset
+:NVM               \ interrupt handler, "headerless" code
+   SAVEC           \ unnecessary in this example?
+   0  WWDG_CR C! \ Saving 0 into the Watchdog Control Register forces an immediate power on reset cycle
+   IRET            \ unnecessary in this example?
+;NVM ( xt ) EXTI0 ! \ Save the interrupt handler code into the interrupt table
+```
+
+The interrupt handler in this instance may have worked without SAVEC and IRET, since a full power on reset cycle is triggered before the IRET is reached. This effectively formed an "ON" switch but saved me fitting another switch to a device which was space constrained, being some 80mmx50mmx8mm in volume.
+
 ### Architecture differences in STM8 Families
 
 Unfortunately there are significant architecture differences between STM8S and STM8L which often require different  implementations of ISRs. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
