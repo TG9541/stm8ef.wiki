@@ -199,6 +199,8 @@ It shouldn't be a problem to use the secondary UART3 for protocols like [MODBUS]
 Using standard TSSOP breakout PCBs it's fairly simple to make plain STM8S003F3 boards (e.g. for experimenting with battery operation and power saving modes). At quantities of 10, a breakout board can be made with parts less than $0.60 ($0.35 at the time of writing).
 
 ### Method 1: using 0603 capacitors
+
+If possible use 1µF and 100nF in a 0603 package, not 0805 like in the photo:
  
 ![Homemade STM8S003F3 Breakout](https://user-images.githubusercontent.com/5466977/28246358-8b02e86e-6a18-11e7-9375-c586723007c0.jpg)
 
@@ -223,11 +225,11 @@ For the units in the photo the following parts were used (cost estimate Jan/2020
 
 ### Method 2: easy assembly
 
-If, as recommended, pin 8 of the pin header row is extracted, a 0603 or 0805 1uF capacitor can be easily soldered on the component side of a standard TSSOP20 breakout PCB:
+If, as recommended, pin 8 of the pin header row is extracted, a 0603 or 0805 1uF capacitor can be soldered on the component side of a standard TSSOP20 breakout PCB:
 
 ![image](https://user-images.githubusercontent.com/5466977/71879655-dd57d900-312e-11ea-8c40-7febebe59be3.png) 
 
-On the backside a 1008 (2.5mm x 2.0mm) 100nF capacitor just finds a space on the SOIC20 pads on the backside. When soldered between pins 7 and 9 no cutting pads or adding wires is needed. Today, 1008 capacitors are quite rare, but a small "through hole" ceramics capacitor can also soldered to the pads (or to the pins on the components side).
+On the backside a 1008 (2.5mm x 2.0mm) 100nF capacitor just finds a space on the SOIC20 pads on the backside. When soldered between pins 7 and 9 no cutting pads or adding wires is needed. 1008 capacitors are rare today, but it's also possible to cut the pad of pin8 to use a smaller package. It's also possible to use a small "through hole" ceramics capacitor to the pads, or to the pins on the components side.
 
 ![image](https://user-images.githubusercontent.com/5466977/71879719-09735a00-312f-11ea-82ad-a0f8fdab2272.png)
 
@@ -238,7 +240,7 @@ This gives the following BOM (cost estimate Jan/2020):
 1|STM8S003F3P6|	10| 0.16
 1|PCB TSSOP20|	10| 0.10
 1|any 100nF ceramics capacitor| 100| 0.01
-1| 1uF ceramics capacitor 0603 or 0805| 100|	0.02
+1| 1uF ceramics capacitor 0603 or 0805| 100| 0.02
 0.5| 40 pin 2.54mm header |10|0.03
 
 No 100nF capacitor was connected to NRST since the STM8S core doesn't need it. In high noise environments using one might be necessary.
@@ -290,7 +292,7 @@ It's possible to use the STM8S001J3M3 with the `CORE` or the `MINDEV` binary, bu
 
 Although in STM8 eForth it's possible to disable the UART through the console and thus regain access to `PD1/SWIM` the `STM8S001J3.ihx` [binary release](https://github.com/TG9541/stm8ef/releases) which uses UART1_TX in bi-directional half-duplex mode (2-wire mode) is safer option (this binary also works with other STM8S Low Density devices).
 
-With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter (e.g. PL2303), this provides full console operation, e.g. with Picocom, or e4thcom.
+With the recommended [2-wire communication circuit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools#using-a-serial-interface-for-2-wire-communication) and a good serial interface adapter, e.g. PL2303 or CH340 serial without a serial resistor in TX, this provides normal console operation , e.g. with Picocom, or e4thcom.
 
 Pin STM8S001J3M3|Port|Connect to
 -|-|-
@@ -301,7 +303,7 @@ Pin STM8S001J3M3|Port|Connect to
 ```
 
 STM8 device    .      .----o serial TxD "TTL"
-               .      |      (e.g. "CH340 USB serial converter w/o serial R")
+               .      |      (e.g. "CH340 USB TTL)
                .     ---
                .     / \  1N4148
                .     ---
