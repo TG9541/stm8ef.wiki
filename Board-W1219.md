@@ -4,7 +4,7 @@ The XH-W1219 is a thermostat module with basic I/O (sensor input, keys, double d
 
 **Please Note**: 
 
-* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show the pictures of the W1219 but then will sell you a [different board](https://www.aliexpress.com/item/Green-Red-5V-Digital-LED-Temperature-Controller-Control-Module-Thermostat-Switch-NTC-Waterproof-Mini-Sensor-Board/32897300618.html)! The only hint is the dimensions "47mm x 40mm", much smaller than the real W1219 board.
+* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show the pictures of the W1219 but then will sell you a [different board](https://www.aliexpress.com/item/Green-Red-5V-Digital-LED-Temperature-Controller-Control-Module-Thermostat-Switch-NTC-Waterproof-Mini-Sensor-Board/32897300618.html)! That board isn't fun to work with since it leaves PB4 and PB5 non-connected but uses PD1/SWIM as the 74HC164 clock! The only hint is the dimensions "47mm x 40mm", much smaller than the real W1219 board.
 * Some W1219 boards purchased in August 2018 came with a Nuvoton chip (see [issue #247](https://github.com/TG9541/stm8ef/issues/247)). The warning [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#the-case-for-tinkering-with-stm8s-chinese-gadgets) applies. The Nuvoton chip can be replaced easily with SMD rework tools. 
 
 If you receive a board that doesn't have a STM8S003F3P6 chip or that is otherwise different to the description below, please let us know it by writing an [issue](https://github.com/TG9541/stm8ef/issues).  
