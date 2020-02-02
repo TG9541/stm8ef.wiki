@@ -1,13 +1,13 @@
 # W1219 Thermostat module
 
-The XH-W1219 is a thermostat module with basic I/O (sensor input, keys, double display, relay) and an STM8S003F3P6 controller that can be re-programmed. Besides temperature control possible applications are automation tasks, e.g. timing, closed loop control, or counting. At a price of about $3.00 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
+The XH-W1219 is a thermostat module with basic I/O (sensor input, keys, dual display, relay) and an STM8S003F3P6 controller that can be re-programmed. Besides temperature control, possible applications are automation tasks, e.g. timing, closed loop control, counting, or recording. At a price of about $3.00 it's a bit more expensive than the popular [[W1209|Board W1209]] but the circuit is well designed, and it's easy to work with. 
 
 **Please Note**: 
 
-* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show the pictures of the W1219 but then will sell you a [different board](https://www.aliexpress.com/item/Green-Red-5V-Digital-LED-Temperature-Controller-Control-Module-Thermostat-Switch-NTC-Waterproof-Mini-Sensor-Board/32897300618.html)! That board isn't fun to work with since it leaves PB4 and PB5 non-connected but uses PD1/SWIM as the 74HC164 clock! The only hint is the dimensions "47mm x 40mm", much smaller than the real W1219 board.
-* Some W1219 boards purchased in August 2018 came with a Nuvoton chip (see [issue #247](https://github.com/TG9541/stm8ef/issues/247)). The warning [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#the-case-for-tinkering-with-stm8s-chinese-gadgets) applies. The Nuvoton chip can be replaced easily with SMD rework tools. 
+* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show the pictures of the W1219 but then will sell you a [different board](https://www.aliexpress.com/item/Green-Red-5V-Digital-LED-Temperature-Controller-Control-Module-Thermostat-Switch-NTC-Waterproof-Mini-Sensor-Board/32897300618.html)! That board isn't fun to work with since it leaves PB4 and PB5 non-connected but uses PD1/SWIM as the 74HC164 clock! Sometimes those vendors will show one picture of the lesser board among pictures of the W1219, or specify the dimensions "47mm x 40mm", much smaller than the real W1219 board, to fend off customer complaints.
+* Some W1219 boards purchased in August 2018 came with a Nuvoton chip (see [issue #247](https://github.com/TG9541/stm8ef/issues/247)). The warning [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#the-case-for-tinkering-with-stm8s-chinese-gadgets) applies. The Nuvoton chip can be replaced easily with SMD rework tools (or a soldering iron, some solder wick, and flux).
 
-If you receive a board that doesn't have a STM8S003F3P6 chip or that is otherwise different to the description below, please let us know it by writing an [issue](https://github.com/TG9541/stm8ef/issues).  
+If you receive a board that is otherwise different to the description below, please let us know it by writing an [issue](https://github.com/TG9541/stm8ef/issues).  
 
 The board has the following features:
 
@@ -16,8 +16,8 @@ The board has the following features:
 * 3 keys (set, +, -)
 * 1 independent LED
 * 1 relay rated 20A/125VAC 
-* sensor header, for the included 10k NTC temperature sensor
-* pads for programming header (refer to [serial console](https://github.com/TG9541/stm8ef/wiki/Board-W1219/#serial-console))
+* sensor header for a "W1209 type" 10k NTC temperature sensor (included)
+* ICP pads for a programming header (refer to [serial console](https://github.com/TG9541/stm8ef/wiki/Board-W1219/#serial-console))
 
 ![XH-W1219-front](http://www.smartclima.com/wp-content/uploads/2017/02/Digital-Thermostat-XH-W1219-4.jpg)
 
@@ -60,7 +60,7 @@ The relay and the blue LED are mapped to bits B0 and B1 of the `OUT!` word and `
 
 The W1219 board provides 3 keys and two 3-digit 7S-LED displays (red and green). 
 
-The usage of keys is very similar to that explained in the [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io) UI section. STM8 eForth code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one of the two 3 digit 7S-LED displays). Please refer to the Wiki page on [[STM8 eForth Board Character IO]].
+The usage of keys is very similar to that explained in the [W1209 UI section](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io). STM8 eForth code that runs on an [W1209](https://github.com/TG9541/stm8ef/wiki/Board-W1209#w1209-forth-support) can be easily ported to the W1219 (the UI can use one or both of the two 3 digit 7S-LED displays).
 
 The LED display is organized in right-aligned 3-digit groups that each work similar to the display of a pocket calculator. `SPACE` switching between the groups works, and `CR` moves to the upper group.
 
@@ -72,6 +72,8 @@ The following code demonstrates the [group output feature](https://github.com/TG
 ```
 
 Running `show` from the command line results in `11 22<new line>`. Running it in the background displays ` 11` in the upper 3-digit group, and ` 22` on the lower group (both right aligned).
+
+Please refer to the Wiki page [[STM8 eForth Board Character IO]] for details.
 
 ### Serial Console
 
@@ -112,7 +114,7 @@ Pin	STM	Connected to
 5	PA1	key "+"
 6	PA2	key "set"
 7	VSS	GND
-8	Vcap	Cap
+8	Vcap	cap for core supply
 9	VDD	
 10	PA3	relay R10-(R14-GND)-Q1
 11	PB5	(not connected)
@@ -123,8 +125,8 @@ Pin	STM	Connected to
 16	PC6	Dig2r red.9  47R
 17	PC7	Dig1r red.12 47R
 18	PD1/SWIM (ICP header pin2)
-19	PD2     DSA-DSB 74HC164
-20	PD3	CP 74HC164
+19	PD2     data 74HC164 (DSA, DSB)
+20	PD3	clock 74HC164 (CP)
 ```
 
 ### Red and Green 3 Digit 7S-LED Displays
