@@ -22,7 +22,7 @@ STM8 eForth (bytes)| Standard STC (bytes)| DTC (bytes)| Comment
 
 The optimizations in STM8 eForth improve code density, and it's not unusual that the density is on par with DTC or ITC code.
 
-## Forth Words in Assembly
+## Forth Words in STM8 Assembly
 
 When writing Forth words in assembly, the following rules apply:
 
@@ -36,9 +36,13 @@ The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, i
 ```Forth
 \ SRL: shift right logical (unsigned divide by 2)
 : SRL ( n -- n )
-   \ LDW Y,X , LDW X,(X) , SRLW X , EXGW X,Y , LDW (X),Y
-   [ $9093 , $FE C, $54 C, $51 C, $FF C, ]
-   ;
+  [
+    $9093 ,  \ LDW Y,X
+    $FE C,   \ LDW X,(X)
+    $54 C,   \ SRLW X
+    $51 C,   \ EXGW X,Y
+    $FF C,   \ LDW (X),Y
+  ] ;
 ```
 
 STM8 addressing modes that use the `X` register are more compact than those using the `Y` register. The helper word `DOXCODE` can be used for writing compact assembly code by providing an "execution capsule" for TOS in `X`. Here is the CRC-16-ANSI code from the STM8 eForth library as an example:
