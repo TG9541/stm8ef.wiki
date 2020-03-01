@@ -82,6 +82,26 @@ Whoever assigned the GPIOs to SO8 pins must have a particular set of requirement
 * high risk of lock-out when using a full-duplex UART (why share PD1 pin with PD5, not PD6?)
 * no SPI MISO - the SPI is limited to the rarely used half-duplex mode
 
+As stated before, it's much safer use the UART in half-duplex mode (since PD1/SWIM is available whenever the UART isn't sending). It's safer still to use PA3 instead PD5. 
+
+Here is how to set the option bytes for the alternative mapping:
+```
+echo "00 00 ff 03 fc 00 ff 00 ff 00 ff" | xxd -r -p > stm8s001_uart_pa3.bin
+stm8flash -c stlinkv2 -p stm8s103f3 -s opt -w stm8s001_uart_pa3.bin
+```
+
+In STM8 eForth, it's possible to do that in an on-line session:
+
+```Forth
+#require OPT!
+\res MCU: STM8S103
+\res export OPT2
+3 OPT2 OPT!
+RESET
+```
+
+Switching back can be done by loading the code above and typing `0 OPT2 OPT!`.
+
 ## STM8L Low Density Devices
 
 STM8 Low Density devices consist of two distinct families:
