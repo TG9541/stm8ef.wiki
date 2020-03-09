@@ -1,6 +1,8 @@
 # Low-level Interrupts in Forth
 
-Working with certain STM8S peripherals requires using low-level interrupts. Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature: almost all aspects are under user control as long as a certain usage pattern is observed. 
+Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature where almost all aspects are under user control.
+
+The primary use case is working with certain STM8S peripherals that require using low-level interrupts. It's also possible to write low level protocol handlers as interrupt code (e.g. the [STM8 eForth MODUBUS implementation](https://github.com/TG9541/stm8ef-modbus/blob/5c2f5a7679ebedb1f15471d531b5e2a79444f8c9/UARTISR#L54)).
 
 By default, the data stack is 8 cells deep, which should be more than sufficient for most applications. Low-level interrupts run with the highest "software priority". ISRs have a higher priority than the background task but one ISR can't preempt another (except for the TLI, but see below).
 
@@ -11,12 +13,11 @@ Low level interrupt code depends on the following words:
 * `SAVEC`: save the context
 * `IRET`: restore the context and return from the interrupt
 
-The very nature if interrupt code (real time, context change) makes interactive debugging difficult. It's possible to test ISRs with the console if `SAVEC` and `IRET` are removed. The MODBUS and nRF24L01 libraries on the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
+Evidently debugging interrupt code is difficult (real time, context change). It's possible to test ISRs with the console if `SAVEC` and `IRET` are removed. The MODBUS and nRF24L01 libraries in the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
 
 ## Guidelines for STM8 eForth Interrupt Code
-When writing interrupt handlers in Forth, the following practice is recommended:
+For writing interrupt handlers in Forth the following practice is recommended:
 
-* interrupts should only be used for low-level code, e.g. for using µC peripherals that require interrupts to work
 * care should be taken regarding data- and return stack use (8 levels should be more than sufficient, the return stack must be balanced)
 * only the data processing that's absolutely required should be performed in interrupt routines. The rest should be done in a low-priority task (e.g. background)
 * the code should be fast - if in doubt use pin-debugging with a scope or a simple logic analyzer for testing the timing
@@ -31,7 +32,7 @@ A work-around is using in-line machine code for loading numbers to the stack (e.
 
 ## Wake-Up Timer Interrupt Example
 
-As a simple example, the following code implements an AWU (Auto Wake Up) handler.
+The following code implements an AWU (Auto Wake Up) handler is a simple example.
 
 The AWU is used to provide an internal wake-up time base that can be used to return from the MCU "Active-Halt" power saving mode. This time base can be clocked by the low speed internal (LSI) RC oscillator clock or by the HSE crystal oscillator clock (both divided by a prescaler). Usage of the register names commencing with "AWU_" below are explained in the [STM8S Reference Manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf), Chapter 12.
 
