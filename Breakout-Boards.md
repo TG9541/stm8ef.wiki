@@ -340,6 +340,13 @@ Pin STM8S001J3M3|Port|Connect to
 2|GND|serial interface "GND"
 5|PA3, PB5|[UART1_TX] serial interface RxD/TxD
 
+## Working with STM8S207RBT6 and other fin-pitch packages
+
+Cheap [breakout boards](https://www.aliexpress.com/item/32799350067.html) like the one below are a bit more difficult to solder, especially when the solder mask is poor.
+
+![image](https://user-images.githubusercontent.com/5466977/76706939-a3d1ba00-66eb-11ea-9ae7-8f1e0024eddf.png)
+
+It's advisable to first solder the STM8 chip, then VDD and VSS wires in the backside (e.g. fine enamelled copper wire the backside through-hole or tacked to the spare 0.8mm pitch pads), then pin headers together with 0603 caps). The process is quite time consuming but at least it can be used as a soldering practice.
 
 [S003]: http://www.st.com/content/ccc/resource/technical/document/datasheet/42/5a/27/87/ac/5a/44/88/DM00024550.pdf/files/DM00024550.pdf/jcr:content/translations/en.DM00024550.pdf
 [S103]: http://www.st.com/content/ccc/resource/technical/document/datasheet/ce/13/13/03/a9/a4/42/8f/CD00226640.pdf/files/CD00226640.pdf/jcr:content/translations/en.CD00226640.pdf
