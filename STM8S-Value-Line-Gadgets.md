@@ -227,6 +227,7 @@ There are many other more or less cheap devices available that *might be* based 
 * [STM8S103 one way relay module ][O4], all µC pins available on headers 
 * [STM8S003F3 4 Digit digital timing module][O1]
 * [3 Digit digital timing module][O3]
+* [Motor Driver][06]
 
 If you apply the code to any STM8 based target, the STM8 eForth community is always happy to hear about it! 
 
@@ -256,3 +257,4 @@ The ICP (in circuit programming) port of most boards is unpopulated, and even br
 [O4]: http://www.aliexpress.com/item/STM8S103-one-way-relay-module-delay-relay-module-two-development/32477605318.html?spm=2114.01010208.3.88.bl41Xw&ws_ab_test=searchweb201556_8,searchweb201602_4_10037_10017_507_10032,searchweb201603_1&btsid=35a87aea-e76b-46d3-ab5e-1b3d29412428
 [O5]: http://www.aliexpress.com/item/STM8S003-With-reverse-connection-protection-Led-Digital-Voltmeter-head/32609007605.html?spm=2114.01010208.3.9.L4MkhT&ws_ab_test=searchweb201556_0,searchweb201602_3_10037_10017_405_507_10033_10032,searchweb201603_3&btsid=6dced02e-de1d-4edc-bc91-a39bf9d84bcb
 [SmartClima]: http://www.smartclima.com/temperature-control-devices.htm
+[06]:https://www.aliexpress.com/item/32881543801.html
