@@ -153,7 +153,63 @@ RAM
 
 `'BOOT` will, of course, work normally.
 
+## Software Reset
+Some of the concepts above are demonstrated by this example. Once your project is running un-tethered the need to restart the micro can arise. Perhaps a serial link has stopped working. Writing code to continually test the link can be done, except the potential exists that the error lies within the micro somewhere. Expediency can justify simply restarting the micro. Doing this with software is straightforward with a small piece of assembly. Here is an example where the micro is put to sleep for 60 seconds and upon waking up is reset:
 
+```
+: RST60S ( -- )    \ halt for 60SECS AND RESET 
+  [ 20 AWU_APR ]C! [ $F AWU_TBR ]C!   \ load the AWU registers
+  [ 16 AWU_CSR1 ]C! \ enable AWU
+  [ $8E C, ] \ HALT for AWU period
+  [ $80  WWDG_CR ]C! \ on wake-up force a reset
+ ;
 
+```
+]C! is your friend. Start using it wherever you imght have written code such as 20 AWU_APR C! and your code will use much less memory. There is no high level alternative to [ $8E C, ].
 
+## Low power consumption
+Once your project is powered by batteries the ~5mA the STM8 draws is significant. There are two approaches to reducing power consumption: reduce the power used while running and reduce the power when asleep.
 
+The approach while code is running is straight from the reference manuals:
+> While in Run mode, still keeping the CPU running and executing code, the application has several ways to reduce power consumption, such as:  
+> • Slowing down the system clocks  
+> • Gating the clocks to individual peripherals when they are unused  
+> • Switching off any unused analog functions  
+>  
+> However, when the CPU does not need to be kept running, three dedicated low power modes can be used:  
+> • Wait  
+> • Active-halt (configurable for slow or fast wakeup)  
+> • Halt (configurable for slow or fast wakeup)  
+  
+Here is an example where the UART is disabled and the flash and master voltage regulator set for lowest power consumption possible when device is halted:
+  
+```
+: SET_LP \ setup for low power ( run fast sleep longer strategy used here ) 
+   [ $00 UART_CR2 ]c! \ DISABLE UART, could be extended to other peripherals 
+   [ 0 3 CLK_PCKENR1 ]B!  \ turn off clock to uart ( for STM8S003. Can be different for other STM8's )  
+   [ 1 FLASH_CR1 2 ]B!  \ set flash to power down when in active halt state  
+   [ 1 CLK_ICKR 5 ]B!   \ turn off master voltage regulator when in active halt  
+;
+```
+No need to run the UART if your micro is not using a serial comms port, saves some 120uA on the STM8003. Another 100uA can be found by turning off the SPI and I2c peripherals if they are unused.
+
+If your application requires the STM8 to do nothing for periods of time then a large reduction in power consumption is achieved by putting the micro to sleep. Just pausing can save around 4mA for the period concerned. To reduce that still further requires the flash and MVR be configured as per SET_LP. Here is an example where sleep of differing lengths is implemented:
+```
+: (PAUSE)           \ factored part of "pause" 
+  [ 16 AWU_CSR1 ]C! \ enable AWU
+  [ $8E C, ]        \ HALT for AWU period
+  [ $0 AWU_TBR ]C!  \ to minimise power consumption once awake
+  ;
+ : PAUSE20 ( -- )                   \ halt for 20ms 
+  [ 40 AWU_APR ]C! [ 7 AWU_TBR ]C!  \ load AWU registers
+  (pause)                           \ now pause 
+ ;
+: PAUSE500 ( -- )                   \ halt for 500ms
+  [ 62 AWU_APR ]C! [ $B AWU_TBR ]C! \ load AWU regs
+  (pause)                           \ now pause 
+ ;
+```
+
+While paused an indicated consumption of 0.01 mA was achieved compared with the maximum of 20uA expected. That included the quiescent current for the STM8S003, a voltage detector IC and low drop out regulator. 
+
+If your application does not go to sleep often then slowing down the CPU clock would prove beneficial. 
