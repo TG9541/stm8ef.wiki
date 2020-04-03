@@ -309,7 +309,7 @@ void main(void)
 }
 ```
 
-Source from [here](http://www.colecovision.eu/stm8/S-Discovery%20LED.shtml) with hint about used port from [here](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/), and missing register addresses from the datasheet. 
+Source by [Philipp Klaus Krause](http://www.colecovision.eu/stm8/HCDVBD0017%20LED.shtml) with hint about the used GPIO from [here](http://www.cnx-software.com/2015/04/13/how-to-program-stm8s-1-board-in-linux/), and missing register addresses from the datasheet (hint: in the meantime the original code has been updated and can be used right away).
 
 Compile and flash with:
 
