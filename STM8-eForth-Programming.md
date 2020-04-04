@@ -1,19 +1,21 @@
 # Practical STM8 eForth Programming
 
-This page provides a "hands-on" introduction to Forth. STM8 eForth is no "toy language" - it brings a proven interactive programming method to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
+This page provides a "hands-on" introduction to Forth. 
 
-STM8 eForth is an interactive system that runs on a low-end µC and that provides OS features like scripting, debugging, simple background task execution and I/O redirection. It is very compact: on the low-end STM8S003F3P6 with 8K Flash and 1K RAM it leaves more than half of the memory for applications (i.e. machine code in the Flash memory). If that's not enough you can use a beefier STM8 device (e.g. an STM8S105 with 32K Flash and 2K RAM).
+STM8 eForth is not a "toy language" (even if it's fun to play with it!): it brings proven interactive programming to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
 
-Forth is a very simple programming language - this is "Hello World" in Forth:
+STM8 eForth is an interactive system that provides OS features like scripting, debugging, simple background task execution and I/O redirection. It is very compact: on a low-end STM8S003F3P6 with 8K Flash and 1K RAM it leaves more than half of the memory for applications (i.e. machine code in the Flash memory). If that's not enough a beefier STM8 device can be used (e.g. an STM8S105 with 32K Flash and 2K RAM).
+
+Forth is a very simple programming language. This is "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
 ```
 When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string, and `;` ends the definition and returns to interpreter mode. 
  
-Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library.
+Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
-The STM8 eForth project focuses on ease of use and there is always room for improvement: if you face a problem with this "walk through" please open a support ticket!
+The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this "walk through" please open a support ticket!
 
 ## Flashing STM8 eForth to an STM8 Device
 
