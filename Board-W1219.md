@@ -167,6 +167,13 @@ The Pseudo-W1219 is a different board with the dimension 47mm x 40mm (instead of
 
 ![image](https://user-images.githubusercontent.com/5466977/77845846-35dcc680-71b2-11ea-9078-d089ba790c9e.png)
 
-Many vendors show the pictures of the W1219 but then will sell you a the Pseudo-W1219. Some vendor show one picture of the Pseudo-W1219 board among pictures of the W1219, or specify the dimensions "47mm x 40mm", much smaller than the W1219 board in an apparent attempt to fend off customer complaints. Another indication is constumer review pictures show may show a Pseudo-W1219 board.
+Many vendors show the pictures of the W1219 but then will sell you a the Pseudo-W1219. Some vendor show a single picture of the Pseudo-W1219 board among pictures of the W1219, or show the real thing but specify the dimensions "47mm x 40mm", much smaller than the W1219 board, giving away that they know what they're doing (it's not unlikely that you'll get at least some of your money back if you file a complaint). Another sure sign is costumer review pictures showing a Pseudo-W1219 board.
 
-Unfortunately, the design of the Pseudo-W1219 is sub-par: it leaves PB4 and PB5 non-connected while using PD1/SWIM as the 74HC164 clock! If it has a STM8S003F3P6 controller it's difficult to program. With some tricks it's possible to use it for STM8 eForth (e.g. [[W1401|Board W1401]]). Please write an [issue](https://github.com/TG9541/stm8ef/issues) if you want to try it.
+Unfortunately, the design of the Pseudo-W1219 is sub-par: 
+* it leaves PB4 and PB5 non-connected while using PD1/SWIM as the 74HC164 clock
+* the stock firmware, if your board has a STM8S003F3P6 controller, immediately switches PD1/SWIM it output mode which makes it all but impossible to program, and hence
+* for initial programming, or for if your board has a MCS51-type Nuvoton chip, the LED displays need to be de-soldered
+
+With some tricks it's certainly possible to use it for STM8 eForth (e.g. the [[W1401|Board W1401]] also uses PD1/SWIM to clock a shift register for the LEDs). 
+
+Please write an [issue](https://github.com/TG9541/stm8ef/issues) if you want to try it.
