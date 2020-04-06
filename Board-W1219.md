@@ -4,7 +4,7 @@ The XH-W1219 is a thermostat module with basic I/O (sensor input, keys, dual dis
 
 **Please Note**: 
 
-* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show the pictures of the W1219 but then will sell you a different board, the [Pseudo-W1219](https://github.com/TG9541/stm8ef/wiki/Board-W1219/_edit#the-pseudo-w1219)! Sometimes vendors will show one picture of the Pseudo-W1219 board among pictures of the W1219, or specify the dimensions "47mm x 40mm", much smaller than the W1219 board's "60mm * 43mm". It's clear that these vendors are trying to defraud buyers, and complaining is warranted. 
+* when shopping for the W1219 **check if the size of the board is 60mm x 43mm**. Some rogue vendors show a picture of the W1219 but will then deliver a different board, the [Pseudo-W1219](https://github.com/TG9541/stm8ef/wiki/Board-W1219#the-pseudo-w1219)!
 * Some W1219 boards purchased in August 2018 came with a Nuvoton chip (see [issue #247](https://github.com/TG9541/stm8ef/issues/247)). The warning [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#the-case-for-tinkering-with-stm8s-chinese-gadgets) applies. The Nuvoton chip can be replaced easily with SMD rework tools (or a soldering iron, some solder wick, and flux).
 
 If you receive a board that is otherwise different to the description below, please let us know it by writing an [issue](https://github.com/TG9541/stm8ef/issues).  
@@ -167,13 +167,17 @@ The Pseudo-W1219 is a different board with the dimension 47mm x 40mm (instead of
 
 ![image](https://user-images.githubusercontent.com/5466977/77845846-35dcc680-71b2-11ea-9078-d089ba790c9e.png)
 
-Many vendors show the pictures of the W1219 but then will sell you a the Pseudo-W1219. Some vendor show a single picture of the Pseudo-W1219 board among pictures of the W1219, or show the real thing but specify the dimensions "47mm x 40mm", much smaller than the W1219 board, giving away that they know what they're doing (it's not unlikely that you'll get at least some of your money back if you file a complaint). Another sure sign is costumer review pictures showing a Pseudo-W1219 board.
+Many vendors show pictures of the W1219 but will then deliver a Pseudo-W1219. A sure sign is costumer review pictures showing a Pseudo-W1219 board.
 
-Unfortunately, the design of the Pseudo-W1219 is sub-par: 
-* it leaves PB4 and PB5 non-connected while using PD1/SWIM as the 74HC164 clock
+Some vendor even show a single picture of the Pseudo-W1219 board among pictures of the W1219, or just specify the dimensions "47mm x 40mm", much smaller than the W1219 board. These vendors are giving away that they know what they're doing and it's likely that you'll get at least some of your money back if you file a complaint.
+
+It wouldn't be so bad if the design of the Pseudo-W1219 were not sub-par: 
+* PB4 and PB5 remain non-connected while PD1/SWIM is used as the 74HC164 clock
 * the stock firmware, if your board has a STM8S003F3P6 controller, immediately switches PD1/SWIM it output mode which makes it all but impossible to program, and hence
-* for initial programming, or for if your board has a MCS51-type Nuvoton chip, the LED displays need to be de-soldered
+* for initial programming the LED displays need to be de-soldered in any case
 
-With some tricks it's certainly possible to use it for STM8 eForth (e.g. the [[W1401|Board W1401]] also uses PD1/SWIM to clock a shift register for the LEDs). 
+Of course, if your board has a MCS51-type Nuvoton chip the LED display has to be de-soldered, anyway.
+
+With some tricks it's certainly possible to use the board for STM8 eForth (e.g. the [[W1401|Board W1401]] also uses PD1/SWIM to clock a shift register for the LEDs).
 
 Please write an [issue](https://github.com/TG9541/stm8ef/issues) if you want to try it.
