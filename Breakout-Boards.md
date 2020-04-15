@@ -28,6 +28,14 @@ Programmer|TTL-Serial-Interface|Breadboard|Soldering Tools
 
 Soldering irons for $3 with heater dial are surprisingly usable, better get one with temperature control for a bit more. It's more important that the iron has a ceramics heater element and that it's compatible with quality "HAKKO 900M" soldering tips ([example](https://www.aliexpress.com/item/4000147544786.html)).
 
+## Prototyping your solution
+
+With a breakout-board and a solderless breadboard design ideas can be quickly tested: 
+
+![20200411_120506~2](https://user-images.githubusercontent.com/5466977/79041233-6f6bf380-7bee-11ea-8f6f-7c69a55cce32.jpg)
+
+A ready made binary or one of the existing board support folders can be used for getting started (for example [issue #296](https://github.com/TG9541/stm8ef/issues/296])). A new option is the STM8 eForth 2.2.24 modular build feature: the [binary release](https://github.com/TG9541/stm8ef/releases) contains the STM8 eForth source code and the core of the Makefile. The [STM8 eForth MODBUS](https://github.com/TG9541/stm8ef-modbus) project prototypes the new method.
+
 For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
 
 For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
