@@ -7,6 +7,7 @@
    * [[Coding Tools|STM8 eForth Programming Tools]]
    * [[Background Task|STM8 eForth Background Task]]
    * [[Idle Task|STM8 eForth Idle Task]]
+   * [[Board Char I/O|STM8 eForth Board Character IO]]
    * [[Interrupts in Forth|STM8 eForth Interrupts]]
    * [[Alias Words|STM8 eForth Alias Words]]
    * [[Word List Extensions|STM8 eForth Word List Extensions]]
