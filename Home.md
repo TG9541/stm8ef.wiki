@@ -31,7 +31,8 @@ Experienced Forth practitioners found STM8 eForth very usable, even when compare
 
 This project has the following goals:
 
-* provide an easy to use [Forth kit](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming) for STM8 µCs
+* share the [fun of programming in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming)
+* provide an easy to use [Forth kit](https://github.com/TG9541/stm8ef-modular-build) for STM8 µCs
 * engage with the Forth community on core, development environment, libraries, and applications,
 * support projects that apply STM8 eForth for embedded control 
 * provide board support for [common low-cost Chinese control boards][WG1]
