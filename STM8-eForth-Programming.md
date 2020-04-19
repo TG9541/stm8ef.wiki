@@ -11,7 +11,7 @@ Forth is a very simple programming language. This is "Hello World" in Forth:
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string, and `;` ends the definition and returns to interpreter mode. 
+When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string and `;` ends the definition and returns to interpreter mode. 
  
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
@@ -38,7 +38,7 @@ STM8eForth 2.2.23 ok
 If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 
-In Forth, code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core, and user-defined) type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
+In Forth, code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core or "user-defined") type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
 
 ```
 WORDS<enter>
@@ -63,7 +63,7 @@ Now it's maybe a good time to enter the "Hello World" program above and type `he
 
 Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. In most cases, assigning parameters, or results, to temporary variables isn't necessary!
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a memory cell, and addresses are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
+STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
 
 A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
@@ -71,13 +71,13 @@ If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_
 
 the input `12 + 7 = * 5 =` on a conventional pocket calculator (`(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 ENTER 12 ENTER 7 + *` will also work, and no brackets are needed.
 
-Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing), and press enter".
+Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
 
 ```Forth
 12 7 + 5 * .<enter> 95 ok
 ```
 
-Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them, and pushes the result back. `5 *` does the second calculation, and `.` pops the result and prints it. The interpreter prints ` ok`, and waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop).
+Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and then waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop).
 
 How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
@@ -114,7 +114,7 @@ SWAP<enter> ok
 6 -2 7 <sp  ok
 ```
 
-A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from the stack, and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
+A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from the stack and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
 
 Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons, in a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack balance of all the words they design (otherwise known as unit test). 
 
@@ -131,106 +131,34 @@ AA55 0 !<enter> ok
 0 10 dump<enter>
    0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
 ```
+When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access. When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
+Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise).
 
-The address of Forth words can accessed with `'` (tick), and the word `DUMP` is handy for debugging:
+The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
+
+There are also the read-modify-write word `+!` and the read-print word `?`:
+```Forth
+10 0 ! ok
+1 0 +! ok
+0 ? 11 ok
+```
+
+The address of Forth words can accessed with `'` (tick) and the word `DUMP` is handy for debugging:
 
 ```Forth
 ' hi 10 DUMP
 8D07  CD 89 BB 12  A 53 54 4D 38 65 46 6F 72 74 68 20  _____STM8eForth  ok
 ```
-Note that manipulating the control flow in Forth is easy since addresses are also data.
+We'll later see that code addresses are also data (manipulating the control flow in Forth is easy).
 
-## Defining Words
-
-Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference): the Forth console (the interpreter) is written in Forth, and the compiler extends the interpreter by placing machine code into a dictionary. 
-
-This enables a bottom-up approach to programming: through program-test iterations, and refactoring, a "domain specific language" emerges (note that for most conventional programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
-
-The Forth console can be used for defining new words. Usually, a Forth programmer breaks the problem down into easily testable words (units of code), and then defines new words that contain "phrases" of already defined words.
-
-Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words, and `;` at the end:
-
-```Forth
-:                    \ enter compilation state and start word definition
-  by-2   ( n -- n )  \ "by-2" is the new dictionary entry ( comment w/ stack effect )
-  -2 *               \ compile: multiply "n" by "-2"
-;                    \ finalize dictionary entry, leave compilation state
-
-10 by-2 .<enter> -20 ok
-```
-
-The sequence `:`, `identifier`, code, and `;` is called a "colon definition". The word `:` brings Forth into compilation state. 
-
-From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) stack comment: `( n -- n )` indicates that the new word `by-2` consumes a "single-length signed number" and puts another one on the stack.
-
-In a simple Forth, there is next to no syntax checking (in Forth syntax is a convention). There are very few requirements for the choice of the word identifier: it must consist of one or more printable characters (including numbers, punctuation marks, etc). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
-
-There are words that can only be used during compilation (e.g. `;` which terminates a colon definition). Other words will be executed immediately in compilation mode (by using the `IMMEDIATE` modifier). It's also possible to write words that do one thing in interpreter mode, and anther during compilation (execution semantics sensitive words, e.g. `CONSTANT`). 
-
-Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
-
-```Forth
-: test  ( n -- )   \ demonstrate if else then
-  IF
-    ."  true"
-  ELSE
-    ."  false"
-  THEN ;
-
-0 test<enter> false ok
-5 test<enter> true ok
-```
-This looks very unusual, indeed. If you think of `THEN` as `ENDIF` it's easy to get used to it.
-
-Note that in Forth executable code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words like `IF`, `ELSE`, or `THEN` rely on storing addresses for yet unresolved branch targets (`HERE`) on the data stack, as if it were an arithmetic expression.
-
-STM8 eForth can compile code to RAM or to NVM (non volatile memory). When the system is in mode `RAM`, new words get compiled into volatile memory. After switching to `NVM` mode, the compile target is Flash memory. Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` if newly defined words shall be retained. Please refer to [[STM8 eForth Compile to Flash]] for more information.
-
-## Interpreter and Compiler Interaction
-
-When compiling text to code, the interpreter has a similar role as the C preprocessor:
-
-```Forth
-: param ( -- n )   \ use the interpreter for calculating a parameter
-  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
-param .<enter> 230 ok
-```
-
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed, and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
-
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
-
-## Using the Return Stack
-
-Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
-
-The word for moving data between the data stack and the return stack are:
-
-* `>R` pop a word from the data stack and push it to the return stack
-* `R@` read the top of the return stack and push it to the data stack  
-* `R>` pop a word from the return stack and push it to the data stack  
-
-Using the return stack should be done with care: any Forth programmer quickly learns that a `>R` or `R>` too many will crash the program!
-
-Here is an example:
-
-```Forth
-: RROT ( n1 n2 n3 -- n3 n1 n2 )
-  SWAP >R SWAP R> ;
-```
-`RROT` rotates the 3 topmost values on the stack in the opposite direction of `ROT`: `1 2 3 RROT` will result in `3 1 2` on the stack (an alternative implementation would be `: RROT ROT ROT ;` but the one above is faster).
-
-## Constants and Variables
-
-Besides to `:` (colon) there are other defining words that consume a text symbol and create a dictionary entry from it.
+## Defining Constants and Variables
 
 In Forth, numeric constants can be defined with `CONSTANT`:
 
 ```Forth
 42 CONSTANT TheAnswer
-TheAnswer ?
+TheAnswer .
 ```
 
 Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
@@ -268,11 +196,145 @@ For accessing cells in an array works with simple math:
 500 2 2* array + !
 ```
 
-In `NVM` mode STM8 Forth implements a basic RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
-  
+32bit arithmetic is on a system with a 16bit stack requires "double words", e.g. `M*`, `2!` or `2@`. 
+
+Here is how to create a "double variable":
+
+```Forth
+VARIABLE MyDouble 2 ALLOT
+1000 1000 M* MyDouble 2!
+```
+Note that `VARIABLE` already allots 2 bytes. ALLOT here reserves 2 more bytes (this makes 4).
+ 
+## The Compiler: Defining Words
+
+Like `CONSTANT` and `VARIABLE` the word `:` (colon) is a "defining word" that consume a text symbol and create a dictionary entry from it.
+
+Since Forth is a language with [self-reference](https://en.wikipedia.org/wiki/Self-reference), the Forth console is the interpreter (also written in Forth) and the compiler simply extends the interpreter by placing machine code into a dictionary. The Forth console can thus be used for defining new words. Usually a Forth programmer breaks the problem down into easily testable words (units of code) and then defines new words that contain "phrases" of already defined words.
+
+This enables a bottom-up approach to programming: through program-test iterations and refactoring, the programmer creates a "domain specific language" (for most programming languages [building domain specific languages](https://en.wikipedia.org/wiki/Domain-specific_language) is an advanced feature). Please refer to [Thinking Forth][brodie2] for an in-depth discussion of the method.
+
+Defining new words is very simple: write `:` followed by the name of the new word, a sequence of already defined words and `;` marks the end:
+
+```Forth
+:                    \ enter compilation state and start word definition
+  by-2   ( n -- n )  \ "by-2" is the new dictionary entry ( comment w/ stack effect )
+  -2 *               \ compile: multiply "n" by "-2"
+;                    \ finalize dictionary entry, leave compilation state
+
+10 by-2 .<enter> -20 ok
+```
+
+The sequence "`:`, `identifier`, code, `;`" is called a "colon definition". The word `:` brings Forth into compilation state. 
+
+From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) stack comment: `( n -- n )` indicates that the new word `by-2` consumes a "single-length signed number" and puts another one on the stack.
+
+In a simple Forth, like STM8 eForth, there is next to no syntax checking (in Forth syntax is a convention). There is only one requirements for the word "identifier": it must consist of one or more printable characters that's not "whitespace" (i.e. numbers, punctuation marks, etc, are valid). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
+
+There are words that can only be used during compilation (e.g. `;` which terminates a colon definition). Other words will be executed immediately in compilation mode (by using the `IMMEDIATE` modifier). It's also possible to write words that do one thing in interpreter mode and anther during compilation (execution semantics sensitive words, e.g. `CONSTANT`). 
+
+## Compiling to RAM or Flash Memory
+
+STM8 eForth can compile code to RAM or to NVM (Non Volatile Memory, Flash ROM). 
+
+When the system is in `RAM` mode, new words will be compiled into RAM and dictionary entries will be in RAM. After switching to `NVM` mode, the compile target for code and dictionary entries is the Flash memory:
+
+```Forth
+\ we're in RAM Mode
+42 CONSTANT TheAnswer
+
+NVM
+  : TellMeTheAnswer ( -- )
+    CR ." The answer is" TheAnswer .
+  ;
+RAM
+```
+
+Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` or newly defined words will be lost! Please refer to [[STM8 eForth Compile to Flash]] for more information.
+
+In `NVM` mode STM8 Forth performs a simple form of RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
+
+## Control Structures in Forth
+
+Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
+
+```Forth
+: test  ( n -- )   \ demonstrate if else then
+  IF
+    ."  true"
+  ELSE
+    ."  false"
+  THEN ;
+
+0 test<enter> false ok
+5 test<enter> true ok
+```
+This looks very unusual, indeed. If you think of `THEN` as `ENDIF` it's easy to get used to it.
+
+Note that in Forth executable code is data, too. The compiler simply translates one stream of data (text) into another stream of data (code). Structure words like `IF`, `ELSE`, or `THEN` rely on storing addresses for yet unresolved branch targets (`HERE`) on the data stack, as if it were an arithmetic expression.
+
+Of course, there are also conditional and unconditional loops:
+
+Here is an example for a conditional loop:
+```Forth
+: waitforkey ( -- )
+  CR ." Press a key!"
+  BEGIN
+    ?KEY
+  UNTIL
+  CR ." you pressed " EMIT
+;
+```
+
+Unconditional loops are only a good idea if you don't plan to interact with your system:
+```Forth
+: foreever ( -- )
+  CR ." Now I'll loop forever!"
+  0 BEGIN
+    1+ DUP 64 = IF DROP 0 CR THEN
+    ." ."
+  AGAIN
+;
+```
+Note that in most cases a [[Background Task|STM8 eForth Background Task]] is a better solution (cycles have a fixed cadence and conditions can be modeled as "state machines").
+
+## Interpreter and Compiler Interaction
+
+When compiling text to code, the interpreter has a similar role as the C preprocessor:
+
+```Forth
+: param ( -- n )   \ use the interpreter for calculating a parameter
+  [ -622 37 100 */ ] LITERAL ; \ only store the result of the calculation
+param .<enter> 230 ok
+```
+
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
+
+Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+
+## Using the Return Stack
+
+Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
+
+The word for moving data between the data stack and the return stack are:
+
+* `>R` pop a word from the data stack and push it to the return stack
+* `R@` read the top of the return stack and push it to the data stack  
+* `R>` pop a word from the return stack and push it to the data stack  
+
+Using the return stack should be done with care: any Forth programmer quickly learns that a `>R` or `R>` too many will crash the program!
+
+Here is an example:
+
+```Forth
+: RROT ( n1 n2 n3 -- n3 n1 n2 )
+  SWAP >R SWAP R> ;
+```
+`RROT` rotates the 3 topmost values on the stack in the opposite direction of `ROT`: `1 2 3 RROT` will result in `3 1 2` on the stack (an alternative implementation would be `: RROT ROT ROT ;` but the one above is faster).
+
 ## Counted Loops in STM8 eForth
 
-STM8 eForth, like all eForth implementations, provides the counted loop structure `FOR .. NEXT`:
+STM8 eForth, like all eForth implementations, provides `FOR .. NEXT` as the basic counted loop structure:
 
 ```Forth
 : countdown ( n -- ) 
@@ -282,7 +344,7 @@ STM8 eForth, like all eForth implementations, provides the counted loop structur
 ```
 `FOR .. NEXT` keeps the loop counter on the return stack (`I` is an alias for `R@`).
 
-Note that "pure eForth" uses idiomatic structures with `AFT` and `WHILE` with rather surprising properties - refer to [[eForth FOR .. NEXT]] for details.
+Note that "pure eForth" uses idiomatic structures with `AFT` and `WHILE` that have rather unusual (surprising, idiosyncratic, peculiar...) properties - refer to [[eForth FOR .. NEXT]] for details.
 
 Most Forth dialects provide the loop structure `DO <condition> IF LEAVE THEN +LOOP`. Unlike "pure eForth" STM8 eForth provides this structure, too!
 
@@ -367,7 +429,7 @@ The following example blinks `Relay 1` of a [C0135 STM8S103 Relay Control Board]
 ' task BG !
 ```
 
-You can set individual port bits with the STM8 eForth word `B!` (bit store) which accepts `BitState`, `Address`, and `Bit#` as input from the stack:
+You can set individual port bits with the STM8 eForth word `B!` (bit store) which accepts "`BitState`, `Address` and `Bit#`" as input from the stack:
 
 ```Forth
     1 $5011 0 B!   \  PD0 is output in PD_DDR
@@ -406,18 +468,18 @@ The [WS2812 demo](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2
 
 ## 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, and using it is simple.
+Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, so using it is simple.
 
 The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, or W1401 3x 2-digits) that each work similar to the display of a pocket calculator:
 
 * `CR` moves the cursor to the first (leftmost, upper) 3-digit group without blanking it
-* `SPACE` after another printable character moves the cursor to the next group, and blanks it 
+* `SPACE` after another printable character moves the cursor to the next group and blanks it 
 * `.` is rendered as DP without shifting characters to the left
 * `,` is rendered as a blank
  
 Emitting more than the characters of a group won't spill into the next group (`23..,5` is rendered as `3. 5`).
 
-Please refer to [[STM8 eForth Board Character IO]] for a detailed discussion, and example code.
+Please refer to [[STM8 eForth Board Character IO]] for a detailed discussion and example code.
 
 The following code displays different data (all scaled to a range of 0..99) on the 3x2 digit 7S-LED groups of the [board `W1401`](https://github.com/TG9541/stm8ef/wiki/Board-W1401):
 
@@ -434,7 +496,7 @@ The following code displays different data (all scaled to a range of 0..99) on t
 ' show bg !
 ```
 
-The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` [[runs in the background|STM8 eForth Background Task]], it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs, and the board key bitmap on the right yellow group.
+The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` [[runs in the background|STM8 eForth Background Task]], it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs and the board key bitmap on the right yellow group.
 
 ## Reading an Analog Port
 
@@ -454,7 +516,7 @@ Note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of t
 
 ## Defining Start-up Code
 
-For embedded Forth applications it's necessary to do initialization, start a background tasks, and to run the actual control code. 
+For embedded Forth applications it's necessary to do initialization, start a background tasks and to run the actual control code. 
 
 The following example defines a simple greeting word before falling back to the console loop:
 
@@ -469,7 +531,7 @@ NVM
 RAM
 ```
 
-`NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer, and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
+`NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
 
 On reset or through cold start STM8EF now shows the following behavior:
 
@@ -505,7 +567,7 @@ New VALUE instances can now be defined with in the following way:
 
 The clause between `CREATE` and `DOES>` is executed during "define time", whereas the clause between `DOES>` and `;` is the run time part of the new word (note: `DOES>` replaces the normal run time code of `CREATE` at compile time). 
 
-For prototyping and for high-level code, `CREATE .. DOES>` is useful, and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time, and run time words are better.
+For prototyping and for high-level code `CREATE .. DOES>` is useful and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time and run time words are better.
 
 Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
 
@@ -562,7 +624,7 @@ When we execute `F`, the run time code receives the address of the 8 byte array 
 
 ## Example STM8 Forth Code
 
-The following section contains some simple idioms, patterns, and example programs. The page [[STM8 eForth Example Code]] contains links to projects, libraries and demos, and the Wiki sidebar lists detailed technical information with more examples. 
+The following section contains some simple idioms, patterns and example programs. The page [[STM8 eForth Example Code]] contains links to projects, libraries and demos and the Wiki sidebar lists detailed technical information with more examples. 
 
 Note that Forth code the [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) often contain usage examples in the comment section. 
 
@@ -602,7 +664,7 @@ Of course, one of the features of Forth loops is they don't have to start at 0. 
    SPI ( a n s -- ) 
    >R ( a n -- ) 
    over + swap ( a n --- a+n a  )
-   DO ( a+n a -- ) \ our do loop index will start at a, and end at a+n-1
+   DO ( a+n a -- ) \ our do loop index will start at a and end at a+n-1
       -1 SPI ( -1 -- c )
       I ( c -- c a ) \ I is now the address pointer
       C! ( c a -- ) \ c was stored to address a as 8 bit character ( C!) 
@@ -655,7 +717,7 @@ On a STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum fo
 
 #### Tree Traversal
 
-On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric, and building tree data structures:
+On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
 
 ```Forth
 #require RECURSE
@@ -726,16 +788,20 @@ cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code, including tree definition, and 4 traversal routines, compile to 385 bytes of binary code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html). In practical applications, often only one traversal routine is needed, and tree building words sometimes can be left out of the binary.
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code, including tree definition and 4 traversal routines, compile to 385 bytes of binary code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html). In practical applications, often only one traversal routine is needed and tree building words sometimes can be left out of the binary.
 
 ## Further Reading
 
-The introduction on this page, among other topics, doesn't cover working with temporary words in RAM, using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, handling [[Interrupts in Forth|STM8 eForth Interrupts]] and other technicalities. Please refer to the links at the beginning of the page, and in the sidebar!
+The introduction on this page, among other topics, doesn't cover working with temporary words in RAM, using aliases for [[accessing unlinked words|STM8 eForth Alias Words]] in the binary, handling [[Interrupts in Forth|STM8 eForth Interrupts]] and other technicalities. Please refer to the links at the beginning of the page and in the sidebar!
 
-Many skilled programmers have worked with Forth for decades, and it has a rich tradition. There are many useful resources on-line, and the following free books are recommended:
+Many skilled programmers have worked with Forth for decades and it has a rich tradition. There are many useful resources on-line and the following free books are recommended:
 
-* [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth), and 
+* [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth)
 * [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
+
+Congrats if you made it to this point - if you liked it you can leave a star!
+
+If you have comments or questions please drop a note on [Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets) or write a [GitHub Issue](https://github.com/TG9541/stm8ef/issues). 
  
 [brodie1]: http://home.iae.nl/users/mhx/sf.html
 [brodie2]: http://thinking-forth.sourceforge.net/
