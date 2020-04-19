@@ -2,7 +2,11 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] (it used to be listed as "C0135" but that label has been abandoned). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
 
-There are two known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes "V1.06" boards. The "V1.00" board variant don't provide serial interface (UART) pads and it's unknown if other differences exist.  
+**If you're here for MODBUS RTU**: the stock firmware doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). There is a dedicated GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation. A binary is in [stm8ef-modbus releases](https://github.com/TG9541/stm8ef-modbus/releases). Enjoy and come back to unlock more capabilities!
+
+## The Board
+
+There are 3 known board variants: [V1.00](https://www.aliexpress.com/item/5V-4-Channel-Relay-Module-STM8S103-Relay-Control-Board-Mini-System-Board/32795374819.html), [V1.02](https://github.com/TG9541/stm8ef-modbus/issues/12#issuecomment-612778742) and [V1.06](https://www.aliexpress.com/item/Modbus-RTU-4-Way-Relay-Module-DIY-STM8S103-System-4-Road-Input-485-Communication/32831233056.html). This page describes "V1.02" and "V1.06" boards. The "V1.00" board variant doesn't provide serial interface (UART) pads and it's unknown if other differences exist.  
 
 The V1.06 variant looks like this:
 
@@ -20,8 +24,6 @@ The relay board has the following characteristics:
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
 The inputs are basically unprotected 3.3V GPIOs, and it's possible to use some of them as analog inputs, timer inputs or PWM outputs. Some sellers [claim][C0135_claim] that the GPIOs are "3V - 30V" inputs. They are not. If you work with with 24V PLC components you may be able to use NPN sensors but be aware that if a sensor loses GND the STM8S103 is likely to be damaged (unless you use a protective circuit, e.g. a zener diode).
-
-If you care for MODBUS: the stock firmware MODBUS implementation doesn't meet basic timing requirements and some MODBUS clients might not work: see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398). Note that there is a GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation.
 
 ## Getting Started
 
@@ -103,7 +105,7 @@ $1 OUT!<enter> ok
 $10 $2 OR OUT!<enter> ok
 ```
 
-# Character I/O
+## Character I/O
 
 The C0135 board doesn't have a 7S-LED display, but there is some support for character I/O nevertheless: the left key `S2` can be read through `BKEY` and `?KEYB` [like on other supported boards](https://github.com/TG9541/stm8ef/wiki/Board-W1209#led--pushbutton-character-io). Character I/O can be very handy for [[background tasks|STM8 eForth Background Task]]. 
 
@@ -219,4 +221,4 @@ Doing a design review with the engineer who made this board would be fun:
 * the 8MHz crystal, instead of 16MHz, is a bit of a pity. Fortunately, the internal 16MHz HSI clock is sufficient for MODBUS (it stays within the tolerance of typical UARTS across the full temperature range ). The crystal can be replaced, or a pin header can be installed to expose the GPIOs PA1 and PA2.
 * for typical applications of a MODBUS board unprotected GPIOs on input terminals are quite unusual - a simple header for the inputs (with 3.3V and GND) would have been a more appropriate choice. On the bright side, the inputs can be used as fast counters, as PWM outputs, or two of them (IN1 and IN2) as analog inputs.
 
-The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where someone's health or property is at stake.
+The board is a very good target for experiments and fun to work with. It's highly recommended for learning, training, and hobby purposes but obviously not for applications where someone's health or property are at stake.
