@@ -2,11 +2,11 @@
 
 The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] (it used to be listed as "C0135" but that label has been abandoned). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
 
-**If you're here for MODBUS RTU**: the stock firmware doesn't meet basic timing requirements and some MODBUS clients might not work (see analysis [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). There is a dedicated GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation. A binary is in [stm8ef-modbus releases](https://github.com/TG9541/stm8ef-modbus/releases).
+**If you're here for MODBUS RTU**: the stock firmware doesn't meet basic timing requirements and some MODBUS clients might not work (see review [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). There is a dedicated GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation. A binary is in [stm8ef-modbus releases](https://github.com/TG9541/stm8ef-modbus/releases).
 
 [![image](https://user-images.githubusercontent.com/5466977/80449110-8ca6fe80-891e-11ea-9f99-8d6adf6b5160.png)](https://github.com/TG9541/stm8ef-modbus/releases)
 
-Give it a try, and if you like it come back here to go Forth!
+You can download the firmware and give it a try. The firmware not only provides a MODBUS server but also the compiler which built it. If you like it come back here to **learn how to turn the MODBUS node into a "nano-PLC"** that can communicate with the MODBUS master through "holding registers"!
 
 ## The Board
 
