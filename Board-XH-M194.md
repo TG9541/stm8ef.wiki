@@ -8,6 +8,8 @@ The XH-M194 board has the following characteristics:
 * 5.0V internal supply voltage
 * DS1302 RTC
 
+Unfortunately the design of the board is unimaginative: I2C pins are N/C, the UART wasted for clocking the LED shit register, the SSC for controlling LEDs and the analog inputs used for keys (both could have been multiplexed). As many as 5 GPIOs are were left N/C and not a single one of them was made available on a pin header. It's clear to see that at now extra cost the XH M194 board could have been a RS485 node, a RF connected device, a development board... but as it is now it's just an overpowered clock with relays.
+
 ## XH-M194 Forth Support
 
 The following features are supported:
