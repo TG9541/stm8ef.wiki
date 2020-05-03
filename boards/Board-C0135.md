@@ -6,7 +6,7 @@ The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S1
 
 [![image](https://user-images.githubusercontent.com/5466977/80449110-8ca6fe80-891e-11ea-9f99-8d6adf6b5160.png)](https://github.com/TG9541/stm8ef-modbus/releases)
 
-You can download the firmware and give it a try. The firmware not only provides a MODBUS server but also the compiler which built it. If you like it come back here to **learn how to turn the MODBUS node into a "nano-PLC"** that can communicate with the MODBUS master through "holding registers"!
+You can download the firmware and give it a try. The firmware not only provides a MODBUS server but also a built-in command shell and a compiler. If you like it come back here to learn how to **turn the MODBUS node into a "nano PLC"** that can communicate with the MODBUS master through "holding registers"!
 
 ## The Board
 
@@ -57,9 +57,9 @@ Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpr
 
 ## C0135 Forth Support
 
-If you're new to STM8S programming this is a friendly board for [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started): the [binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 that's optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications.
+If you're new to STM8S programming this is a friendly board for [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started): the [STM8 eForth binary release](https://github.com/TG9541/stm8ef/releases) contains an image for the C0135 that's optimized for embedded control tasks. The default configuration provides more than 3KiB of free Flash for Forth application code. Special configurations can provide up to 4.5KiB for applications. 
 
-Note that there is also [a MODBUS implementation in STM8 eForth](https://github.com/TG9541/stm8ef-modbus) that uses the SWIMCOM image so that a Forth console works in parallel with the MODBUS RS485 or RS232 interface.
+Note that there is also [a MODBUS implementation in STM8 eForth](https://github.com/TG9541/stm8ef-modbus) that uses the SWIMCOM image so that a Forth console works in parallel with the MODBUS RS485 or RS232 interface. For applications that require MODBUS communication the binary C135-forth.ihx in [stm8ef-modbus releases](https://github.com/TG9541/stm8ef-modbus/releases) can be used. With all FC handlers included it leaves more than 1K for application code. Tweaked MODBUS binaries leave more than 2K for applications.
   
 ### Analog Inputs
 
@@ -108,6 +108,10 @@ $1 OUT!<enter> ok
 \ activate relay 2 and the right LED 
 $10 $2 OR OUT!<enter> ok
 ```
+
+## Digital Inputs
+
+The standard C0135 binary doesn't contain a code for reading digital inputs but the [stm8ef-modbus project](https://github.com/TG9541/stm8ef-modbus) [provides the word `IN@`](https://github.com/TG9541/stm8ef-modbus/blob/5064499ee09c098fa632d7d7af6c9c0919b2d32b/C0135/IN%40#L1) for reading IN1 to IN4:
 
 ## Character I/O
 
