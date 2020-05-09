@@ -24,7 +24,7 @@ Note that an alternative version of the nRF24L01 library is [here](https://githu
 
 Title|Author|Type|Hardware
 -|-|-|-
-[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic, I2C, SD-card, OLED display
+[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic I/O, I2C, SDcard with FAT, RTC, SSD1306 OLED display
 [GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|RigTig|library|generic
 [STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|VK6TT|library|nRF24L01+
 [STM8S with Nokia 3110 LCD](https://github.com/TG9541/stm8ef/blob/9de5cd7ab4eda20e0e01952afe4969a04ce3ba37/lib/hw/pd8544.fs#L59)|tg9541|library|PD8544 LCD
