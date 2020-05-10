@@ -193,14 +193,16 @@ The STM8S207RB binary from the [Github Releases](https://github.com/TG9541/stm8e
 
 ### Serial Interface
 
-The STM8S207/208 provide two UARTS. As of release 2.2.23 only UART1 is supported and used for the console:
+The STM8S207/208 provides two UARTS. As of release 2.2.23 only UART1 is supported and used for the console:
 
 Pin STM8S207F3P6|Port|Connect to
 -|-|-
 10 | PA4 UART1_RX | PC: serial interface "TTL" TxD 
-11 | PA5 UART1_TX | PC: serial interface "TTL" RxD 
+11 | PA5 UART1_TX | PC: serial interface "TTL" RxD
 
-It shouldn't be a problem to use the secondary UART3 for protocols like [MODBUS](https://github.com/TG9541/stm8ef-modbus), and, together with the simulated COM port, up to 3 serial connections can be used.
+From release 2.2.24 on the 2nd UART (named UART3, the one with basic features) can be used for the console (refer to [issue #292](https://github.com/TG9541/stm8ef/issues/292) and [issue #302](https://github.com/TG9541/stm8ef/issues/302)).
+
+One of the UARTs can be used for protocols like [MODBUS](https://github.com/TG9541/stm8ef-modbus) and up to 3 serial connections can be used by using the simulated COM port for the console.
 
 ## A Homemade STM8S003F3P6 Breakout Board
 
