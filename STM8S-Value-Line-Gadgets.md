@@ -235,7 +235,7 @@ If you apply the code to any STM8 based target, the STM8 eForth community is alw
 
 For creating a variant simply copy a board folder (e.g. [CORE](https://github.com/TG9541/stm8ef/tree/master/CORE)) to a new folder. Running `make BOARD=<folderName> flash` builds the code and transfers it to the target.
 
-From STM8 eForth 2.2.24 on, it's possible to create a board support repository using the new Modular Build feature: the [binary release](https://github.com/TG9541/stm8ef/releases) also contains the STM8 eForth sourc and the core of the Makefile. The [STM8 eForth MODBUS](https://github.com/TG9541/stm8ef-modbus) project demonstrates the new method.
+From STM8 eForth 2.2.24 on the [binary release](https://github.com/TG9541/stm8ef/releases) also contains the STM8 eForth source and the core of the Makefile. How to create a custom board support repository is explained in the [DEMO folder of Modular Build](https://github.com/TG9541/stm8ef-modular-build/tree/master/DEMO).
 
 When working on 3rd party boards it's recommended to have at least two boards: one in the original state and one for testing your new code. If you've identified a target board of general interest please [open a ticket in this repository](https://github.com/TG9541/stm8ef/issues) or contact the [STM8 eForth Hackaday.io project](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets).
 
@@ -252,6 +252,8 @@ Other than that please share your results and have fun!
 If you have the patience to wait 2 to 8 weeks "Free Shipping" from China takes, a $5 investment will [get you started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started).
 
 The ICP (in circuit programming) port of most boards is unpopulated, and even breakout boards are shipped with unsoldered header pins. Basic soldering skills are required (please consider getting in touch with a maker group near you for basic training), and soldering tools need to be available (I don't recommend buying a $3.00 soldering iron, but it's better than nothing).
+
+For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
 
 [O1]: http://www.aliexpress.com/item/STM8S003F3-Digital-Timing-Module-Timer-Module-with-Display-for-Arduino-Raspberry/32434946475.html?spm=2114.01010208.3.2.nnhAnd&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=adac558f-2a64-4f30-b33e-597351ab0904
 [O2]: http://www.aliexpress.com/item/Free-Shipping-0-36inch-4-Digit-Digital-Panel-Voltmeter-0-33V-Red-LED-Voltmeter/986850695.html?spm=2114.01010208.3.240.c07rMY&ws_ab_test=searchweb201556_10,searchweb201602_4_10037_10017_507_10032_401,searchweb201603_9&btsid=a5a52d5f-4554-48a5-823a-c81ed72a22ce
