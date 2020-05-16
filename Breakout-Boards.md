@@ -34,11 +34,9 @@ With a breakout-board and a solderless breadboard design ideas can be quickly te
 
 ![20200411_120506~2](https://user-images.githubusercontent.com/5466977/79041233-6f6bf380-7bee-11ea-8f6f-7c69a55cce32.jpg)
 
-A ready made binary or one of the existing board support folders can be used for getting started (for example [issue #296](https://github.com/TG9541/stm8ef/issues/296])). A new option is the STM8 eForth 2.2.24 modular build feature: the [binary release](https://github.com/TG9541/stm8ef/releases) contains the STM8 eForth source code and the core of the Makefile. The [STM8 eForth MODBUS](https://github.com/TG9541/stm8ef-modbus) project prototypes the new method.
+A [ready made binary](https://github.com/TG9541/stm8ef/releases) from one of the existing board support folders can be used for getting started. For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page. 
 
-For testing time critical routines (e.g. interrupt driven communication) a [cheap logic analyzer](http://sigrok.org/wiki/MCU123_Saleae_Logic_clone) with [Sigrok](http://sigrok.org/wiki/Main_Page) is useful.
-
-For flashing the binary under Linux or Windows please refer to [Flashing the STM8](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#flashing-the-stm8) on the [[STM8S Programming]] page.
+New in STM8 eForth 2.2.24 is the [modular build](https://github.com/TG9541/stm8ef-modular-build): the binary release contains the STM8 eForth source code and the core of the Makefile (the [STM8 eForth MODBUS](https://github.com/TG9541/stm8ef-modbus), [W1209](https://github.com/TG9541/W1209) and the [XY-LPWM](https://github.com/TG9541/XY-LPWM) projects all use the modular build method). The example in the modular build repository corresponds to [issue #296](https://github.com/TG9541/stm8ef/issues/296]) and to the picture above.
 
 Finally, there is a [page with nice photos in Indonesian](https://telinks.wordpress.com/2017/10/24/berkenalan-dengan-board-stm8s103f3p6-yang-mungil/) that guides the reader through using the ST-Link dongle, flashing STM8 eForth and setting up a serial console.
 
