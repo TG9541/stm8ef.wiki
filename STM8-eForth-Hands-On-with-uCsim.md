@@ -7,13 +7,13 @@ cd stm8ef
 
 # 2. pull and run the SDCC environment
 docker pull tg9541/docker-sdcc
-docker run -it -v `pwd`:/home docker-sdcc
+docker run -it -v `pwd`:/home tg9541/docker-sdcc
 ```
 
 Depending on your Internet connection, pulling `tg9541/docker-sdcc` can take a while but you need to do it only once. 
 
 ```Bash
-# 3. now we're in a Docker container - let's do stuff
+# 3. now we're in a Docker container - let's get started
 cd home
 make BOARD=MINDEV
 sstm8 -G -w -Z10001 -tS103 -Suart=1,port=10000 out/MINDEV/MINDEV.ihx &
@@ -34,7 +34,7 @@ uart[1] terminal display, press ^x to access control menu
  ok
 ```
 
-You're now on a STM8 eForth console - backspace is `^h` (`CRTL-h`). On most machines the instruction set simulator uCsim will be considerably slower than the chip.
+You're now on a STM8 eForth console - backspace is `^h` (`CRTL-h`). On most machines the instruction set simulator uCsim will be a lot slower than the chip.
 
 If you type `words` you should see the following:
 
