@@ -2,30 +2,32 @@
 
 This page provides a "hands-on" introduction to Forth. 
 
-STM8 eForth is not a "toy language" (even if it's fun to play with it!): it brings proven interactive programming to one of the most cost-effective µC families. Background code execution even allows interactive tuning of embedded control code. 
+Even if it's fun to play with STM8 eForth is not a "toy language": it allows interactive programming with one of the most cost-effective µC families. Even interactive tuning of running embedded code is possible!
 
-STM8 eForth is an interactive system that provides OS features like scripting, debugging, simple background task execution and I/O redirection. It is very compact: on a low-end STM8S003F3P6 with 8K Flash and 1K RAM it leaves more than half of the memory for applications (i.e. machine code in the Flash memory). If that's not enough a beefier STM8 device can be used (e.g. an STM8S105 with 32K Flash and 2K RAM).
+STM8 eForth is interactive and it provides OS features like scripting, debugging, simple background task execution and I/O redirection. It's configurable and compact: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half the memory. Of course, also beefier STM8 devices can be used (e.g. the STM8S005K6 with 32K Flash and 2K RAM).
+
+Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
 Forth is a very simple programming language. This is "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string and `;` ends the definition and returns to interpreter mode. 
- 
-Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
+When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string and `;` ends the definition and returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory.
 
 The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this "walk through" please open a support ticket!
 
-## Flashing STM8 eForth to an STM8 Device
+## Hands-On
 
-For getting started with STM8 eForth set aside $5 to $10 for the following items:
+If you want to try it right away you don't even need a board: [[STM8 eForth Hands On with uCsim]] walks you through the steps. Most examples in this tutorial will work!
+
+Of course, it's more fun with real hardware - $5 to $10 should buy you the following items:
 
 * a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a basic [[breakout board|Breakout Boards]] 
 * an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
-* a "TTL" serial interface adapter or a PC with a serial interface and a MAX232 level shifter
+* a "TTL" serial interface adapter for your PC (some people have also used a Raspberry-Pi).
 
-The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up. Instead of using hardware, it's possible to run first experiments with the [STM8 simulator uCsim](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#sdcc-the-simulator-ucsim). 
+The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up.
 
 STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
