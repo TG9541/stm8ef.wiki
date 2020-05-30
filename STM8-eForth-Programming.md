@@ -1,25 +1,23 @@
 # Practical STM8 eForth Programming
 
-This page provides a "hands-on" introduction to Forth. 
+It's fun to work with STM8 eForth as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and I/O redirection.
 
-Even if it's fun to play with STM8 eForth is not a "toy language": it allows interactive programming with one of the most cost-effective µC families. Even interactive tuning of running embedded code is possible!
-
-STM8 eForth is interactive and it provides OS features like scripting, debugging, simple background task execution and I/O redirection. It's configurable and compact: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half the memory. Of course, also beefier STM8 devices can be used (e.g. the STM8S005K6 with 32K Flash and 2K RAM).
+STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the STM8S005K6 with 32K Flash and 2K RAM).
 
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
-Forth is a very simple programming language. This is "Hello World" in Forth:
+Forth is a very simple programming language - this is "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it starts the definition of the word `hello`, `."` compiles a string for printing, `"` ends the string and `;` ends the definition and returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory.
+When the Forth interpreter reads `:` it enters compile mode and starts the definition of the word `hello`. `."` compiles a string for printing, `"` ends the string and `;` returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory.
 
-The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this "walk through" please open a support ticket!
+The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this tutorial please open a support ticket!
 
 ## Hands-On
 
-If you want to try it right away you don't even need a board: [[STM8 eForth Hands On with uCsim]] walks you through the steps. Most examples in this tutorial will work!
+If you want to try it right away you don't even need a board: [[STM8 eForth Hands On with uCsim]] walks you through the steps. Most examples in this tutorial will work.
 
 Of course, it's more fun with real hardware - $5 to $10 should buy you the following items:
 
@@ -27,14 +25,14 @@ Of course, it's more fun with real hardware - $5 to $10 should buy you the follo
 * an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter for your PC (some people have also used a Raspberry-Pi).
 
-The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki will walk you through the steps of bringing your first board up.
+The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
 STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
 When resetting your board, you should see something like this:
 
 ```Forth
-STM8eForth 2.2.23 ok
+STM8eForth 2.2.24 ok
 ``` 
 
 If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
@@ -165,14 +163,14 @@ TheAnswer .
 
 Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
 
-Forth variables are named memory locations. STM8 eForth uses a small set of variables to access memory cells that control it's behavior:
+Forth variables are named memory locations. A small set of variables cells controls the Forth console, e.g. the base of numbers:
 
 ```Forth
 2 BASE !<enter> ok
 $AA55 .<enter> 1010101001010101 ok
 DECIMAL BASE ?<enter> 10 ok
 ```
-The active number radix is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
+The active number base is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
 
 For user variables the defining word `VARIABLE` can be used:
 
