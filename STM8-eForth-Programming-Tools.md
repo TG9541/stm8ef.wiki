@@ -6,7 +6,7 @@ This can be done with the following tools:
 
 Tool|Description|Features
 -|-|-
-[e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom)| The "official" STM8 eForth interactive terminal provides an STM8EF plugin|`#include`, `#require`, `res`, `\\`, synchronization
+[e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom)| The "official" STM8 eForth interactive terminal provides an STM8EF plugin|`#include`, `#require`, `res`, `\\`, synchronization. (linux)
 [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py)|A command line tool for non-interactive programming and automated testing|`#include`, `#require`, `res`, `\\`, synchronization
 [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh)|A command line tool for automated testing and code generation using uCsim|`#include`, `#require`, `res`, `\\`, synchronization
 [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)|Picoterm standard ASCII upload plug-in with flat files, no synchronization, last resort|-
