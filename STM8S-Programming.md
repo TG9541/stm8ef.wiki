@@ -8,15 +8,15 @@ First, FOSS tools run on Linux and can be [used in a Docker container](https://g
 
 This is something you won't hear commercial tool providers bragging about - just try installing a license on [Travis-CI](https://travis-ci.org/TG9541/stm8ef)! While most FOSS tools are available for Windows, automation can be very difficult. This is why some people have used SDCC (and the tools for building STM8 eForth) on a [Raspberry Pi](http://forum.hobbycomponents.com/viewtopic.php?p=5502#p5502), Odroid, or a Mac. Microsoft now offers the Windows Subsystem for Linux (WSL), and the situation for Windows users has improved: most Linux binaries can be used on WSL, and the rest should work on WSL2 (but I didn't try that).
 
-Second, access to the source code not only allows understanding how the tools work, it also allows improving tools, or engaging with a community of developers in many ways.
+Second, access to the source code not only allows understanding how the tools work, it also allows improving tools, or engaging with a community of developers.
 
-I recommend using the free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain which enables building and testing STM8 code in a cloud computing environment. The quality of the produced code is competitive, and the developer community is very active.
+I recommend using the free [SDCC](http://sdcc.sourceforge.net/) (Small Device C Compiler) tool chain which also enables building and testing STM8 code cloud-computing style. The quality of the produced code is competitive, and the developer community is very active.
 
-If you're looking for prototyping hardware the [STM8 breakout board](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) is worth visiting, and then there are [[low cost boards|STM8S Value Line Gadgets]] that might be a good fit for your automation project.
+If you're looking for prototyping hardware the [STM8 breakout board](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards) is worth checking out, and then there are [[low cost boards|STM8S Value Line Gadgets]] that, after some modest modification, might be a good fit for your automation project.
 
-If you're used to programming C you may find the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) useful for exploring STM8 features, for testing a new PCB step by step and for test automation, or for prototyping new ideas (e.g. use Forth as a scripting engine in your C application). In some cases Forth might be the interactive feature [you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/).
+If you're used to programming C you may find the lightweight [STM8 eForth](https://github.com/TG9541/stm8ef/wiki) useful for exploring STM8 features, for testing a new PCB step by step and for test automation, or for prototyping new ideas, and in some cases Forth might be the interactive feature [you don't need to write](http://blog.teknikelektrolinks.com/index.php/2017/10/16/mengontrol-empat-relay-via-wi-fi-dengan-esp-01-stm8s103f3p6/). If you want to try using Forth as a scripting engine for your C application, e.g. on an STM8S105, please open a GitHub issue. I'm in.
 
-In any case it's worth a try: get a binary from the [releases](https://github.com/TG9541/stm8ef/releases) page, and try flashing your STM8 board - in the next sections you'll need a binary for practicing anyway ;-) 
+In any case it's worth a try: get a binary from the [releases](https://github.com/TG9541/stm8ef/releases) page, and try flashing your STM8 board. It's amazing to "talk" to a µC and in the next sections you'll need a binary for practicing anyway ;-)
 
 ## STM8 Devices
 
@@ -38,22 +38,22 @@ x=1|Access Line|STM8S103, STM8S105
 x=2|Performance Line|STM8S207
 x=9|Application Specific Line|STM8S903
 
-"Value", "Access" and "Performance" don't have anything to do with the performance. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and the "value" depends on much your application needs to retaining Flash contents after, say, 500 erase-write cycles.
+The label "Value", "Access" and "Performance" doesn't have anything to do with the performance, and for hobbyists and makers the "Value Line" is the most accessible anyway. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and experiments show that an "Access Line" STM8S105 can run at 24MHz (an STM8S103 can't add a wait-state). There is "value" in the "Access Line" if your application needs to guarantee retaining Flash contents after, say, 100 erase-write cycles: unless you buy the more expensive device you might not be able to pass on the hot potato if it doesn't ;-). Finally, the "Performance Line" STM8S207 might be good value for money: it's often cheap enough to fit the bill.
 
 To make things worse, datasheet appear to have been edited without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
 
-This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for most STM8S devices, and the information on this page applies them quite naturally.
+This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally.
 
 ## Flashing the STM8
 
-The normal way of programming an STM8 device is soldering it on a circuit board and using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For ICP at least `PD1/SWIM` needs to be accessible. Usually there is an ICP connector with the pins `VDD`, `SWIM`, `GND` and `NRST` (this is the order on ST's demo boards but I've seen all kinds of variants).
+The normal way of programming an STM8 device is soldering the bare device to a circuit board and using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For ICP at least `PD1/SWIM` needs to be accessible. Usually there is an ICP connector with the pins `VDD`, `SWIM`, `GND` and `NRST` (this is the order on ST's demo boards but I've seen all kinds of variants and `NRST` isn't always needed).
 
 **If you don't know the order of the ICP pins try this:**
-1. find the GND pin and connect your programmer (this should be easy)
+1. find the GND pin and connect your programmer (this should be easy by checking what's connected with a known GND point)
 2. identify the VDD (supply) pin and connect 3.3V from your STLINK programmer
 3. connect NRST and SWIM the remaining pins and try to read from your device (see below)
 
-If this doesn't work try different pin combinations in steps 2 and 3. I've never seen a STM8 board die that way (I tried ;-) ), avoid using 5V (unless you're certain that your board runs on 5V), and never reverse the GND and VDD.
+If this doesn't work try different pin combinations in steps 2 and 3. I've never seen a STM8 board die by doing it (I've tried ;-) ), avoid using 5V (unless you're certain that your board runs on 5V), and by all means avoid reversing GND and VDD.
 
 Note that sometimes PCB manufacturers chose to program uCs before assembly, and their design doesn't provide an ICP connector. Often `PD1/SWIM` can be traced but the ICP pin `NRST` isn't accessible. If the GPIO `PD1/SWIM` is in input mode, ICP programming works anyway (usually it takes one retry). The low-pin-count device [STM8S001J3](https://github.com/TG9541/stm8ef/wiki/STM8-Low-Density-Devices#stm8s001j3) doesn't have an `NRST` pin and relies solely on this method.
 
@@ -66,7 +66,7 @@ After the initial programming with ICP, [STM8 eForth uses IAP](https://github.co
 
 **Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
-**STM8L101 is different**: IAP in STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) works just like in STM8S. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, use an IAP method that's not compatible with STM8S. I don't give up easily, but don't expect STM8 eForth support for these STM8L101 devices anytime soon.
+**STM8L101 is different**. STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) do IAP just like an STM8S chip. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, use an IAP method that's not compatible with STM8S. I don't give up easily, but don't expect STM8 eForth support for STM8L101 devices anytime soon.
 
 ### STM8FLASH for Linux Systems
 
@@ -74,9 +74,9 @@ For initial flashing of an STM8 device with ICP you'll need an ST-LINK V2 compat
 
 ![ST-LINK V2](https://ae01.alicdn.com/kf/HTB1QjhRPVXXXXacXXXXq6xXFXXX1/FREE-SHIPPING-ST-Link-V2-stlink-mini-STM8STM32-STLINK-simulator-download-programming-With-Cover.jpg_220x220.jpg)
 
-An ordinary ICP adapter applies serial resistors in the control lines, and when using the 3.3V supply output pin it will happily power up the µC. I've never seen confusing `PD1/SWIM` and `NRST` (even with `GND` or `VCC`) causing damage to a device, but I always take care of not swapping supply lines and I rarely use the 5V output pin. I've received some indications that ST's "official ST-Link" (or cheap clones for $5) need more considerations of the power supply.
+An ordinary ICP adapter applies serial resistors in the control lines, and when using the 3.3V supply output pin it will happily power up the µC. I've never seen confusing `PD1/SWIM` and `NRST` (even with `GND` or `VCC`) causing damage to a device, but I always take care of not swapping supply lines and I rarely use the 5V output pin. ST's "official ST-Link" (or cheap clones for $5) need an external power supply.
 
-The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS. I've had difficulties using cheap $2 adapters and stm8flash for STM8L101 devices. The situation may have improved, and I give it a new try in the future. 
+The open source project [stm8flash](https://github.com/vdudouyt/stm8flash) provides basic access to memory areas of STM8S devices (Flash, option bytes, EEPROM, RAM). STM8FLASH should also work on the Raspberry Pi and on macOS. I've had difficulties using stm8flash for STM8L101 devices with cheap $2 adapters or with a convincing looking ST-Link V2 clone. The situation may have improved - if it works please let me know it! 
 
 ### STM8FLASH Installation
 
@@ -211,13 +211,13 @@ There is discussion in [Issue #235](https://github.com/TG9541/stm8ef/issues/235)
 
 ### SDCC: the Simulator uCsim
 
-The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) was the first that could [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8`. Thanks to the kind support from the uCsim author from the development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) on basic Flash control has been provided. Running Forth, and compiling Forth code into simulated Flash memory, just works.
+The SDCC tool chain includes the multi µC simulator [uCsim](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/). The development version `SDCC V3.6.6` (from rev. 9923 on) was the first that could [run STM8 eForth](https://sourceforge.net/p/sdcc/bugs/2621/) in the simulator `sstm8` - that's quite a feat! Thanks to the kind support from the uCsim author, from the development version [ucsim-0.6-pre29](http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/s51/download/unix/devel/) there is basic Flash control. Running Forth, and compiling Forth code into simulated Flash memory (IAP) just works. 
 
-A more stable support with "lockstep" between UART simulation and the telnet-UART interface was introduced in SDCC R10770 (see [details](https://sourceforge.net/p/sdcc/discussion/1864/thread/358ee716b0/)).
-
+A more stable support with "lockstep" between UART simulation and the telnet-UART interface was introduced in SDCC R10770 (see [details](https://sourceforge.net/p/sdcc/discussion/1864/thread/358ee716b0/)). Timers and interrupts now also work - STM8 eForth tests a simple form of multi-tasking in Travis-CI.
+ 
 Run `sstm8` in a first terminal window:
 ```
-./sstm8 -g -w -tS103 -Suart=1,port=10000 out/MINDEV/MINDEV.ihx
+./sstm8 -g -w -tS103 -Z10001 -Suart=1,port=10000 out/MINDEV/MINDEV.ihx
 ```
 
 For interacting with the Forth console (or any other application that uses the UART for communication) in the simulated µC start telnet in a second terminal:
@@ -227,7 +227,11 @@ telnet localhost 10000
 
 Note that `CTRL-h` works as `backspace`.
 
-From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on, tools are provided to compile Forth code into a STM8S binary using uCsim using interactive execution (refer to [[Build and Test Automation|STM8 eForth Build and Test Automation]]). 
+In the example above accessing the uCsim console works with `telnet localhost 10001` or with `nc`. Check out [`simload.sh`](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh) for some test automation examples!
+ 
+From [`STM8 eForth v2.2.13.snapshot`](https://github.com/TG9541/stm8ef/releases/tag/v2.2.13.snapshot) on, tools are provided to compile Forth code into a STM8S binary using uCsim using interactive execution (refer to [[Build and Test Automation|STM8 eForth Build and Test Automation]]).
+
+Finally, a step-by-step guide for using a containerized SDCC environment in [[STM8 eForth Hands On with uCsim ]].
 
 ## The SDCC Tool Chain by Example
 
