@@ -18,9 +18,10 @@ The background task feature has the following properties:
 * `?KEY` and `EMIT` use configurable I/O words (e.g. W1209 uses 7S-LED display and push buttons)
 * number output with `.` or `<# .. # .. #>` will just work (there is a small PAD, `HLD` gets initialized before each cycle)
 * time can be measured by using the cyclic increment of the 16 bit "timer ticker" `TIM`
-* the "task word" is called in a 5ms cycle, which can be changed by changing the `T2` reload value. 
+* the "task word" is called in a 5ms cycle, which can be changed by changing the timer reload value. 
+* the background task uses TIMER2 by default (from STM8 eForth 2.2.24.pre4 on the timer is configurable)
 
-The run time  shouldn't exceed 1ms, or whatever the character rate of serial IO is (or else the interactive console will stall). 
+Note1: if the runtime of the background task approaches or exceeds 1ms, or whatever the character rate of serial IO is, [buffered UART RX](https://gist.github.com/TG9541/a9772d6f180d15c5d548a2f58bc97bad) should be applied. Otherwise the interactive console will stall.
 
 ## Background Task Examples
 
