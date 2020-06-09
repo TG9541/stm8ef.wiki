@@ -16,7 +16,7 @@ I/O|board I/O|console
 PAD|dedicated|shared
 Interpreter words|can't be used|using `EVALUATE`
 
-Note: in order not to drop characters from the Forth console user input care must be taken not to exceed 1ms run-time (1ms at the default UART setting of 9600 baud or 2ms at 4800 baud). This time interval includes the run-time of higher priority tasks (e.g. Background Task or interrupts). Of course it's also possible to switch between Idle Task and console operation (e.g. by monitoring `?KEY`).
+Note: in order not to drop characters from the Forth console user input care must be taken not to exceed 1ms run-time (1ms at the default UART setting of 9600 baud or 2ms at 4800 baud). This time interval includes the run-time of higher priority tasks (e.g. Background Task or interrupts). If the runtime of the idle task approaches or exceeds 1ms, or whatever the character rate of serial IO is, [buffered UART RX](https://gist.github.com/TG9541/a9772d6f180d15c5d548a2f58bc97bad) should be applied.
 
 Here is an Idle Task example:
 
