@@ -30,6 +30,15 @@ Title|Author|Type|Hardware
 [STM8S with Nokia 3110 LCD](https://github.com/TG9541/stm8ef/blob/9de5cd7ab4eda20e0e01952afe4969a04ce3ba37/lib/hw/pd8544.fs#L59)|tg9541|library|PD8544 LCD
 [MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135 or MINDEV
 
+## Mods
+
+Mods are code that modify or enhance core features of the STM8 eForth kernel.
+
+Title|Author|Type|Note
+-|-|-|-
+[VOC](https://github.com/TG9541/stm8ef/blob/master/lib/VOC)|M. Mahlow|mod|Namespace-like extension based on the `CURRENT` wordlist feature (more [here](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Word-List-Extensions))
+[INTRX](https://gist.github.com/TG9541/a9772d6f180d15c5d548a2f58bc97bad)|tg9541|mod|Buffered UART receive for the Forth console
+
 ## Demos
 
 Examples in docs, prove-of-concept code, and solution snippets go here. Some of the demos are quite elaborate and can be used as starting points for projects (e.g. the CN2596 power supply or the W1209/HC-SR04 distance measurements).
