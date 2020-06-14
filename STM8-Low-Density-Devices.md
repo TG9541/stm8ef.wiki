@@ -6,6 +6,8 @@ Some industrial STM8S devices appear to be rebranded automotive STM8AF devices, 
 
 STM8S "low density" devices can be divided in different variants, industrial (standard) and automotive. One devices that shares features with an automotive variant (the STM8S903) is marketed as a "Application Specific Line" device.
 
+It's noteworthy that while peripherals of "low density" devices often have the same features as "medium" and "high density" devices the register addresses are sometimes different. This means that care must be tasken when writing device independent code. The address [STM8S.efr](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S.efr) contains notes about common and device specific peripheral register addresses.
+
 Comparing features (i.e. datasheets and tests) suggests the following picture: 
 
 Base|Similar products
