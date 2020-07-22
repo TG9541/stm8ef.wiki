@@ -22,12 +22,13 @@ In any case it's worth a try: get a binary from the [releases](https://github.co
 
 All STM8 devices share the same 8 bit core, and the programming manual [PM0044](https://www.st.com/content/ccc/resource/technical/document/programming_manual/43/24/13/9a/89/df/45/ed/CD00161709.pdf/files/CD00161709.pdf/jcr:content/translations/en.CD00161709.pdf) applies.
 
-They can be divided in two main families: 
+STM8 devices can be divided in two-and-a-half families: 
 
 Family|Industrial-Commercial|Automotive|Manual
 -|-|-|-
 Mainstream|STM8S|STM8AF|[RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) 
-Low Power|STM8L|STM8AL|[RM0031](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf) and [RM0013](https://www.st.com/content/ccc/resource/technical/document/reference_manual/73/41/6f/b1/fd/45/4e/18/CD00184503.pdf/files/CD00184503.pdf/jcr:content/translations/en.CD00184503.pdf) (STM8L101)
+Low Power|STM8L|STM8AL|[RM0031](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf)
+Low Power/2|STM8Lx01|-|[RM0013](https://www.st.com/content/ccc/resource/technical/document/reference_manual/73/41/6f/b1/fd/45/4e/18/CD00184503.pdf/files/CD00184503.pdf/jcr:content/translations/en.CD00184503.pdf)
 
 The ST marketing department presents "product lines" and things are sometimes a bit hard to follow. For example, in the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are [presented as product lines](https://www.st.com/content/st_com/en/products/microcontrollers-microprocessors/stm8-8-bit-mcus/stm8s-series.html): 
 
@@ -40,9 +41,9 @@ x=9|Application Specific Line|STM8S903
 
 The label "Value", "Access" and "Performance" doesn't have anything to do with the performance, and for hobbyists and makers the "Value Line" is the most accessible anyway. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and experiments show that an "Access Line" STM8S105 can run at 24MHz (an STM8S103 can't add a wait-state). There is "value" in the "Access Line" if your application needs to guarantee retaining Flash contents after, say, 100 erase-write cycles: unless you buy the more expensive device you might not be able to pass on the hot potato if it doesn't ;-). Finally, the "Performance Line" STM8S207 might be good value for money: it's often cheap enough to fit the bill.
 
-To make things worse, datasheet appear to have been edited without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
+To make things worse, datasheets sometimes appear to be the result of editing without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
 
-This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally.
+This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally. Devices in the STM8L Low Power family have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers). 
 
 ## Flashing the STM8
 
