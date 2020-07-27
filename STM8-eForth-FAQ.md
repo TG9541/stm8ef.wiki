@@ -16,9 +16,9 @@ You need an [[STM8 board|Breakout Boards]], an inexpensive programmer, and a ser
 
 After defining words in `NVM` mode you need to "persist" temporary dictionary pointers by using the word `RAM` or `WIPE`. Otherwise the core variables `CONTEXT` and `LAST` won't be saved to Flash memory, and after the next reset the new dictionary entries will be lost (see [issue #153](https://github.com/TG9541/stm8ef/issues/153) for details). 
 
-## Why are some of the eForth words I expect missing from the dictionary?
+## Why are some of the eForth words that I expect missing from the dictionary?
 
-Only a subset of the original STM8EF words is visible in order to save memory space. The "unlinked words" can be accessed with the alias definitions in `out/<BOARD>/target`, which is very easy to do when you use e4thcom or `codeload.py ` (just type `#require mymissingword`). It's even possible to keep dictionary entries for the hidden words in the EEPROM. Please refer to the details in [[Using Alias Words|STM8 eForth Alias Words]].
+In order to save memory space many of the original STM8EF words have been removed from the dictionary. The "unlinked words" can be accessed with the alias definitions in `out/<BOARD>/target`, which is very easy to do when you use e4thcom or `codeload.py ` (just type `#require mymissingword`). It's also possible to keep dictionary entries for the hidden words in the EEPROM. Please refer to the details in [[Using Alias Words|STM8 eForth Alias Words]].
 
 It's also possible to build targets with a different selection of words linked to the dictionary (see [here](https://github.com/TG9541/stm8ef/blob/master/inc/defconf.inc) for a complete list of words, and [here](https://github.com/TG9541/stm8ef/blob/master/inc/linkopts.inc) for an example configuration). Please refer to [issue #152](https://github.com/TG9541/stm8ef/issues/152) for a detailed discussion.
 
