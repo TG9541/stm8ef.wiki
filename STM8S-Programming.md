@@ -121,6 +121,8 @@ Running `stm8flash` without parameters will show the command line options.
 
 For unfathomable reasons some manufacturers of STM8SF103F3P6 breakout boards protect their "Blinking LED intellectual property" by setting the Flash protection option bits. The result is the following error message when you try to actually use your board:
 
+**NOTE:** never apply the defaults on the following line to a STM8L device since doing that may render the chip unusable!
+
 ```
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 Determine FLASH area
