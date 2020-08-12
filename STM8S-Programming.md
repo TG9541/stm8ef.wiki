@@ -43,7 +43,19 @@ The label "Value", "Access" and "Performance" doesn't have anything to do with t
 
 To make things worse, datasheets sometimes appear to be the result of editing without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
 
-This page concentrates on STM8S but since programming is "about the core" most of it can be applied to STM8L and STM8AL. The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally. Devices in the STM8L Low Power family have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers). 
+The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally.
+
+### What about STM8L?
+
+This page concentrates on programming the STM8S. Of course, programming is "about the core" anfd most of the contents can be applied to STM8L and STM8AL. Devices in the STM8L Low Power family, however, have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers).
+
+It's a good idea to keep the following in mind:
+
+* the GPIO interrupt configurartion is quirky but neat
+* timers are mostly the same
+* first of all configure the clock tree
+* learn to know the Routing Interface (RI)
+* the analog features have at least one level of indirection more than you think they have
 
 ## Flashing the STM8
 
