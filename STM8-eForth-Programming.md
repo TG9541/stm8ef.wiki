@@ -27,18 +27,18 @@ Of course, it's more fun with real hardware - $5 to $10 should buy you the follo
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface communicating with the console in 9600/N-8-1 (or telnet in the simulation use case). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communicating parameters are 9600/N-8-1 (in the simulation use case telnet is being used) but that can be [changed at runtime](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
 When resetting your board, you should see something like this:
 
 ```Forth
-STM8eForth 2.2.24 ok
+STM8eForth 2.2.25 ok
 ``` 
 
 If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 
-In Forth, code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core or "user-defined") type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive, i.e. using `words` or `WORDS` does the same).
+Forth code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core or "user-defined") type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive).
 
 ```
 WORDS<enter>
@@ -57,11 +57,11 @@ If this also works you're all set.
 
 Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
-Now it's maybe a good time to enter the "Hello World" program above and type `hello`.
+Now it's maybe a good time to enter the "Hello World" program above and type `hello`. The code will be compiled to RAM - think of the RAM as a scratch-pad: unless you enter `NVM` mode and switch back to `RAM` all words you compile will be temporary (but more about that later).
 
 ## Working with the Stack
 
-Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. In most cases, assigning parameters, or results, to temporary variables isn't necessary!
+Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. The advantage of a stack oriented approach is that creating temporary (local) variables or assigning parameters and copying results are unnecessary in most cases.
 
 STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
 
@@ -100,7 +100,7 @@ Word|stack effect|description
 `SWAP` | ( b a -- a b ) | swap topmost items on stack
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 
-Please refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
+There is no need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
 
 The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing anything:
 
@@ -114,7 +114,26 @@ SWAP<enter> ok
 6 -2 7 <sp  ok
 ```
 
-A Forth interpreter cycle ("REPL") takes a number (0 .. n) of items from from the stack and pushes (0 .. m) items back. When there is an error (e.g. a word is unknown), the interpreter resets the stack. It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
+To summarize: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from from the stack and pushes (0 .. m) items back. 
+
+When there is an error (e.g. a word is unknown), the interpreter resets the stack.
+
+```Forth
+6 7 -1 2 ok
+.S
+ 6 7 -1 2 <sp  ok
+abc abc?
+.S
+ <sp  ok
+```
+
+It will also tell you when there is a stack "underflow" after execution, which means that more items were consumed than what was initially on the stack.
+
+```Forth
+.S  
+ <sp  ok
+DROP  underflow?
+```
 
 Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons, in a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack balance of all the words they design (otherwise known as unit test). 
 
