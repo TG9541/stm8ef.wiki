@@ -1,8 +1,8 @@
 # Practical STM8 eForth Programming
 
-It's fun to work with STM8 eForth as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and I/O redirection.
+STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs: it provides OS features like scripting, debugging, simple background task execution and I/O redirection!
 
-STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the STM8S005K6 with 32K Flash and 2K RAM).
+STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM).
 
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
@@ -35,7 +35,7 @@ When resetting your board, you should see something like this:
 STM8eForth 2.2.25 ok
 ``` 
 
-If that works, congrats: your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
+If that works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 
 Forth code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core or "user-defined") type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive).
@@ -69,7 +69,7 @@ A simple Forth like STM8EF isn't typed: all data on the stack, including address
 
 If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
 
-the input `12 + 7 = * 5 =` on a conventional pocket calculator (`(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. In the so called infix notation one must either use brackets or order the calculation sequence in a valid way. In RPN `5 ENTER 12 ENTER 7 + *` will also work, and no brackets are needed.
+the input `12 + 7 = * 5 =` on a conventional pocket calculator (or `(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. The so called infix notation requires the use brackets or else one has to order the calculation sequence in an often non-obvious way. In RPN `5 ENTER 12 ENTER 7 + *` will work and no brackets are needed.
 
 Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
 
