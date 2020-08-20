@@ -63,7 +63,7 @@ Now it's maybe a good time to enter the "Hello World" program above and type `he
 
 Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. The advantage of a stack oriented approach is that creating temporary (local) variables or assigning parameters and copying results are unnecessary in most cases.
 
-STM8 eForth is an STC Forth with 16bit word width. STC (Subroutine Threaded Forth) means that source code gets compiled to machine code (more in [[Code Generation|STM8 eForth Compiler and Assembly]]), and 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16bit wide. Of course, it's also possible to work with 8bit or 32bit data.
+STM8 eForth is an STC (Subroutine Threaded) Forth with 16bit word width. STC means that source code gets compiled to machine code subroutine calls (more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]) and 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16bit wide. Of course, it's also possible to process 8 or 32bit data.
 
 A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
 
@@ -77,12 +77,14 @@ Interactive code execution in Forth follows the same RPN calculator pattern, exc
 12 7 + 5 * .<enter> 95 ok
 ```
 
-Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and then waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop).
+Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and then waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop). 
+
+Hint: in the following listings ` ok` or ` OK` means that `<enter>` has been pressed before and that Forth says that it's ready to accept the next input.
 
 How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
-DECIMAL<enter> ok
+DECIMAL ok
 $10 .<enter> 16 ok
 %10000 .<enter> 16 ok
 HEX<enter> ok
@@ -176,7 +178,7 @@ We'll later see that code addresses are also data (manipulating the control flow
 In Forth, numeric constants can be defined with `CONSTANT`:
 
 ```Forth
-42 CONSTANT TheAnswer
+42 CONSTANT TheAnswer ok
 TheAnswer .
 ```
 
@@ -385,7 +387,8 @@ Sometimes when one uses nested loops it's necessary to access the outer loop cou
 : asctable ( -- )
   5 FOR CR 15 FOR 
     127 R> R@ SWAP >R 16 * I + - EMIT 
-  NEXT NEXT ;
+  NEXT NEXT
+;
 asctable
  !"#$%&'()*+,-./
 0123456789:;<=>?
@@ -394,7 +397,9 @@ PQRSTUVWXYZ[\]^_
 `abcdefghijklmno
 pqrstuvwxyz{|}~ ok 
 ```
-Using return stack manipulation in this example is, of course, for demonstration. It's also possible (and easier) to use the data stack for bringing the outer loop counter into the inner loop.
+The "phrase" `R> R@ SWAP >R` does something that can't be directly turned into a Forth word since calling that word would add one more level to the return stack. Many Forth systems provide a word `J` that's like `I` for the index of an outer loop. STM8 eForth doesn't provide such a word since `DO ... LOOP` and `FOR ... NEXT` would require a different implementation for `J` depending on the type of the inner loop. 
+  
+Using return stack manipulation in this example is, of course, for demonstration. It's also possible (and easier) to use the data stack for bringing the outer loop counter into the inner loop:
 
 ```Forth
 : asctable ( -- )
@@ -430,6 +435,35 @@ Aborting counted loops with `LEAVE` is straightforward: it automatically removes
 ```
 
 Note that the `DO..LOOP` structure can removed from the core if memory is an issue (as the eForth system shows the "pure eForth" counted loop structure `FOR .. NEXT` usually gets the job done).
+
+## Defining Start-up Code
+
+For embedded Forth applications it's necessary to do initialization, start a background tasks and to run the actual control code. 
+
+The following example defines a simple greeting word before falling back to the console loop:
+
+```Forth
+NVM
+: mystart ( -- )
+   CR 3 FOR
+      I . 
+   NEXT CR ." Hi!" CR ;
+
+' mystart 'BOOT !
+RAM
+```
+
+`NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) returns the aaddress of the following word `mystart`, `'BOOT` returns the address of the "startup word pointer" and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
+
+On reset or through cold start STM8EF now shows the following behavior:
+
+```Forth
+COLD
+ 3 2 1 0
+Hi!
+```
+
+The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
 
 ## Setting Board Outputs
 
@@ -512,7 +546,7 @@ The following code displays different data (all scaled to a range of 0..99) on t
 : show ( -- )
    timer . ain . BKEY . CR ;
 
-' show bg !
+' show BG !
 ```
 
 The word `show` displays the values scaled to 0..99 from the `BG` timer, the sensor analog input, and the board key bitmap `BKEY` followed by a `CR` (new line). When the word `show` [[runs in the background|STM8 eForth Background Task]], it  displays the ticker on the left yellow 7S-LED group, `ain` on the middle red LEDs and the board key bitmap on the right yellow group.
@@ -531,36 +565,6 @@ The following example shows how to read AIN3, which is an alternative function o
 `ADC!` selects a channel for conversion, `ADC@` starts the conversion and  gets the result. The example declares the word `conv` to combine both actions. Please note that the conversion time of `ADC@` is longer after selecting a different channel with `ADC!`.
 
 Note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of the ports PD5 and PD6. These GPIO pins are also used for RS232 TxD and RxD. The phrase `6 ADC!` switches PD6 to analog mode (AIN6) while detaching the UART (RxD). The eForth system will appear to be hanging (the phrase `6 ADC! ADC@ 0 ADC! .` will show a 10bit analog read-out of the RxD level).
-
-
-## Defining Start-up Code
-
-For embedded Forth applications it's necessary to do initialization, start a background tasks and to run the actual control code. 
-
-The following example defines a simple greeting word before falling back to the console loop:
-
-```Forth
-NVM
-: mystart ( -- )
-   CR 3 FOR
-      I . 
-   NEXT CR ." Hi!" CR ;
-
-' mystart 'BOOT !
-RAM
-```
-
-`NVM` switches to Flash mode. `mystart` is the word that's to be run as start-up code. `'` (tick) retrieves its address of `mystart`, `'BOOT` retrieves the address of the startup word pointer and `!` stores the address of our word to it. `RAM` changes to `RAM` mode and stores pointers permanently.
-
-On reset or through cold start STM8EF now shows the following behavior:
-
-```Forth
-COLD
- 3 2 1 0
-Hi!
-```
-
-The original start-up behavior can be restored by running `' HI 'BOOT !`, or using `RESET`, which not only makes STM8EF forget any vocabulary in Flash, but also resets the start-up code to `HI`.
 
 ### Defining *Defining Words* with `CREATE .. DOES>`
 
