@@ -11,7 +11,7 @@ Note that the [W1209 data logging thermostat](https://github.com/TG9541/W1209) a
 Title|Author|Type|Hardware
 -|-|-|-
 [Solar Water Heating w/ wireless transmission](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4)|tg9541|project|MINDEV board, nRF24L01, [W1209 NTC](https://gist.github.com/TG9541/f7f84c1e3cf8f9e7d9179a380e09fad4#file-ntctheta), SSR
-[W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209
+[W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209 with [modular-build](https://github.com/TG9541/stm8ef-modular-build)
 [Morse Beacon](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|VK6TT|project|PLL
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
 [MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135, MINDEV STM8S001J3M3 board
@@ -52,4 +52,5 @@ Title|Author|Type|Hardware
 [C0135 example](https://github.com/TG9541/stm8ef/wiki/Board-C0135)|tg9541|demo|C0135
 [Compiler and Assembly](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compiler-and-Assembly) |tg9541|docs|generic
 [WS2812 with nominal timing](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)|tg9541|demo|PCB w/ 8xWS2812B, MINDEV
-[XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete code for a cheap PWM generator board with LCD
+[Modular Build](https://github.com/TG9541/stm8ef-modular-build/tree/master/DEMO)|tg9541|demo|Complete board code with the modular-build approach
+[XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete modular-build code for a cheap PWM generator board with LCD
