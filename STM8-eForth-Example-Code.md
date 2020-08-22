@@ -4,7 +4,7 @@ The following list is incomplete. Please make it grow by adding your code!
 
 ## Projects
 
-Projects contains work that was design to provide some "real world features".
+Projects contains work that provides some "real world features".
 
 Note that the [W1209 data logging thermostat](https://github.com/TG9541/W1209) also is a showcase project that demonstrates the code density that can be achieved with embedded Forth.
 
@@ -14,7 +14,7 @@ Title|Author|Type|Hardware
 [W1209 data logging thermostat](https://github.com/TG9541/W1209)|tg9541|project, demo|W1209
 [Morse Beacon](https://github.com/VK6TT/STM8ef-Beacon-with-Morse)|VK6TT|project|PLL
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
-[LCD Character Displays](https://github.com/VK6TT/STM8-eForth-LCD-LIbrary)|VK6TT|project|Character LCD's e.g. 16 characters x 2 lines
+[MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135, MINDEV STM8S001J3M3 board
   
 ## Libraries
 
@@ -24,11 +24,11 @@ Note that an alternative version of the nRF24L01 library is [here](https://githu
 
 Title|Author|Type|Hardware
 -|-|-|-
-[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic I/O, I2C, SDcard with FAT, RTC, SSD1306 OLED display
-[GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|RigTig|library|generic
-[STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|VK6TT|library|nRF24L01+
+[Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth)|Eelkhoorn|library, demo|generic I/O, I2C, SDcard with FAT, RTC, nRF24L01+, SSD1306 (OLED display), STM8L and STM8S 
+[LCD Character Displays](https://github.com/VK6TT/STM8-eForth-LCD-LIbrary)|VK6TT|project|Character LCD's e.g. 16 characters x 2 lines
 [STM8S with Nokia 3110 LCD](https://github.com/TG9541/stm8ef/blob/9de5cd7ab4eda20e0e01952afe4969a04ce3ba37/lib/hw/pd8544.fs#L59)|tg9541|library|PD8544 LCD
-[MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135 or MINDEV
+[STM8 connected to nRF24L01+](https://github.com/VK6TT/stm8ef-nRF24L01-)|VK6TT|library|nRF24L01+
+[GCODE interpreter in eForth](https://github.com/RigTig/RB3DP/blob/master/STM8EF/bp.f)|RigTig|library|generic
 
 ## Mods
 
