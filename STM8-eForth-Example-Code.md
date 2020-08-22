@@ -52,3 +52,4 @@ Title|Author|Type|Hardware
 [C0135 example](https://github.com/TG9541/stm8ef/wiki/Board-C0135)|tg9541|demo|C0135
 [Compiler and Assembly](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compiler-and-Assembly) |tg9541|docs|generic
 [WS2812 with nominal timing](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)|tg9541|demo|PCB w/ 8xWS2812B, MINDEV
+[XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete code for a cheap PWM generator board with LCD
