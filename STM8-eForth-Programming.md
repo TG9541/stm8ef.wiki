@@ -84,12 +84,16 @@ Hint: in the following listings ` ok` or ` OK` means that `<enter>` has been pre
 How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
+160<enter> ok
+HEX<enter> ok
+.<enter> A0 ok
+&16 .<enter> 10 ok
 DECIMAL ok
 $10 .<enter> 16 ok
 %10000 .<enter> 16 ok
-HEX<enter> ok
-&16 .<enter> 10 ok
 ```
+
+The modifiers `$`, `%` and `&` are a shorthand for `BASE` 16, 10 and 2 respectively. You can select any number base from 2 to 35 by setting `BASE` directly (there is an example later in this text).
 
 Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary:
 
@@ -146,10 +150,9 @@ Note: [[STM8 eForth Build and Test Automation]] describes how to automate tests 
 Accessing memory is one of the basic operations in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
-HEX<enter> ok
-AA55 0 !<enter> ok
+$AA55 0 !<enter> ok
 1 C@ .<enter> 55 ok
-0 10 dump<enter>
+0 10 DUMP<enter>
    0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
 ```
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
@@ -331,10 +334,9 @@ param .<enter> 230 ok
 
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
 
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise a word can be labeled as "compile only" which means that they won't be executed in interpreter state, e.g. `IF` or `THEN`).
+Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise, with the library function `COMPONLY` a word can be labeled as "compile only" after which it won't be executed in interpreter state, like e.g. `>R` or `LEAVE`). 
 
 ## Using the Return Stack
-
 Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
 
 The word for moving data between the data stack and the return stack are:
