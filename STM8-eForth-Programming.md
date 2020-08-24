@@ -320,6 +320,7 @@ Unconditional loops are only a good idea if you don't plan to interact with your
   AGAIN
 ;
 ```
+
 Note that in most cases a [[Background Task|STM8 eForth Background Task]] is a better solution (cycles have a fixed cadence and conditions can be modeled as "state machines").
 
 ## Interpreter and Compiler Interaction
@@ -334,7 +335,20 @@ param .<enter> 230 ok
 
 `[` switches from the compilation to the interpreter state. The code until ` ]` is executed and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
 
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation (likewise, with the library function `COMPONLY` a word can be labeled as "compile only" after which it won't be executed in interpreter state, like e.g. `>R` or `LEAVE`). 
+Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation. As stated before, in Forth code addresses are data, and control structures (things like `BEGIN`, `UNTIL` and `AGAIN`) can be created by simple word definitions:
+
+```Forth
+: BEGIN ( -- a )
+  here ; IMMEDIATE
+: AGAIN ( a -- )
+  COMPILE branch , ; IMMEDIATE
+: UNTIL ( a -- )
+  COMPILE ?branch , ; IMMEDIATE
+```
+
+This simple going back-and-forth between the modes "interprete" and "compile" is indeed all that's needed for writing compiler extension: during compilation the `IMMEDIATE` words will be executed, not compiled, and they this `COMPILE` data into the memory stream at the address `here`. You can of course also compile an immediate word into the memory stream: just use the word `[COMPILE]`.
+
+With the library function `COMPONLY` a word can be labeled as "compile only" after which it won't be executed in interpreter state, like e.g. `?branch` or `LEAVE`.
 
 ## Using the Return Stack
 Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
@@ -345,7 +359,7 @@ The word for moving data between the data stack and the return stack are:
 * `R@` read the top of the return stack and push it to the data stack  
 * `R>` pop a word from the return stack and push it to the data stack  
 
-Using the return stack should be done with care: any Forth programmer quickly learns that a `>R` or `R>` too many will crash the program!
+Using the return stack should be done with care: any Forth programmer quickly learns that one `>R` or `R>` too much will crash the program! 
 
 Here is an example:
 
@@ -354,6 +368,8 @@ Here is an example:
   SWAP >R SWAP R> ;
 ```
 `RROT` rotates the 3 topmost values on the stack in the opposite direction of `ROT`: `1 2 3 RROT` will result in `3 1 2` on the stack (an alternative implementation would be `: RROT ROT ROT ;` but the one above is faster).
+
+The simple fact that `>R` and `R>` dictionary entries have the "compilation only" (`COMPONLY`) flag set protects from crashing the Forth system just by entering them on the console. 
 
 ## Counted Loops in STM8 eForth
 
