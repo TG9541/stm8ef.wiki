@@ -69,9 +69,9 @@ A simple Forth like STM8EF isn't typed: all data on the stack, including address
 
 If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
 
-the input `12 + 7 = * 5 =` on a conventional pocket calculator (or `(12 + 7) * 5 =` on a scientific calculator) is equivalent to `12 ENTER 7 + 5 *` on an RPN calculator. The so called infix notation requires the use brackets or else one has to order the calculation sequence in an often non-obvious way. In RPN `5 ENTER 12 ENTER 7 + *` will work and no brackets are needed.
+For computing the problem `(12 + 7) * 5` with a conventional pocket calculator one has to type `12 + 7 = * 5 =`. On an RPN calculator one would probably enter `12 ENTER 7 + 5 *`.
 
-Interactive code execution in Forth follows the same RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
+Interactive code execution in Forth follows the RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
 
 ```Forth
 12 7 + 5 * .<enter> 95 ok
@@ -79,7 +79,7 @@ Interactive code execution in Forth follows the same RPN calculator pattern, exc
 
 Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and then waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop). 
 
-Hint: in the following listings ` ok` or ` OK` means that `<enter>` has been pressed before and that Forth says that it's ready to accept the next input.
+Note: in the following listings ` ok` or ` OK` means that `<enter>` has been pressed before and that Forth says that it's ready to accept the next input.
 
 How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
