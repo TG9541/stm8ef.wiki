@@ -102,11 +102,14 @@ Word|stack effect|description
 `DROP` | ( a -- ) | remove top of stack
 `NIP` | ( b a -- a ) | remove next item after top of stack
 `DUP` | ( a -- a a ) | duplicate top of stack
-`OVER` | ( b a -- b a b ) | duplicate next item after top of stack
 `SWAP` | ( b a -- a b ) | swap topmost items on stack
+`OVER` | ( b a -- b a b ) | duplicate next item after top of stack
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
+`PICK` | ( ... +n -- ... w ) | copy the nth stack item to top of stack
 
-There is no need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation.
+There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words.
+
+You don't need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation. 
 
 The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing anything:
 
@@ -119,6 +122,8 @@ SWAP<enter> ok
 .S<enter>
 6 -2 7 <sp  ok
 ```
+
+Note that in the Forth community the use of words for "deep stack" manipulation (e.g. `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
 To summarize: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from from the stack and pushes (0 .. m) items back. 
 
@@ -142,8 +147,6 @@ DROP  underflow?
 ```
 
 Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons, in a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack balance of all the words they design (otherwise known as unit test). 
-
-Note: [[STM8 eForth Build and Test Automation]] describes how to automate tests in STM8 eForth.
 
 ### Accessing Memory
  
