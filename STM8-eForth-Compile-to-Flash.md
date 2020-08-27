@@ -137,12 +137,12 @@ Note that `ALLOT`ing space in NVM (that is not RAM but Flash memory) would requi
 
 There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
   
-Word|Description|Availability
+Word|Description|Vocabulary
 -|-|-
-`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|Extension dictionary (`#require WIPE`)
-`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|Extension dictionary (`#require PERSIST`)
-`MARKER`|Create a temporary baseline for code in RAM|Extension dictionary (`#require MARKER`)
-`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
+`WIPE`|Initialize dictionary in RAM: switch to mode `RAM`, claim RAM for `VARIABLE` and `ALLOT`, and create a dummy word in RAM (called by `COLD`)|extended (`#require WIPE`)
+`PERSIST`|Make the current dictionary the new baseline by copying the main dictionary initialization pointers to the shadow pointers used `RESET` (including the `'BOOT` pointer). This makes user defined Forth words in Flash memory permanent|extended (`#require PERSIST`)
+`MARKER`|Create a temporary baseline for code in RAM|extended (`#require MARKER`)
+`:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|extended (`#require :NVM`)
 
 The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;NVM`. For creating headerless words with temporary [[ALIAS|STM8 eForth Alias Words]] headers the phrase `:NVM ... ;RAM ALIAS ...` can be used (see, for example, [Manfred Mahlow's VOC I2C demo](https://github.com/TG9541/stm8ef/blob/48cf4007db112ad9f1991733a5c39425120a2f4d/examples/voc-i2c-core.fs)).
 
