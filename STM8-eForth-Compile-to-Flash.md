@@ -1,5 +1,6 @@
-# Autostart Forth Code
-Interactive systems are nice, but in most cases embedded systems should just reliably execute binary code directly after power-on.
+# Memory Control and Autostart Forth Code
+
+Interactive systems are nice, but in most cases embedded systems need to retain programs, and they should just reliably execute binary code directly after power-on without user interaction.
 
 STM8 eForth provides a middle ground:
 
@@ -26,7 +27,8 @@ NVM
 ' mystart 'BOOT !
 RAM
 ```
-This is what happens:
+
+Here is what happens:
 * `NVM` unlocks Flash memory write access and sets `here` to the top of the dictionary in the non-volatile memory
 * `mystart` implements the start-up word (it counts down from 3 to 0, and prints some text)
 * `'` (tick) retrieves the address of the code of `mystart`
@@ -57,7 +59,7 @@ The example first sets `NVM` mode, then defines `show` to print the value of the
 
 The definition of the word `startup` uses `[` and `]` to change to the interpreter, put the address of `show` on the data stack, and insert it into the compiled code with `LITERAL`. `BG` gets the address of the background task pointer, to which the literal value from the stack is stored with `!`. 
 
-`RAM` stores pointers to Flash memory, and then changes the operating mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
+`RAM` stores pointers to Flash memory, and then changes the memory mode back to RAM. After the next reset, the background tasks starts running before control is given to the user.
 
 Note that `LITERAL` is required for compiling data from the stack into memory. It's also possible to use `CONSTANT` instead of the idiom above:
 
@@ -121,16 +123,17 @@ Arrays in RAM are also supported, however, since `CREATE` also has other use cas
 : CELLS ( n -- 2*n )  2* ;  \ number of Forth Cells to number of bytes
 
 NVM
-VARIABLE abc 9 CELLS ALLOT
+  VARIABLE abc 9 CELLS ALLOT
+  : init 
+    abc 10 CELLS $55 FILL
+  ;
 RAM
-
-abc 10 CELLS $55 FILL
 ```
-Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0xFF.
+Here, the helper word `CELLS` remains in RAM.`NVM` changes to Flash mode, `VARIABLE` and `ALLOT` define the array `abc` and allocate a total of `10 CELLS` (20 bytes) of RAM storage. The array (in RAM) represented by the word `abc` is filled with the value 0x55.
 
-Note that `ALLOT`ing space in NVM requires yet another work-around (e.g. defining a helper word like `: DALLOT CP +! ;`).
+Note that `ALLOT`ing space in NVM (that is not RAM but Flash memory) would require another approach (e.g. by defining a helper word like `: DALLOT CP +! ;`). One can, of course, simply use `CREATE` and `,`. 
 
-## Memory Control for Advanced Use-Cases
+## Memory Control and advanced features
 
 There are several extension words in the STM8 eForth `lib/` folder. With e4thcom or `codeload.py` these words can be loaded with the `#require` feature.
   
@@ -141,7 +144,7 @@ Word|Description|Availability
 `MARKER`|Create a temporary baseline for code in RAM|Extension dictionary (`#require MARKER`)
 `:NVM`|create "headless" code in the NVM dictionary, to be terminated by `;RAM` or `;NVM`|Extension dictionary (`#require :NVM`)
 
-The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;RAM`.
+The page [Low-level Interrupts in Forth](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts) provides an example for `:NVM` and `;NVM`. For creating headerless words with temporary [[ALIAS|STM8 eForth Alias Words]] headers the phrase `:NVM ... ;RAM ALIAS ...` can be used (see, for example, [Manfred Mahlow's VOC I2C demo](https://github.com/TG9541/stm8ef/blob/48cf4007db112ad9f1991733a5c39425120a2f4d/examples/voc-i2c-core.fs)).
 
 ## Technical background: eForth and Memory
 
