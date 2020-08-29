@@ -107,7 +107,7 @@ Word|stack effect|description
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 `PICK` | ( ... +n -- ... w ) | copy the nth stack item to top of stack
 
-There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words.
+There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words.
 
 You don't need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation. 
 
@@ -125,9 +125,9 @@ SWAP<enter> ok
 
 Note that in the Forth community the use of words for "deep stack" manipulation (e.g. `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
-To summarize: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from from the stack and pushes (0 .. m) items back. 
+To summarize: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
-When there is an error (e.g. a word is unknown), the interpreter resets the stack.
+When there is an error (e.g. a word is unknown) the interpreter resets the stack:
 
 ```Forth
 6 7 -1 2 ok
@@ -146,11 +146,11 @@ It will also tell you when there is a stack "underflow" after execution, which m
 DROP  underflow?
 ```
 
-Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons, in a simple Forth, like STM8 eForth, words won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack balance of all the words they design (otherwise known as unit test). 
+Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons a simple Forth like STM8 eForth won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack effect of the words they program (this should be a approached as a unit test). 
 
 ### Accessing Memory
  
-Accessing memory is one of the basic operations in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
+Accessing memory is an essential operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
 $AA55 0 !<enter> ok
@@ -190,7 +190,7 @@ TheAnswer .
 
 Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
 
-Forth variables are named memory locations. A small set of variables cells controls the Forth console, e.g. the base of numbers:
+Forth variables are named memory locations. A small set of variables control the Forth console, e.g. Interpreter/Compiler Mode, the last dictionary entry, or the base of numbers:
 
 ```Forth
 2 BASE !<enter> ok
