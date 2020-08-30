@@ -691,10 +691,10 @@ The downside is that it's difficult to define recursive functions: in eForth, li
 The following example shows how to do recursion in eForth:
 
 ```Forth
-: RECURSE last @ NAME> CALL, ; IMMEDIATE
+: RECURSE ( -- ) last @ NAME> CALL, ; IMMEDIATE
 ```
 
-The variable `last` is a key feature of the Forth compiler: after executing `:` it contains the address of the code field of the new word. `NAME>` turns that address into the code address of the new word even before it's been added to the dictionary, and with `CALL,` that address is compiled into the same new word.
+The variable `last` is a key feature of a Forth compiler: after executing `:` it points to the name of the (unfinished) new word. `NAME>` turns that address into the code address of the new word even before it's been added to the dictionary, and with `CALL,` a call to that address is compiled into the same new word. Finally, `IMMEDIATE` makes sure the `RECURSE` gets executed during compilation, not compiled.
 
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
