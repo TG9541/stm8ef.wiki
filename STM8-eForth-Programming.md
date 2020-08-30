@@ -522,32 +522,33 @@ You can set individual port bits with the STM8 eForth word `B!` (bit store) whic
    PD0! ;
 ```
 
-Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM8 eForth library words like `]B!`, `]BC` or `]CB` directly compile bit manipulation instructions into the code. 
+Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM8 eForth library words like `]B!`, `]BCCM`, `]BC` or `]CB` compile bit manipulation instructions directly into the code. 
 
-You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S105.efr) (or simply use e4thcom that will import register symbols).
+You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S.efr).
 
 The easiest way is using the `\res` feature of [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) and [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py):
 
 ```Forth
 \res MCU: STM8S103
-\res export PB_ODR
+\res export PB_ODR PB_DDR
 #require ]B!
 
+: LED.init ( -- ) [ 0 PB_DDR 5 ]B! ;
 : LED.on ( -- )  [ 0 PB_ODR 5 ]B! ;
 : LED.off ( -- ) [ 1 PB_ODR 5 ]B! ;
 ```
 Since the library function `]B!` produces the STM8 instructions `BSET` or `BRES` the code density of `LED.on` and `LED.off` is optimal. 
 
-The [WS2812 demo](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b) is an example for time-critical code that mixes Forth and assembly instruction.
+The [WS2812 demo](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b) is an example for time-critical code that mixes Forth and machine code instruction.
 
 ## 7S-LED Display Character Output
 
-Data output to 7S-LED displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` by default, so using it is simple.
+STM8 eForth supports a range of [[low-cost control boards|STM8S Value Line Gadgets]]  and printing data to LED or LCD displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` and using it is as simple as printing to the console.
 
-The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, or W1401 3x 2-digits) that each work similar to the display of a pocket calculator:
+The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, W1401 3x 2-digits, [XY-LPWM](https://github.com/TG9541/XY-LPWM) 2x 4-digits) that all work similar to the display of a pocket calculator:
 
 * `CR` moves the cursor to the first (leftmost, upper) 3-digit group without blanking it
-* `SPACE` after another printable character moves the cursor to the next group and blanks it 
+* `SPACE`, after printing at least one printable character, moves the cursor to the next group and blanks it 
 * `.` is rendered as DP without shifting characters to the left
 * `,` is rendered as a blank
  
@@ -672,54 +673,6 @@ The following section contains some simple idioms, patterns and example programs
 
 Note that Forth code the [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) often contain usage examples in the comment section. 
 
-### Copying characters into a buffer
-
-Loops are also powerful ways of copying data one character at a time into or out of a buffer. The following example demonstrates one way of doing this. It was taken from the nRF24 library under development and has been heavily commented with stack notations to help showcase Forth.
- 
-```Forth
-: nRF>b ( a c r -- s )  
-\ copy count c bytes from reg. r to buffer at address a  
-\ reg. r is on the nRF24 device and can be up to 32 bytes long.  
-\ It holds the message the nRF24 received from another nRF24 transmitter  
-\ return nRF24 STATUS s  
-   _CSN.LOW ( a n r -- ) \ this definition pulls a pin low as a precursor to SPI communication  
-   SPI ( a n s -- )      \ we have send the register r to the nRF24 and the status bytes was returned  
-   >R ( a n -- )         \ put the status byte onto the return stack for now  
-   0 DO (  a -- )        \ start a DO...LOOP   
-      -1 SPI ( a c -- )  \ here we transmit a dummy byte, -1 could be anything,  
-                         \ and the SPI command returns the next character in the nRF24 message buffer  
-      OVER ( a c a -- )  \ bring a copy of a to the top of the stack   
-      C! ( a -- )        \ c was stored to address a as 8 bit character ( C!)   
-      1+ ( a -- a+1 )    \ now add 1 to the address ready to store the next character  
-   LOOP                  \ go do it all again until this has been done n times  
-   _CSN.HIGH ( a+n --- ) \ pull this pin high again, the address pointer is still on the data stack  
-   DROP                  \ drop the address pointer from the data stack  
-   R> ( -- s)            \ move the status register from the return stack back to the data stack 
-                         \ Caution: the return stack must be identical to what it was when this definition was called  
-                         \ since the top of the return stack is the address telling Forth where to jump to next  
-;  
-```
-  
-Of course, one of the features of Forth loops is they don't have to start at 0. The do loop could have been written as follows (with less comments this time) :
-
-```Forth
-: nRF>b ( a c r -- s )  
-   _CSN.LOW ( a n r -- ) 
-   SPI ( a n s -- ) 
-   >R ( a n -- ) 
-   over + swap ( a n --- a+n a  )
-   DO ( a+n a -- ) \ our do loop index will start at a and end at a+n-1
-      -1 SPI ( -1 -- c )
-      I ( c -- c a ) \ I is now the address pointer
-      C! ( c a -- ) \ c was stored to address a as 8 bit character ( C!) 
-   LOOP 
-   _CSN.HIGH 
-   R> ( s ) 
-; 
-```
-
-One of the great things about Forth is that it "extends" to suit the way you, the programmer, might think about coding. 
-
 ### Recursion in STM8 eForth
 
 If an existing word in is re-defined in eForth the old definition can be used in the new definition, e.g.:
@@ -741,7 +694,7 @@ The following example shows how to do recursion in eForth:
 : RECURSE last @ NAME> CALL, ; IMMEDIATE
 ```
 
-From the execution of `:` on, the word `last` provides the address of the code field of the new word.
+The variable `last` is a key feature of the Forth compiler: after executing `:` it contains the address of the code field of the new word. `NAME>` turns that address into the code address of the new word even before it's been added to the dictionary, and with `CALL,` that address is compiled into the same new word.
 
 The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f(n-2)`.
 
@@ -749,17 +702,20 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 #require RECURSE
 
 : fibonacci ( n -- n )
-   DUP 2 < IF 
-      DROP 1
-   ELSE 
-      DUP 2 - RECURSE SWAP 1 - RECURSE + 
-   THEN ;
+   DUP ( n n ) 2 < IF 
+      ( n ) DROP 1
+   ELSE ( n )
+      1- DUP  (  n-1   n-1 ) RECURSE (   n-1  f[n-1] )
+      SWAP 1- ( f[n-1] n-2 ) RECURSE ( f[n-1] f[n-2] ) + 
+   THEN
+;
 
-15 fibonacci 987 ok
+15 fibonacci . 987 ok
 ```
-On a STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) execute in about 2.6s from RAM, or 2.3s from Flash. While that's no big problem for the stack this is a very long time for most embedded applications (one would obviously use a table lookup).
 
-#### Tree Traversal
+On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) take about 2.6s from RAM and 2.3s from ROM. While that's no big problem for the stack this is a very long time for most embedded applications (one would use a table lookup or "dynamic programming" if recursion is really required).
+
+### Tree Traversal
 
 On a µC with limited RAM, recursion should be used with care. However, for some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
 
@@ -832,7 +788,55 @@ cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word. Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. It also gives you an idea of the code density: the 32 lines of code, including tree definition and 4 traversal routines, compile to 385 bytes of binary code. That's about 200 bytes per [screen](https://bernd-paysan.de/screenful.html). In practical applications, often only one traversal routine is needed and tree building words sometimes can be left out of the binary.
+Note that the example traversal code (e.g. `preorder`) accepts the address of an action word (here it is `.`). Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. This example should also give you an idea of the code density: the 32 lines of code, including tree definition and 4 traversal routines, compile to 385 bytes of binary code. In practical applications just one traversal routine is needed and tree building words might only be needed at compile time. Building trees at runtime, however, is possible, too: the compiler *can* be used in an embedded system!
+
+### Copying characters into a buffer
+
+Loops are also powerful ways of copying data one character at a time into or out of a buffer. The following example demonstrates one way of doing this. It was taken from the nRF24 library under development and has been heavily commented with stack notations to help showcase Forth.
+ 
+```Forth
+: nRF>b ( a c r -- s )  
+\ copy count c bytes from reg. r to buffer at address a  
+\ reg. r is on the nRF24 device and can be up to 32 bytes long.  
+\ It holds the message the nRF24 received from another nRF24 transmitter  
+\ return nRF24 STATUS s  
+   _CSN.LOW ( a n r -- ) \ this definition pulls a pin low as a precursor to SPI communication  
+   SPI ( a n s -- )      \ we have send the register r to the nRF24 and the status bytes was returned  
+   >R ( a n -- )         \ put the status byte onto the return stack for now  
+   0 DO (  a -- )        \ start a DO...LOOP   
+      -1 SPI ( a c -- )  \ here we transmit a dummy byte, -1 could be anything,  
+                         \ and the SPI command returns the next character in the nRF24 message buffer  
+      OVER ( a c a -- )  \ bring a copy of a to the top of the stack   
+      C! ( a -- )        \ c was stored to address a as 8 bit character ( C!)   
+      1+ ( a -- a+1 )    \ now add 1 to the address ready to store the next character  
+   LOOP                  \ go do it all again until this has been done n times  
+   _CSN.HIGH ( a+n --- ) \ pull this pin high again, the address pointer is still on the data stack  
+   DROP                  \ drop the address pointer from the data stack  
+   R> ( -- s)            \ move the status register from the return stack back to the data stack 
+                         \ Caution: the return stack must be identical to what it was when this definition was called  
+                         \ since the top of the return stack is the address telling Forth where to jump to next  
+;  
+```
+  
+Of course, one of the features of Forth loops is they don't have to start at 0. The do loop could have been written as follows (with less comments this time) :
+
+```Forth
+: nRF>b ( a c r -- s )  
+   _CSN.LOW ( a n r -- ) 
+   SPI ( a n s -- ) 
+   >R ( a n -- ) 
+   over + swap ( a n --- a+n a  )
+   DO ( a+n a -- ) \ our do loop index will start at a and end at a+n-1
+      -1 SPI ( -1 -- c )
+      I ( c -- c a ) \ I is now the address pointer
+      C! ( c a -- ) \ c was stored to address a as 8 bit character ( C!) 
+   LOOP 
+   _CSN.HIGH 
+   R> ( s ) 
+; 
+```
+
+One of the great things about Forth is that it "extends" to suit the way you, the programmer, might think about coding. 
 
 ## Further Reading
 
