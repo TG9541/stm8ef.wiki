@@ -279,6 +279,8 @@ RAM
 
 Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` or newly defined words will be lost! Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
+In other words, the definitions between `NVM` and `RAM` will still be there after you switch you board off and on again. If you want to start over, and remove all those words, you can use the word `RESET`. If, for some reason, you want some words to "survive", you can protect them with the library word `PERSIST` (after which re-flashing you device is the only obvious way to remove them).
+
 In `NVM` mode STM8 Forth performs a simple form of RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
 ## Control Structures in Forth
