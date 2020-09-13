@@ -41,9 +41,15 @@ x=9|Application Specific Line|STM8S903
 
 The label "Value", "Access" and "Performance" doesn't have anything to do with the performance, and for hobbyists and makers the "Value Line" is the most accessible anyway. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and experiments show that an "Access Line" STM8S105 can run at 24MHz (an STM8S103 can't add a wait-state). There is "value" in the "Access Line" if your application needs to guarantee retaining Flash contents after, say, 100 erase-write cycles: unless you buy the more expensive device you might not be able to pass on the hot potato if it doesn't ;-). Finally, the "Performance Line" STM8S207 might be good value for money: it's often cheap enough to fit the bill.
 
-To make things worse, datasheets sometimes appear to be the result of editing without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID in STM8S Value Line devices). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
+The "User manual STM8 SWIM communication protocol and debug module" [UM0430](https://www.st.com/content/ccc/resource/technical/document/user_manual/ca/89/41/4e/72/31/49/f4/CD00173911.pdf/files/CD00173911.pdf/jcr:content/translations/en.CD00173911.pdf) gives the fact away that reality isn't that complicated:
 
-The automotive STM8AF appears to be the "source" for some STM8S devices, and the information on this page applies to them quite naturally. On the other hand, exploring STM8AF datasheets sometimes helps to uncover undocumented features.
+![UM0430 Table 6](https://user-images.githubusercontent.com/5466977/93012522-7f26a400-f5a1-11ea-808c-c56f83449bf3.png)
+
+The highlighted automotive STM8AF appears to be the "source" of STM8S devices, and the information on this page applies to them quite naturally. On the other hand, exploring STM8AF datasheets sometimes helps to uncover undocumented features. 
+
+UM0430 also contains a rare recent reference to "256 Kbyte die" devices (see STM8AF51Bx, STM8AF61Bx in the [2009 product line-up](https://datasheet.datasheetarchive.com/originals/library/Datasheet-072/DSA00374238.pdf)) - these are no longer listed.
+
+Datasheets sometimes appear to be the result of editing without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID in STM8S Value Line devices). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
 
 ### What about STM8L?
 
