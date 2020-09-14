@@ -22,13 +22,16 @@ In any case it's worth a try: get a binary from the [releases](https://github.co
 
 All STM8 devices share the same 8 bit core, and the programming manual [PM0044](https://www.st.com/content/ccc/resource/technical/document/programming_manual/43/24/13/9a/89/df/45/ed/CD00161709.pdf/files/CD00161709.pdf/jcr:content/translations/en.CD00161709.pdf) applies.
 
-STM8 devices can be divided in two-and-a-half families: 
+STM8 devices can be divided in three-and-a-half families: 
 
 Family|Industrial-Commercial|Automotive|Manual
 -|-|-|-
 Mainstream|STM8S|STM8AF|[RM0016](https://www.st.com/content/ccc/resource/technical/document/reference_manual/9a/1b/85/07/ca/eb/4f/dd/CD00190271.pdf/files/CD00190271.pdf/jcr:content/translations/en.CD00190271.pdf) 
 Low Power|STM8L|STM8AL|[RM0031](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf)
 Low Power/2|STM8Lx01|-|[RM0013](https://www.st.com/content/ccc/resource/technical/document/reference_manual/73/41/6f/b1/fd/45/4e/18/CD00184503.pdf/files/CD00184503.pdf/jcr:content/translations/en.CD00184503.pdf)
+Low Power/3|STM8TL5xxx|-|[RM0312](https://www.st.com/resource/en/reference_manual/dm00040094-stm8tl5xxx-microcontroller-family-stmicroelectronics.pdf)
+
+### STM8S Families
 
 The ST marketing department presents "product lines" and things are sometimes a bit hard to follow. For example, in the STM8S family there are STM8Sx03 "low density", STM8Sx05 "medium density", and STM8Sx07 "high density" devices which are [presented as product lines](https://www.st.com/content/st_com/en/products/microcontrollers-microprocessors/stm8-8-bit-mcus/stm8s-series.html): 
 
@@ -41,7 +44,7 @@ x=9|Application Specific Line|STM8S903
 
 The label "Value", "Access" and "Performance" doesn't have anything to do with the performance, and for hobbyists and makers the "Value Line" is the most accessible anyway. The "Value Line" includes the same "low density", "medium density" or "high density" chips as the other lines. The difference is what's guaranteed in the specs (including memory size). An STM8S007 has the same "performance" as an STM8S207, and experiments show that an "Access Line" STM8S105 can run at 24MHz (an STM8S103 can't add a wait-state). There is "value" in the "Access Line" if your application needs to guarantee retaining Flash contents after, say, 100 erase-write cycles: unless you buy the more expensive device you might not be able to pass on the hot potato if it doesn't ;-). Finally, the "Performance Line" STM8S207 might be good value for money: it's often cheap enough to fit the bill.
 
-The "User manual STM8 SWIM communication protocol and debug module" [UM0430](https://www.st.com/content/ccc/resource/technical/document/user_manual/ca/89/41/4e/72/31/49/f4/CD00173911.pdf/files/CD00173911.pdf/jcr:content/translations/en.CD00173911.pdf) gives the fact away that reality isn't that complicated:
+The "User manual STM8 SWIM communication protocol and debug module" [UM0430](https://www.st.com/content/ccc/resource/technical/document/user_manual/ca/89/41/4e/72/31/49/f4/CD00173911.pdf/files/CD00173911.pdf/jcr:content/translations/en.CD00173911.pdf) gives away that reality isn't that complicated:
 
 ![UM0430 Table 6](https://user-images.githubusercontent.com/5466977/93012522-7f26a400-f5a1-11ea-808c-c56f83449bf3.png)
 
@@ -51,17 +54,19 @@ UM0430 also contains a rare recent reference to "256 Kbyte die" devices (see STM
 
 Datasheets sometimes appear to be the result of editing without any regard to the underlying silicon, sometimes hiding features that are obviously there (e.g. the 96-bit unique ID in STM8S Value Line devices). Some own research (and of course to be taken with a large grain of salt) is presented on the pages [[STM8 Low Density Devices]] and [[STM8 Medium and High Density Devices]]. 
 
-### What about STM8L?
+### STM8L Families
 
-This page concentrates on programming the STM8S. Of course, programming is "about the core" anfd most of the contents can be applied to STM8L and STM8AL. Devices in the STM8L Low Power family, however, have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers).
+This page concentrates on programming the STM8S. Of course, programming is "about the core" and most of the contents can be applied to STM8L, STM8AL and, probably, the "touch UI" SoCs STM8TL5xxx. Devices in the STM8L Low Power family, however, have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers).
 
 It's a good idea to keep the following in mind:
 
-* the GPIO interrupt configurartion is quirky but neat
+* the GPIO interrupt configuration is quirky but neat
 * timers are mostly the same
 * first of all configure the clock tree
 * learn to know the Routing Interface (RI)
 * the analog features have at least one level of indirection more than you think they have
+
+One important difference applies to STM8L101 and STM8L001 devices: they don't have the same neat IAP features as the other STM8 families. More about that in the next section. 
 
 ## Flashing the STM8
 
@@ -174,7 +179,7 @@ The Windows tool STVP provided by ST only shows the normal, not the inverted mem
 
 ### ST-LINK Utility for Windows
 
-For Windows please follow the instructions on the STMicroelectronics [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
+For Windows please follow the instructions on ST's [STVP-STM32](http://www.st.com/en/development-tools/stvp-stm32.html) page (STVP also supports ST 8bit µC families).
 
 ## Using SDCC for STM8
 
@@ -342,6 +347,10 @@ Compile and flash with:
 sdcc -mstm8 --std-c99 led.c 
 stm8flash -c stlinkv2 -p stm8s103f3 -w led.ihx 
 ```
+
+## Using GDB-STM8
+
+First notes on using openocd and gdb-stm8 are in my [gdb-stm8 hands-on](https://gist.github.com/TG9541/79aa3bb1a56a8220eac8f57ab21302e1) Gist.
 
 ## Various problems & solutions
 
