@@ -66,8 +66,6 @@ It's a good idea to keep the following in mind:
 * learn to know the Routing Interface (RI)
 * the analog features have at least one level of indirection more than you think they have
 
-One important difference applies to STM8L101 and STM8L001 devices: they don't have the same neat IAP features as the other STM8 families. More about that in the next section. 
-
 ## Flashing the STM8
 
 The normal way of programming an STM8 device is soldering the bare device to a circuit board and using [ICP](http://www.st.com/content/ccc/resource/technical/document/programming_manual/0f/82/71/32/87/2a/46/f2/CD00191343.pdf/files/CD00191343.pdf/jcr:content/translations/en.CD00191343.pdf) (In Circuit Programming). For ICP at least `PD1/SWIM` needs to be accessible. Usually there is an ICP connector with the pins `VDD`, `SWIM`, `GND` and `NRST` (this is the order on ST's demo boards but I've seen all kinds of variants and `NRST` isn't always needed).
@@ -90,7 +88,7 @@ After the initial programming with ICP, [STM8 eForth uses IAP](https://github.co
 
 **Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
-**STM8L101 is different**. STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) do IAP just like an STM8S chip. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, use an IAP method that's not compatible with STM8S. I don't give up easily, but don't expect STM8 eForth support for STM8L101 devices anytime soon.
+The STM8L101 is a bit different. STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) do IAP just like an STM8S chip. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3 show a somewhat different behavior. STM8 eForth support for STM8L101 didn't make much progress for long time but that's beginning to change.
 
 ### STM8FLASH for Linux Systems
 
