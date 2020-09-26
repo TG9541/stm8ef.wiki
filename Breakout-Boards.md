@@ -3,10 +3,12 @@ Breakout boards and demo board are a good way for exploring µC architectures an
 The STM8 eForth [binary releases](https://github.com/TG9541/stm8ef/releases) contains configurations that will work for most breakout boards with STM8S and STM8L devices with at least 8K Flash:
 
 * `CORE`, `MINDEV`, `SWIMCOM` and `DOUBLECOM` for "STM8S Low Density" devices (e.g. STM8Sx03F3, STM8Sx03K3), 
+* `STM8S001J3` for "STM8S Low Density" with half-duplex interface (e.g. STM8S001J3, STM8Sx03K3), 
 * `STM8S105K4` for "STM8S Medium Density" devices (e.g. STM8S005K6, STM8S105K6) 
 * `STM8S207RB` for "STM8S High Density" devices
-* `STM8L051F3` for "STM8L Low Density" devices (except STM8L001 and STM8L101)
-* `STM8L-DISCOVERY` for "STM8L Medium Density" devices (e.g. STM8L152C6)
+* `STM8L101F3` for "RM0013 STM8L Low Density" devices (STM8L001 and STM8L101)
+* `STM8L051F3` for "RM0031 STM8L Low Density" devices (e.g. STM8L050 and STM8L051)
+* `STM8L151K4` for "STM8L Medium Density" devices (e.g. STM8L151K4)
 
 It's easy to build other [STM8 eForth configurations](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#steps-for-creating-a-board-variant) (e.g. serial console, I/O-support), e.g. by [adding features to the `CORE` configuration](https://github.com/TG9541/stm8ef/tree/master/CORE).
 
