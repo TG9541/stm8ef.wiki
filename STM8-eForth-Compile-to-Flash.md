@@ -168,8 +168,6 @@ The STM8 family applies a *modified Harvard architecture*: an internal bus bridg
 
 The STM8 bus bridge makes it possible to write directly to Flash memory, and the IAP (In Application Programming) feature automatically "stalls" the CPU core during write operations (*erase* works transparently).
 
-**Note:**: STM8L101 devices (e.g. STM8L101F3, STM8L001J3), unlike other STM8L families, have limited IAP features, and it's not yet clear if they can be supported by STM8 eForth.
-
 The improved STM8 eForth in this repository implements a mode for compiling Forth words to Flash memory using the STM8 IAP feature, the `NVM` mode. It's possible to switch between the modes `RAM` (temporary words) and `NVM` (words stored permanently).
 
 As eForth was designed as an easily portable minimal Forth, code for maintaining multiple dictionaries (along with multi-user features) was removed for Dr. C.H. Ting's [Firmware Engineering Workshop](http://www.forth.org/eforth.html). The solution here is to add new words in RAM to the head of the list, while words in Flash get inserted just in front of the first word in RAM. 
