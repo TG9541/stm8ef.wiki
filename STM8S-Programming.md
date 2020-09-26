@@ -56,7 +56,9 @@ Datasheets sometimes appear to be the result of editing without any regard to th
 
 ### STM8L Families
 
-This page concentrates on programming the STM8S. Of course, programming is "about the core" and most of the contents can be applied to STM8L, STM8AL and, probably, the "touch UI" SoCs STM8TL5xxx. Devices in the STM8L Low Power family, however, have many more features then STM8S devices, and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers).
+This page concentrates on programming the STM8S. Of course, programming is "about the core" and most of the contents can be applied to STM8L, STM8AL and, probably, the "touch UI" SoCs STM8TL5xxx. 
+
+Devices in the STM8L family [RM0031](https://www.st.com/content/ccc/resource/technical/document/reference_manual/2e/3b/8c/8f/60/af/4b/2c/CD00218714.pdf/files/CD00218714.pdf/jcr:content/translations/en.CD00218714.pdf) have a much richer set of peripherals than STM8S devices and it may take some time to understand the different layers of configuration (clock tree, peripheral, routing interface, analog MUX, interrupts, DMA and timers. 
 
 It's a good idea to keep the following in mind:
 
@@ -65,6 +67,8 @@ It's a good idea to keep the following in mind:
 * first of all configure the clock tree
 * learn to know the Routing Interface (RI)
 * the analog features have at least one level of indirection more than you think they have
+
+STM8L Low Density devices in the [RM0013](https://www.st.com/content/ccc/resource/technical/document/reference_manual/73/41/6f/b1/fd/45/4e/18/CD00184503.pdf/files/CD00184503.pdf/jcr:content/translations/en.CD00184503.pdf) family are no more complex than STM8S devices (clock configuration is a bit different and the GPIO interrupt configuration is just like in the larger STM8L family) - on the contrary some STM8S features are absent.
 
 ## Flashing the STM8
 
