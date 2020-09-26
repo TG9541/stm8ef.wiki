@@ -34,7 +34,7 @@ In most cases, replacing the chip with an STM8S003F3P6 is easy. In any case it's
 
 For experimenting with STM8S003F3 peripherals a STM8S103F3 breakout board is the best point to start. [STM8S003F3][S003] and [STM8S103F3][S103] are essentially the same chip - [just the specs differ](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets/log/51498-whats-the-difference-between-stm8s003f3p-and-stm8s103f3p6).
 
-Besides the boards described below, many other STM8S breakout boards are available. The STM8 eForth repository provides configurations that should work with most STM8S and STM8L boards. The exception are boards based on an [STM8L101 family device](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html) including the STM8L001J3M3 (unlike the STM8Lx5x devices these have IAP features incompatible with STM8S).
+Besides the boards described below, many other STM8S breakout boards are available. The STM8 eForth repository provides configurations that should work with most STM8S and STM8L boards.
 
 ### STM8S103F3P6 Breakout Board
 
