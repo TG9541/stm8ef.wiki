@@ -111,13 +111,10 @@ STM8 Low Density devices consist of two distinct families:
 * STM8L101, including STM8L001J3M3 (SO8) 
 * STM8L05x, including STM8L050J3M3 (SO8) 
 
-### STM8L101 - The Odd One Out
+### STM8L101 - The Short Bus
 
-The STM8L101 family has the lowest power consumption, and 1.5K RAM (instead of only 1K ) but it lacks RTC and ADC and there are important differences and limitations with respect to non-volatile memory (e.g. Flash and EEPROM are unified) and IAP (exiting in application programming requires a device reset). Right now no STM8 eForth support is planned but it's certainly a good device for power critical applications that need some more RAM (e.g. transfer some application code to RAM, disable the Flash memory, and run the code at 38 kHz on a tight power budget).
-
-This said, programming an STM8L101 with STM8FLASH and a cheap ST-LINK/V2 clone has been notoriously difficult. Using a recent version of STM8FLASH ([3ad9500](https://github.com/vdudouyt/stm8flash/tree/3ad9500a04c21f08182439425b19d900c2315217) at the time of writing) and a recent version of the ST-LINK/V2 firmware ([STSW-LINK007](https://my.st.com/content/my_st_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stsw-link007.html#get-software) with firmware 2.34.25 tested in a USB-dongle type and a pod style ST-LINK/V2 clone) it was possible to read/write flash of a 
-STM8L101F3P6, and to read an STM8L001J3M3 (writing consistently results in "Tries exceeded"). For device in SO8 it's currently a safer bet to use the tools provided by ST (i.e. [STVD-STM8](https://www.st.com/content/st_com/en/products/development-tools/software-development-tools/stm8-software-development-tools/stm8-programmers/stvd-stm8.html)).
+An STM8L101-like Low Density device has 1.5K RAM (instead of only 1K ) but it lacks RTC and ADC. The hallmark of this chip is a low complexity (even compared with STM8S).
 
 ### STM8L05x
 
-Unlike the STM8L101 and like the Medium/High Density STM8L family members, IAP in the STM8L051 behaves like in STM8S devices. The peripherals are often superior to those in STM8S (e.g. RTC, 12 Bit ADC, Vcap not required), but they also show important changes with respect to the standard family (GPIO interrupts) and it's absurdly difficult to learn about differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
+Peripherals are superior to those in STM8S (e.g. RTC, 12 Bit ADC, Vcap not required), but they also show important changes with respect to the standard family (GPIO interrupts) and it's absurdly difficult to learn about differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
