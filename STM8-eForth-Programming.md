@@ -84,8 +84,8 @@ Note: in the following listings ` ok` or ` OK` means that `<enter>` has been pre
 How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
-160<enter> ok
-HEX<enter> ok
+160 ok
+HEX ok
 .<enter> A0 ok
 &16 .<enter> 10 ok
 DECIMAL ok
@@ -114,11 +114,11 @@ You don't need to memorize these words. As soon as you solve your first problem 
 The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing anything:
 
 ```Forth
-6 7 -1 2<enter> ok
+6 7 -1 2 ok
 * DUP .<enter> -2 ok
 .S<enter>
 6 7 -2 <sp  ok
-SWAP<enter> ok
+SWAP ok
 .S<enter>
 6 -2 7 <sp  ok
 ```
@@ -153,7 +153,7 @@ Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an under
 Accessing memory is an essential operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
-$AA55 0 !<enter> ok
+$AA55 0 ! ok
 1 C@ .<enter> 55 ok
 0 10 DUMP<enter>
    0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
@@ -193,22 +193,22 @@ Note that a constant word has a different behavior in Interpreter than in Compil
 Forth variables are named memory locations. A small set of variables control the Forth console, e.g. Interpreter/Compiler Mode, the last dictionary entry, or the base of numbers:
 
 ```Forth
-2 BASE !<enter> ok
+2 BASE ! ok
 $AA55 .<enter> 1010101001010101 ok
-DECIMAL BASE ?<enter> 10 ok
+DECIMAL BASE ? 10 ok
 ```
 The active number base is controlled by the built-in variable `BASE` which has a valid range of 2 to 35 (the word `?` is a shortcut for `@ .`).
 
 For user variables the defining word `VARIABLE` can be used:
 
 ```Forth
-VARIABLE apples
-10 apples !
--2 apples +!
+VARIABLE apples ok
+10 apples ! ok
+-2 apples +! ok
 apples ?
 ```
 
-When you press `<enter>` at the end of each line, the result of the variable query should be 8.
+When you press `<enter>` at the end of the last line the result of `apples ?` should be 8.
 
 If you need more than one cell, you can use the same thing that creates a variable, but define the amount of memory bytes you need with `ALLOT`:
 
@@ -688,7 +688,7 @@ If an existing word in is re-defined in eForth the old definition can be used in
  10 20 40 <sp  ok
 ```
 
-The downside is that it's difficult to define recursive functions: in eForth, linking the new word to the dictionary is delayed until `;` is executed.
+The downside is that it's difficult to define recursive functions: in eForth, linking the new word to the dictionary will be delayed until `;` gets executed.
 
 The following example shows how to do recursion in eForth:
 
@@ -849,7 +849,7 @@ Many skilled programmers have worked with Forth for decades and it has a rich tr
 * [Starting Forth][brodie1], which provides a friendly introduction to the programming language (most of the examples work with STM8 eForth)
 * [Thinking Forth][brodie2] by Leo Brodie as an introduction to the Forth programming method.
 
-Congrats if you made it to this point - if you liked it you can leave a star!
+Congrats if you made it to this point - if you liked it please leave a star!
 
 If you have comments or questions please drop a note on [Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets) or write a [GitHub Issue](https://github.com/TG9541/stm8ef/issues). 
  
