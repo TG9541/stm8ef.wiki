@@ -3,7 +3,7 @@
    * [[Releases|STM8 eForth Releases Overview]]
 * [[STM8 eForth Programming]]
    * [[Example Code|STM8 eForth Example Code]]
-   * [[Coding Tools|STM8 eForth Programming Tools]]
+   * [[Programming Tools|STM8 eForth Programming Tools]]
    * [[Code in Flash & Autostart|STM8 eForth Compile to Flash]]
    * [[Background Task|STM8 eForth Background Task]]
    * [[Idle Task|STM8 eForth Idle Task]]
