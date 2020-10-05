@@ -6,6 +6,8 @@ The serial connection uses the `UART_TX` and `UART_RX` pins (for an STM8S that's
 
 It's also possible to connect an alphanumeric display and a keyboard directly - maybe a "retro computing" project tries to do that one day.
 
+Note: at least on STM8 Low Density devices with 1KiB RAM there isn't enough space to support a disk block buffer for source code: the only source code storage in STM8 eForth is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature. STM8 Medium and High Density devices have enough RAM to store at least one "screen buffer" (i.e. 64x16 chars, 1 KiB), and they have the potential to support a [Forth file system](https://www.forth.com/starting-forth/3-forth-editor-blocks-buffer/). High Density devices offer from 32K to 96K of "far memory" Flash ROM - using some compression that's almost the equivalent of an 80s single-sided floppy disk, although the far memory would be a good fit for a linked-lists of text blocks.
+
 ## Transferring Forth Code
 
 STM8 eForth uses a serial interface (or any other character I/O device that you provide) for the interactive console. Typically, STM8 eForth source code will be stored on a host computer, and transferred to the embedded system. 
@@ -18,8 +20,6 @@ Tool|Description|Features
 [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py)|A command line tool for non-interactive programming and automated testing|`#include`, `#require`, `res`, `\\`, synchronization
 [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh)|A command line tool for automated testing and code generation using uCsim|`#include`, `#require`, `res`, `\\`, synchronization
 [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)|Picoterm standard ASCII upload plug-in with flat files, no synchronization, last resort|-
-
-Note: at least on STM8 Low Density devices with 1KiB RAM there isn't enough space to support a disk block buffer for source code, and it would be complicated to support an editor for "traditional" Forth screens (the only source code storage in STM8EF is a 80 bytes line buffer, and backspace (`^h`) is the only editing feature). STM8 Medium and High Density devices have enough RAM to store at least one "screen buffer" (i.e. 64x16 chars, 1 KiB), and they have the potential to support a [Forth file system](https://www.forth.com/starting-forth/3-forth-editor-blocks-buffer/). Maybe this will be explored in the future.
 
 ### Using `e4thcom`
 
@@ -70,11 +70,11 @@ Please refer to the documentation provided on the [e4thcom page](https://wiki.fo
 
 ### Using `codeload.py`
 
-The code transfer command line tool `codeload.py` written in Python 2.7 emulates the features of e4thcom above. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives.
+The command line tool `codeload.py` emulates the code transfer features of e4thcom above. It can be used with the serial interface (using pySerial) and UART emulation of uCsim using telnet. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives as e4thcom but it offers some more options for command line automation. It's written in Python2.7 but a Python 3 port is available (serial works but problems with Python3 telnet persist).
 
 ```
 thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
-usage: codeload.py [-h] [-p port] [-t tracefile] [-q]
+usage: codeload.py [-h] [-b base] [-p port] [-r rate] [-q] [-t tracefile]
                    {serial,telnet,dryrun} [files [files ...]]
 
 positional arguments:
@@ -84,16 +84,19 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  -b base, --target-base base
+                        target base folder, default: ./
   -p port, --port port  PORT for transfer, default: /dev/ttyUSB0,
                         localhost:10000
+  -r rate, --rate rate  RATE for serial transfer, default: 9600
+  -q, --quiet           don't print status messages to stdout
   -t tracefile, --trace tracefile
                         write source code (with includes) to tracefile
-  -q, --quiet           don't print status messages to stdout
 ```
 
 `codeload.py` is a core part of the STM8 eForth Continous Integration framework: it can be used to load `main.fs` or `board.fs` and run [automated tests](https://travis-ci.org/TG9541/stm8ef/jobs/447673379#L484) or [install code](https://github.com/TG9541/stm8ef/blob/master/XH-M194/board.fs) for periphery support.
 
-Note that `codeload.py` was intended to be platform independent but up to bbf69e1 the author only used it on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (negative as well as positive).
+Note that `codeload.py` is intended to be platform independent but up to bbf69e1 the author only used it on Linux x86-64. Please file an issue if you have new test results, e.g. on MAC or Windows (negative as well as positive).
 
 ### Using `simload.sh`
 
