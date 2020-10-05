@@ -1,8 +1,8 @@
 ## Interacting with the console
 
-Interacting with the STM8 eForth console typically requires a serial terminal program like [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) (the "official" terminal for STM8 eForth - more about that below), picocom, miniterm, cutecom... for Windows HyperTerminal or one of the many. Even a dumb terminal can be used.
+Interacting with the STM8 eForth console typically requires a serial terminal program like [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) (the "official" terminal for STM8 eForth - more about that below), picocom, miniterm, cutecom... for Windows HyperTerminal or any alternative. Even a vintage 70s "dumb terminal" can be used.
 
-The serial connection uses the `UART_TX` and `UART_RX` pins (for an STM8S that's typically PC5 and PC6). The STM8S and STM8L High Density variants offer two or more serial interfaces. In that case check the datasheet or the board description. STM8 eForth can simulate a 3-wore or a 2-wire serial connection with GPIO change- and TIM4 interrupts (see [below](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools/#using-a-serial-interface-for-2-wire-communication)).    
+The serial connection uses the `UART_TX` and `UART_RX` pins (for an STM8S that's typically PC5 and PC6). The STM8S and STM8L High Density variants offer two or more serial interfaces (please refer to the µC datasheet and `inc/defconf.inc`). STM8 eForth can simulate a 3-wire or a 2-wire serial connection with GPIO change- and TIM4 interrupts (see [below](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools/#using-a-serial-interface-for-2-wire-communication)).    
 
 It's also possible to connect an alphanumeric display and a keyboard directly - maybe a "retro computing" project tries to do that one day.
 
