@@ -6,8 +6,9 @@ The following table links to the release pages:
 
 Release|Examples|Release Title
 -|-|-
-[2.2.25](https://github.com/TG9541/stm8ef/releases/tag/2.2.23)|✔|A bit too fast!
-[2.2.24](https://github.com/TG9541/stm8ef/releases/tag/2.2.23)||Has it really been a year?
+[2.2.26](https://github.com/TG9541/stm8ef/releases/tag/2.2.26)|✔|The STM8L Release
+[2.2.25](https://github.com/TG9541/stm8ef/releases/tag/2.2.25)|✔|A bit too fast!
+[2.2.24](https://github.com/TG9541/stm8ef/releases/tag/2.2.24)||Has it really been a year?
 [2.2.23](https://github.com/TG9541/stm8ef/releases/tag/2.2.23)||Improvements and Maintenance
 [2.2.22](https://github.com/TG9541/stm8ef/releases/tag/2.2.22)|✔|New Features, New boards, More STM8L, Some Fixes
 [2.2.21](https://github.com/TG9541/stm8ef/releases/tag/2.2.21)|✔|New features, improvements, and bug fixes
