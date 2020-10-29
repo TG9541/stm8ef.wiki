@@ -54,3 +54,4 @@ Title|Author|Type|Hardware
 [WS2812 with nominal timing](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)|tg9541|demo|PCB w/ 8xWS2812B, MINDEV
 [Modular Build](https://github.com/TG9541/stm8ef-modular-build/tree/master/DEMO)|tg9541|demo|Complete board code with the modular-build approach
 [XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete modular-build code for a cheap PWM generator board with LCD
+[STM8L RTC](https://gist.github.com/TG9541/0a71928f36e29ba92af34ec4312f2b25)|tg9541|demo|STM8L051F3: Experimenting with LSE, BEEP and RTC
