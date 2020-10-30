@@ -92,7 +92,7 @@ After the initial programming with ICP, [STM8 eForth uses IAP](https://github.co
 
 **Flash can be used like RAM, literally:** *after unlocking Flash memory, when you write one or more bytes, the memory bridge performs a read-modify-write process which halts the STM8 core (i.e. even code execution from RAM will be stalled). This ain't fast but it's very easy to use! At one time, there was a bug in the STM8 eForth kernel that caused Flash memory to be used as the scratch-pad in interpreter mode - the bug was discovered because of unexplained core stalling, and not because of wear-out! STM8 Flash memory won't wear out easily - development chips survive many thousand write cycles without noticeable effect even if the datasheet says "100 write cycles" (e.g. STM8S003 Value Line). Of course, one should never exceed the specified number of write cycles in "production systems", and a development chip with a high number of writes should never be deployed!*
 
-The STM8L101 is a bit different. STM8Lx5x devices (e.g. STM8S050J3M3 or STM8L152R8T6) do IAP just like an STM8S chip. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3 show a somewhat different behavior. STM8 eForth support for STM8L101 didn't make much progress for long time but that's beginning to change.
+STM8L devices (e.g. STM8S050J3M3 or STM8L152R8T6) do IAP just like an STM8S chip. [STM8L101 family devices](https://www.st.com/en/microcontrollers-microprocessors/stm8l101.html), including STM8L001J3M3, appeared to show a different behavior. The only real difference is how resetting the read-out protection works!.
 
 ### STM8FLASH for Linux Systems
 
