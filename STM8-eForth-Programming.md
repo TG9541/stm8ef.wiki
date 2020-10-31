@@ -2,7 +2,7 @@
 
 STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs: it provides OS features like scripting, debugging, simple background task execution and I/O redirection!
 
-STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM).
+STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver and other features).
 
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
 
@@ -107,11 +107,11 @@ Word|stack effect|description
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 `PICK` | ( ... +n -- ... w ) | copy the nth stack item to top of stack
 
-There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words.
+There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words. The stack effect, by the way, describes the ( input -- ) and the ( -- output ) of a word.
 
 You don't need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation. 
 
-The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing anything:
+The word `.S` is a debugging word: it prints (`.`) the contents of the stack ("S") without changing it:
 
 ```Forth
 6 7 -1 2 ok
@@ -125,7 +125,7 @@ SWAP ok
 
 Note that in the Forth community the use of words for "deep stack" manipulation (e.g. `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
-To summarize: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
+To sum it up: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
 When there is an error (e.g. a word is unknown) the interpreter resets the stack:
 
@@ -146,7 +146,7 @@ It will also tell you when there is a stack "underflow" after execution, which m
 DROP  underflow?
 ```
 
-Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons a simple Forth like STM8 eForth won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack effect of the words they program (this should be a approached as a unit test). 
+Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an underflow without triggering an error! For performance reasons a simple Forth like STM8 eForth won't test the stack balance during evaluation (but Forth can be extended to do that). Instead it's the programmer's responsibility to test, and document, the stack effect of the words they program (this should be a seen as a unit test). 
 
 ### Accessing Memory
  
@@ -213,14 +213,14 @@ When you press `<enter>` at the end of the last line the result of `apples ?` sh
 If you need more than one cell, you can use the same thing that creates a variable, but define the amount of memory bytes you need with `ALLOT`:
 
 ```Forth
-\ Create an array with 6 cells
-VARIABLE array 5 2* ALLOT 
+\ Create an array "table" with 6 cells
+VARIABLE table 5 2* ALLOT 
 ```
 
-For accessing cells in an array works with simple math:
+Accessing cells in an array works with simple math. The following phrase writes the value 500 to index 2, the 3rd cell, of the array `table`:
 
 ```Forth
-500 2 2* array + !
+500 2 2* table + !
 ```
 
 32bit arithmetic is on a system with a 16bit stack requires "double words", e.g. `M*`, `2!` or `2@`. 
