@@ -330,7 +330,7 @@ Note that in most cases a [[Background Task|STM8 eForth Background Task]] is a b
 
 ## Interpreter and Compiler Interaction
 
-When compiling text to code, the interpreter has a similar role as the C preprocessor:
+When Forth compiles a program it normally just interprets the text, but after finding a word in the dictionary it writes the "execution token" to the target memory instead of executing it. During compilation the interpreter can be enabled temporarily and the interpreter works a bit like the C pre-processor:
 
 ```Forth
 : param ( -- n )   \ use the interpreter for calculating a parameter
@@ -338,9 +338,9 @@ When compiling text to code, the interpreter has a similar role as the C preproc
 param .<enter> 230 ok
 ```
 
-`[` switches from the compilation to the interpreter state. The code until ` ]` is executed and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`.
+`[` switches from the compilation to the interpreter state. The code until ` ]` is executed and the result is then pushed to the data stack. The immediate word `LITERAL` compiles the a stack value as a constant into the word `param`. The action of the words `[` and `LITERAL` is possible because their dictionary entry carry the `IMMEDIATE` flag.  
 
-Note that immediate words like `[` and `LITERAL` can be defined by labeling a new word as `IMMEDIATE` after compilation. As stated before, in Forth code addresses are data, and control structures (things like `BEGIN`, `UNTIL` and `AGAIN`) can be created by simple word definitions:
+Note that any new word can be flagged for immediate execution by putting the word `IMMEDIATE` after `;` when compiling it. As stated before, in Forth "code addresses" are data. Control structure words can be created by simply defining a new word that puts code addresses on the stack for later consumption. Here are the definitions of the control words `BEGIN`, `UNTIL` and `AGAIN`: 
 
 ```Forth
 : BEGIN ( -- a )
@@ -351,9 +351,10 @@ Note that immediate words like `[` and `LITERAL` can be defined by labeling a ne
   COMPILE ?branch , ; IMMEDIATE
 ```
 
-This simple going back-and-forth between the modes "interprete" and "compile" is indeed all that's needed for writing compiler extension: during compilation the `IMMEDIATE` words will be executed, not compiled, and they this `COMPILE` data into the memory stream at the address `here`. You can of course also compile an immediate word into the memory stream: just use the word `[COMPILE]`.
 
-With the library function `COMPONLY` a word can be labeled as "compile only" after which it won't be executed in interpreter state, like e.g. `?branch` or `LEAVE`.
+This simple going back-and-forth between the modes "interpreter" and "compiler" is indeed all that's needed for writing compiler extension: during compilation the `IMMEDIATE` words will be executed, not compiled. During execution words prefixed with `COMPILE` get compiled into the memory stream at the next address (`here`). It's also possible to compile the execution token of an "immediate" word into the target memory stream by using the word `[COMPILE]` as the prefix.
+
+Words can also be flagged "compile only" after which it won't be executed in interpreter state, like e.g. `?branch` or `LEAVE` (in the library is the `COMPONLY` for that).
 
 ## Using the Return Stack
 Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
