@@ -55,3 +55,4 @@ Title|Author|Type|Hardware
 [Modular Build](https://github.com/TG9541/stm8ef-modular-build/tree/master/DEMO)|tg9541|demo|Complete board code with the modular-build approach
 [XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete modular-build code for a cheap PWM generator board with LCD
 [STM8L RTC](https://gist.github.com/TG9541/0a71928f36e29ba92af34ec4312f2b25)|tg9541|demo|STM8L051F3: Experimenting with LSE, BEEP and RTC
+[STM8L RTC](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6)|tg9541|demo|STM8L051F3: a low power Forth console
