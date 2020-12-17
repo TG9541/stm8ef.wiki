@@ -27,14 +27,15 @@ For writing interrupt handlers in Forth the following practice is recommended:
 * care should be taken regarding data- and return stack use (8 levels should be more than sufficient, the return stack must be balanced)
 * only the data processing that's absolutely required should be performed in interrupt routines. The rest should be done in a low-priority task (e.g. background)
 * the code should be fast - if in doubt use pin-debugging with a scope or a simple logic analyzer for testing the timing
+* consider avoiding literals and use machine code generating words like `]C@IF` instead 
 * high-level words, e.g, output string formatting, should not be used unless a proper context switch has been done (example: background task code in `forth.asm`)
 * when using character I/O potential side effects should be carefully assessed
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
-When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used since these use the `TRAP` instruction which is also a non-maskable interrupt (like RESET or TLI). 
+When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used since these use the `TRAP` instruction which is also a non-maskable interrupt (like RESET or TLI). Please note that some STM8 eForth core words use literals - these can't be used in TLI-ISR code!
 
-A work-around is using in-line machine code for loading numbers to the stack (e.g. using `A>` or `Y>`). One should carefully check if any of the STM8 eForth core words used in TLI-ISR code use literals!
+It's recommended to use machine code generating words like `]C@IF` that avoid using literals. For loading a literal to the stack in-line machine code can be used in combination with `A>` or `Y>`.
 
 ## Wake-Up Timer Interrupt Example
 
