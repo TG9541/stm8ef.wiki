@@ -56,3 +56,5 @@ Title|Author|Type|Hardware
 [XY-LPWM Demo](https://github.com/TG9541/XY-LPWM)|tg9541|demo, project|Complete modular-build code for a cheap PWM generator board with LCD
 [STM8L RTC](https://gist.github.com/TG9541/0a71928f36e29ba92af34ec4312f2b25)|tg9541|demo|STM8L051F3: Experimenting with LSE, BEEP and RTC
 [STM8L Low Power Console](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6)|tg9541|demo|STM8L051F3: A low power Forth console
+[STM8 I2C Master](https://gist.github.com/TG9541/5c3405320794d91ef8129734a4bfc880)|tg9541|demo|I2C Scanner and Master code for 24C64, DS1621 and SSD1306 using the `I2CMA` driver
+[STM8S NEC-IR RC](https://gist.github.com/TG9541/40b811c3a611eb02ba9e3693f99222ac)|tg9541|demo|IR Remote Controlled for an RGBW LED Bulb with STM8 eForth
