@@ -102,11 +102,11 @@ To build STM8 eForth for this target run `make BOARD=MINDEV flash`.
 
 ## STM8S105K4T6 Breakout Board
 
-Breakout boards with STM8S Medium Density devices, e.g. STM8S105K4T6, are available from about $1.60. They can be used as a cheap alternative to the STM8S105C6T6 based [STM8S Discovery board](http://www.st.com/en/evaluation-tools/stm8s-discovery.html). Medium Density devices provide substantially more memory (and, depending on the package more GPIOs) than the Low Density STM8Sx03.
+STM8Sx05 Medium Density devices provide substantially more memory and, depending on the package, more GPIOs than Low Density STM8Sx03 devices. Breakout boards with a STM8S105K4T6, available from [about $2.10](https://www.aliexpress.com/item/32790115492.html), can be used used as a low-cost alternative to the [STM8S Discovery](http://www.st.com/en/evaluation-tools/stm8s-discovery.html) board (STM8S105C6T6).
 
 The board shown below has the following features:
 
-* [STM8S105K4T6][S105] (16K Flash, 2K RAM, 1K EEPROM)
+* [STM8S105K4T6][S105] (16K .. 32K Flash, 2K RAM, 1K EEPROM)
 * 8MHz crystal (or 16MHz HSI)
 * 4 Pin SWIM target interface (same pin-out as the ST-LINK SWIM connector)
 * serial interface via `PD5` and `PD6`  
