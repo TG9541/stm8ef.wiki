@@ -25,17 +25,17 @@ The optimizations in STM8 eForth improve code density, and it's not unusual that
 
 ## Forth Words in STM8 Assembly
 
+The STM8 eForth [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) contains a number of words that create machine code at compile time (more about that below). Coding some application words in assembly, e.g. writing words that write constants to memory, set or reset bits, or inject special opcodes like `HALT`, is often useful.
+
 When writing Forth words in assembly, the following rules apply:
 
-* the STM8 `X` register serves as the Data Stack Pointer. It can be used withing words, but it must at the end of the word (except for words that manipulate the stack pointer)
-* `A`, `Y` and `YTEMP` are working registers. When calling other Forth words the content of the working registers must be assumed lost
-
-The STM8 eForth [library folder](https://github.com/TG9541/stm8ef/tree/master/lib) contains a number of words that create machine code at compile time. Especially words that write constants to memory, set or reset bits, or inject special opcodes like `HALT` are useful.
+* the STM8 `X` register serves as the Data Stack Pointer and `(X)` points to TOS. It can be used withing words, but it must be a valid again at the end of the word.
+* `A`, `Y` and `YTEMP` are working registers. When calling other Forth words the content of the working registers must be assumed lost (but `A`, `Y`, and the flags `N`, `C` and `Z` may correspond to TOS - see below).
 
 The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, it's useful to make the `X` and `Y` registers perform a little "dance" around the Opcode `EXGW`. An example is [SRL](https://github.com/TG9541/stm8ef/blob/master/lib/SRL) in the library: 
 
 ```Forth
-\ SRL: shift right logical (unsigned divide by 2)
+\ SRL: TOS shift right logical (unsigned divide by 2)
 : SRL ( n -- n )
   [
     $9093 ,  \ LDW Y,X
@@ -46,7 +46,7 @@ The STM8 16 bit instruction set isn't fully symmetrical. For TOS manipulation, i
   ] ;
 ```
 
-STM8 addressing modes that use the `X` register are more compact than those using the `Y` register. The helper word `DOXCODE` can be used for writing compact assembly code by providing an "execution capsule" for TOS in `X`. Here is the CRC-16-ANSI code from the STM8 eForth library as an example:
+The STM8 instruction set encoding of addressing modes that use the `X` register are more compact than those using the `Y` register. The helper word `DOXCODE` can be used for writing compact assembly code by providing an "execution capsule" for TOS in `X`. The "CRC-16-ANSI code" from the STM8 eForth library as a good example:
 
 ```Forth
 \ STM8: CRC-16-ANSI,  polynomial x16 + x15 + x2 + 1
@@ -72,34 +72,6 @@ STM8 addressing modes that use the `X` register are more compact than those usin
 
 Compiled Forth code and assembly code can be mixed as long as `X`, the Data Stack Pointer, remains unchanged (except for stack pointer manipulation).
 
-The interpreter mode can be used to assemble machine code. For an example the following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bit>`:
-
-```Forth
-\ STM8EF : ]B!                                                         MM-170927
-  \ Enable the compile mode and compile the code to set|reset the bit at addr.
-  : ]B! ( 1|0 addr bit -- )
-     ROT 0= 1 AND SWAP 2* $10 + + $72 C, C, , ]
-; IMMEDIATE
-```
-There are more words in the library that directly compile STM8 machine code:
-
-Word|Description
--|-
-`[ a ]@`|push contents of word at literal a to TOS
-`[ a ]@IF`|test contents of word at literal a and perform `IF` w\ relative branch
-`[ ... c ]A<IF`|test if A is < literal c and perform `IF` w\ relative branch
-`[ f a #b ]B!`|set bit #b in byte at literal a to literal f
-`[ a #b ]B?`|push flag with value of bit #b in byte at literal a to TOS
-`[ a #b ]B@IF`|test bit #b at literal a and perform `IF` w\ relative branch
-`[ a #b ]BC`| copy bit #b in byte at literal a to carry flag
-`[ a #b ]BCPL`|complement bit #b in byte at literal a
-`[ c a ]C!`|set byte at literal a to literal c
-`[ a ]C@IF`|test contents of byte at literal a and perform `IF` w\ relative branch
-`[ a #b ]CB`|copy carry flag to bit #b in byte at literal a
-`[ f a #b ]SPIN`|spin until bit #b at literal a is equal to f 
-`[ ... n ]Y<IF`| test if Y is < literal n and perform `IF` w\ relative branch
-
-
 In compiled Forth code `A`, `Y`, and `YTEMP` are working registers that, after the execution of most core Forth words, may contain the TOS value. Assembly can be mixed with core Forth words as follows:
 
 The [STM8EF glossary `docs/words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) (a list of Forth words in `forth.asm`) describes the effect on flags and scratchpad variables in an extended data-flow notation:
@@ -123,6 +95,76 @@ Word | Description
  Y> | push Y to data stack
 
 These words are available as [ALIAS definitions](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Alias-Words) in a `out/<board/target`.
+
+## Extending the compiler to create assembly code
+
+The Forth compiler is just a special mode of the Forth interpreter. Hence, it's easy to write Forth words that assemble machine code. For example the following code compiles either a `BSET <addr>,#<bit>` or a `BRES <addr>,#<bit>`:
+
+```Forth
+\ STM8EF : ]B!                                                         MM-170927
+  \ Enable the compile mode and compile the code to set|reset the bit at addr.
+  : ]B! ( 1|0 addr bit -- )
+     ROT 0= 1 AND SWAP 2* $10 + + $72 C, C, , ]
+; IMMEDIATE
+```
+
+There are more words in the library that directly compile STM8 machine code:
+
+Word|Description
+-|-
+`[ a ]@`|push contents of word at literal a to TOS
+`[ f a #b ]B!`|set bit #b in byte at literal a to literal f
+`[ a #b ]B?`|push flag with value of bit #b in byte at literal a to TOS
+`[ a #b ]BC`| copy bit #b in byte at literal a to carry flag
+`[ a #b ]BCPL`|complement bit #b in byte at literal a
+`[ c a ]C!`|set byte at literal a to literal c
+`[ a #b ]CB`|copy carry flag to bit #b in byte at literal a
+`[ f a #b ]SPIN`|spin until bit #b at literal a is equal to f 
+
+## Forth control structures and assembly code
+
+Some use cases require STM8 machine code branch instructions instead of `?branch` or `branch` that use absolute addressing (e.g. relocatable code in RAM, fast ISRs). Calculating the branch offset is better left to the compiler.
+
+```Forth
+#require >REL
+
+NVM
+: test ( f -- )  IF ."  True" ELSE ."  False" THEN ;
+RAM
+```
+
+`IF` compiles to `>Y  JREQ rel` (`CD 8A  C 27  B`) and `ELSE` to `JRA rel` (`20  A`):
+
+```Forth 
+' test 20 dump
+955B  CD 8A  C 27  B CD 89 91  5 20 54 72 75 65 20  A  ___'_____ True _
+956B  CD 89 91  6 20 46 61 6C 73 65 81  0  0  0  0  0  ____ False______ ok
+```
+
+This approach makes using Forth control structures in relocatable code possible. Since the range of branch targets is limited to +/- 127 it's best to load `>REL` to RAM and to `WIPE` it after compiling the code that needs it.
+
+The most important use case is replacements for `IF` like ([`[ a #b ]B@IF`](https://github.com/TG9541/stm8ef/blob/master/lib/%5DB%40IF)) or [`[ c ]A<IF`](https://github.com/TG9541/stm8ef/blob/master/lib/%5DA%3CIF)) which make good use of the Forth - Assembler interface to speed up code in device drivers or [[Interrupts in Forth|STM8 eForth Interrupts]].
+
+Here is a list of `]..IF` words in the library:
+
+Word|Description
+-|-
+`[ a ]@IF`|test contents of word at literal a and perform `IF` w\ relative branch
+`[ ... c ]A<IF`|test if A is < literal c and perform `IF` w\ relative branch
+`[ a #b ]B@IF`|test bit #b at literal a and perform `IF` w\ relative branch
+`[ a ]C@IF`|test contents of byte at literal a and perform `IF` w\ relative branch
+`[ ... n ]Y<IF`| test if Y is < literal n and perform `IF` w\ relative branch
+
+Writing new `[ .. ]..IF` words is easy. The following example from the [IR Remote Control Demo](https://gist.github.com/TG9541/40b811c3a611eb02ba9e3693f99222ac) implements a `JRNC` branch:
+
+```Forth
+#require >REL
+
+\ ( carry-flag ) IF with relative addressing
+: ]CFIF ( -- ) $24 C, ] >REL ;  \ JRNC rel
+```
+
+Please refer to the IR RC Demo above or to the [STM8 I2C driver](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) for more usage details.    
 
 ## Forth Cross-Assembler in e4thcom
 
