@@ -326,7 +326,7 @@ Unconditional loops are only a good idea if you don't plan to interact with your
 ;
 ```
 
-Note that in most cases a [[Background Task|STM8 eForth Background Task]] is a better solution (cycles have a fixed cadence and conditions can be modeled as "state machines").
+Note that in most cases conditions can be seen as "transitions of a state machine") and a [[Background Task|STM8 eForth Background Task]] (cycles have a fixed cadence) or an [[Idle Task|STM8 eForth Idle Task]] can be used for running the state machine.
 
 ## Interpreter and Compiler Interaction
 
@@ -351,10 +351,13 @@ Note that any new word can be flagged for immediate execution by putting the wor
   COMPILE ?branch , ; IMMEDIATE
 ```
 
+This simple going back-and-forth between the modes "interpreter" and "compiler" is indeed all that's needed for programming a compiler extension: during compilation the `IMMEDIATE` words will be executed, not compiled. 
 
-This simple going back-and-forth between the modes "interpreter" and "compiler" is indeed all that's needed for writing compiler extension: during compilation the `IMMEDIATE` words will be executed, not compiled. During execution words prefixed with `COMPILE` get compiled into the memory stream at the next address (`here`). It's also possible to compile the execution token of an "immediate" word into the target memory stream by using the word `[COMPILE]` as the prefix.
+During execution of an immediate word during compilation, any word in it that has been prefixed with `COMPILE` gets compiled into the memory stream at the next address (`here`) and not executed. 
 
-Words can also be flagged "compile only" after which it won't be executed in interpreter state, like e.g. `?branch` or `LEAVE` (in the library is the `COMPONLY` for that).
+In order to compile an immediate word (like `BEGIN`), instead of executing it during compilation, it needs to be prefixed with `[COMPILE]`.
+
+Some words like `?branch` or `LEAVE` crash the system when executed ouside of their structure. The library word `COMPONLY` can be used to flag a just compiled word so that the interpreter will return an error message instead of executing it.
 
 ## Using the Return Stack
 Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
