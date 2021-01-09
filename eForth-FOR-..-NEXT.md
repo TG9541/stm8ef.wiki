@@ -1,6 +1,6 @@
 # Discussion of eForth FOR .. NEXT
 
-Among "small Forth implementations" the eForth `FOR .. NEXT` construct is unique, and some of its properties and idioms are rather difficult to understand. The following discussion deals with the main properties, idioms and limitations of the this "eForth-ism".
+Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique, and some of its properties and idioms are a bit difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
 
 ## Basic properties of eForth `FOR .. NEXT`
 
