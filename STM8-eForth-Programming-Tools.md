@@ -39,12 +39,12 @@ As a Forth system `e4thcom` interprets some user inputs from the keyboard or fro
 
 Keyword|file/console|description
 -|-|-
-#include <name>|both|transfer the file <name> in the search path
-#i <name>|console|short form of #include
-#require <name>|both|test if the word <name> is in current dictionary, otherwise transfer the file <name> in the search path
-#r <name>|console|short form of #require
-\res MCU: <file>|file|preload the contents `<file>.efr` from the `mcu` folder  
-\res export <name>|file|eport <name> from a preloaded efr-file as a `CONSTANT`
+`#include <name>`|both|transfer the file `<name>` in the search path
+`#i <name>`|console|short form of `#include`
+`#require <name>`|both|test if the word `<name>` is in current dictionary, otherwise transfer the file `<name>` in the search path
+`#r <name>`|console|short form of `#require`
+`\res MCU: <file>`|file|preload the contents `<file>.efr` from the `mcu` folder  
+`\res export <name>`|file|export `<name>` from a preloaded efr-file as a `CONSTANT`
 `\\`|file|treat the rest of the file as a comment (i.e. don't transfer it to the target)
 
 Here is an STM8 eForth source file example with e4thcom keywords:
