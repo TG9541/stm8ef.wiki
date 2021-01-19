@@ -37,12 +37,12 @@ e4thcom starts in interactive mode, `\` at the beginning of a line initiates the
 
 As a Forth system `e4thcom` interprets some user inputs from the keyboard or from a file input stream and thus adds some nifty features, some of which are currently not publicly undocumented (e.g. it can run a target system assembler). The method endorsed by STM8 eForth relies heavily on the following e4thcom keywords:
 
-Keyword|file/console|description
+Keyword|file/interactive|description
 -|-|-
 `#include <name>`|both|transfer the file `<name>` in the search path
-`#i <name>`|console|short form of `#include`
+`#i <name>`|interactive|short form of `#include`
 `#require <name>`|both|test if the word `<name>` is in current dictionary, otherwise transfer the file `<name>` in the search path
-`#r <name>`|console|short form of `#require`
+`#r <name>`|interactive|short form of `#require`
 `\res MCU: <file>`|file|preload the contents `<file>.efr` from the `mcu` folder  
 `\res export <name>`|file|export `<name>` from a preloaded efr-file as a `CONSTANT`
 `\\`|file|treat the rest of the file as a comment (i.e. don't transfer it to the target)
@@ -50,24 +50,25 @@ Keyword|file/console|description
 Here is an STM8 eForth source file example with e4thcom keywords:
 
 ```
-#include <filename> \ unconditional uploading
-#require <filename> \ conditional uploading if there is no word like <filename> in the dictionary
+#include hw/pd8544.fs \ unconditional uploading
+#require ALIAS \ conditional uploading if the word ALIAS isn't in the dictionary
 
 \res MCU: STM8S103  \ use the STM8S103.efr symbol/address file
 
 \ get GPIO registers addresses, insert definitions like `hex 5000 CONSTANT PA_ODR`
 \res export PA_ODR PA_IDR PA_DDR PA_CR1 PA_CR2
 
-\\ ignore the rest of the file
+\\ ignore the rest
+ of the file
 ```
 
 The e4thcom **conditional upload** feature in `#require` and `\res export` checks for the presents of a word equal to `<filename>` (e.g. `]C!`), and uploads the file only if it's not already in the dictionary. After successful it tests again, and creates a dummy word corresponding to the filename, if no such word is in the dictionary.
 
 Filenames must not contain whitespace characters, and under Linux the character `/` (forward slash) is forbidden. Under Windows, [a long list of reserved characters and filenames](https://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=vs.85).aspx) applies.
 
-Source files can, of course, include other source files.
+Source files can include (or #require) other source files.
 
-`e4thcom` has a build in search path for include files: the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` or `.` is the directory from which e4thcom was started).
+`e4thcom` has a defined search path order for include files: normally the search is done in the order `cwd:cwd/mcu:cwd/target:cwd/lib` (`cwd` or `.` is the directory from which e4thcom was started) but this can be modified by parameters.
 
 The author suggests the following organization for source code:
 
@@ -82,7 +83,7 @@ Please refer to the documentation provided on the [e4thcom page](https://wiki.fo
 
 ### Using `codeload.py`
 
-The command line tool `codeload.py` emulates the code transfer features of e4thcom above. It can be used with the serial interface (using pySerial) and UART emulation of uCsim using telnet. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives as e4thcom but it offers some more options for command line automation. It's written in Python2.7 but a Python 3 port is available (serial works but problems with Python3 telnet persist).
+The command line tool `codeload.py` emulates the code transfer features of e4thcom above. It can be used with the serial interface (using pySerial) and UART emulation of uCsim using telnet. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives as e4thcom but it offers some more options for command line automation. It's written in Python3 but a Python 2.7 version is still available.
 
 ```
 thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
@@ -159,4 +160,4 @@ GND------------>>----------o serial GND
 ................
 ```
 
-Common USB interface chips, e.g. CH340, CP2102 or PL2303, are known to work well. Please note that a common type of CH340 USB serial converters applies a 1k5 resistor in series with the TxD signal which makes the interface unreliable. Refer to [issue #269](https://github.com/TG9541/stm8ef/issues/269) for additional information. 
+Common USB interface chips are known to work well (e.g. CH340, CP2102 or PL2303). Please note that a common type of CH340 USB serial converters has a 1k5 resistor in series with the TxD signal which makes it unreliable. Refer to [issue #269](https://github.com/TG9541/stm8ef/issues/269) for additional information.
