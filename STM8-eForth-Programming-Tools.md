@@ -23,7 +23,7 @@ Tool|Description|Features
 
 ### Using `e4thcom`
 
-`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux, and Raspberry Pi binaries are provided (there have been attempts to support [Window10 WSL](Running-E4thCom-on-Windows-10)). As of [release v2.2.15](https://github.com/TG9541/stm8ef/releases) the transfer method used in `e4thcom` is the default.
+`e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux and Raspberry Pi binaries are provided (there have been attempts to support [Window10 WSL](Running-E4thCom-on-Windows-10)). From [release v2.2.15](https://github.com/TG9541/stm8ef/releases) STM8 eForth uses the `e4thcom` transfer method, which is also supported by `codeload.py` in the `tools` folder.
 
 ![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
 
@@ -35,7 +35,19 @@ e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0
 
 e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode.
 
-In transfer mode, e4thcom looks in the source code for the following pseudo-words:
+As a Forth system `e4thcom` interprets some user inputs from the keyboard or from a file input stream and thus adds some nifty features, some of which are currently not publicly undocumented (e.g. it can run a target system assembler). The method endorsed by STM8 eForth relies heavily on the following e4thcom keywords:
+
+Keyword|file/console|description
+-|-|-
+#include <name>|both|transfer the file <name> in the search path
+#i <name>|console|short form of #include
+#require <name>|both|test if the word <name> is in current dictionary, otherwise transfer the file <name> in the search path
+#r <name>|console|short form of #require
+\res MCU: <file>|file|preload the contents `<file>.efr` from the `mcu` folder  
+\res export <name>|file|eport <name> from a preloaded efr-file as a `CONSTANT`
+`\\`|file|treat the rest of the file as a comment (i.e. don't transfer it to the target)
+
+Here is an STM8 eForth source file example with e4thcom keywords:
 
 ```
 #include <filename> \ unconditional uploading
