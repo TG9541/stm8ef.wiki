@@ -78,6 +78,36 @@ RAM
 
 The word `startup` sets the Background Task address `BG` to `montask` so that it will be executed by the 5ms ticker interrupt. The start-up word is then put into the initialization chain by setting `'BOOT`. The monitor will now run concurrently to the Forth console.
 
+## Changing Default Tick
+Perhaps running the background task every 5ms is too often. Changing the TIM2 registers can lengthen (or shorten) the delay. But how to check? You change the prescaler, as shown below, and/or the reload values.
+```
+$530E CONSTANT TIM2_PSCR 
+$5306 CONSTANT TIM2_EGR
+VARIABLE BG_CNT 
+: MYBG 1 BG_CNT +! ;
+' MYBG CONSTANT 'MYBG
+: .TIMCHK ( N -- ) \ WAIT N MS counting number of BG ticks
+    0 BG_CNT !          \ INITIALISE COUNTER
+    'MYBG BG !          \ START BACKGROUND INCREMENTING OF COUNTER
+    [ 1 TIM2_EGR 7 ]B! \ FORCES BACKGROUND TIMER TO START AGAIN
+    DUP
+    MS                  \ WAIT SOME TIME
+    CR BG_CNT ? ."  LOOPS" CR      \ PRINT RESULT
+    BG_CNT @ / . ."  APPROX MS PER LOOP" CR
+    0 BG !              \ TURN OFF BACKGROUND TASK
+    ;
+```    
+An example:
+
+$7 TIM2_PSCR C!
+
+8000 .TIMCHK
+
+ 97 LOOPS
+
+ 82 APPROX MS PER LOOP
+
+
 # Background Task technical background 
 
 **Note: the following write-up from the PoC gives an overview of the solution**
