@@ -27,25 +27,23 @@ Tool|Description|Features
 
 ![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
 
-From the Linux command line, e4thcom can be started in the following way:
+When starting e4thcom from the Linux command line several parameters need to be passed, e.g. `e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0`. This is simplified by an STM8 eForth Makefile target: running `make term` sets default parameters and starts e4thcom. A viable solution for selecting an e4thcom binary release is placing a symlink to the e4thcom binary in a folder that's in the search path (e.g. `/usr/local/bin/e4thcom`).
 
-```
-e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0
-```
 
-e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode.
+As a Forth system `e4thcom` interprets some user inputs from the keyboard or from a file input stream and thus adds some nifty features, some of which are currently not publicly undocumented (e.g. it can run a target system assembler). e4thcom starts in interactive mode, `\` at the beginning of a line initiates the terminal control mode (`\` alone closes e4thcom). `#i` and `#r` are short forms for `#include` and `#require`). These commands, followed by the name of a source file, bring the terminal into the non-interactive transfer mode.
 
-As a Forth system `e4thcom` interprets some user inputs from the keyboard or from a file input stream and thus adds some nifty features, some of which are currently not publicly undocumented (e.g. it can run a target system assembler). The method endorsed by STM8 eForth relies heavily on the following e4thcom keywords:
+The method endorsed by STM8 eForth relies heavily on the following e4thcom keywords:
 
 Keyword|file/interactive|description
 -|-|-
-`#include <name>`|both|transfer the file `<name>` in the search path
-`#i <name>`|interactive|short form of `#include`
-`#require <name>`|both|test if the word `<name>` is in current dictionary, otherwise transfer the file `<name>` in the search path
-`#r <name>`|interactive|short form of `#require`
 `\res MCU: <file>`|file|preload the contents `<file>.efr` from the `mcu` folder  
 `\res export <name>`|file|export `<name>` from a preloaded efr-file as a `CONSTANT`
 `\\`|file|treat the rest of the file as a comment (i.e. don't transfer it to the target)
+`#include <name>`|both|transfer the file `<name>` in the search path
+`#require <name>`|both|test if the word `<name>` is in current dictionary, otherwise transfer the file `<name>` in the search path
+`#ifdef <name>`|file|interpret the rest of the line if the word `<name>` is in the dictionary  
+`#ifndef <name>`|file|interpret the rest of the line if the word `<name>` isn't in the dictionary  
+
 
 Here is an STM8 eForth source file example with e4thcom keywords:
 
@@ -57,6 +55,9 @@ Here is an STM8 eForth source file example with e4thcom keywords:
 
 \ get GPIO registers addresses, insert definitions like `hex 5000 CONSTANT PA_ODR`
 \res export PA_ODR PA_IDR PA_DDR PA_CR1 PA_CR2
+
+#ifndef OUT! \res export PB_ODR
+#ifndef OUT! : OUT! ( f -- ) PB_ODR 4 B! ;
 
 \\ ignore the rest
  of the file
@@ -79,11 +80,13 @@ The author suggests the following organization for source code:
 
 The folders can be created and populated by downloading a binary release and creating a symlink to `out/<board>/target`. The [W1209 Makefile](https://github.com/TG9541/W1209/blob/master/Makefile) automates this (i.e. run `make target`).
 
+The conditional directives `#ifdef` and `#ifndef` (new in e4thcom 0.8.5) use the same conditional feature as `#require` or `\res export` but they act on the rest of the source file line. The example above demonstrates a method to interact with the target on a level below "dictionary - source file". The main application for this feature is dealing with device variants in hardware drivers: it's possible to "negotiate" with the target system which action to take. 
+
 Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
 
 ### Using `codeload.py`
 
-The command line tool `codeload.py` emulates the code transfer features of e4thcom above. It can be used with the serial interface (using pySerial) and UART emulation of uCsim using telnet. It can be used with the same source files, search directories, and `\res MCU: ... \res export` directives as e4thcom but it offers some more options for command line automation. It's written in Python3 but a Python 2.7 version is still available.
+The command line tool `codeload.py` emulates the code transfer and conditional features of e4thcom described in the last chapter but it offers some more options for automation. It can be used with the serial interface (using pySerial) and UART emulation of uCsim using telnet, and it's intended to work with the same source files, search directories, and `\res MCU: ... \res export` directives as e4thcom. It depends on Python3 but a Python 2.7 version is still available.
 
 ```
 thomas@w500:~/source/stm8s/stm8ef$ tools/codeload.py  -h
