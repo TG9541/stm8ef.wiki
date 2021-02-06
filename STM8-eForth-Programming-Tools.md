@@ -2,7 +2,7 @@
 
 Interacting with the STM8 eForth console typically requires a serial terminal program like [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) (the "official" terminal for STM8 eForth - more about that below), picocom, miniterm, cutecom... for Windows HyperTerminal or any alternative. Even a vintage 70s "dumb terminal" can be used.
 
-The serial connection uses the `UART_TX` and `UART_RX` pins - for an STM8S that's typically `PD5` and `PD6` but the STM8L families use different GPIOs and some devices can do remapping, and STM8S and STM8L High Density variants offer two or more serial interface. Please refer to the descriptions in the README.md of the board and base image configuration folders.
+The serial connection uses the `UART_TX` and `UART_RX` pins - for an STM8S that's typically `PD5` and `PD6` but the STM8L families use different GPIOs, some devices can do remapping, and STM8S and STM8L High Density variants offer two or more serial interface. Please refer to the descriptions in the README.md of the board and base image configuration folders.
 
 STM8 eForth can simulate a 3-wire or a 2-wire serial connection with GPIO change- and TIM4 interrupts (see [below](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools/#using-a-serial-interface-for-2-wire-communication)).    
 
