@@ -27,6 +27,8 @@ The STM8 architecture is very well suited for interactive embedded Forth systems
 
 Experienced Forth practitioners found STM8 eForth very usable, even when compared with open-source µC Forth systems that have a richer feature set, or that target more powerful hardware. STM8 eForth favors a practical approach with respect to standardization: when gaps in the original eForth functionality have to be filled, inspiration is taken from Forth-79, Forth-83, FIG-Forth or ANS-Forth. Some solutions for embedded devices are cutting-edge (e.g. Manfred Marlow's `VOC` extensions).
 
+@Picatout adapted the original STM8EF for the NUCLEO-8S208RB: [Picatout/stm8_eForth](https://github.com/Picatout/stm8_eForth) is certainly worth checking out!
+
 ## Goals of the STM8 eForth Project
 
 This project has the following goals:
