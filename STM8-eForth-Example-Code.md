@@ -46,6 +46,7 @@ Examples in docs, prove-of-concept code, and solution snippets go here. Some of 
  
 Title|Author|Type|Hardware
 -|-|-|-
+[1-Wire primitives](https://gist.github.com/TG9541/fe63109242bf18a37853691197c2dd0b)|tg9541|demo|DS18S20
 [W1209 examples](https://github.com/TG9541/stm8ef/wiki/Board-W1209)|tg9541|demo|W1209
 [W1209 ultrasonic sensor display](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)|tg9541|demo|W1209, HC-SR04
 [CN2596 power supply](https://github.com/TG9541/stm8ef/wiki/Board-CN2596)|tg9541|demo|CN2596
