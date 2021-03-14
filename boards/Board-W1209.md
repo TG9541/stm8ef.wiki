@@ -261,7 +261,7 @@ TxD|key "+" (PC4, RxD)|red clip|purple wire
 RxD|key "-" (PC5, TxD)|yellow clip|blue wire
 -|key "set" (PC3)|-|grey wire
 
-Using a "pogo pin" programming cable makes soldering a pin header to the ICP pads unnecessary. When clips are used no W1209 circuit board modification is required for debugging or configuring the application software.
+Careful, some of the tactile switches become resistors with heat. The more heat, the lower the resistance. That can prevent the serial communications from taking place. Using a "pogo pin" programming cable makes soldering a pin header to the ICP pads unnecessary. When clips are used no W1209 circuit board modification is required for debugging or configuring the application software.
 
 ### Serial Communication through the Analog Header
 
