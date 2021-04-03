@@ -34,9 +34,9 @@ For writing interrupt handlers in Forth the following practice is recommended:
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
-When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used because these use the `TRAP` instruction which is also a non-maskable interrupt (like RESET or TLI). Please note that some STM8 eForth core words use literals - these can't be used in TLI-ISR code!
+When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used because these use the `TRAP` instruction which is also a non-maskable (software-) interrupt. In any ISR it's recommended to use machine code generating words like `[ a ]@` or `[ c ]C!` that avoid using literals. For loading a literal to the stack in-line machine code can be used in combination with `A>` or `Y>`.
 
-It's recommended to use machine code generating words like `[ a ]@` that avoid using literals. For loading a literal to the stack in-line machine code can be used in combination with `A>` or `Y>`.
+Please note that the STM8 eForth core words `PAD`, `NUF?`, `PARSE`, `.(`, `<#`, `find`, `VARIABLE`, `TIB`, `COLD` ans `RESET` use literals. While it's hard to see the purpose of any of these words in ISR code, these words can't be used in TLI-ISR code!
 
 ## Wake-Up Timer Interrupt Example
 
