@@ -6,7 +6,7 @@ The primary use case is working with certain STM8S peripherals that require usin
 
 By default the data stack is 8 cells deep - this should be more than sufficient for most applications since ISRs usually apply simple algorithms and don't do number formatting or parsing of any kind.
 
-Low-level interrupts run with the highest "software priority". By default, ISRs have a higher priority than the background task. ISRs at the same priority level can't preempt one another and will be chained (except for the TLI, but see below).
+Low-level interrupts have to run with the highest "software priority" (which is the default). This also means that ISRs have a higher priority than the background task. Interrupts at the same "software priority level" can't preempt one another and will be chained (except for the TLI, but see below).
 
 Care should be taken when the simulated serial interface is used: in order to prevent jamming of the serial communication, the interrupt code discussed here should always set `ITC_SPRx` to a lower priority than the bit sampling timer and the RX edge detection interrupts. 
 
@@ -33,6 +33,8 @@ For writing interrupt handlers in Forth the following practice is recommended:
 * potential side effects should be carefully assessed when using character I/O
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
+
+The `TLI` can preempt other ISRs. Since all ISRs use the same data stack, a variant of `SAVEC` that initializes the data stack pointer (the register `X`) to a special memory area will have to be used (except if the `TLI` ISR is designed not to use any Forth words). 
 
 When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used because these use the `TRAP` instruction which is also a non-maskable (software-) interrupt. In any ISR it's recommended to use machine code generating words like `[ a ]@` or `[ c ]C!` that avoid using literals. For loading a literal to the stack in-line machine code can be used in combination with `A>` or `Y>`.
 
