@@ -34,7 +34,7 @@ For writing interrupt handlers in Forth the following practice is recommended:
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
-The `TLI` can preempt other ISRs. Since all ISRs use the same data stack, a variant of `SAVEC` that initializes the data stack pointer (the register `X`) to a special memory area will have to be used (except if the `TLI` ISR is designed not to use any Forth words). 
+The "Top Level Interrupt" `TLI` (not available in all STM8 devices) can preempt other ISRs. Since STM8 eForth assumes that ISRs can't preempt one another all ISRs share a data stack. If a `TLI` ISR is to be used together with other ISRs a variant of `SAVEC` for the `TLI` will have to be used that initializes a different data stack memory area (except if the `TLI` ISR is designed not to use any Forth words). 
 
 When writing an ISR in Forth for the `TLI` (i.e. the non-maskable external Top Level Interrupt), Forth literals (i.e. numbers) must not be used because these use the `TRAP` instruction which is also a non-maskable (software-) interrupt. In any ISR it's recommended to use machine code generating words like `[ a ]@` or `[ c ]C!` that avoid using literals. For loading a literal to the stack in-line machine code can be used in combination with `A>` or `Y>`.
 
