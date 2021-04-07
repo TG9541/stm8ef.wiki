@@ -355,9 +355,11 @@ This simple going back-and-forth between the modes "interpreter" and "compiler" 
 
 During execution of an immediate word during compilation, any word in it that has been prefixed with `COMPILE` gets compiled into the memory stream at the next address (`here`) and not executed. 
 
-In order to compile an immediate word (like `BEGIN`), instead of executing it during compilation, it needs to be prefixed with `[COMPILE]`.
+In order to compile an immediate word (like `BEGIN`), instead of executing it during compilation, it needs to be prefixed with `[COMPILE]`. 
 
-Some words like `?branch` or `LEAVE` crash the system when executed ouside of their structure. The library word `COMPONLY` can be used to flag a just compiled word so that the interpreter will return an error message instead of executing it.
+Please note that from STM8 eForth 2.2.28 on the more modern `POSTPONE` will do the work of both `COMPILE` and `[COMPILE]`.  
+
+Some words like `?branch` or `LEAVE` crash the system when executed outside of their structure. The library word `COMPONLY` can be used to flag a just compiled word so that the interpreter will return an error message instead of executing it.
 
 ## Using the Return Stack
 Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
