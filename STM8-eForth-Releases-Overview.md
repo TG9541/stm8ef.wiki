@@ -6,6 +6,7 @@ The following table links to the release pages:
 
 Release|Examples|Release Title
 -|-|-
+[2.2.28](https://github.com/TG9541/stm8ef/releases/tag/2.2.28)||POSTPONE, DEFER and an ISR/BG bug fix
 [2.2.27](https://github.com/TG9541/stm8ef/releases/tag/2.2.27)|✔|UM/MOD Bugfix, Improvement and Innovation Release
 [2.2.26](https://github.com/TG9541/stm8ef/releases/tag/2.2.26)|✔|The STM8L Release
 [2.2.25](https://github.com/TG9541/stm8ef/releases/tag/2.2.25)|✔|A bit too fast!
