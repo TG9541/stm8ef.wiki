@@ -1,6 +1,6 @@
 # Discussion of eForth FOR .. NEXT
 
-Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique, and some of its properties and idioms are a bit difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
+Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique and some of its properties and idioms are a bit difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
 
 ## Basic properties of eForth `FOR .. NEXT`
 
@@ -15,22 +15,24 @@ A the basic `FOR .. NEXT` loop accepts a loop count parameter `n`:
 
 The following `FOR .. NEXT` properties are noteworthy: 
 
-* at least one iteration, with the loop counter equal to the input to `FOR`, will be performed,
-* the loop count will be "one-too-many" compared to standard loop structures (e.g. `DO .. LOOP`) and 
+* at least one iteration will be performed (the loop counter is equal to the input of `FOR`)
+* the loop count will be "one-too-many" compared to standard loop structures (e.g. `DO .. LOOP`)
 * the number of iterations is limited to 32768
 
-The implementations of the word `FOR` and `NEXT` are very simple: at compile time, `FOR` puts the next code address on the data stack. The compiled code puts the loop counter on the return stack. An alternative way to use a `FOR .. NEXT` loop is this:
+The implementations of the word `FOR` and `NEXT` are very simple: at compile time `FOR` puts the next code address on the data stack. The compiled code puts the loop counter on the return stack. 
+
+An alternative way to use a `FOR .. NEXT` loop is this:
 
 ```Forth
 : alt-for ( n -- )
    >R BEGIN I . NEXT ;
 ```
 
-At compile-time `NEXT` pops the loop address `BEGIN` address for the `NEXT` run-time code from the data stack. The run time code then works with the loop counter on the return stack, and removes it after the last iteration.
+At compile-time `NEXT` pops the loop address `BEGIN` address for the `NEXT` run-time code from the data stack. The run time code then works with the loop counter on the return stack and removes it after the last iteration.
 
 ## eForth `FOR .. AFT .. THEN .. NEXT`
 
-The most unusual feature eForth provides is the word `AFT`:  
+The word `AFT` is maybe the most unusual feature of eForth:  
 
 ```Forth
 : test-aft1 ( n -- )
@@ -43,7 +45,9 @@ The most unusual feature eForth provides is the word `AFT`:
   NEXT ; 
 ```
 
-`2 test-aft1` prints `for 2 aft 1 aft 0`. Why one would need such a control structure isn't obvious. The [eForth core implementation][eForthOverview] use of `AFT` shows that it not only works around the "one-too-many" iterations in `FOR .. NEXT`, but it also provides loop count testing if the actual "loop code" is in the `AFT .. THEN` block:
+`2 test-aft1` prints `for 2 aft 1 aft 0`. 
+
+Why one would need such a control structure isn't immediately obvious. The [eForth core implementation][eForthOverview] use of `AFT` shows that it not only works around the "one-too-many" iterations in `FOR .. NEXT`, but it also provides loop count testing if the actual "loop code" is in the `AFT .. THEN` block:
 
 ```Forth
 : test-aft2 ( n -- )
@@ -72,7 +76,7 @@ This example also shows how in Forth the compiler can be extended on the fly.
 
 ## eForth `FOR .. WHILE .. NEXT .. ELSE .. THEN`
 
-After the introduction above, we'll look at a loop structure similar to `DO .. LEAVE .. LOOP` in the eForth core. It's readability isn't stellar since it was implemented in "pure eForth" with an idiomatic combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+After the introduction above, we'll look at a loop structure in the eForth core that's similar to `DO .. LEAVE .. LOOP`. Its readability isn't stellar since it was implemented in "pure eForth" with an idiomatic combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
 
 ```Forth
 : test-for-while ( limit n -- )
@@ -91,7 +95,7 @@ After the introduction above, we'll look at a loop structure similar to `DO .. L
 
 In this example, `5 10 test-for-while` prints `10 9 8 5 6 limit` and `5 4 test-for-while` prints `4 3 2 1 0 end`.
 
-`WHILE` puts the address of its conditional branch target on the stack (above the loop address from `FOR` which is used when compiling `NEXT`). During compilation, `ELSE` then uses this address to write the "exit address" to the branch target of `WHILE`. The `ELSE` clause is responsible for removing the loop counter from the return stack, which has to be done manually. Failing to do that will lead to a crash. A less hacky implementation of this structure would at least provide a special word for `ELSE R> DROP` (but it's better to just implement `DO .. LEAVE .. +LOOP` - that's what STM8 eForth did).
+`WHILE` puts the address of its conditional branch target on the stack (above the loop address from `FOR` which is used when compiling `NEXT`). During compilation, `ELSE` then uses this address to write the "exit address" to the branch target of `WHILE`. The `ELSE` clause is responsible for removing the loop counter from the return stack, which has to be done manually. Failing to do that will lead to a crash. A less hacky implementation of this structure would at least provide a special word for `ELSE R> DROP` (but it's maybe better to just implement `DO .. LEAVE .. +LOOP` - that's what STM8 eForth does).
 
 Note that the `FOR .. WHILE .. NEXT .. ELSE .. THEN` idiom can't be mixed with the `FOR .. AFT .. THEN .. NEXT`  idiom.
 
