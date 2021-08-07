@@ -104,6 +104,52 @@ In my case, the external interrupt could be weeks after the 'HALT' was executed.
 
 The interrupt handler in this instance may have worked without SAVEC and IRET, since a full power on reset cycle is triggered before the IRET is reached. This effectively formed an "ON" switch but saved me fitting another switch to a device which was space constrained, being some 80mmx50mmx8mm in volume.
 
+### Using the Pin-Change interrupt
+
+STM8S can configure interrupts "per-port" and STM8L either "per-pin" or limited "per-port" on some ports.
+
+@Danya0x07 figured out [the hard way](https://github.com/TG9541/stm8ef/issues/439) that both cores have in common that configuring the interrupt mode through `EXTI_CRx` requires a `SIM ... RIM` sequence. That had already been documented in the example code "[STM8L051F3: a low power Forth console](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6#a-pin-change-interrupt)" but not in the Wiki. 
+
+So here it is. Consider the following code:
+
+```Forth
+\ Temporary words in RAM
+
+\res MCU: STM8S103
+\res export EXTI_CR1
+
+\ extend the compiler - in Forth that's easy!
+: SIM $9B C, ; IMMEDIATE  \ disable interrupts
+: RIM $9B C, ; IMMEDIATE  \ enable interrupts
+
+\ The following will be compiled into the Flash ROM
+NVM
+  : check 
+    EXTI_CR1 C@ . ;
+
+  : PcIntOn
+    48 EXTI_CR1 C! ; \ PortC interrupt on
+
+  : init
+    SIM PcIntOn
+    RIM ;
+RAM
+```
+
+The words `SIM` and `RIM` extend the compiler - they'll compile the corresponding machine code instructions. The word `check` is just for demonstration purposes and in practice there is no point using `PcIntOn` since it can be better inlined (e.g. using `[48 EXTI_CR1 ]C!`).
+
+The following demonstrates that `EXTI_CR1` is only writable while interrupts are disabled:
+
+```Forth
+check 0 ok
+PcIntOn ok
+check 0 ok
+init ok
+check 48 ok
+```
+
+You may also want to check out @Danya0x07's [fine project](https://github.com/Danya0x07/UVLT01) and especially the code in [encoder.fs](https://github.com/Danya0x07/UVLT01/blob/main/dsl/encoder.fs)!
+
 ### Architecture differences in STM8 Families
 
 Unfortunately there are significant architecture differences between STM8S and STM8L which often require different  implementations of ISRs. For STM8 family independent functionality in libraries it's necessary to separate low level interrupt configuration and peripheral handlers from higher level control.
