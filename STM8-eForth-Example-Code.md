@@ -16,7 +16,7 @@ Title|Author|Type|Hardware
 [STM8S connected to WiFi](https://github.com/hexagon5un/hackaday_esp-14_power_meter)|hexagon5un|project|ESP-14
 [MODBUS Server](https://gist.github.com/TG9541/bbd0819ea46a3ffcfe73d52d15397c2d)|tg9541|library, demo|C0135, MINDEV STM8S001J3M3 board
 [FM Broadcast Tx](https://github.com/VK6TT/QN8027-STM8-eForth)|VK6TT|project|STM8S003 driving a QN8027 FM stereo modulator
-[UVLT01](https://github.com/Danya0x07/UVLT01)|@Danya0x07|project|UV lamp with timer
+[UVLT01](https://github.com/Danya0x07/UVLT01)|Danya0x07|project|UV lamp with timer
   
 ## Libraries
 
