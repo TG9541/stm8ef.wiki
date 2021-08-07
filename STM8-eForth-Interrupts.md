@@ -106,7 +106,7 @@ The interrupt handler in this instance may have worked without SAVEC and IRET, s
 
 ### Using the Pin-Change interrupt
 
-STM8S can configure interrupts "per-port" and STM8L either "per-pin" or limited "per-port" on some ports.
+STM8S can configure interrupts "per-port" and STM8L either "per-pin" or limited "per-port" on some ports (see [architecture differences](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Interrupts#architecture-differences-in-stm8-families) below).
 
 @Danya0x07 figured out [the hard way](https://github.com/TG9541/stm8ef/issues/439) that both cores have in common that configuring the interrupt mode through `EXTI_CRx` requires a `SIM ... RIM` sequence. That had already been documented in the example code "[STM8L051F3: a low power Forth console](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6#a-pin-change-interrupt)" but not in the Wiki. 
 
@@ -131,12 +131,11 @@ NVM
     48 EXTI_CR1 C! ; \ PortC interrupt on
 
   : init
-    SIM PcIntOn
-    RIM ;
+    SIM PcIntOn RIM ;
 RAM
 ```
 
-The words `SIM` and `RIM` extend the compiler - they'll compile the corresponding machine code instructions. The word `check` is just for demonstration purposes and in practice there is no point using `PcIntOn` since it can be better inlined (e.g. using `[48 EXTI_CR1 ]C!`).
+The words `SIM` and `RIM` extend the compiler - they'll compile the corresponding machine code instructions. The word `check` is just for demonstration purposes and in practice there is no point using `PcIntOn` since it can be better inlined (e.g. using `: init SIM [ 48 EXTI_CR1 ]C! RIM ;`).
 
 The following demonstrates that `EXTI_CR1` is only writable while interrupts are disabled:
 
