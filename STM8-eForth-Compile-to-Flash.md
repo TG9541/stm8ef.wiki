@@ -7,15 +7,15 @@ STM8 eForth provides a middle ground:
 * it's an interactive system for compiling binary code to RAM or Flash memory and for testing it 
 * a "start-up word" can execute compiled code before or while running the interactive system
 
-By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]] or [[Idle Task|STM8 eForth Idle Task]]), the start-up word can easily return to the console after setting everything up, so that embedded system can tuned or changed interactively (it's also possible to write [[interrupt handlers|STM8 eForth Interrupts]] that don't require a start-up word).
+By using one of the STM8 eForth background execution methods ([[Background Task|STM8 eForth Background Task]], [[Idle Task|STM8 eForth Idle Task]] or [[Interrupts|STM8 eForth Interrupts]]), a start-up word can easily return to the console after setting everything up, so that, e.g. control parameters in an embedded system can be tuned or code can be changed interactively (some [[interrupt handlers|STM8 eForth Interrupts]] may not even require a start-up word).
 
 This page explains how to make autostart applications and provides the technical background of the STM8 eForth `NVM` (non-volatile memory) features.
 
 ## Creating Auto-Start Forth Applications
 
-STM8 IAP (In Application Programming) features make writing to random Flash memory very easy: code and constants (e.g. the startup code vector) can be modified on the fly! 
+The STM8 IAP (In Application Programming) feature makes writing to a Flash memory as simple as writing to RAM: code and constants can be modified on the fly, also the startup code vector! 
 
-In STM8 eForth the Flash memory can be unlocked with the word `NVM` (Non-Volatile Memory), which also moves the head of the Forth dictionary to Flash memory.
+In STM8 eForth the Flash memory can be unlocked with the word `NVM` (Non-Volatile Memory), which also moves the head of the Forth dictionary to the next free Flash memory location.
 
 As an example, the following code snippet demonstrates how to define a new greeting word, and set it as the start word:
 
@@ -31,8 +31,8 @@ RAM
 Here is what happens:
 * `NVM` unlocks Flash memory write access and sets `here` to the top of the dictionary in the non-volatile memory
 * `mystart` implements the start-up word (it counts down from 3 to 0, and prints some text)
-* `'` (tick) retrieves the address of the code of `mystart`
-* `'BOOT` gets the address of the startup word pointer, and `!` stores the address of the startup word
+* `'` (tick) gets the address of the code of `mystart`
+* `'BOOT` gets the address of the startup word pointer (`!` stores the address of the startup word)
 * `RAM` than switches back to volatile memory mode, and it thereby stores the dictionary pointers permanently, and locks the Flash memory.
 
 When you powered-cycle the board (or run `COLD`) the new start-up code prints the following:
