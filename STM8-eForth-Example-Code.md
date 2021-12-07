@@ -1,6 +1,6 @@
 # Example Code and Projects
 
-The following list is incomplete. Please make it grow by adding your code!
+The following list is, of course, incomplete. There is a lot of example code, of course, in the [[STM8 eForth Programming]] mini-tutorial and on other Wiki pages. Since code examples are always a good source of inspiration, please make the list grow by adding your code!
 
 ## Projects
 
@@ -47,7 +47,8 @@ Examples in docs, prove-of-concept code, and solution snippets go here. Some of 
  
 Title|Author|Type|Hardware
 -|-|-|-
-[1-Wire primitives](https://gist.github.com/TG9541/fe63109242bf18a37853691197c2dd0b)|tg9541|demo|DS18S20
+[1-Wire primitives](https://gist.github.com/TG9541/fe63109242bf18a37853691197c2dd0b)|tg9541|demo|working 1-wire code for simple DS18S20 use cases
+[1-Wire advanced](https://gist.github.com/TG9541/348abfae54c79f1c1c5a4f4ed0dcfdf5)|tg9541|demo|DS18S20 code by Brad J. Rodriguez for CamelForth wrapped for STM8 eForth. Includes an ROM Search implementation. 
 [W1209 examples](https://github.com/TG9541/stm8ef/wiki/Board-W1209)|tg9541|demo|W1209
 [W1209 ultrasonic sensor display](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)|tg9541|demo|W1209, HC-SR04
 [CN2596 power supply](https://github.com/TG9541/stm8ef/wiki/Board-CN2596)|tg9541|demo|CN2596
