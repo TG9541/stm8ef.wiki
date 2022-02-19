@@ -1,5 +1,15 @@
 # Build and Test Automation
 
+## We now use GitHub Actions
+
+Since [Travis-CI.org](https://travis-ci.org/) was discontinued a while ago STM8 eForth migrated to GitHub Actions (which is far more convenient to use) instead of moving to [Travis-CI.com](https://travis-ci.com/). At this point I'd like to thank Travis-CI for helping to make STM8 eForth better!
+
+The docs below will be updated eventually - until then please ignore the Travis-CI set-up guide. GitHub Actions should work out of the box.
+
+In the meantime please have a look at the [GitHub Action Workflow](https://github.com/TG9541/stm8ef/blob/master/.github/workflows/build-test.yml).
+
+## Building and Testing with Docker containers 
+
 STM8 eForth uses Travis-CI and Docker containers for build and test automation. The build system is based on old fashioned Make, the test automation is a bit of a unique beast in the world of embedded control.  
 
 ## The Continuous Integration Framework
