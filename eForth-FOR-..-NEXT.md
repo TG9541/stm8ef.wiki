@@ -1,6 +1,6 @@
 # Discussion of eForth FOR .. NEXT
 
-Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique and some of its properties and idioms are a bit difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
+Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique - it's powerful but some of its properties and idioms are difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
 
 ## Basic properties of eForth `FOR .. NEXT`
 
@@ -11,13 +11,13 @@ A the basic `FOR .. NEXT` loop accepts a loop count parameter `n`:
    FOR I . NEXT ;
 ```
 
-`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops while the counter is positive. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`. 
+`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops while the counter is positive. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`.
 
 The following `FOR .. NEXT` properties are noteworthy: 
 
 * at least one iteration will be performed (the loop counter is equal to the input of `FOR`)
 * the loop count will be "one-too-many" compared to standard loop structures (e.g. `DO .. LOOP`)
-* the number of iterations is limited to 32768
+* the number of iterations is limited to 32768 (from the largest positive integer down to zero) 
 
 The implementations of the word `FOR` and `NEXT` are very simple: at compile time `FOR` puts the next code address on the data stack. The compiled code puts the loop counter on the return stack. 
 
@@ -28,7 +28,7 @@ An alternative way to use a `FOR .. NEXT` loop is this:
    >R BEGIN I . NEXT ;
 ```
 
-At compile-time `NEXT` pops the loop address `BEGIN` address for the `NEXT` run-time code from the data stack. The run time code then works with the loop counter on the return stack and removes it after the last iteration.
+At compile-time the word `BEGIN` puts the loop address for the `NEXT` run-time code on the data stack. `NEXT` pops that address and compiles the runtime code `donxt`. During runtime, `>R` (or `FOR`) puts the loop counter on the return stack. The runtime code `donxt` decrements the loop counter and jumps to the loop address unless the counter is negative. In that case it removes the loop counter from the return stack.
 
 ## eForth `FOR .. AFT .. THEN .. NEXT`
 
