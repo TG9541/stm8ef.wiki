@@ -67,16 +67,16 @@ The code for `AFT` on [page 42..43 of eForth Overview][eForthOverview] looks a b
 : AFT ( a --a A ) DROP [COMPILE] AHEAD [COMPILE] BEGIN SWAP ; IMMEDIATE
 ```
 
-With the explanation above the implementation easy to understand:
-* drop the loop address from `FOR`
+After the explanation of `FOR ... NEXT` above the implementation is easy to understand :
+* drop the loop address from `FOR` (or `>R BEGIN`)
 * insert an unconditional jump to `THEN` (which will be executed once)
 * put a new loop address for `NEXT` on the stack
 
-This example also shows how in Forth the compiler can be extended on the fly.
+This example also shows how, in Forth, the compiler can be extended on the fly.
 
 ## eForth `FOR .. WHILE .. NEXT .. ELSE .. THEN`
 
-After the introduction above, we'll look at a loop structure in the eForth core that's similar to `DO .. LEAVE .. LOOP`. Its readability isn't stellar since it was implemented in "pure eForth" with an idiomatic combination of `FOR .. NEXT`, `WHILE`, and `ELSE .. THEN`:
+After the introduction above, we'll look at a loop structure in the eForth core that's similar to `DO .. LEAVE .. LOOP`. It's not the most readable control structure since it's "pure eForth" an idiomatic combination of `FOR .. NEXT`, `WHILE` and `ELSE .. THEN`:
 
 ```Forth
 : test-for-while ( limit n -- )
@@ -95,10 +95,10 @@ After the introduction above, we'll look at a loop structure in the eForth core 
 
 In this example, `5 10 test-for-while` prints `10 9 8 5 6 limit` and `5 4 test-for-while` prints `4 3 2 1 0 end`.
 
-`WHILE` puts the address of its conditional branch target on the stack (above the loop address from `FOR` which is used when compiling `NEXT`). During compilation, `ELSE` then uses this address to write the "exit address" to the branch target of `WHILE`. The `ELSE` clause is responsible for removing the loop counter from the return stack, which has to be done manually. Failing to do that will lead to a crash. A less hacky implementation of this structure would at least provide a special word for `ELSE R> DROP` (but it's maybe better to just implement `DO .. LEAVE .. +LOOP` - that's what STM8 eForth does).
+`WHILE` puts the address of its conditional branch target on the stack (above the loop address from `FOR` which is used when compiling `NEXT`). While compiling`ELSE` uses this address to write the "exit address" to the branch target of `WHILE`. The `ELSE` clause is responsible for removing the loop counter from the return stack (i.e. it has to be done in the program code). Failing to do that will lead to a crash. A less hacky implementation of this structure would at least require a word for `ELSE R> DROP` (but it's maybe better to just implement `DO .. LEAVE .. +LOOP` - that's what STM8 eForth does).
 
 Note that the `FOR .. WHILE .. NEXT .. ELSE .. THEN` idiom can't be mixed with the `FOR .. AFT .. THEN .. NEXT`  idiom.
 
 # Conclusion
 
-Due to the implicit input range checking `FOR .. AFT .. THEN .. NEXT` is useful for creating minimal Forth systems, even if the code is difficult to understand until one gets used to it. For improving readability it's advisable to use the STM8 eForth `DO .. LEAVE .. LOOP/+LOOP` structure instead of `FOR .. NEXT` and its variants.
+Due to the implicit input range checking `FOR .. AFT .. THEN .. NEXT` is useful for creating minimal Forth systems, even if the code is difficult to understand at first. For improving readability it's maybe better to use the STM8 eForth `DO .. LEAVE .. LOOP/+LOOP` structure instead of `FOR .. NEXT` and its variants.
