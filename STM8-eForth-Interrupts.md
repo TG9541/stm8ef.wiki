@@ -1,25 +1,29 @@
 # Low-level Interrupts in Forth
 
-Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature where almost all aspects are under user control.
+Interrupt service routines (ISR) can be coded in Forth with the help of the STM8 eForth lightweight-context-switch feature where almost all aspects are under your control. As long as you follow certain guidelines interrupt routines can be written in plain Forth. For writing time-critical routines that require mixing Forth with STM8 assembler library words are provided.   
 
-The primary use case is working with certain STM8S peripherals that require using low-level interrupts. It's also possible to write low level protocol handlers as interrupt code (e.g. the [STM8 eForth MODUBUS implementation](https://github.com/TG9541/stm8ef-modbus/blob/5c2f5a7679ebedb1f15471d531b5e2a79444f8c9/UARTISR#L54), the [`INTRX`](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) UART buffer or the [`I2CMA`](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) I2C Master driver).
+The primary use cases for ISRs are:
 
-By default the data stack is 8 cells deep - this should be more than sufficient for most applications since ISRs usually apply simple algorithms and don't do number formatting or parsing of any kind.
+* using STM8 peripherals that need interrupts to work, 
+* low-power applications with, e.g., [pin-change interrupt](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6), and 
+* fast low-level protocol handlers (e.g. the serial communication in the [STM8 eForth MODBUS implementation](https://github.com/TG9541/stm8ef-modbus/blob/5c2f5a7679ebedb1f15471d531b5e2a79444f8c9/UARTISR#L54), the [`INTRX`](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) UART buffer or the [`I2CMA`](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) I2C Master driver).
 
-Low-level interrupts have to run with the highest "software priority" (which is the default). This also means that ISRs have a higher priority than the background task. Interrupts at the same "software priority level" can't preempt one another and will be chained (except for the TLI, but see below).
+By default the data stack is 8 cells deep - this should be more than sufficient for most applications since ISRs usually apply simple algorithms and don't do number formatting or parsing beyond simple state machines.
 
-Care should be taken when the simulated serial interface is used: in order to prevent jamming of the serial communication, the interrupt code discussed here should always set `ITC_SPRx` to a lower priority than the bit sampling timer and the RX edge detection interrupts. 
+Low-level interrupts have to run with the highest "software priority" (which is the default). This also means that ISRs should have a higher priority than the background task. Interrupts at the same "software priority level" can't preempt one another and will be chained (except for the TLI, but see below).
 
-Note that STM8 eForth also has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and an [[Idle Task|STM8 eForth Idle Task]], e.g. for implementing protocols with string evaluation. A two or three layered approach (ISR, Background Task, Idle Task) should offer a solution for most problems.
+Care should be taken when the "simulated serial interface" (e.g. [SWIMCOM](https://github.com/TG9541/stm8ef/tree/master/SWIMCOM)) is used: in order not to jam the serial communication, any interrupt code should set `ITC_SPRx` to a lower priority than the T4 timer (bit sampling) and the RX edge detection interrupt. 
 
-Low level interrupt code depends on the following words:
+Note that STM8 eForth also has a [[Background Task|STM8 eForth Background Task]] feature for executing input-processing-output code with a constant rate, and the [[Idle Task|STM8 eForth Idle Task]], e.g., for implementing higher level protocols with string evaluation. A layered approach (ISR, Background Task, Idle Task, REPL) should offer a solution for most problems.
+
+Low level interrupt code uses the following words:
 
 * `SAVEC`: save the context
 * `IRET`: restore the context and return from the interrupt
 
-Interrupt code doesn't require a dictionary entry. Instead it can be written using `:NVM .. ;NVM INT_.. !` (see example below).
+Interrupt entry point doesn't require a dictionary entry - it's good practice to use `:NVM SAVEC .. IRET ;NVM INT_.. !` (see example below).
 
-Debugging interrupt code is difficult (real time, context change) but it's possible to test ISR code with the console if `SAVEC` and `IRET` are removed. The MODBUS and nRF24L01 libraries in the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
+Debugging interrupt code is difficult (real time, context change) but it's often possible to test ISR code interactively if `SAVEC` and `IRET` are removed (or temporarily replaced by dummy words). The MODBUS and nRF24L01 libraries in the [[STM8 eForth Example Code]] were developed using mixed interactive and "pin-debugging" methods. 
 
 ## Guidelines for STM8 eForth Interrupt Code
 
@@ -29,8 +33,26 @@ For writing interrupt handlers in Forth the following practice is recommended:
 * only the data processing that's absolutely required should be performed in interrupt routines. The rest should be done in a low-priority task (i.e. Background Task or Idle Task)
 * the code should be fast - if in doubt use pin-debugging with a scope or a simple logic analyzer for testing the timing
 * consider avoiding literals - use machine code generating words like `[ a ]@` instead 
-* high-level words, e.g, output string formatting, should not be used since these require a more comprehensive context switch (example: background task code in `bgtask.inc`)
-* potential side effects should be carefully assessed when using character I/O
+* high-level words, e.g, output string formatting, should not be used since these require a more comprehensive context switch (example: background task code in `[bgtask.inc](https://github.com/TG9541/stm8ef/blob/master/inc/bgtask.inc)`)
+* using character I/O should be avoided (otherwise potential side effects should be carefully assessed) 
+
+### Fast and lean control structures with >REL
+
+The library word [`>REL`](https://github.com/TG9541/stm8ef/blob/master/lib/%3EREL) provides an overlay for `IF ... ELSE ... THEN` using relative addressing. Code blocks in between `IF`, `ELSE` and `THEN` must not exceed 127 bytes (which should be sufficient for well factored code). The real benefit of this approach, however, isn't speed or code size but the possibility to use in-line assembly for creating special `IF` words like so:
+
+```
+#require >REL
+
+: ]B@IF ( -- ) 2* $7201 + , , ] >REL ;  \ BTJF  a,#bit,rel
+
+NVM
+VARIABLE vt
+
+: testbit  [ vt 1 ]B@IF ."  set" ELSE ."  not set" THEN ;
+RAM
+```
+
+Some examples for constructing "`]IF` words" like `[ .. ]B@IF` are provided in the "Examples" section of `>REL`](https://github.com/TG9541/stm8ef/blob/master/lib/%3EREL). The [`I2CMA`](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) I2C Master driver) is an example for mixing inline assembler with Forth control structures.
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
