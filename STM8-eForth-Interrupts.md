@@ -52,7 +52,9 @@ VARIABLE vt
 RAM
 ```
 
-Some examples for constructing "`]IF` words" like `[ .. ]B@IF` are provided in the "Examples" section of `>REL`](https://github.com/TG9541/stm8ef/blob/master/lib/%3EREL). The [`I2CMA`](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) I2C Master driver) is an example for mixing inline assembler with Forth control structures.
+A number of `IF` words are provided in the library, e.g: `[ .. ]Y<IF`, `[ .. ]A<IF`, `[ .. ]@IF` or `[ .. ]C@IF`. Other examples for constructing "`]IF` words" like `[ .. ]B@IF` are provided in the "Examples" section of [`>REL`](https://github.com/TG9541/stm8ef/blob/master/lib/%3EREL).
+
+The [`I2CMA`](https://github.com/TG9541/stm8ef/blob/master/mcu/I2CMA) I2C Master driver) is a more elaborate example for mixing inline assembler with Forth control structures.
 
 ### TLI is a "Danger Zone" for STM8 eForth Interrupts
 
