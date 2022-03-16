@@ -1,6 +1,6 @@
 # Example Code and Projects
 
-The following list is, of course, incomplete. There is a lot of example code, of course, in the [[STM8 eForth Programming]] mini-tutorial and on other Wiki pages. Since code examples are always a good source of inspiration, please make the list grow by adding your code!
+This page provides a list of STM8 eForth projects and demos. There is also some example code in the [[STM8 eForth Programming]] mini-tutorial and on other Wiki pages. Code examples are a source of inspiration, so please add your code to the list. The STM8 eForth project, by the way, encourages the use of permissive Open Source licenses, e.g., MIT, MPL or BSD.
 
 ## Projects
 
@@ -20,7 +20,7 @@ Title|Author|Type|Hardware
   
 ## Libraries
 
-This section contains building blocks for applications. Eelkhoorn's [Stm8 peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth) library really is worth checking out. 
+This section contains building blocks for applications. @Eelkhoorn's [STM8 Peripherals](https://github.com/Eelkhoorn/stm8-peripherals-forth) library really is worth checking out. 
 
 Note that an alternative version of the nRF24L01 library is [here](https://github.com/TG9541/stm8ef-nRF24L01).
 
@@ -43,7 +43,7 @@ Title|Author|Type|Note
 
 ## Demos
 
-Examples in docs, prove-of-concept code, and solution snippets go here. Some of the demos are quite elaborate and can be used as starting points for projects (e.g. the CN2596 power supply or the W1209/HC-SR04 distance measurements).
+Examples in docs, prove-of-concept code and solution snippets go here. Some of the demos are quite elaborate and can be used as starting points for projects (e.g. the CN2596 power supply or the W1209/HC-SR04 ultrasonic range meter).
  
 Title|Author|Type|Hardware
 -|-|-|-
