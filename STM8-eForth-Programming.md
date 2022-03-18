@@ -162,15 +162,17 @@ $AA55 0 ! ok
 
 Maybe a word about the general memory layout of STM8 µCs : 
 
-* $0000: RAM start
-* $1000: STM8L EEPROM start
-* $4000: STM8S EEPROM start
-* $5000: peripherals registers start
-* $8000: Flash ROM start 
+Address|Memory area|Family
+-|-|-
+$0000|RAM start|all
+$1000| EEPROM start|STM8L
+$4000| EEPROM start|STM8S
+$5000|peripherals registers start|all
+$8000|Flash ROM start |all
 
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write to peripherals, EEPROM and even to Flash ROM.
+Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write to peripherals, EEPROM and even to Flash ROM. The library contains symbols for many memory locations.
 
 The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
 
