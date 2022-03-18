@@ -1,12 +1,12 @@
 # Practical STM8 eForth Programming
 
-STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs: it provides OS features like scripting, debugging, simple background task execution and I/O redirection!
+STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and even I/O redirection!
 
 STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver and other features).
 
-Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with little memory!
+Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with very little memory!
 
-Forth is a very simple programming language - this is "Hello World" in Forth:
+Forth is a very simple programming language. Here is "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
@@ -37,8 +37,9 @@ STM8eForth 2.2.25 ok
 
 If that works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
+## Some new words
 
-Forth code units (subroutines, functions, actions) are called words. To list all Forth words available in a session (core or "user-defined") type `WORDS` or `words` on the Forth console (with the exception of "CORE" all binaries in "Release" are case insensitive).
+Forth code units (subroutines, functions, actions) are called "words" which are collected in a "dictionary".  By default the STM8 eForth dictionary search is case insensitive (with the exception of the svelte "CORE" binary). To list all Forth words available in a session (including "user-defined" words) type `WORDS` or `words` on the Forth console. 
 
 ```
 WORDS<enter>
@@ -57,19 +58,19 @@ If this also works you're all set.
 
 Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
-Now it's maybe a good time to enter the "Hello World" program above and type `hello`. The code will be compiled to RAM - think of the RAM as a scratch-pad: unless you enter `NVM` mode and switch back to `RAM` all words you compile will be temporary (but more about that later).
+Now it's maybe a good time to enter the "Hello World" program above and type `hello`. The code will be compiled to RAM. It's best to think of the RAM as a scratch-pad: unless you enter `NVM` mode and switch back to `RAM` all words you compile will be temporary (but more about that later).
 
 ## Working with the Stack
 
-Forth is a stack-oriented language: the data-flow between subroutines ("words") uses the data stack. The advantage of a stack oriented approach is that creating temporary (local) variables or assigning parameters and copying results are unnecessary in most cases.
+Forth is a stack-oriented language: the data-flow between words (subroutines) uses the data stack. The advantage of a stack oriented approach is that assigning parameters and copying results is unnecessary. Also temporary (local) variables won't be needed in most cases.
 
-STM8 eForth is an STC (Subroutine Threaded) Forth with 16bit word width. STC means that source code gets compiled to machine code subroutine calls (more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]) and 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16bit wide. Of course, it's also possible to process 8 or 32bit data.
+STM8 eForth is an Subroutine Threaded Code (STC) Forth with a word width of 16 bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16 bit wide. Of course, it's also possible to process 8 or 32 bit data (or wider data if you supply the necessary words).
 
-A simple Forth like STM8EF isn't typed: all data on the stack, including addresses, is represented by 16bit numbers (i.e. two 16 numbers for 32 bit data).
+A simple Forth like STM8 eForth is "untyped": all data on the stack, including addresses, is represented by 16 bit numbers (i.e. two 16 numbers for 32 bit data).
 
-If you've ever used a [HP RPN calculator](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
+If you've ever used [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
 
-For computing the problem `(12 + 7) * 5` with a conventional pocket calculator one has to type `12 + 7 = * 5 =`. On an RPN calculator one would probably enter `12 ENTER 7 + 5 *`.
+For computing the problem `(12 + 7) * 5` with an ordinary pocket calculator one has to type `12 + 7 = * 5 =`. On an [RPN pocket calculator](https://stendec.io/ctb/hp12c-platinum.html) one would probably type `12 ENTER 7 + 5 *`.
 
 Interactive code execution in Forth follows the RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
 
@@ -77,11 +78,11 @@ Interactive code execution in Forth follows the RPN calculator pattern, except t
 12 7 + 5 * .<enter> 95 ok
 ```
 
-Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and then waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop). 
+Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are pushed on the stack, `+` pops (consumes) both numbers, adds them and pushes the result back. `5 *` does the second calculation and `.` pops the result and prints it. The interpreter prints ` ok` and waits for new input. The simple Forth command line interface is known as a "REPL" (Read Evaluate Print Loop). 
 
-Note: in the following listings ` ok` or ` OK` means that `<enter>` has been pressed before and that Forth says that it's ready to accept the next input.
+Note: in the following listings ` ok` or ` OK` means that `<enter>` was pressed and that the Forth REPL is ready to accept the next input.
 
-How numbers are entered and printed depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
+Entering numbers and printing depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
 160 ok
@@ -93,7 +94,7 @@ $10 .<enter> 16 ok
 %10000 .<enter> 16 ok
 ```
 
-The modifiers `$`, `%` and `&` are a shorthand for `BASE` 16, 10 and 2 respectively. You can select any number base from 2 to 35 by setting `BASE` directly (there is an example later in this text).
+The modifiers `$`, `%` and `&` are a shorthand for `BASE`. The lines above contain the bases 16, 10 and 2. You can select any base from 2 to 35 by setting `BASE` directly (there is an example later in this text).
 
 Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary:
 
