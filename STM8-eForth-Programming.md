@@ -151,7 +151,7 @@ Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an under
 
 ### Accessing Memory
  
-Accessing memory is an essential operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
+STM8 eForth programming is "close to the iron" and accessing memory is an essential operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
 $AA55 0 ! ok
@@ -159,9 +159,18 @@ $AA55 0 ! ok
 0 10 DUMP<enter>
    0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
 ```
+
+Maybe a word about the general memory layout of STM8 µCs : 
+
+* $0000: RAM start
+* $1000: STM8L EEPROM start
+* $4000: STM8S EEPROM start
+* $5000: peripherals registers start
+* $8000: Flash ROM start 
+
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise).
+Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write to peripherals, EEPROM and even to Flash ROM.
 
 The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
 
