@@ -2,7 +2,7 @@
 
 STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and even I/O redirection!
 
-STM8 eForth is compact and configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver and other features).
+STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the chips memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features). Doing that feels a bit like adding a memory extension cartridge to a VIC=20.
 
 Best of all, Forth is extremely modular and extensible. The dictionary of words, Forth code units, is also a library. This means a lot can be done with very little memory!
 
@@ -11,7 +11,7 @@ Forth is a very simple programming language. Here is "Hello World" in Forth:
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it enters compile mode and starts the definition of the word `hello`. `."` compiles a string for printing, `"` ends the string and `;` returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory.
+When the Forth interpreter reads `:` it enters compile mode and starts the definition of the word `hello`. `."` compiles a string for printing, `"` ends the string and `;` returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory (called Non Volatile Memory (NVM) in STM8 eForth).
 
 The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this tutorial please open a support ticket!
 
@@ -160,7 +160,9 @@ $AA55 0 ! ok
    0  AA 55 83 25 5B 2F 52 75 71 2E B4 DB 76 2D BF  5  _U_%[/Ruq.__v-__ ok
 ```
 
-Maybe a word about the general memory layout of STM8 µCs : 
+When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
+
+At this point some general information about the memory layout of STM8 µCs may be helpful. The designers of this 8bit µC made it really easy for the user. Program code can be executed from RAM or Flash ROM, and EEPROM and Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
 
 Address|Memory area|Family
 -|-|-
@@ -170,9 +172,9 @@ $4000| EEPROM start|STM8S
 $5000|peripherals registers start|all
 $8000|Flash ROM start |all
 
-When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
+Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write `TO` a named `VALUE` or to a table made with `CREATE` in RAM or Flash ROM. 
 
-Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write to peripherals, EEPROM and even to Flash ROM. The library contains symbols for many memory locations.
+The library contains symbols for addresses of peripheral registers and EEPROM. These can be exported as a `CONSTANT` using `\res MCU:` and '\res export` with the help of e4thcom or codeload.py (please refer to the [[Programming Tools|STM8 eForth Programming Tools]] and the [[Example Code|STM8 eForth Example Code]] pages).
 
 The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
 
