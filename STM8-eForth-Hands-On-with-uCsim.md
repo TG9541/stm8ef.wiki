@@ -12,6 +12,8 @@ docker run -it -v `pwd`:/home tg9541/docker-sdcc
 
 Depending on your Internet connection, pulling `tg9541/docker-sdcc` can take a while but you need to do it only once. 
 
+Next we will build the Forth core for the board `MINDEV`. Of course you can build a different board or download a [Binary Release](https://github.com/TG9541/stm8ef/releases). 
+
 ```Bash
 # 3. now we're in a Docker container - let's get started
 cd home
