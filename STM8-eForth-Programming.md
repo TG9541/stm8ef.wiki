@@ -1,6 +1,6 @@
 # Practical STM8 eForth Programming
 
-STM8 eForth is fun to work with as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and even I/O redirection!
+STM8 eForth is a small stack-oriented language that's fun to work with as it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, debugging, simple background task execution and even I/O redirection!
 
 STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it only needs half of the chips memory. Of course, beefier STM8 devices can be used (e.g. the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features). Doing that feels a bit like adding a memory extension cartridge to a VIC=20.
 
@@ -13,13 +13,15 @@ Forth is a very simple programming language. Here is "Hello World" in Forth:
 ```
 When the Forth interpreter reads `:` it enters compile mode and starts the definition of the word `hello`. `."` compiles a string for printing, `"` ends the string and `;` returns to interpreter mode. The new word `hello` is now machine code in RAM or Flash memory (called Non Volatile Memory (NVM) in STM8 eForth).
 
-The STM8 eForth project focuses on ease of use but there's always room for improvement: if you face a problem with this tutorial please open a support ticket!
+STM8 eForth is an Subroutine Threaded Code (STC) Forth with a data width of 16 bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16 bit wide. Of course, it's also possible to process 8 or 32 bit data (or wider data if you supply the necessary words).
+
+The STM8 eForth project focuses on ease of use: it combines 1980s simplicity of the machine with today's convenience of GitHub and Docker containers. Of course there's always room for improvement. If you face a problem with this tutorial please open a support ticket!
 
 ## Hands-On
 
-If you want to try it right away you don't even need a board: [[STM8 eForth Hands On with uCsim]] walks you through the steps. Most examples in this tutorial will work.
+If you have a machine with Docker installed you can give it a try without getting hardware: [[STM8 eForth Hands On with uCsim]] walks you through the steps. Most examples in this tutorial will work.
 
-Of course, it's more fun with real hardware - $5 to $10 should buy you the following items:
+it's more fun with real hardware, of course: $5 to $10 should buy you the following items:
 
 * a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a basic [[breakout board|Breakout Boards]] 
 * an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
@@ -27,15 +29,15 @@ Of course, it's more fun with real hardware - $5 to $10 should buy you the follo
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communicating parameters are 9600/N-8-1 (in the simulation use case telnet is being used) but that can be [changed at runtime](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communicating parameters are "9600-N-8-1" but that can be [changed at runtime](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
-When resetting your board, you should see something like this:
+After resetting your board you should see something like this:
 
 ```Forth
 STM8eForth 2.2.25 ok
 ``` 
 
-If that works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
+If this works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
 
 ## Some new words
 
@@ -63,8 +65,6 @@ Now it's maybe a good time to enter the "Hello World" program above and type `he
 ## Working with the Stack
 
 Forth is a stack-oriented language: the data-flow between words (subroutines) uses the data stack. The advantage of a stack oriented approach is that assigning parameters and copying results is unnecessary. Also temporary (local) variables won't be needed in most cases.
-
-STM8 eForth is an Subroutine Threaded Code (STC) Forth with a word width of 16 bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16 bit wide. Of course, it's also possible to process 8 or 32 bit data (or wider data if you supply the necessary words).
 
 A simple Forth like STM8 eForth is "untyped": all data on the stack, including addresses, is represented by 16 bit numbers (i.e. two 16 numbers for 32 bit data).
 
