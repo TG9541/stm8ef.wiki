@@ -29,7 +29,7 @@ Experienced Forth practitioners found STM8 eForth very usable, even when compare
 
 @Picatout adapted the original STM8EF for the NUCLEO-8S208RB: [Picatout/stm8_eForth](https://github.com/Picatout/stm8_eForth) is certainly worth checking out!
 
-## Goals of the STM8 eForth Project
+### Goals of the STM8 eForth Project
 
 This project has the following goals:
 
@@ -44,16 +44,19 @@ This project has the following goals:
 
 The GitHub repository has a sister project [eForth for Cheap STM8S Gadgets on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-value-line-gadgets). There are other projects HaD projects and GitHub repositories that use STM8 eForth code (some or listed in [[STM8 eForth Example Code]]).
 
+
 ## About eForth
 
-eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of a basic Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and Dr. C.H. Ting.
+eForth is a [[well documented|http://www.exemark.com/FORTH/eForthOverviewv5.pdf]] implementation of a basic Forth by [[Bill Muench|http://www.greenarraychips.com/home/about/bios.html]] and [Dr. C.H. Ting](http://www.ultratechnology.com/efzen.htm).
 
-eForth is based on a set of about 30 Forth core words written in assembly or C instead of using meta-compilation from another Forth system. Higher level words, e.g. for interpreter and compiler, are written in Forth. eForth was designed with portability in mind there are [implementations](http://www.forth.org/eforth.html) for many µCs and µPs. 
+eForth is based on a set of about 30 Forth core words written in assembly or C instead of using meta-compilation from another Forth system. Higher level words, e.g. for interpreter and compiler, are written in Forth. As eForth was designed with portability in mind there are [implementations for many µCs and µPs](http://www.forth.org/eforth.html). 
 
-Originally eForth was a DTC Forth (versions 1.x use an "inner interpreter"), some later implementation, like STM8 eForth, use the STC approach (versions 2.x use subroutine calls).
+Originally eForth used to be a DTC Forth (versions 1.x use an "inner interpreter") but some later implementation, like STM8 eForth, use the STC approach (versions 2.x use subroutine calls instead of an "inner interpreter").
 
 Some eForth loop idioms, like `FOR .. AFT .. THEN .. NEXT` are notoriously "under-documented" - the page [[eForth FOR .. NEXT]] provides the "missing docs".
 
+[ESP32forth](https://esp32forth.appspot.com/ESP32forth.html) is another actively supported eForth for a powerful µC.
+ 
 ## About Forth
 
 [[Forth|http://www.forth.org/]], the programming language that does things differently, is the work of [[Charles H. Moore|https://en.wikipedia.org/wiki/Charles_H._Moore]] and others.
