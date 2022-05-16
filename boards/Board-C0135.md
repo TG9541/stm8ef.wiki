@@ -1,8 +1,8 @@
 # "STM8S103 Relay Control Board"
 
-The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 GPIO/input terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] (it used to be listed as "C0135" but that label has been abandoned). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
+The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S103F3. It has 4 relays (NO, NC), 4 direct GPIO/input/output terminals and an RS485 interface. The usual sourcing sites reliably list the board when you search for ["Relay STM8S103"][C0135] or "Modbus RTU 4 Way Relay Module" (it used to be listed as "C0135" but that moniker has fallen out of use). The retail price can be as low as $6.00 which makes the board very interesting for small control applications.
 
-**NOTE**: V1.02 variants of this board have appeared that advertise an STM8S103 that have an incompatible NUVOTON N76E003AT20 chip in product pictures. To date, [only the vendor WAVGAT confirmed](https://www.aliexpress.com/item/4000180613620.html) that you'll receive a board with a compatible STM8Sx03F3P6 chip. Several vendors that advertised an STM8S103 but showed a NUVOTON chip failed to reply. Buyers are advised to ask the vendor first, and to take appropriate action if the offer turns out to be misleading. If you're a vendor who can guarantee a compatible product and want it listed here you can open an [issue](https://github.com/TG9541/stm8ef/issues).
+**NOTE**: V1.02 variants of this board have appeared that advertise an STM8S103 but have an incompatible NUVOTON N76E003AT20 chip in product pictures. [WAVGAT](https://www.aliexpress.com/item/4000180613620.html) confirmed that you'll receive a board with a compatible STM8Sx03F3P6 chip. Several vendors that advertised an STM8S103 but showed a NUVOTON chip failed to reply. Buyers are advised to ask the vendor first, and to take appropriate action if the offer turns out to be misleading. If you're a vendor who can guarantee a compatible product and want it listed here you can open an [issue](https://github.com/TG9541/stm8ef/issues).
 
 **If you're here for MODBUS RTU**: the stock firmware doesn't meet basic timing requirements and some MODBUS clients might not work (see review [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398)). There is a dedicated GitHub project that provides an [STM8 eForth based MODBUS](https://github.com/TG9541/stm8ef-modbus) implementation. A binary is in [stm8ef-modbus releases](https://github.com/TG9541/stm8ef-modbus/releases).
 
@@ -29,7 +29,7 @@ The relay board has the following characteristics:
 * RS485 interface (e.g. for MODBUS), or
 * RX/TX with 3.3V level on unpopulated 4 pin header pads (variant V1.06)
 
-The inputs are basically unprotected 3.3V GPIOs, and it's possible to use some of them as analog inputs, timer inputs or PWM outputs. Some sellers [claim][C0135_claim] that the GPIOs are "3V - 30V" inputs. They are not. If you work with with 24V PLC components you may be able to use NPN sensors but be aware that if a sensor loses GND the STM8S103 is likely to be damaged (unless you use a protective circuit, e.g. a zener diode).
+The inputs are basically unprotected 3.3V GPIOs [and it's possible to use some of them as analog inputs, timer inputs or PWM outputs](https://gist.github.com/TG9541/5f7bccde4553eb842e5537c49b1610f2). Some sellers [claim][C0135_claim] that the GPIOs are "3V - 30V" inputs. They are not. If you work with with 24V PLC components you may be able to use NPN sensors but be aware that if a sensor loses GND the STM8S103 is likely to be damaged (unless you use a protective circuit, e.g. a Zener-iode/resistor network).
 
 ## Getting Started
 
@@ -86,7 +86,7 @@ ain1 . 646 ok
 
 The reference voltage is the 3.3V regulated power supply, and the accuracy will be in the order of "%" unless ratiometric measurement is applied: by connecting a resistive sensor (e.g. an NTC) to the board's 3.3V supply the error cancels out.
 
-Alternatives are replacing the µC with an STM8S903F3P6, or by using one of the inputs to read an external reference source, and do some calculations.
+An alternative might consist in replacing the µC with an STM8S903F3P6, or by using one of the inputs to read an external reference source, and do some calculations.
 
 The ADC conversion can be noisy. That's not necessarily a bad thing since if the noise is "benign" (i.e. there is no variable offset): noise can be used to trade acquisition time for resolution by using a digital low-pass filter (the [W1209](https://github.com/TG9541/W1209/blob/master/measure.fs) sensor code is an example - it also removes ADC digit chattering).
 
