@@ -8,7 +8,7 @@ The "Relay Module STM8S103" is a RS485 MODBUS RTU I/O module based on the STM8S1
 
 [![image](https://user-images.githubusercontent.com/5466977/80449110-8ca6fe80-891e-11ea-9f99-8d6adf6b5160.png)](https://github.com/TG9541/stm8ef-modbus/releases)
 
-You can download the firmware and give it a try. The firmware not only provides a MODBUS server but also a built-in command shell and a compiler. If you like it come back here to learn how to **turn the MODBUS node into a "nano PLC"** that can communicate with the MODBUS master through "holding registers"!
+You can download the firmware and give it a try. The firmware not only provides a MODBUS server but also a built-in command shell and a compiler. If you like it come back to this page to learn how to **turn a MODBUS node into a "nano PLC"** that can communicate with the MODBUS master through "holding registers"!
 
 ## The Board
 
@@ -111,9 +111,33 @@ $1 OUT!<enter> ok
 $10 $2 OR OUT!<enter> ok
 ```
 
-## Digital Inputs
+### Digital Inputs
 
 The standard C0135 binary doesn't contain a code for reading digital inputs but the [stm8ef-modbus project](https://github.com/TG9541/stm8ef-modbus) [provides the word `IN@`](https://github.com/TG9541/stm8ef-modbus/blob/5064499ee09c098fa632d7d7af6c9c0919b2d32b/C0135/IN%40#L1) for reading IN1 to IN4:
+
+### Other uses for IN1 .. IN4
+
+The terminals IN1 to IN4 are really just exposed STM8S103 GPIOs:
+
+Terminal|STM8S GPIO
+-|-
+IN1|PD3, AIN4, TIM2_CH2
+IN2|PD2, AIN3, [TIM2_CH3]
+IN3|PC7, SPI_MISO, [TIM1_CH2]
+IN4|PC6, SPI_MOSI, [TIM1_CH1]
+
+Brackets indicate an "alternate function" (see chapter 8 in the [STM8S103 datasheet](https://www.st.com/resource/en/datasheet/stm8s103f2.pdf) OPT2, set AFR0 for TIM1_CH1/2 *or* AFR1 for TIM2_CH2).
+ 
+Many things can be done with these GPIO, e.g,
+
+* [count pulses](https://gist.github.com/TG9541/5f7bccde4553eb842e5537c49b1610f2)
+* [use RC servos](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)
+* [control WS2812 LEDs](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)
+* [read HC-SR04 ultrasonic sensors](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)
+* [read 1-wire temperature sensors](https://gist.github.com/TG9541/fe63109242bf18a37853691197c2dd0b)
+* [send IR remote control](https://gist.github.com/TG9541/40b811c3a611eb02ba9e3693f99222ac), e.g., light bulbs
+
+Use cases for an SPI interface without the SPI_SCK (PC5) are somewhat limited (but that's a question of creativity).
 
 ## Character I/O
 
