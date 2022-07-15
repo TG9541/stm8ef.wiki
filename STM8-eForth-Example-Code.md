@@ -62,3 +62,4 @@ Title|Author|Type|Hardware
 [STM8L Low Power Console](https://gist.github.com/TG9541/61db6e1bdef35d10a7aa02e321d99aa6)|tg9541|demo|STM8L051F3: an illustrated guide a low power Forth console that explores features like pin-change interrupt
 [STM8 I2C Master](https://gist.github.com/TG9541/5c3405320794d91ef8129734a4bfc880)|tg9541|demo|I2C Scanner and Master code for 24C64, DS1621 and SSD1306 using the `I2CMA` driver
 [STM8S NEC-IR RC](https://gist.github.com/TG9541/40b811c3a611eb02ba9e3693f99222ac)|tg9541|demo|IR Remote Controlled for an RGBW LED Bulb with STM8 eForth
+[STM8S103F3 Low Power](https://github.com/TG9541/stm8ef/issues/375#issuecomment-1185069421)|[VK6TT](https://github.com/VK6TT)|demo|Usage of the STM8S WUT for low-power operation 
