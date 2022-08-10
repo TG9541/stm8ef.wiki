@@ -1,25 +1,27 @@
 # Discussion of eForth FOR .. NEXT
 
-Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique - it's powerful but some of its properties and idioms are difficult to understand. The following discussion deals with the main properties, idioms and limitations of this "eForth-ism".
+Among "small" Forth implementations the eForth `FOR .. NEXT` loop is unique: it's powerful but some of its properties and idioms are difficult to understand. The following discussion deals with properties, idioms and limitations of this "eForth-ism".
 
 ## Basic properties of eForth `FOR .. NEXT`
 
-A the basic `FOR .. NEXT` loop accepts a loop count parameter `n`:
+The basic `FOR .. NEXT` loop accepts parameter `n` as the loop count:
 
 ```Forth
 : test-for ( n -- )
    FOR I . NEXT ;
 ```
 
-`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops while the counter is positive. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`.
+`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops as long as, after decrementing, the loop counter is greater or equal zero. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`.
 
 The following `FOR .. NEXT` properties are noteworthy: 
 
 * at least one iteration will be performed (the loop counter is equal to the input of `FOR`)
-* the loop count will be "one-too-many" compared to standard loop structures (e.g. `DO .. LOOP`)
+* the "loop count" will be "one-too-many" compared with standard loop structures (e.g. `DO .. LOOP`)
 * the number of iterations is limited to 32768 (from the largest positive integer down to zero) 
 
-The implementations of the word `FOR` and `NEXT` are very simple: at compile time `FOR` puts the next code address on the data stack. The compiled code puts the loop counter on the return stack. 
+The implementation of the words `FOR` and `NEXT` is very simple: 
+* at compile time `FOR` puts the next code address on the data stack
+* the compiled pops the loop counter from the data stack and pushes it on the return stack
 
 An alternative way to use a `FOR .. NEXT` loop is this:
 
@@ -28,7 +30,7 @@ An alternative way to use a `FOR .. NEXT` loop is this:
    >R BEGIN I . NEXT ;
 ```
 
-At compile-time the word `BEGIN` puts the loop address for the `NEXT` run-time code on the data stack. `NEXT` pops that address and compiles the runtime code `donxt`. During runtime, `>R` (or `FOR`) puts the loop counter on the return stack. The runtime code `donxt` decrements the loop counter and jumps to the loop address unless the counter is negative. In that case it removes the loop counter from the return stack.
+At compile-time the word `BEGIN` puts the loop address for the `NEXT` run-time code on the data stack. `NEXT` pops that address and compiles the runtime code `donxt`. During runtime, `>R` (or `FOR`) puts the loop counter on the return stack. The runtime code `donxt` decrements the loop counter and jumps to the loop address unless the counter is negative. In that case it removes the loop counter from the return stack and exits the loop.
 
 ## eForth `FOR .. AFT .. THEN .. NEXT`
 
@@ -76,7 +78,7 @@ This example also shows how, in Forth, the compiler can be extended on the fly.
 
 ## eForth `FOR .. WHILE .. NEXT .. ELSE .. THEN`
 
-After the introduction above, we'll look at a loop structure in the eForth core that's similar to `DO .. LEAVE .. LOOP`. It's not the most readable control structure since it's "pure eForth" an idiomatic combination of `FOR .. NEXT`, `WHILE` and `ELSE .. THEN`:
+After the introduction above, we'll look at a loop structure in the eForth core that's similar to `DO .. LEAVE .. LOOP`. It's not the most readable control structure since it's an idiomatic combination of `FOR .. NEXT`, `WHILE` and `ELSE .. THEN`:
 
 ```Forth
 : test-for-while ( limit n -- )
