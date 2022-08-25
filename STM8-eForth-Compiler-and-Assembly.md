@@ -266,3 +266,6 @@ If your application requires the STM8 to do nothing for periods of time then a l
 While paused an indicated consumption of 0.01 mA was achieved compared with the maximum of 20uA expected. That included the quiescent current for the STM8S003, a voltage detector IC and low drop out regulator. 
 
 If your application does not go to sleep often then slowing down the CPU clock would prove beneficial. 
+
+## A note on memory addressing
+Throughout the STM8 instruction set manual you will see references to shortmem and longmem. Opcodes using Shortmem are manipulating the first 256 bytes of RAM. The advantage of 'shortmem' is that the opcodes are two bytes shorter. There is no speed penalty for using longmem addresses in RAM. However, if you use shortmem opcodes then you need to check that the address you are trying to access is in fact in shortmem. Best to define such variables first before any other RAM is used by your application and watch for the 256 bytes boundary.
