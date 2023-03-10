@@ -103,4 +103,4 @@ Note that the `FOR .. WHILE .. NEXT .. ELSE .. THEN` idiom can't be mixed with t
 
 # Conclusion
 
-Due to the implicit input range checking `FOR .. AFT .. THEN .. NEXT` is useful for creating minimal Forth systems, even if the code is difficult to understand at first. For improving readability it's maybe better to use the STM8 eForth `DO .. LEAVE .. LOOP/+LOOP` structure instead of `FOR .. NEXT` and its variants.
+Due to the implicit input range checking `FOR .. AFT .. THEN .. NEXT` is useful for creating minimal Forth systems, even if the code is difficult to understand at first. Alternatively, in [[STM8 eForth|STM8 eForth Programming]], the `DO .. LEAVE .. LOOP/+LOOP` structure can be used for improving readability.
