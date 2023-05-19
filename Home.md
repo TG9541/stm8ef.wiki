@@ -2,7 +2,9 @@
 
 Welcome to the STM8 eForth Wiki! 
 
-STM8 eForth is a very small embedded programming environment for the STM8 family of reliable 8bit MCUs that helps you develop and debug your application, and that stays in your device. It's ready when you need it. If you like STM8 eForth give it a ⭐!
+STM8 eForth is a very small embedded programming environment for the STM8 family of reliable 8bit MCUs that helps you develop and debug your application, and that stays in your device. It's ready when you need it.
+
+If you like STM8 eForth give it a ⭐!
 
 A team of authors regularly updates the following topics:
  
