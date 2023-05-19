@@ -1,19 +1,21 @@
 # STM8 eForth Wiki Home
 
-Welcome to the STM8 eForth Wiki!
+Welcome to the STM8 eForth Wiki! 
+
+STM8 eForth is a very small embedded programming environment for the STM8 family of reliable 8bit MCUs that helps you develop and debug your application, and that stays in your device. It's ready when you need it. If you like STM8 eForth give it a ⭐!
 
 A team of authors regularly updates the following topics:
  
-* technical docs (see sidebar or [pages](https://github.com/TG9541/stm8ef/wiki/_pages))
 * [[a gentle step-by-step introduction to STM8 eForth|STM8 eForth Programming]] 
 * [[example code|STM8 eForth Example Code]] (demos, libraries and projects)
 * [[supported boards|STM8S Value Line Gadgets]], e.g. thermostats, breakout boards (see sidebar)
 * [[STM8 programming tips|STM8S Programming]] with a focus on SDCC (assembler, C-compiler and simulator)
 * [[STM8 Low Density device families|STM8 Low Density Devices]] comparison
+* technical docs (see sidebar or [list of contents](https://github.com/TG9541/stm8ef/wiki/_pages))
 
-The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of useful information.
+The [issue tracker](https://github.com/TG9541/stm8ef/issues?utf8=%E2%9C%93&q=is%3Aissue) and the [[releases overview|STM8 eForth Releases Overview]] also contain a lot of useful information. For discussing general topics and for questions please use [Discussions](https://github.com/TG9541/stm8ef/discussions). You'll need a GitHub account ([create one here](https://github.com/signup)). 
 
-If you want to contribute a page or work on a topic, please create an issue. 
+If you have comments or if you'd like to contribute a page or work on a topic, please contact the authors.
 
 ## About STM8 eForth
 
