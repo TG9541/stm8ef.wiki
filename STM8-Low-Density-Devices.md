@@ -15,6 +15,8 @@ Base|Similar products
 STM8S103|STM8S003, STM8AF6223
 STM8AF6226|STM8AF6223A, STM8S903, , STM8S001J3M3
 
+The [STM8S Low-Density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) makes no difference between "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
+
 Note that the GPIO-pin assignment the STM8AF6223 (TSSOP20 package) is like STM8S103F3P6 and similar to STM8S903F3P6. STM8AF6226 in a 32 pin is like the STM8S903K3 but the STM8AF6223A (likely the same chip in a 20 pin package) has a different pin assignment compared with the STM8S903F3P6. 
 
 Both low density device types have a very similar set of peripherals but the STM8AF6226 "family" is more versatile:
@@ -25,15 +27,15 @@ Both low density device types have a very similar set of peripherals but the STM
 
 This means that the STM8S103 features are more or less a subset of those of the STM8AF6226, so most applications written for the first device should work on the second.
 
-This similarity between the STM8S103 and the STM8AF6223 suggests that the UART in both devices is a UART4 (LINUART) and not UART1 like documented in the STM8S103 datasheet. Also the STM8AF6223 datasheet specifies cascadable timers (TIM5, TIM6 instead of TIM2 and TIM4). Only if it's true that the STM8S103 can't perform "LIN Slave Mode" (e.g. baud rate synchronization) and doesn't have the "cascading timer" feature then there are 3 types of STM8S Low Density devices (i.e. it's true what the STM8S datasheets say). This remains to be tested.
+This similarity between the STM8S103 and the STM8AF6223 suggests that the UART in both devices is a UART4 (LINUART) and not UART1 like documented in the STM8S103 datasheet. Also the STM8AF6223 datasheet specifies cascadable timers (TIM5, TIM6 instead of TIM2 and TIM4). Only if it's true that the STM8S103 can't perform "LIN Slave Mode" (e.g. baud rate synchronization), and doesn't have the "cascading timer" feature, then there are 3 types of STM8S Low Density devices. This remains to be tested.
 
 ### STM8S003F3 and STM8S103F3
 
 STM8S103 is marketed as a commercial general purpose (i.e. not automotive) STM8S "low density" device. 
 
-A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's the same silicon with a different specification (e.g. number of Flash write cycles), and with a different specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to the same amount as in the higher rated devices may be available). The same is maybe the case for Flash size of the STM8S103F2P6 for which 4K instead of 8K Flash memory are specified (as it's the case for the STM8S Medium Density devices tested so far, e.g. an STM8S105K4T6C behaves like it has 32K, not 16K Flash).
+A comparison of datasheets between the "Value Line" STM8S003F3P6 and the "Access Line" STM8S103F3P6 suggests that it's the same silicon with a different specification (e.g. number of Flash write cycles), and with a different specified EEPROM size (Value Line devices specify 128 bytes but tests show that up to the same amount as in the higher rated devices may be available).
 
-The [STM8S Low-Density errata sheet](http://www.st.com/content/ccc/resource/technical/document/errata_sheet/c9/f9/ef/bf/63/91/4a/1f/CD00265449.pdf/files/CD00265449.pdf/jcr:content/translations/en.CD00265449.pdf) makes no difference between "STM8S001J3, STM8S003xx, STM8S103xx and STM8S903xx device limitations", which means that all these chips are at least "very similar".
+Likewise, it's possible that the true Flash size of the STM8S103F2P6 is 8K instead of the specified 4K, as it's the case for all of the STM8S Medium Density devices tested so far by the author, e.g., an STM8S105K4T6C has 16K Flash specified but it appears to have 32K. In practice these devices are rare.
 
 In the STM8S001J3 datasheet there is a bit of information that's not in the STM8S003 datasheet:
 > Note: The PA2, PB0, PB1, PB2, PB3, PB6, PB7, PC1, PC2, PC7, PD0, PD2, PD4, PD7, PE5 and PF4 GPIOs should be configured after device reset in output push-pull mode with output low-state to reduce the device’s consumption and to improve its EMC immunity. The GPIOs mentioned above are not connected to pins, and they are in input-floating mode after a device reset.
@@ -111,10 +113,14 @@ STM8 Low Density devices consist of two distinct families:
 * STM8L101, including STM8L001J3M3 (SO8) 
 * STM8L05x, including STM8L050J3M3 (SO8) 
 
-### STM8L101 - The Short Bus
+### STM8L101 - Less Features, More RAM
 
 An STM8L101-like Low Density device has 1.5K RAM (instead of only 1K ) but it lacks RTC and ADC. The hallmark of this chip is a low complexity (even compared with STM8S).
+
+More information is in the README of the [STM8L101F3 STM8 eForth configuration](https://github.com/TG9541/stm8ef/tree/master/STM8L101F3).
 
 ### STM8L05x
 
 Peripherals are superior to those in STM8S (e.g. RTC, 12 Bit ADC, Vcap not required), but they also show important changes with respect to the standard family (GPIO interrupts) and it's absurdly difficult to learn about differences and commonalities. One *should* think that it's easy for a company like ST to provide a synopsis to make the migration of applications easier, but it's likely that the management went the way of the automotive industry (i.e. they replicated the STM8S organization, and the STM8L tribe doesn't even know the STM8S docs).
+
+More information is in the README of the [STM8L051F3 STM8 eForth configuration](https://github.com/TG9541/stm8ef/tree/master/STM8L051F3).
