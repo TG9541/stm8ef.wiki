@@ -1,19 +1,21 @@
 # Practical STM8 eForth Programming
 
-STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, simple background task execution and even I/O redirection!
+STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration towards your solution.    
 
 STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Of course, beefier STM8 devices can be used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
 
 Best of all, Forth is extremely modular: the "dictionary" of "words", Forth code units, is also a library. This means a lot can be done with very little memory!
 
-Forth, as a programming language, starts with a very simple syntax that can be extended as needed. 
+## Hello Forth!
 
-Here is a "Hello World" in Forth:
+Forth, as a programming language, starts with a very simple syntax, but it can be extended as needed.
+
+Here is a simple "Hello World" in Forth:
 
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it enters compile mode and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code.
+When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list that starts in RAM and that ends in the non-volatile memory (NVM, i.e, Flash ROM). By default new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
 
 STM8 eForth is an Subroutine Threaded Code (STC) Forth with a data width of 16 bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16 bit wide. Of course, it's also possible to process 8 or 32 bit data (or wider data if you supply the necessary words).
 
@@ -25,7 +27,7 @@ If you have a machine with Docker installed you can give it a try without needin
 
 Forth is more fun with real hardware, of course, but it won't break the bank - $5 to $10 should buy you the following items:
 
-* a [[supported board|STM8S Value Line Gadgets]] like [[Board C0135]] or a basic [[breakout board|Breakout Boards]] 
+* a [[supported board|STM8S Value Line Gadgets]] like [[C0135|Board C0135]] or a simple [[breakout board|Breakout Boards]] 
 * an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter for your PC (some people have also used a Raspberry-Pi).
 
