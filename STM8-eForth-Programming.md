@@ -168,6 +168,7 @@ When working with memory locations setting the base to `HEX` is often useful (`D
 
 At this point some general information about the memory layout of STM8 µCs may be helpful. The designers of this 8bit µC made it really easy for the user. Program code can be executed from RAM or Flash ROM, and EEPROM and Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
 
+#### STM8 Memory Map
 Address|Memory area|Family
 -|-|-
 $0000|RAM start|all
@@ -177,8 +178,6 @@ $5000|peripherals registers start|all
 $8000|Flash ROM start |all
 
 Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write `TO` a named `VALUE` or to a table made with `CREATE` in RAM or Flash ROM. 
-
-The library contains symbols for addresses of peripheral registers and EEPROM. These can be exported as a `CONSTANT` using `\res MCU:` and '\res export` with the help of e4thcom or codeload.py (please refer to the [[Programming Tools|STM8 eForth Programming Tools]] and the [[Example Code|STM8 eForth Example Code]] pages).
 
 The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
 
@@ -250,6 +249,25 @@ VARIABLE MyDouble 2 ALLOT
 1000 1000 M* MyDouble 2!
 ```
 Note that `VARIABLE` already allots 2 bytes. ALLOT here reserves 2 more bytes (this makes 4).
+
+## Constants for STM8 Peripheral Addresses
+
+Programming microcontrollers isn't just about algorithms - it's also about "programming" peripherals like ports, timers or serial interfaces (e.g., UART, SPI or I2C).  
+
+STM8 eForth provides symbols for addresses of peripheral registers and memory areas (e.g., EEPROM). With the help of e4thcom or codeload.py, using `\res MCU:` and `\res export`, these can be exported as a `CONSTANT`. Please refer to the [[Programming Tools|STM8 eForth Programming Tools]] and the [[Example Code|STM8 eForth Example Code]] pages).
+
+Most of the STM8S ([RM0016(https://www.st.com/resource/en/reference_manual/cd00190271-stm8s-series-and-stm8af-series-8-bit-microcontrollers-stmicroelectronics.pdf)) peripheral registers addresses are the same across "Low density" and "Medium" or "High density" devices and device independent code can be written by using [`\res MCU: STM8S`](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S.efr).
+
+Using e4thcom as a terminal program is recommended. With e4thcom (or codeload.py) `mcu/STM8S.efr` can be used to load peripheral register address constants:
+
+```Forth
+\res MCU: STM8S
+\res export SPI_CR1 SPI_CR2 SPI_DR SPI_SR
+```
+
+Register addresses of the timers TIM2 and TIM4 are different in STM8S "Low Density" devices like the STM8S103F3. Address constants for these peripherals can be imported with, e.g., [`\res MCU: STM8S103`](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S103.efr).
+
+UART constants are again a special case: writing device independent code works best if a sub-set of registers with a `UART_` prefix is used. This can be achieved by using `\res MCU: STM8S103`. The "device independent" `\res MCU: STM8S` can also be used by reassigning constants (e.g. `UART1_DR CONSTANT UART_DR`). More on this in "[Some STM8S peripherals are equal, some are the same on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/178072-some-stm8s-peripherals-are-equal-some-are-the-same)".
  
 ## The Compiler: Defining Words
 
