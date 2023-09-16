@@ -11,7 +11,7 @@ The basic `FOR .. NEXT` loop accepts parameter `n` as the loop count:
    FOR I . NEXT ;
 ```
 
-`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops as long as, after decrementing, the loop counter is greater or equal zero. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`.
+`NEXT` decrements the loop counter on the return stack (accessible through `I` or `R@`) and loops as long as the loop counter is greater or equal zero after decrementing it. `4 test-for` prints `4 3 2 1 0`, `0 test-for` prints `0`, and `-1 test-for` prints `-1`.
 
 The following `FOR .. NEXT` properties are noteworthy: 
 
@@ -20,10 +20,10 @@ The following `FOR .. NEXT` properties are noteworthy:
 * the number of iterations is limited to 32768 (from the largest positive integer down to zero) 
 
 The implementation of the words `FOR` and `NEXT` is very simple: 
-* at compile time `FOR` puts the next code address on the data stack
-* the compiled pops the loop counter from the data stack and pushes it on the return stack
+* at compile time `FOR` compiles `>R` and puts the next code address on the data stack 
+* at run-time `>R` pops the loop counter from the data stack and pushes it on the return stack
 
-An alternative way to use a `FOR .. NEXT` loop is this:
+An alternative way to implement the `FOR .. NEXT` loop in the first example is this:
 
 ```Forth
 : alt-for ( n -- )
@@ -49,7 +49,7 @@ The word `AFT` is maybe the most unusual feature of eForth:
 
 `2 test-aft1` prints `for 2 aft 1 aft 0`. 
 
-Why one would need such a control structure isn't immediately obvious. The [eForth core implementation][eForthOverview] use of `AFT` shows that it not only works around the "one-too-many" iterations in `FOR .. NEXT`, but it also provides loop count testing if the actual "loop code" is in the `AFT .. THEN` block:
+Why one would need such a control structure isn't immediately obvious. The way the [eForth core implementation][eForthOverview] uses `AFT` shows that it not only works around the "one-too-many" iterations in `FOR .. NEXT`, but it also provides loop count testing provided that the actual "loop body" is in the `AFT .. THEN` block:
 
 ```Forth
 : test-aft2 ( n -- )
