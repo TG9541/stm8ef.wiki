@@ -54,6 +54,7 @@ Title|Author|Type|Hardware
 [W1209 ultrasonic sensor display](https://gist.github.com/TG9541/617c9c719eee3c9c2345d69a505491a7)|tg9541|demo|W1209, HC-SR04
 [CN2596 power supply](https://github.com/TG9541/stm8ef/wiki/Board-CN2596)|tg9541|demo|CN2596
 [STM8S103F3 RC servo control](https://gist.github.com/TG9541/321e58dd4c837bb3625d93bf845562f3)|tg9541|demo|generic, RC-servo
+[C0135 pulse inputs](https://gist.github.com/TG9541/5f7bccde4553eb842e5537c49b1610f2)|tg9541|demo|C0135
 [C0135 example](https://github.com/TG9541/stm8ef/wiki/Board-C0135)|tg9541|demo|C0135
 [Compiler and Assembly](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compiler-and-Assembly) |tg9541|docs|generic
 [WS2812 with nominal timing](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2b)|tg9541|demo|PCB w/ 8xWS2812B, MINDEV
