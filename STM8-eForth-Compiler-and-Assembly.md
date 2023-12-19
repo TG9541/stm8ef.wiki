@@ -269,5 +269,50 @@ While paused an indicated consumption of 0.01 mA was achieved compared with the 
 
 If your application does not go to sleep often then slowing down the CPU clock would prove beneficial. 
 
+## Faster and Smaller
+When you really need fast then smaller is the key. But there are also some less obvious improvements. I used TIMER4 to test code as follows:
+```
+VARIABLE 'TEST
+10 CONSTANT TEST1
+: TIMOH TIMON TIMOFF TIMER@ 'TEST ! ; \ overhead in timer use stored in 'TEST
+TIMOH
+: T@. TIMER@ 'TEST @ - . CR ;
+: B 
+   TIMSETUP
+   TIMON DUP SWAP TIMOFF T@.   \ ToS is duplicated and later on brought back to top of stack  **60**
+   TIMON 'TEST @ TIMOFF T@.    \ Don't dup and swap, simply fetch again                       **55**
+   TIMON TEST1 TIMOFF T@.      \ Use a constant instead where possible                        **51** 
+;
+```
+Executing B returns the values shown as comments above.
+
+Using Timer4 I tested a few things and this is what I found:
+1. Fetching variables is faster than manipulating the stack with a DUP and later a SWAP saving 5 clock cycles
+2. Using a constant is 4 clock cycles faster than fetching a variable.
+
+But how to change a constant? During development we can alter a constant from the console
+```
+ 5 ' TEST1 3 + ! \ constant Test1 changed to 5
+```
+And if you are working with registers the assembly version is smaller and faster e.g.
+```
+\ Timsetup takes 48 bytes of storage, but TimSetupA below uses just 29 bytes.
+
+: TimSetup ( -- ) \ setup timer 4 to count in steps of 2uS with 16MHz clock
+   0 TIM4_CR1 C!
+   0 TIM4_EGR C!
+   0 TIM4_SR C!
+   0 TIM4_PSCR C! \ prescaler value of 2^0 or 1
+;
+: TimSetupA ( -- ) \ setup timer 4 to count in steps of 2uS with 16MHz clock
+   [ 0 TIM4_CR1 ]C!
+   [ 0 TIM4_EGR ]C!
+   [ 0 TIM4_SR ]C!
+   [ 0 TIM4_PSCR ]C! \ prescaler value of 2^0 or 1
+;
+```
+
+
+
 ## A note on memory addressing
 Throughout the STM8 instruction set manual you will see references to shortmem and longmem. Opcodes using Shortmem are manipulating the first 256 bytes of RAM. The advantage of 'shortmem' is that the opcodes are two bytes shorter. There is no speed penalty for using longmem addresses in RAM. However, if you use shortmem opcodes then you need to check that the address you are trying to access is in fact in shortmem. Best to define such variables first before any other RAM is used by your application and watch for the 256 bytes boundary.
