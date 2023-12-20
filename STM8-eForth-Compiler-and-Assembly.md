@@ -270,41 +270,44 @@ While paused an indicated consumption of 0.01 mA was achieved compared with the 
 If your application does not go to sleep often then slowing down the CPU clock would prove beneficial. 
 
 ## Faster and Smaller
-When you really need fast then smaller is the key. But there are also some less obvious improvements. I used TIMER4 to test code as follows:
+When you really need fast then smaller is the key. Using the "compiler extension" words is well worth the learning curve. I used TIMER4 to test code as follows:
 ```
 VARIABLE 'TEST
 10 CONSTANT TEST1
 : TIMOH TIMON TIMOFF TIMER@ 'TEST ! ; \ overhead in timer use stored in 'TEST
 TIMOH
 : T@. TIMER@ 'TEST @ - . CR ;
+: A@ [ 200 ]@ ;
 : B 
    TIMSETUP
-   TIMON DUP SWAP TIMOFF T@.   \ ToS is duplicated and later on brought back to top of stack  **60**
-   TIMON 'TEST @ TIMOFF T@.    \ Don't dup and swap, simply fetch again                       **55**
-   TIMON TEST1 TIMOFF T@.      \ Use a constant instead where possible                        **51** 
+   TIMON DUP SWAP TIMOFF T@.   \ ToS is duplicated and later on brought back to top of stack  **50**
+   TIMON DUP TIMOFF T@.        \ Same as above but no DUP                                     **23**
+   TIMON 'TEST @ TIMOFF T@.    \ Don't dup and swap, simply fetch again                       **49**
+   TIMON TEST1 TIMOFF T@.      \ Use a constant instead where possible                        **50** 
+   TIMON [ 200 ]@ TIMOFF T@.  \ Use the Word ]@ instead of @ where your variable is in the 256 bytes shortmem **8**
+   TIMON A@ TIMOFF T@.        \ note penalty for calling A@ over compiling inline as per line above **18**
 ;
 ```
-Executing B returns the values shown as comments above.
+Executing B returns the typical values shown as comments above. 
 
 Using Timer4 I tested a few things and this is what I found:
-1. Fetching variables is faster than manipulating the stack with a DUP and later a SWAP saving 5 clock cycles
-2. Using a constant is 4 clock cycles faster than fetching a variable.
+1. Fetching variables is faster than manipulating the stack with a DUP and later a SWAP saving 1 clock cycles. But it's far less error prone then stack manipulation.
+2. Where you consume the ToS i.e. no SWAP needed then DUP is faster than fetching the Variable again
+2. Using a constant is 1 clock cycles slower than fetching a variable. 
+3. Get your variables into shortmem (see below) by defining them before anything else and ]@ is 6 times faster than @
+4. The overhead of calling a word which has compiled ]@ is significant, but it is still faster than the other alternatives tested. It might make your code easier to write and debug in the first instance.
 
-But how to change a constant? During development we can alter a constant from the console
-```
- 5 ' TEST1 3 + ! \ constant Test1 changed to 5
-```
 And if you are working with registers the assembly version is smaller and faster e.g.
 ```
 \ Timsetup takes 48 bytes of storage, but TimSetupA below uses just 29 bytes.
 
-: TimSetup ( -- ) \ setup timer 4 to count in steps of 2uS with 16MHz clock
+: TimSetup ( -- ) \ setup timer 4 to count at clock Fmaster
    0 TIM4_CR1 C!
    0 TIM4_EGR C!
    0 TIM4_SR C!
    0 TIM4_PSCR C! \ prescaler value of 2^0 or 1
 ;
-: TimSetupA ( -- ) \ setup timer 4 to count in steps of 2uS with 16MHz clock
+: TimSetupA ( -- ) \ setup timer 4 to count at clock Fmaster
    [ 0 TIM4_CR1 ]C!
    [ 0 TIM4_EGR ]C!
    [ 0 TIM4_SR ]C!
