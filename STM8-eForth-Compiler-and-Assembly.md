@@ -286,6 +286,8 @@ TIMOH
    TIMON TEST1 TIMOFF T@.      \ Use a constant instead where possible                        **50** 
    TIMON [ 200 ]@ TIMOFF T@.  \ Use the Word ]@ instead of @ where your variable is in the 256 bytes shortmem **8**
    TIMON A@ TIMOFF T@.        \ note penalty for calling A@ over compiling inline as per line above **18**
+   TIMOH TIMON $4000 @ TIMOFF T@. \ Eeprom is slower than Flash                               **71**
+   TIMOH TIMON [ $4000 ]@ TIMOFF T@. ; \ But using ]@ reduces the penalty significantly       **20**
 ;
 ```
 Executing B returns the typical values shown as comments above. 
@@ -296,6 +298,7 @@ Using Timer4 I tested a few things and this is what I found:
 2. Using a constant is 1 clock cycles slower than fetching a variable. 
 3. Get your variables into shortmem (see below) by defining them before anything else and ]@ is 6 times faster than @
 4. The overhead of calling a word which has compiled ]@ is significant, but it is still faster than the other alternatives tested. It might make your code easier to write and debug in the first instance.
+5. If you're storing variables in Eeprom so you can update them while developing it will be faster to use a shadow copy if you fetch them often. However, using ]@ makes fetching from EEPROM significantly quicker. 
 
 And if you are working with registers the assembly version is smaller and faster e.g.
 ```
