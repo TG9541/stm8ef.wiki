@@ -33,7 +33,7 @@ Forth is more fun with real hardware, of course, but it won't break the bank - $
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communicating parameters are "9600-N-8-1" but that can be [changed at runtime](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX). The Forth mini-IDE [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) for Linux (including Raspbian) works best but a standard terminal program like Picocom or Hyperterm will also work.
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communicating parameters are "9600-N-8-1" but that can be [changed at runtime](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX). The Forth mini-IDE [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) for Linux (including Raspbian) works best but a standard terminal program like Picocom or Hyperterm will also work.
 
 After resetting your board you should see a prompt like this:
 
@@ -570,7 +570,7 @@ Note that `B!` isn't the fastest or the most compact way to manipulate bits: STM
 
 You can find all the register addresses in the specific [MCUs .efr file](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S.efr).
 
-The easiest way is using the `\res` feature of [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) and [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py):
+The easiest way is using the `\res` feature of [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) and [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py):
 
 ```Forth
 \res MCU: STM8S103
