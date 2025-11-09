@@ -28,7 +28,7 @@ generic terminal|most terminal programs provide a text transfer feature with lin
 
 `e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux and Raspberry Pi binaries are provided (there have been attempts to support [Window10 WSL](Running-E4thCom-on-Windows-10)). From [release v2.2.15](https://github.com/TG9541/stm8ef/releases) STM8 eForth uses the `e4thcom` transfer method, which is also supported by `codeload.py` in the `tools` folder.
 
-![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png)
+![e4thcom](https://github.com/user-attachments/assets/61fca94d-32f5-44d1-a8db-6d3b6f010131)
 
 When starting e4thcom from the Linux command line several parameters need to be passed, e.g. `e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0`. This is simplified by an STM8 eForth Makefile target: running `make term` sets default parameters and starts e4thcom. A viable solution for selecting an e4thcom binary release is placing a symlink to the e4thcom binary in a folder that's in the search path (e.g. `/usr/local/bin/e4thcom`).
 
