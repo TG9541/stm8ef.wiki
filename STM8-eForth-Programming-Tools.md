@@ -1,6 +1,6 @@
 ## Interacting with the console
 
-Interacting with the STM8 eForth console typically requires a serial terminal program like [e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom) (the "official" terminal for STM8 eForth - more about that below), picocom, miniterm, cutecom... for Windows HyperTerminal or any alternative. Even a vintage 70s "dumb terminal" can be used.
+Interacting with the STM8 eForth console typically requires a serial terminal program like [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) (the "official" terminal for STM8 eForth - more about that below), picocom, miniterm, cutecom... for Windows HyperTerminal or any alternative. Even a vintage 70s "dumb terminal" can be used.
 
 The serial connection uses the `UART_TX` and `UART_RX` pins - for an STM8S that's typically `PD5` and `PD6` but the STM8L families use different GPIOs, some devices can do remapping, and STM8S and STM8L High Density variants offer two or more serial interface. Please refer to the descriptions in the README.md of the board and base image configuration folders.
 
@@ -18,7 +18,7 @@ This can be done with the following tools:
 
 Tool|Description|Features
 -|-|-
-[e4thcom](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom)| The "official" STM8 eForth interactive terminal provides an STM8EF plugin (linux)|`#include`, `#require`, `res`, `\\`, synchronization. 
+[e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom)| The "official" STM8 eForth interactive terminal provides an STM8EF plugin (linux)|`#include`, `#require`, `res`, `\\`, synchronization. 
 [codeload.py](https://github.com/TG9541/stm8ef/blob/master/tools/codeload.py)|A command line tool for non-interactive programming and automated testing|`#include`, `#require`, `res`, `\\`, synchronization
 [simload.sh](https://github.com/TG9541/stm8ef/blob/master/tools/simload.sh)|A command line tool for automated testing and code generation using uCsim|`#include`, `#require`, `res`, `\\`, synchronization
 [ascii-xfr](https://linux.die.net/man/1/ascii-xfr)|Picoterm standard ASCII upload plug-in with flat files, no synchronization, slow|none
@@ -28,7 +28,7 @@ generic terminal|most terminal programs provide a text transfer feature with lin
 
 `e4thcom` is a terminal program for embedded Forth systems, e.g. noForth, AmForth, and Mecrisp with a line editor, a line history, and conditional/direct source upload. X86 Linux and Raspberry Pi binaries are provided (there have been attempts to support [Window10 WSL](Running-E4thCom-on-Windows-10)). From [release v2.2.15](https://github.com/TG9541/stm8ef/releases) STM8 eForth uses the `e4thcom` transfer method, which is also supported by `codeload.py` in the `tools` folder.
 
-![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png?cache=&w=700&h=544&tok=4d6b5a)
+![e4thcom](https://wiki.forth-ev.de/lib/exe/fetch.php/projects:e4thcom:e4thcom-0.6.2-n_i.png)
 
 When starting e4thcom from the Linux command line several parameters need to be passed, e.g. `e4thcom-0.6.2/e4thcom-0.6.2 -t stm8ef -d ttyUSB0`. This is simplified by an STM8 eForth Makefile target: running `make term` sets default parameters and starts e4thcom. A viable solution for selecting an e4thcom binary release is placing a symlink to the e4thcom binary in a folder that's in the search path (e.g. `/usr/local/bin/e4thcom`).
 
@@ -85,7 +85,7 @@ The folders can be created and populated by downloading a binary release and cre
 
 The conditional directives `#ifdef` and `#ifndef` (new in e4thcom 0.8.5) use the same conditional feature as `#require` or `\res export` but they act on the rest of the source file line. The example above demonstrates a method to interact with the target on a level below "dictionary - source file". The main application for this feature is dealing with device variants in hardware drivers: it's possible to "negotiate" with the target system which action to take. 
 
-Please refer to the documentation provided on the [e4thcom page](https://wiki.forth-ev.de/doku.php/en:projects:e4thcom).
+Please refer to the documentation provided on the [e4thcom page](https://forth-ev.de/wiki/en:projects:e4thcom).
 
 ### Using `codeload.py`
 
