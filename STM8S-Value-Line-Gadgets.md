@@ -162,6 +162,14 @@ Some more info is [here](https://gregwareblog.wordpress.com/category/esp8266/).
 
 @RigTig develops an awesome [100 cubic meter 3D printer](https://hackaday.io/project/13420-rigtigs-big-3d-printer) based on a networked array of ESP-14 units. The ESP8266 runs [Punyforth](https://github.com/zeroflag/punyforth) for network code, and the STM8S003F3P6 runs TG9541/STM8EF for the GCODE interpreter, and motor control. The [code repository](https://github.com/RigTig/RB3DP) also includes STM8EF math routines, and a nifty upload-tool written in Python.
 
+### FM Stereo transmitter.
+
+[Aliexpress FM transmitter module](https://www.aliexpress.com/item/1005003118743961.html). Actually has (labelled as) ST8L052C6T6 as of Mar'26
+Transmitter chip is [Quintic QN8027](http://down.cosou.com/xintechsz.com/QN8027.pdf)
+Micro USB
+Claims it has serial commands - has RX/TX pads. Claims USB audio device, but no usb audio IC.
+SWIM & NRST pads on pcb
+
 ## Voltmeters and Power Supplies
 
 There are many cheap 3 or 4 digit voltmeter, some of which are STM8S003F3P6 bases. Unfortunately most of them lack a "brand" or generic "module name". If you order a "3 digit voltmeter" on the description alone, there's no way to know what you'll get. In some cases the device you receive might not have the same design as what somebody described on the Web. Also be aware that some vendors might use a popular keyword, like STM8S003, to improve their search engine rating. Once a suitable board has been identified, it's best to order the required quantity from the same seller right away.
