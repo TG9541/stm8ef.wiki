@@ -1,8 +1,8 @@
 # Practical STM8 eForth Programming
 
-STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy to use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration towards your solution.    
+STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy-to-use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration towards your solution.    
 
-STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Of course, beefier STM8 devices can be used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
+STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Of course, more substantial STM8 devices can be used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
 
 Best of all, Forth is extremely modular: the "dictionary" of "words", Forth code units, is also a library. This means a lot can be done with very little memory!
 
@@ -17,9 +17,9 @@ Here is a simple "Hello World" in Forth:
 ```
 When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list that starts in RAM and that ends in the non-volatile memory (NVM, i.e, Flash ROM). By default new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
 
-STM8 eForth is an Subroutine Threaded Code (STC) Forth with a data width of 16 bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16 bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16 bit wide. Of course, it's also possible to process 8 or 32 bit data (or wider data if you supply the necessary words).
+STM8 eForth is a Subroutine Threaded Code (STC) Forth with a data width of 16-bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16-bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16-bit wide. Of course, it's also possible to process 8 or 32-bit data (or wider data if you supply the necessary words).
 
-The STM8 eForth project focuses on ease of use: it combines 1980s simplicity of the machine with today's convenience of GitHub and Docker containers. Of course there's always room for improvement. If you face a problem with this tutorial please open a support ticket!
+The STM8 eForth project focuses on ease of use: it combines the 1980s simplicity of the machine with the convenience of today's GitHub and Docker containers. Of course there's always room for improvement. If you face a problem with this tutorial, please open a support ticket!
 
 ## Hands-On
 
@@ -68,9 +68,9 @@ Now it's maybe a good time to enter the "Hello World" program above and type `he
 
 ## Working with the Stack
 
-Forth is a stack-oriented language: the data-flow between words (subroutines) uses the data stack. The advantage of a stack oriented approach is that assigning parameters and copying results is unnecessary. Also temporary (local) variables won't be needed in most cases.
+Forth is a stack-oriented language: the data-flow between words (subroutines) uses the data stack. The advantage of a stack oriented approach is that assigning parameters and copying results are unnecessary. Also temporary (local) variables won't be needed in most cases.
 
-A simple Forth like STM8 eForth is "untyped": all data on the stack, including addresses, is represented by 16 bit numbers (i.e. two 16 numbers for 32 bit data).
+A simple Forth like STM8 eForth is "untyped": all data on the stack, including addresses, is represented by 16-bit numbers (i.e. two 16 numbers for 32-bit data).
 
 If you've ever used [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
 
@@ -112,7 +112,7 @@ Word|stack effect|description
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 `PICK` | ( ... +n -- ... w ) | copy the nth stack item to top of stack
 
-There are words for the manipulation of double (32bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words. The stack effect, by the way, describes the ( input -- ) and the ( -- output ) of a word.
+There are words for the manipulation of double (32-bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words. The stack effect, by the way, describes the ( input -- ) and the ( -- output ) of a word.
 
 You don't need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation. 
 
@@ -155,7 +155,7 @@ Note that executing `DROP DROP DROP 0 0 0` on an empty stack will cause an under
 
 ### Accessing Memory
  
-STM8 eForth programming is "close to the iron" and accessing memory is an essential operation in Forth. The following example demonstrates 16bit (word) and 8bit (byte) access to the RAM locations 0 and 1:
+STM8 eForth programming is "close to the metal" and accessing memory is an essential operation in Forth. The following example demonstrates 16-bit (word) and 8-bit (byte) access to the RAM locations 0 and 1:
 
 ```Forth
 $AA55 0 ! ok
@@ -166,7 +166,7 @@ $AA55 0 ! ok
 
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-At this point some general information about the memory layout of STM8 µCs may be helpful. The designers of this 8bit µC made it really easy for the user. Program code can be executed from RAM or Flash ROM, and EEPROM and Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
+At this point some general information about the memory layout of STM8 µCs may be helpful. The designers of this 8-bit µC made it really easy for the user. Program code can be executed from RAM or Flash ROM, and EEPROM and Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
 
 #### STM8 Memory Map
 Address|Memory area|Family
@@ -179,7 +179,7 @@ $8000|Flash ROM start |all
 
 Note that RAM locations 0 and 1 won't be used by the STM8 eForth core (that's a promise). When writing programs you'll most likely prefer to declare a `VARIABLE` and `ALLOT` memory. That's more convenient and safer than using RAM directly. You can also write `TO` a named `VALUE` or to a table made with `CREATE` in RAM or Flash ROM. 
 
-The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32 bit memory location. The words `@`, `C@` and `2@` perform a read access.
+The memory write words `!`, `C!` and `2!` take an address and perform a write access to a 16, 8 or 32-bit memory location. The words `@`, `C@` and `2@` perform a read access.
 
 There are also the read-modify-write word `+!` and the read-print word `?`:
 ```Forth
@@ -240,7 +240,7 @@ Accessing cells in an array works with simple math. The following phrase writes 
 500 2 2* table + !
 ```
 
-32bit arithmetic is on a system with a 16bit stack requires "double words", e.g. `M*`, `2!` or `2@`. 
+32-bit arithmetic is on a system with a 16-bit stack requires "double words", e.g. `M*`, `2!` or `2@`. 
 
 Here is how to create a "double variable":
 
@@ -362,7 +362,7 @@ Unconditional loops are only a good idea if you don't plan to interact with your
 ;
 ```
 
-Note that in most cases conditions can be seen as "transitions of a state machine") and a [[Background Task|STM8 eForth Background Task]] (cycles have a fixed cadence) or an [[Idle Task|STM8 eForth Idle Task]] can be used for running the state machine.
+Note that in most cases conditions can be seen as "transitions of a state machine") and a [[Background Task|STM8 eForth Background Task]] (cycles have a fixed cadence) or an [[Idle Task|STM8 eForth Idle Task]] can be used to run the state machine.
 
 ## Interpreter and Compiler Interaction
 
@@ -757,7 +757,7 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 15 fibonacci . 987 ok
 ```
 
-On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for 16bit arithmetics) take about 2.6s from RAM and 2.3s from ROM. While that's no big problem for the stack this is a very long time for most embedded applications (one would use a table lookup or "dynamic programming" if recursion is really required).
+On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` (the maximum for combines 1980s simplicity of the ) take about 2.6s from RAM and 2.3s from ROM. While that's no big problem for the stack this is a very long time for most embedded applications (one would use a table lookup or "dynamic programming" if recursion is really required).
 
 ### Tree Traversal
 
@@ -851,7 +851,7 @@ Loops are also powerful ways of copying data one character at a time into or out
       -1 SPI ( a c -- )  \ here we transmit a dummy byte, -1 could be anything,  
                          \ and the SPI command returns the next character in the nRF24 message buffer  
       OVER ( a c a -- )  \ bring a copy of a to the top of the stack   
-      C! ( a -- )        \ c was stored to address a as 8 bit character ( C!)   
+      C! ( a -- )        \ c was stored to address a as 8-bit character ( C!)   
       1+ ( a -- a+1 )    \ now add 1 to the address ready to store the next character  
    LOOP                  \ go do it all again until this has been done n times  
    _CSN.HIGH ( a+n --- ) \ pull this pin high again, the address pointer is still on the data stack  
@@ -873,7 +873,7 @@ Of course, one of the features of Forth loops is they don't have to start at 0. 
    DO ( a+n a -- ) \ our do loop index will start at a and end at a+n-1
       -1 SPI ( -1 -- c )
       I ( c -- c a ) \ I is now the address pointer
-      C! ( c a -- ) \ c was stored to address a as 8 bit character ( C!) 
+      C! ( c a -- ) \ c was stored to address a as 8-bit character ( C!) 
    LOOP 
    _CSN.HIGH 
    R> ( s ) 
