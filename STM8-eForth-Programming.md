@@ -31,7 +31,7 @@ Forth is more fun with real hardware, and it won't break the bank - $5 to $10 sh
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communication parameters are "9600-N-8-1" but there are ways to [changed that](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) (even at runtime). The Forth mini-IDE [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) for Linux (including Raspberry Pi OS) works best but a standard terminal program like Picocom or Hyperterm will also work. For downloading Forth programs from a PC `codeload.py` can be used: it supports e4thcom features like `#require`.
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communication parameters are "9600-N-8-1" but there are ways to [change that](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) (even at runtime). The Forth mini-IDE [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) for Linux (including Raspberry Pi OS) works best but a standard terminal program like Picocom or Hyperterm will also work. For downloading Forth programs from a PC `codeload.py` can be used: it supports e4thcom features like `#require`.
 
 After resetting your board you should see a prompt like this:
 
@@ -126,7 +126,7 @@ SWAP ok
 6 -2 7 <sp  ok
 ```
 
-Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
+Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) is considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
 To sum it up: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
@@ -759,7 +759,7 @@ On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` take about 2.6
 
 ### Tree Traversal
 
-On a µC with limited RAM, recursion should be used with care. For some algorithms, e.g., [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
+On a µC with limited RAM, recursion should be used with care. For some algorithms, e.g., [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the go-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
 
 ```Forth
 #require RECURSE
