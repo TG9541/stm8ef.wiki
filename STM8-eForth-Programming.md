@@ -13,9 +13,9 @@ Here is a simple "Hello World" in Forth:
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters which terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list starting in RAM and ending in the non-volatile memory (NVM, i.e., Flash ROM). By default, new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
+When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters which is terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list starting in RAM and ending in the non-volatile memory (NVM, i.e., Flash ROM). By default, new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
 
-STM8 eForth is a Subroutine Threaded Code (STC) Forth with a data width of 16-bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16-bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16-bit wide. It's also possible to process 8 or 32-bit data (or wider data if you supply the necessary words).
+STM8 eForth is a Subroutine Threaded Code (STC) Forth with a data width of 16-bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16-bit word width means that the *data stack*, the *return stack*, a *memory cell* and *memory addresses* are all 16-bit wide. It's also possible to process 8 or 32-bit data (or wider data if you supply the necessary words).
 
 The STM8 eForth project focuses on ease of use: it combines the 1980s simplicity of the machine with the convenience of today's GitHub and Docker containers. There's always room for improvement: if you face a problem with this tutorial, please open a support ticket!
 
@@ -164,7 +164,7 @@ $AA55 0 ! ok
 
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-At this point some general information about the memory layout of STM8 µCs may be helpful. The architecture of this 8-bit µC makes it easy for the user: program code can be executed from RAM or Flash ROM, and EEPROM or Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
+At this point some general information about the memory layout of STM8 µCs may be helpful. The architecture of this 8-bit µC makes it easy for the user: program code can be executed from RAM or Flash ROM, and EEPROM or Flash ROM, if unlocked, can be written to like RAM (although program execution gets stalled until an automatic write or erase has finished).  
 
 #### STM8 Memory Map
 Address|Memory area|Family
@@ -203,7 +203,7 @@ In Forth, numeric constants can be defined with `CONSTANT`:
 TheAnswer .
 ```
 
-Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
+Note that a constant word has a different behavior in the Interpreter than in the Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
 
 Forth variables are named memory locations. A small set of variables control the Forth console, e.g., Interpreter/Compiler Mode, the last dictionary entry, or the base of numbers:
 
@@ -396,7 +396,7 @@ Please note that from STM8 eForth 2.2.28 on the more modern `POSTPONE` will do t
 Some words like `?branch` or `LEAVE` crash the system when executed outside of their structure. The library word `COMPONLY` can be used to flag a just compiled word so that the interpreter will return an error message instead of executing it.
 
 ## Using the Return Stack
-Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), interrupts context, or [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
+Forth provides access to a second stack, the return stack. In STM8 eForth this is the same stack that the STM8 controller uses for subroutines (`CALL`), the interrupts context, or the [C parameter passing](https://github.com/TG9541/stm8ef/wiki/STM8S-Programming#combining-c-and-assembly). In compilation mode, the return stack can be used to store temporary values, for more complicated data flows, or even for manipulating the program flow.
 
 The word for moving data between the data stack and the return stack are:
 
@@ -501,7 +501,7 @@ Note that the `DO..LOOP` structure can be removed from the core if memory consum
 
 ## Defining Start-up Code
 
-For embedded Forth applications it's necessary to do initialization, start a background tasks and to run the actual control code. 
+For embedded Forth applications it's necessary to do initialization, start background tasks, and to run the actual control code. 
 
 The following example defines a simple greeting word before falling back to the console loop:
 
