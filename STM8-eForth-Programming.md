@@ -13,7 +13,7 @@ Here is a simple "Hello World" in Forth:
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list that starts in RAM and that ends in the non-volatile memory (NVM, i.e., Flash ROM). By default, new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
+When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters which terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list starting in RAM and ending in the non-volatile memory (NVM, i.e., Flash ROM). By default, new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
 
 STM8 eForth is a Subroutine Threaded Code (STC) Forth with a data width of 16-bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16-bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16-bit wide. It's also possible to process 8 or 32-bit data (or wider data if you supply the necessary words).
 
@@ -126,7 +126,7 @@ SWAP ok
 6 -2 7 <sp  ok
 ```
 
-Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) is considered a sign of poor "factoring" (data flow structure). Simply put, `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
+Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) is considered a sign of poor "factoring" (data flow structure). Simply put, `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`. The STM8 eForth core uses `PICK` only in `.S`.
 
 To sum it up: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
@@ -164,7 +164,7 @@ $AA55 0 ! ok
 
 When working with memory locations setting the base to `HEX` is often useful (`DECIMAL` restores the default base). 
 
-At this point some general information about the memory layout of STM8 µCs may be helpful. The designers of this 8-bit µC made it really easy for the user. Program code can be executed from RAM or Flash ROM, and EEPROM and Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
+At this point some general information about the memory layout of STM8 µCs may be helpful. The architecture of this 8-bit µC makes it easy for the user: program code can be executed from RAM or Flash ROM, and EEPROM or Flash ROM, if unlocked, can be written like RAM (although program execution gets stalled until an automatic write or erase has finished).  
 
 #### STM8 Memory Map
 Address|Memory area|Family
@@ -313,7 +313,7 @@ RAM
 
 Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` or newly defined words will be lost. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
-In other words, the definitions between `NVM` and `RAM` will still be there after you switch your board off and on again. If you want to start over, and remove all those words, you can use the word `RESET`. If, for some reason, you want some words to "survive", you can protect them with the library word `PERSIST` (after which re-flashing you device is the only obvious way to remove them).
+In other words, the definitions made between `NVM` and `RAM` will still be there after you turn your board off and on again. If you want to start over, and remove all those words, you can use the word `RESET`. If, for some reason, you want some words to "survive", you can protect them with the library word `PERSIST` (after which re-flashing your device is the only way to remove them).
 
 In `NVM` mode STM8 Forth performs a simple form of RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
