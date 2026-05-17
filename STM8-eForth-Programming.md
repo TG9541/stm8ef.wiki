@@ -1,8 +1,8 @@
 # Practical STM8 eForth Programming
 
-STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy-to-use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration towards your solution.    
+STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy-to-use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration of your solution.    
 
-STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Best of all, Forth is extremely modular: the "dictionary" of "words", Forth code units, is also a library. This means a lot can be done with very little memory. The extreme density of the core implementation provides a lot of headroom if more substantial STM8 devices are used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
+STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Best of all, Forth is extremely modular: the "dictionary" of "words" (Forth code units), is also a library. This means a lot can be done with very little memory. The extreme density of the core implementation provides a lot of headroom if more substantial STM8 devices are used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
 
 ## Hello Forth!
 
@@ -26,7 +26,7 @@ If you have a machine with Docker installed you can give it a try without needin
 Forth is more fun with real hardware, and it won't break the bank - $5 to $10 should buy you the following items:
 
 * a [[supported board|STM8S Value Line Gadgets]] like [[C0135|Board C0135]] or a simple [[breakout board|Breakout Boards]] 
-* an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g., a cheap ST-LINK V2 compatible USB dongle
+* an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases) file to a chip, e.g., a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter for your PC (some people have also used a Raspberry-Pi).
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
@@ -70,7 +70,7 @@ Forth is a stack-oriented language: the data-flow between words (subroutines) us
 
 A simple Forth like STM8 eForth is "untyped": all data on the stack, including addresses, is represented by 16-bit words (e.g., two 16-bit words for a 32-bit number).
 
-If you've ever used [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation) you already know how to write arithmetic expressions for a stack machine:
+If you've ever used [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation), you already know how to write arithmetic expressions for a stack machine:
 
 For computing the problem `(12 + 7) * 5` with an ordinary pocket calculator one has to type `12 + 7 = * 5 =`. On an [RPN pocket calculator](https://stendec.io/ctb/hp12c-platinum.html) one would probably type `12 ENTER 7 + 5 *`.
 
@@ -126,7 +126,7 @@ SWAP ok
 6 -2 7 <sp  ok
 ```
 
-Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) is considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
+Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) is considered a sign of poor "factoring" (data flow structure). Simply put, `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
 To sum it up: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
@@ -843,7 +843,7 @@ Loops are also powerful ways of copying data one character at a time into or out
 \ It holds the message the nRF24 received from another nRF24 transmitter  
 \ return nRF24 STATUS s  
    _CSN.LOW ( a n r -- ) \ this definition pulls a pin low as a precursor to SPI communication  
-   SPI ( a n s -- )      \ we have send the register r to the nRF24 and the status bytes was returned  
+   SPI ( a n s -- )      \ we have send the register r to the nRF24 and the status byte was returned  
    >R ( a n -- )         \ put the status byte onto the return stack for now  
    0 DO (  a -- )        \ start a DO...LOOP   
       -1 SPI ( a c -- )  \ here we transmit a dummy byte, -1 could be anything,  
