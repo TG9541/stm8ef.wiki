@@ -2,7 +2,7 @@
 
 STM8 eForth is a small stack-oriented language that's fun to work with: it brings interactive programming to low-cost and easy-to-use µCs. It provides OS features like scripting, simple background task execution and even character I/O redirection. The built-in compiler targets RAM or the Flash ROM so that you can switch between experimenting with code and keeping it for the next iteration of your solution.    
 
-STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Best of all, Forth is extremely modular: the "dictionary" of "words" (Forth code units), is also a library. This means a lot can be done with very little memory. The extreme density of the core implementation provides a lot of headroom if more substantial STM8 devices are used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
+STM8 eForth is compact and easily configurable: on a $0.20 STM8S003F3 (8K Flash, 1K RAM) it can operate on less than half of the chip's memory. Best of all, Forth is extremely modular: the "dictionary" of "words" (Forth code units) is also a library. This means a lot can be done with very little memory. The extreme density of the core implementation provides a lot of headroom if more substantial STM8 devices are used, e.g., the $0.50 STM8S005K6 with 32K Flash and 2K RAM, or an STM8L052R8 with even more Flash, 4K RAM, LCD driver, RTC and other features.
 
 ## Hello Forth!
 
