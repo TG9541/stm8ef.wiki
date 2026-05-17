@@ -13,7 +13,7 @@ Here is a simple "Hello World" in Forth:
 ```Forth
 : hello ."  Hello World!" ;
 ```
-When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list that starts in RAM and that ends in the non-volatile memory (NVM, i.e, Flash ROM). By default new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
+When the Forth interpreter reads `:` it enters "compile mode" and starts the definition of the word `hello`. `."` compiles a printable string of characters terminated by `"`. Finally, `;` compiles a `RET` instruction and returns to interpreter mode. The new word `hello` is now in the dictionary as machine code. STM8 eForth keeps the dictionary as a linked list that starts in RAM and that ends in the non-volatile memory (NVM, i.e., Flash ROM). By default, new words will be added to the `RAM` portion but you can change that with the `NVM` command. 
 
 STM8 eForth is a Subroutine Threaded Code (STC) Forth with a data width of 16-bit. STC means that source code gets compiled to machine code (mostly subroutine calls - more about that in [[Code Generation|STM8 eForth Compiler and Assembly]]). 16-bit word width means that *data stack*, *return stack*, a "memory cell" and "addresses" are all 16-bit wide. It's also possible to process 8 or 32-bit data (or wider data if you supply the necessary words).
 
@@ -26,12 +26,12 @@ If you have a machine with Docker installed you can give it a try without needin
 Forth is more fun with real hardware, and it won't break the bank - $5 to $10 should buy you the following items:
 
 * a [[supported board|STM8S Value Line Gadgets]] like [[C0135|Board C0135]] or a simple [[breakout board|Breakout Boards]] 
-* an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g. a cheap ST-LINK V2 compatible USB dongle
+* an ST-Link adapter for programming a [binary](https://github.com/TG9541/stm8ef/releases), e.g., a cheap ST-LINK V2 compatible USB dongle
 * a "TTL" serial interface adapter for your PC (some people have also used a Raspberry-Pi).
 
 The [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started) section in the Wiki walks you through the steps for bringing your first board up.
 
-STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communication parameters are "9600-N-8-1" but there are ways to [changed that](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) (even at runtime). The Forth mini-IDE [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) for Linux (including Raspbian) works best but a standard terminal program like Picocom or Hyperterm will also work. For downloading Forth programs from a PC `codeload.py` can be used: it supports e4thcom features like `#require`.
+STM8 eForth uses a [terminal emulation program](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Programming-Tools) and a serial interface. The default communication parameters are "9600-N-8-1" but there are ways to [changed that](https://github.com/TG9541/stm8ef/blob/master/lib/INTRX) (even at runtime). The Forth mini-IDE [e4thcom](https://forth-ev.de/wiki/en:projects:e4thcom) for Linux (including Raspberry Pi OS) works best but a standard terminal program like Picocom or Hyperterm will also work. For downloading Forth programs from a PC `codeload.py` can be used: it supports e4thcom features like `#require`.
 
 After resetting your board you should see a prompt like this:
 
@@ -39,7 +39,7 @@ After resetting your board you should see a prompt like this:
 STM8eForth 2.2.28 ok
 ``` 
 
-If this works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g. port, rate, RxD and TxD swapped).
+If this works: congrats, your board now runs STM8 eForth! Otherwise, please check your serial interface (e.g., port, rate, RxD and TxD swapped).
 
 ## Some new words
 
@@ -60,7 +60,7 @@ OP DROP NIP >R R@ R> C! C@ ! @ B! 2C@ 2C! 2@ 2! EXIT EXECUTE LEAVE EMIT ?KEY TX!
 
 If this also works you're all set.
 
-Depending on the board configuration (e.g. [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
+Depending on the board configuration (e.g., [`globalconf.inc`](https://github.com/TG9541/stm8ef/blob/master/MINDEV/globconf.inc)) not all [words listed in `words.md`](https://github.com/TG9541/stm8ef/blob/master/docs/words.md) are in the dictionary. The [[Alias feature|STM8 eForth Alias Words]] can add "invisible code" to the dictionary when it's needed.
 
 Now it's maybe a good time to enter the "Hello World" program above and type `hello`. The code will be compiled to RAM. It's best to think of the RAM as a scratch-pad: unless you enter `NVM` mode and switch back to `RAM` all words you compile will be temporary (but more about that later).
 
@@ -74,7 +74,7 @@ If you've ever used [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation)
 
 For computing the problem `(12 + 7) * 5` with an ordinary pocket calculator one has to type `12 + 7 = * 5 =`. On an [RPN pocket calculator](https://stendec.io/ctb/hp12c-platinum.html) one would probably type `12 ENTER 7 + 5 *`.
 
-Interactive code execution in Forth follows the RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g. `+` and `.` for printing) and press enter".
+Interactive code execution in Forth follows the RPN calculator pattern, except that there is a line buffer and evaluation happens at the end of the input: "put data on the stack, write the name of one or more Forth words (e.g., `+` and `.` for printing) and press enter".
 
 ```Forth
 12 7 + 5 * .<enter> 95 ok
@@ -84,7 +84,7 @@ Pressing `<enter>` starts the evaluation of the input buffer. `12` and `7` are p
 
 Note: in the following listings ` ok` or ` OK` means that `<enter>` was pressed and that the Forth REPL is ready to accept the next input.
 
-Entering numbers and printing depends on the active base (i.e. `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
+Entering numbers and printing depends on the active base (i.e., `HEX`, `DECIMAL` or the value of the system variable `BASE`). It's also possible to use a *base modifier* for entering numbers:
 
 ```Forth
 160 ok
@@ -98,7 +98,7 @@ $10 .<enter> 16 ok
 
 The modifiers `$`, `%` and `&` are a shorthand for `BASE`. The lines above contain the bases 16, 10 and 2. You can select any base from 2 to 35 by setting `BASE` directly (there is an example later in this text).
 
-Words for manipulating the data stack, e.g. `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary:
+Words for manipulating the data stack, e.g., `DUP` (duplicate), `SWAP` (swap the two elements), `DROP` (remove), `ROT` (rotate the top 3 elements), are on the lowest level of the Forth Dictionary:
 
 Word|stack effect|description
 -|-|-
@@ -110,7 +110,7 @@ Word|stack effect|description
 `ROT` | ( c b a -- b a c ) | rotate the three topmost items on stack
 `PICK` | ( ... +n -- ... w ) | copy the nth stack item to top of stack
 
-There are words for the manipulation of double (32-bit data) words (e.g. `2DROP` and `2DUP`), some of which are in the library (e.g. `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words. The stack effect, by the way, describes the ( input -- ) and the ( -- output ) of a word.
+There are words for the manipulation of double (32-bit data) words (e.g., `2DROP` and `2DUP`), some of which are in the library (e.g., `2SWAP` and `2OVER`). These words can be constructed of existing stack manipulation words. The stack effect, by the way, describes the ( input -- ) and the ( -- output ) of a word.
 
 You don't need to memorize these words. As soon as you solve your first problem you can come back to this table. Refer to [Starting Forth](https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/) for an overview of standard words for stack manipulation. 
 
@@ -126,11 +126,11 @@ SWAP ok
 6 -2 7 <sp  ok
 ```
 
-Note that in the Forth community the use of words for "deep stack" manipulation (e.g. `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
+Note that in the Forth community the use of words for "deep stack" manipulation (e.g., `PICK`) are considered a sign of poor "factoring" (data flow structure). Just that much: `0 PICK` has the same effect as `DUP` and `1 PICK` corresponds to `OVER`, and the only place where the STM8 eForth core uses `PICK` is ... `.S`.
 
 To sum it up: in an interpreter cycle ("REPL") Forth takes a number (0 .. n) of items from the stack and pushes (0 .. m) items back. 
 
-When there is an error (e.g. a word is unknown) the interpreter resets the stack:
+When there is an error (e.g., a word is unknown) the interpreter resets the stack:
 
 ```Forth
 6 7 -1 2 ok
@@ -205,7 +205,7 @@ TheAnswer .
 
 Note that a constant word has a different behavior in Interpreter than in Compiler mode. While it puts a value on the stack in Interpreter Mode it inserts a `DOLIT <value>` into the memory stream in Compiler Mode. 
 
-Forth variables are named memory locations. A small set of variables control the Forth console, e.g. Interpreter/Compiler Mode, the last dictionary entry, or the base of numbers:
+Forth variables are named memory locations. A small set of variables control the Forth console, e.g., Interpreter/Compiler Mode, the last dictionary entry, or the base of numbers:
 
 ```Forth
 2 BASE ! ok
@@ -238,7 +238,7 @@ Accessing cells in an array works with simple math. The following phrase writes 
 500 2 2* table + !
 ```
 
-32-bit arithmetic is on a system with a 16-bit stack requires "double words", e.g. `M*`, `2!` or `2@`. 
+32-bit arithmetic is on a system with a 16-bit stack requires "double words", e.g., `M*`, `2!` or `2@`. 
 
 Here is how to create a "double variable":
 
@@ -265,7 +265,7 @@ Using e4thcom as a terminal program is recommended. With e4thcom (or codeload.py
 
 Register addresses of the timers TIM2 and TIM4 are different in STM8S "Low Density" devices like the STM8S103F3. Address constants for these peripherals can be imported with, e.g., [`\res MCU: STM8S103`](https://github.com/TG9541/stm8ef/blob/master/mcu/STM8S103.efr).
 
-UART constants are again a special case: writing device independent code works best if a sub-set of registers with a `UART_` prefix is used. This can be achieved by using `\res MCU: STM8S103`. The "device independent" `\res MCU: STM8S` can also be used by reassigning constants (e.g. `UART1_DR CONSTANT UART_DR`). More on this in "[Some STM8S peripherals are equal, some are the same on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/178072-some-stm8s-peripherals-are-equal-some-are-the-same)".
+UART constants are again a special case: writing device independent code works best if a sub-set of registers with a `UART_` prefix is used. This can be achieved by using `\res MCU: STM8S103`. The "device independent" `\res MCU: STM8S` can also be used by reassigning constants (e.g., `UART1_DR CONSTANT UART_DR`). More on this in "[Some STM8S peripherals are equal, some are the same on Hack-a-Day](https://hackaday.io/project/16097-eforth-for-cheap-stm8s-gadgets/log/178072-some-stm8s-peripherals-are-equal-some-are-the-same)".
  
 ## The Compiler: Defining Words
 
@@ -290,9 +290,9 @@ The sequence "`:`, `identifier`, code, `;`" is called a "colon definition". The 
 
 From now on, all the Forth examples will contain a [Brodie Style](http://www.forth.org/forth_style.html) stack comment: `( n -- n )` indicates that the new word `by-2` consumes a "single-length signed number" and puts another one on the stack.
 
-In a simple Forth, like STM8 eForth, there is next to no syntax checking (in Forth syntax is a convention). There is only one requirements for the word "identifier": it must consist of one or more printable characters that's not "whitespace" (i.e. numbers, punctuation marks, etc, are valid). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
+In a simple Forth, like STM8 eForth, there is next to no syntax checking (in Forth syntax is a convention). There is only one requirement for the word "identifier": it must consist of one or more printable characters that's not "white space" (i.e., numbers, punctuation marks, etc, are valid). Forth words can be redefined but definitions compiled before the redefinition won't change (they will continue to use the old word).
 
-There are words that can only be used during compilation (e.g. `;` which terminates a colon definition). Other words will be executed immediately in compilation mode (by using the `IMMEDIATE` modifier). It's also possible to write words that do one thing in interpreter mode and anther during compilation (execution semantics sensitive words, e.g. `CONSTANT`). 
+There are words that can only be used during compilation (e.g., `;` which terminates a colon definition). Other words will be executed immediately in compilation mode (by using the `IMMEDIATE` modifier). It's also possible to write words that do one thing in interpreter mode and another during compilation (execution semantics sensitive words, e.g., `CONSTANT`). 
 
 ## Compiling to RAM or Flash Memory
 
@@ -313,13 +313,13 @@ RAM
 
 Note that `NVM` mode must be terminated by the word `RAM` or `WIPE` or newly defined words will be lost. Please refer to [[STM8 eForth Compile to Flash]] for more information.
 
-In other words, the definitions between `NVM` and `RAM` will still be there after you switch you board off and on again. If you want to start over, and remove all those words, you can use the word `RESET`. If, for some reason, you want some words to "survive", you can protect them with the library word `PERSIST` (after which re-flashing you device is the only obvious way to remove them).
+In other words, the definitions between `NVM` and `RAM` will still be there after you switch your board off and on again. If you want to start over, and remove all those words, you can use the word `RESET`. If, for some reason, you want some words to "survive", you can protect them with the library word `PERSIST` (after which re-flashing you device is the only obvious way to remove them).
 
 In `NVM` mode STM8 Forth performs a simple form of RAM management for variables, which, in most cases, is completely transparent. When you need to allocate more than 16 cells (with `VARIABLE` or `ALLOT`) in one session, or if you're a Forther and want to understand why the example above doesn't use `CREATE`, please refer to [Forth VARIABLE in NVM mode](https://github.com/TG9541/stm8ef/wiki/STM8-eForth-Compile-to-Flash#forth-variable-in-nvm-mode).
 
 ## Control Structures in Forth
 
-Of course there are structure words in Forth, e.g. `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
+Of course there are structure words in Forth, e.g., `IF` and `THEN`. As Forth is a stack oriented language it does things a bit differently:
 
 ```Forth
 : test  ( n -- )   \ demonstrate if else then
@@ -360,7 +360,7 @@ Unconditional loops are only a good idea if you don't plan to interact with your
 ;
 ```
 
-Note that in most cases conditions can be seen as "transitions of a state machine") and a [[Background Task|STM8 eForth Background Task]] (cycles have a fixed cadence) or an [[Idle Task|STM8 eForth Idle Task]] can be used to run the state machine.
+Note that in most cases conditions can be implemented as "transitions of a state machine", and the [[Background Task|STM8 eForth Background Task]], where cycles have a fixed cadence, or the [[Idle Task|STM8 eForth Idle Task]], can be used to run the state machine.
 
 ## Interpreter and Compiler Interaction
 
@@ -553,7 +553,7 @@ You can set individual port bits with the STM8 eForth word `B!` (bit store) whic
     1 $500F 0 B!   \ led off
 ```
 
-`B!` can be used, e.g. for defining a word that sets the LED of the LED of STM8S Discovery:
+`B!` can be used, e.g., for defining a word that sets the LED of the LED of STM8S Discovery:
 
 ```Forth
 : PD0! ( n -- )  \ write to PD0
@@ -587,7 +587,7 @@ The [WS2812 demo](https://gist.github.com/TG9541/1761fa86b425a0c909b7bd1cc8017c2
 
 STM8 eForth supports a range of [[low-cost control boards|STM8S Value Line Gadgets]]  and printing data to LED or LCD displays is supported by [vectored I/O](https://github.com/TG9541/stm8ef/releases/tag/v2.2.2). In [[background tasks|STM8-eForth-Background-Task]] the `EMIT` vector points to `E7S` and using it is as simple as printing to the console.
 
-The LED display is organized in right-aligned digit groups (e.g. boards W1219 2x 3-digits, W1401 3x 2-digits, [XY-LPWM](https://github.com/TG9541/XY-LPWM) 2x 4-digits) that all work similar to the display of a pocket calculator:
+The LED display is organized in right-aligned digit groups (e.g., boards W1219 2x 3-digits, W1401 3x 2-digits, [XY-LPWM](https://github.com/TG9541/XY-LPWM) 2x 4-digits) that all work similar to the display of a pocket calculator:
 
 * `CR` moves the cursor to the first (leftmost, upper) 3-digit group without blanking it
 * `SPACE`, after printing at least one printable character, moves the cursor to the next group and blanks it 
@@ -632,7 +632,7 @@ Note that in STM8Sx003F3P6 chips, AIN5 and AIN6 are an alternative function of t
 
 ### Defining *Defining Words* with `CREATE .. DOES>`
 
-As an extension of eForth, STM8 eForth supports defining *defining words* with `CREATE..DOES>`. *Defining words*, like `CREATE`, `VARIABLE`, or `:` can be compared to classes with a constructor and a single method in an OOP language (e.g. Java).
+As an extension of eForth, STM8 eForth supports defining *defining words* with `CREATE..DOES>`. *Defining words*, like `CREATE`, `VARIABLE`, or `:` can be compared to classes with a constructor and a single method in an OOP language (e.g., Java).
 
 As an example, the definition of the *defining word* `VALUE`, which is similar to `CONSTANT`:
 
@@ -654,7 +654,7 @@ New VALUE instances can now be defined with in the following way:
 
 The clause between `CREATE` and `DOES>` is executed during "define time", whereas the clause between `DOES>` and `;` is the run time part of the new word (note: `DOES>` replaces the normal run time code of `CREATE` at compile time). 
 
-For prototyping and for high-level code `CREATE .. DOES>` is useful and the overhead it causes doesn't matter. For frequently used *defining words* (e.g. CONSTANT, or VARIABLE) directly coded compile time and run time words are better.
+For prototyping and for high-level code `CREATE .. DOES>` is useful and the overhead it causes doesn't matter. For frequently used *defining words* (e.g., CONSTANT, or VARIABLE) directly coded compile time and run time words are better.
 
 Here is an example from [Forth.com](https://www.forth.com/starting-forth/11-forth-compiler-defining-words/):
 
@@ -755,11 +755,11 @@ The `fibonacci` function demonstrates a recursive reference with `f(n-1)` and `f
 15 fibonacci . 987 ok
 ```
 
-On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` take about 2.6s when executed from RAM and 2.3s from ROM. Such recursive algorithms may not no big problem for the stack, but the computation time is too long for most embedded applications (one might prefer using a lookup-table or a smarter algorithm).
+On an STM8S clocked with 16Mhz, the 27199 calls of `23 fibonacci` take about 2.6s when executed from RAM and 2.3s from ROM. Such recursive algorithms may not be big problem for the stack, but the computation time is too long for most embedded applications (one might prefer using a lookup-table or a smarter algorithm).
 
 ### Tree Traversal
 
-On a µC with limited RAM, recursion should be used with care. For some algorithms, e.g. [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
+On a µC with limited RAM, recursion should be used with care. For some algorithms, e.g., [tree traversal](https://rosettacode.org/wiki/Tree_traversal#Forth), recursion is the got-to solution. The following code demonstrates 3 types of tree traversal, a tree metric and building tree data structures:
 
 ```Forth
 #require RECURSE
@@ -830,7 +830,7 @@ cr ' . tree @ postorder   \ 7 4 5 2 8 9 6 3 1
 cr tree @ max-depth .     \ 4
 ```
 
-Note that the example traversal code (e.g. `preorder`) accepts the address of an action word (here it is `.`). Of course, most practical applications (e.g. binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. This example should also give you an idea of the code density: the 32 lines of code, including tree definition and 4 traversal routines, compile to 385 bytes of binary code. In practical applications just one traversal routine is needed and tree building words might only be needed at compile time. Building trees at runtime, however, is possible, too: the compiler *can* be used in an embedded system!
+Note that the example traversal code (e.g., `preorder`) accepts the address of an action word (here it is `.`). Of course, most practical applications (e.g., binary search) require some changes, but Forth makes very lightweight and powerful solutions possible. This example should also give you an idea of the code density: the 32 lines of code, including tree definition and 4 traversal routines, compile to 385 bytes of binary code. In practical applications just one traversal routine is needed and tree building words might only be needed at compile time. Building trees at runtime, however, is possible, too: the compiler *can* be used in an embedded system!
 
 ### Copying characters into a buffer
 
